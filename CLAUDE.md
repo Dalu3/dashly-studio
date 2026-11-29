@@ -3,14 +3,14 @@
 ## Git & deploy rules (strict)
 - NEVER run `git commit`, `git push`, `git merge`, `git rebase`, `git reset --hard`, `git tag` or any deploy command unless I explicitly ask for it in my current message, using words like "commit", "push" or "deploy".
 - Approval is per action: "commit" does not mean "push". Permission given earlier in a session does not carry over to later changes.
-- Deploying = pushing to main (the site is served from /docs on main). Treat any push to main as a deploy.
+- Deploying = pushing `website-redesign` (GitHub Pages serves /docs on that branch, not `main`). Treat any push to `website-redesign` as a deploy. `main` is diverged and not served; don't push to it unless I ask.
 - Running `npm run build` locally is fine for testing, but never commit the rebuilt /docs output unless I ask.
 - When work is finished: stop, summarise what changed, list the files, and tell me the exact commands you WOULD run. Then wait.
 - Never use --no-verify, --force or --force-with-lease.
 
 ## Repository layout
 
-- `/docs` (repo root) — **the production site**. GitHub Pages serves `main` → `/docs`. It is intentionally tracked in git.
+- `/docs` (repo root) — **the production site**. GitHub Pages serves `website-redesign` → `/docs` (check with `gh api repos/Dalu3/dashly-studio/pages`). It is intentionally tracked in git.
 - `/dashly-studio` — the Vite + React 18 application source (`src/`, `public/`, `index.html`, `scripts/`).
 
 ## Build commands
