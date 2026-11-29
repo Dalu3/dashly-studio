@@ -9,7 +9,7 @@ export default function Privacy() {
     return (
         <main className="privacy-container" id="main-content" tabIndex={-1}>
             <h1>Privacy Policy</h1>
-            <p>Last updated: 14 August 2026</p>
+            <p>Last updated: 29 November 2026</p>
 
             <section>
                 <h2>1. Who We Are</h2>
@@ -373,6 +373,29 @@ export default function Privacy() {
                     in communicating with people who contact our business.
                 </p>
                 <p>We do not sell information submitted through our forms.</p>
+                <p>
+                    <strong>Website chat assistant.</strong> Our website has an
+                    automated chat assistant. It follows set rules and answers
+                    from prepared information; it does not use artificial
+                    intelligence, and it does not set cookies.
+                </p>
+                <p>
+                    If you leave an enquiry in the chat, we collect your name,
+                    email address, message and any estimate choices, and use them
+                    only to respond to you.
+                </p>
+                <p>
+                    The conversation is stored for up to 24 hours after your last
+                    message. Chat enquiries are stored in the chat system for up
+                    to 12 months. To prevent spam, we keep a one-way coded version
+                    of your IP address, not the address itself, for about two
+                    days.
+                </p>
+                <p>
+                    You can ask us to delete your details by emailing{" "}
+                    {SITE_EMAIL}, or by typing DELETE MY DATA before you leave the
+                    page.
+                </p>
             </section>
 
             <section>
