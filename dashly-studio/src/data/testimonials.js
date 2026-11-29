@@ -29,12 +29,11 @@ export const TESTIMONIALS = [
         source: "Google review",
     },
     {
-        // TODO: Google review not posted yet — confirm it is live before deploy.
+        // TODO: add `source: "Google review"` once the review is live on Google.
         id: "bill-clark",
         rating: 5,
         quote: "I needed some help with a small task and everything went really well. Easy to communicate with, quick to respond and really helpful throughout. Would definitely recommend!",
         name: "Bill Clark",
-        source: "Google review",
     },
     {
         id: "tamila-oleynik",
