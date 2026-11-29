@@ -102,12 +102,48 @@ export function HeroBackground({ staticOnly = false }: HeroBackgroundProps) {
             });
         };
 
-        const handleVisibilityChange = () => {
-            if (!document.hidden) {
-                schedulePlayback();
+        // Chromium suspends a background video while the window is hidden and
+        // paints its layer black until the decoder delivers a frame again.
+        // Hide the video for that window so the poster underneath (see
+        // HeroBackground.module.css) shows, and bring it back only once a
+        // real frame has been presented.
+        const hideUntilNextFrame = () => {
+            video.dataset.frameReady = "false";
+        };
+
+        const revealOnNextFrame = () => {
+            if (disposed || video.dataset.frameReady !== "false") {
+                return;
+            }
+
+            const reveal = () => {
+                if (!disposed && !document.hidden) {
+                    video.dataset.frameReady = "true";
+                }
+            };
+
+            if (typeof video.requestVideoFrameCallback === "function") {
+                video.requestVideoFrameCallback(reveal);
+            } else if (!video.paused) {
+                reveal();
             }
         };
-        const handlePageShow = () => schedulePlayback();
+
+        const handleVisibilityChange = () => {
+            if (document.hidden) {
+                hideUntilNextFrame();
+                return;
+            }
+
+            revealOnNextFrame();
+            schedulePlayback();
+        };
+        const handlePageHide = () => hideUntilNextFrame();
+        const handlePageShow = () => {
+            revealOnNextFrame();
+            schedulePlayback();
+        };
+        const handlePlaying = () => revealOnNextFrame();
         const handleMediaReady = () => schedulePlayback();
         const handleUnexpectedPause = () => {
             if (!video.ended) {
@@ -118,7 +154,9 @@ export function HeroBackground({ staticOnly = false }: HeroBackgroundProps) {
         video.addEventListener("canplay", handleMediaReady);
         video.addEventListener("loadeddata", handleMediaReady);
         video.addEventListener("pause", handleUnexpectedPause);
+        video.addEventListener("playing", handlePlaying);
         document.addEventListener("visibilitychange", handleVisibilityChange);
+        window.addEventListener("pagehide", handlePageHide);
         window.addEventListener("pageshow", handlePageShow);
 
         schedulePlayback();
@@ -129,11 +167,14 @@ export function HeroBackground({ staticOnly = false }: HeroBackgroundProps) {
             video.removeEventListener("canplay", handleMediaReady);
             video.removeEventListener("loadeddata", handleMediaReady);
             video.removeEventListener("pause", handleUnexpectedPause);
+            video.removeEventListener("playing", handlePlaying);
             document.removeEventListener(
                 "visibilitychange",
                 handleVisibilityChange,
             );
+            window.removeEventListener("pagehide", handlePageHide);
             window.removeEventListener("pageshow", handlePageShow);
+            delete video.dataset.frameReady;
         };
     }, [staticOnly, autoplayDenied]);
 

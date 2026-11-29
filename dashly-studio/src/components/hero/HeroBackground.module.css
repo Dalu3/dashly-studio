@@ -3,7 +3,15 @@
     inset: 0;
     z-index: var(--z-base);
     overflow: clip;
+    /* The poster sits permanently beneath the video. While Chromium has the
+       video suspended (hidden window, another Space, Mission Control) its
+       layer paints black; the video is made transparent then, so this light
+       poster shows instead of a dark frame. */
     background-color: var(--color-surface-page);
+    background-image: url("/videos/hero-background-poster.webp");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
     pointer-events: none;
     user-select: none;
 }
@@ -15,4 +23,21 @@
     height: 100%;
     object-fit: cover;
     object-position: center;
+}
+
+.video {
+    transition: opacity var(--duration-normal) var(--ease-entrance);
+}
+
+/* Hidden instantly (no transition) so a suspended, black video never shows;
+   it fades back in only once a real frame has been presented. */
+.video[data-frame-ready="false"] {
+    opacity: 0;
+    transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .video {
+        transition: none;
+    }
 }
