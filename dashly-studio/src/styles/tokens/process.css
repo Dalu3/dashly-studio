@@ -208,11 +208,16 @@
     --process-responsive-mobile-image-top: 35%;
     --process-responsive-mobile-image-inset: var(--space-sm);
     --process-desktop-flow-offset: var(--space-2xs);
-    --process-desktop-canvas-bottom-trim: var(--space-3xl);
+    /* Trims the empty tail of the fixed-ratio canvas so the lowest stage photo
+       ends one section padding above the section's edge. */
+    --process-desktop-canvas-bottom-trim: min(
+        10vw,
+        var(--process-canvas-max-width) * 0.1
+    );
     --process-laptop-flow-offset: calc(
         var(--space-xl) + var(--space-2xs)
     );
-    --process-laptop-canvas-bottom-trim: var(--space-lg);
+    --process-laptop-canvas-bottom-trim: calc(10.6vw - 3.5rem);
     --process-mobile-route-left: 1.5rem;
     --process-mobile-route-right: 2.5rem;
 }

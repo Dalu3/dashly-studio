@@ -8,7 +8,7 @@ import {
 } from "../utils/cookieConsent";
 import { InlineTextAction } from "./ui/InlineTextAction.jsx";
 
-/** How long phones show only the cookie button before the question appears. */
+/** How long every visitor waits, seeing nothing, before the cookie banner appears. */
 const BANNER_DELAY_MS = 6000;
 
 export default function CookieConsent() {
@@ -25,44 +25,15 @@ export default function CookieConsent() {
     const [draftPreferences, setDraftPreferences] = useState(() =>
         consent?.preferences ?? getDefaultConsentPreferences(),
     );
-    const [isMobileViewport, setIsMobileViewport] = useState(() => {
-        if (typeof window === "undefined") {
-            return false;
-        }
-
-        return window.matchMedia("(max-width: 768px)").matches;
-    });
-    // Phones first show only a small cookie button; the full question appears
-    // after BANNER_DELAY_MS or as soon as the button is tapped. Optional
-    // cookies stay off until consent either way, so the delay is safe.
+    // The banner appears only after BANNER_DELAY_MS, on every screen size.
+    // Optional cookies stay off until consent either way, so the delay is safe.
     const [isBannerRevealed, setIsBannerRevealed] = useState(false);
     const dialogRef = useRef(null);
     const titleId = useId();
     const descriptionId = useId();
 
     useEffect(() => {
-        if (typeof window === "undefined") {
-            return undefined;
-        }
-
-        const mediaQuery = window.matchMedia("(max-width: 768px)");
-        const handleChange = (event) => {
-            setIsMobileViewport(event.matches);
-        };
-
-        setIsMobileViewport(mediaQuery.matches);
-
-        if (mediaQuery.addEventListener) {
-            mediaQuery.addEventListener("change", handleChange);
-            return () => mediaQuery.removeEventListener("change", handleChange);
-        }
-
-        mediaQuery.addListener(handleChange);
-        return () => mediaQuery.removeListener(handleChange);
-    }, []);
-
-    useEffect(() => {
-        if (hasConsentDecision || !isMobileViewport || isBannerRevealed) {
+        if (hasConsentDecision || isBannerRevealed) {
             return undefined;
         }
 
@@ -72,7 +43,7 @@ export default function CookieConsent() {
         );
 
         return () => window.clearTimeout(timer);
-    }, [hasConsentDecision, isMobileViewport, isBannerRevealed]);
+    }, [hasConsentDecision, isBannerRevealed]);
 
     useEffect(() => {
         if (!isPreferencesOpen) {
@@ -315,34 +286,10 @@ export default function CookieConsent() {
               )
             : null;
 
-    const showCookieButton =
-        !hasConsentDecision &&
-        !isPreferencesOpen &&
-        isMobileViewport &&
-        !isBannerRevealed;
-
-    const cookieButton = showCookieButton
-        ? createPortal(
-              <button
-                  type="button"
-                  className="cookie-consent-fab"
-                  aria-label="Cookie settings"
-                  onClick={() => setIsBannerRevealed(true)}
-              >
-                  <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                      <path d="M20.9 12.4A9 9 0 1 1 11.6 3.1a3 3 0 0 0 3.6 3.6 3 3 0 0 0 3.7 3.7 3 3 0 0 0 2 2z" />
-                      <circle cx="8.5" cy="9.5" r="1.1" />
-                      <circle cx="9" cy="15" r="1.1" />
-                      <circle cx="14.5" cy="15.5" r="1.1" />
-                      <circle cx="12.5" cy="11.5" r="0.8" />
-                  </svg>
-              </button>,
-              document.body,
-          )
-        : null;
+    const isBannerDelayed = !isBannerRevealed;
 
     const cookieBanner =
-        !hasConsentDecision && !isPreferencesOpen && !showCookieButton
+        !hasConsentDecision && !isPreferencesOpen && !isBannerDelayed
             ? createPortal(
                   <section
                       className="cookie-consent-banner"
@@ -351,8 +298,9 @@ export default function CookieConsent() {
                   >
                       <div className="cookie-consent-banner__content">
                           <p>
-                              {/* Phones get a shorter wording with the same
-                                  meaning, so the banner covers less content. */}
+                              {/* CSS shows the shorter wording on every screen
+                                  size so the banner covers less content; the
+                                  full text is kept as a fallback. */}
                               <span className="cookie-consent-banner__copy--full">
                                   We use necessary cookies to run the website, plus
                                   optional analytics and advertising cookies. The
@@ -408,7 +356,6 @@ export default function CookieConsent() {
 
     return (
         <>
-            {cookieButton}
             {cookieBanner}
             {preferencesDialog}
         </>

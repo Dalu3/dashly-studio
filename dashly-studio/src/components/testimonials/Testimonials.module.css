@@ -15,9 +15,12 @@
     --carousel-gap: var(--testimonial-card-gap);
 
     position: relative;
-    /* No bottom padding: the card row already carries room below for its
-       shadows, and the FAQ adds its own top padding. */
-    padding-block: var(--space-section-padding) var(--space-0);
+    /* Top: the dark Stages block above ends on its own background, so its
+       bottom padding is not visible white space here — this section carries
+       the whole section gap itself. Bottom: the card row already carries
+       --space-xl for its shadows, so only the rest of its share is added. */
+    padding-block: var(--space-section-gap)
+        calc(var(--space-section-padding) - var(--space-xl));
     /* Page → soft blue behind and below the cards. The section ends on blue;
        the FAQ's top fades it back to page (see FAQ.css). */
     background: linear-gradient(
@@ -270,11 +273,6 @@
     width: var(--space-md);
     height: var(--space-md);
     fill: var(--color-rating-star);
-}
-
-/* A soft warm halo around each earned star. */
-.stars svg[data-filled="true"] {
-    filter: drop-shadow(0 0 var(--space-2xs) color-mix(in srgb, var(--color-rating-star) 75%, transparent));
 }
 
 .stars svg[data-filled="false"] {

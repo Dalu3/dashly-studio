@@ -20,15 +20,24 @@ export const SOCIAL_LINKS = [
 export const faqItems = [
     { question: "How long will my project take?", answer: "Most projects take one to three months, depending on the scope, complexity, and how quickly feedback and content are provided. We’ll confirm a clear timeline before work begins." },
     { question: "How much will my website cost?", answerBeforeEstimator: "Website costs depend on the scope, number of pages and features you need. Use our ", estimatorLabel: "Price Estimator", answerAfterEstimator: " to answer four quick questions and get an initial estimate for your project." },
-    { question: "What’s included in the price?", answer: "Your project can include strategy, custom UI/UX design, responsive development, mobile and tablet optimisation, animations and interactions, contact forms, CMS integration, SEO setup, performance optimisation, analytics, domain and hosting setup, testing, and launch support. The exact features depend on your project, and everything included will be clearly outlined in your quote before we start." },
-    { question: "Do you create custom websites from scratch?", answer: "Yes. We design and develop custom websites around your business, rather than relying on generic templates. This gives us more control over the design, performance and functionality of your site." },
+    { question: "Is every website built from scratch, and what’s included?", answer: "Yes. Every site is designed and coded around your business, not adapted from a template. Depending on your project, that can include strategy, custom design, mobile and tablet optimisation, a content management system, contact forms, SEO setup, performance optimisation, analytics, hosting setup, testing and launch support. Everything included is listed in your quote before we start." },
+    { question: "Why not just use Shopify?", answer: "If Shopify does the job, we’ll tell you. It is a good choice for many shops. A custom build makes sense when your products don’t fit a template: trade pricing for different customers, thousands of products with detailed specifications, quote requests, or a stack of paid apps that costs more each year and slows the site down." },
+    { question: "How do payments work?", answer: "You get a fixed quote before work begins, so the price does not change unless the scope does. Payment is split into two parts: 50% to start and 50% at launch." },
+    { question: "Do I own the website?", answer: "Yes. Once the final payment is made, the code, content and data are yours. There is no platform lock-in and no monthly licence to keep the site running." },
+    { question: "What happens after launch?", answer: "Every website comes with 30 days of free fixes after launch. After that, you can choose an optional monthly care plan for hosting, updates, backups, monitoring and small changes, or simply get in touch when you need something." },
+    { question: "Can you move my site from WooCommerce or Shopify without losing Google rankings?", answer: "Yes. We map every old page to its new address with redirects, keep or improve page titles and descriptions, and check Google Search Console after launch. No one can guarantee rankings, but a careful migration protects the visibility you have already earned." },
+    { question: "Can trade customers see their own prices?", answer: "Yes. We can build trade accounts where approved customers log in to see their own prices, order in bulk or request a quote, while retail visitors see your standard prices." },
     { question: "Will the website be SEO-friendly from launch?", answer: "Yes. We build websites with clear heading structure, metadata, mobile responsiveness, and technical foundations that support Google visibility." },
     { question: "Can I update the website without a developer?", answer: "Yes. When content editing is part of your project, we’ll provide an easy way to manage routine updates and show you how to use it confidently." },
+    { question: "What is the free website review?", answer: "Send us your current website through the form below and we’ll record a short, personal video of what we would improve first: speed, mobile experience, and how easily visitors find what they need. It arrives within three business days, with no call and no obligation." },
 ];
 
 export const homeContent = {
-    heroSubtitle: "Dashly Studio is a web design and development studio building fast, custom websites for UK businesses",
-    heroTitleLines: ["We create websites", "That perform"],
+    // "for UK companies" is joined by non-breaking spaces (\u00A0) so it
+    // always moves to a new line as one phrase; everything else still wraps
+    // naturally with the width.
+    heroSubtitle: "Dashly Studio designs and builds custom websites for\u00A0UK\u00A0companies, from simple sites to online shops",
+    heroTitleLines: ["We create websites", "For business"],
     packagesIntro: "Choose the type of website you need, then move into a build that is designed to rank, load quickly, and turn visits into enquiries.",
     stagesIntro: "A clear process keeps your website project moving from planning to launch without guesswork, missed pages, or weak structure.",
     faqIntro: "These are the questions we hear most often from small businesses planning a new website, landing page, or redesign.",

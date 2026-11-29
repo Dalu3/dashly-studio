@@ -1,6 +1,8 @@
 import "./MainPage.css";
 import { ArrowControl } from "./ui/ArrowControl";
+import { TextArrowAction } from "./ui/TextArrowAction.jsx";
 import { navigateToHash } from "../utils/scrollToHash";
+import { CALL_REQUEST_EVENT } from "../constants/callRequest";
 import { homeContent } from "../seo/siteMetadata.js";
 
 export function MainPage() {
@@ -19,11 +21,25 @@ export function MainPage() {
                     ))}
                 </h1>
                 <p>{homeContent.heroSubtitle}</p>
+                {/* Phone-only call to action (shown in MainPage.css), styled
+                    like the testimonials section's "Request a call". */}
+                <TextArrowAction
+                    className="hero-copy__call"
+                    href="#contact"
+                    onClick={(event) => {
+                        // Same as the testimonials CTA: the contact form
+                        // prefills a call-request message on this event.
+                        window.dispatchEvent(new Event(CALL_REQUEST_EVENT));
+                        navigateToHash(event, "#contact");
+                    }}
+                >
+                    Request a call
+                </TextArrowAction>
             </div>
 
             <div className="hero-copy__meta" aria-label="Studio information">
                 <span>
-                    Based in <br className="hero-copy__meta-break" /> Scotland
+                    Based in <br className="hero-copy__meta-break" /> Aberdeen
                 </span>
                 <a
                     href="#work"

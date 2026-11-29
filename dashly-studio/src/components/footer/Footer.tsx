@@ -42,7 +42,7 @@ export default function Footer() {
             <div className={styles.top}>
                 <div className={styles.brand}>
                     <p className={styles.tagline}>
-                        Let&rsquo;s create a website that works as hard as you do.
+                        Custom e-commerce and catalogue websites for UK product businesses.
                     </p>
                     <p className={styles.wordmark}>Dashly Studio</p>
                 </div>

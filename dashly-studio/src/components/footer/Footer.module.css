@@ -42,14 +42,13 @@
 
     .brand {
         grid-column: 1;
-        /* 36rem, not the tighter 30rem this used to be — the tagline is
-           559px on one line at its own font/weight/tracking, so anything
-           narrower forces it to wrap. */
         max-width: 36rem;
     }
 
+    /* The positioning line is longer than one 36rem row, so it wraps onto
+       two even lines instead of running into the link columns. */
     .tagline {
-        white-space: nowrap;
+        text-wrap: balance;
     }
 
     .columns {
@@ -71,7 +70,9 @@
 .tagline {
     margin: 0;
     font-size: var(--font-size-footer-tagline);
-    font-weight: var(--font-weight-semibold);
+    /* Regular weight on every size, so the line reads clearly below the
+       bold "Dashly Studio" wordmark instead of competing with it. */
+    font-weight: var(--font-weight-regular);
     letter-spacing: var(--letter-spacing-wide-plus);
 }
 
@@ -584,14 +585,11 @@
         /* Phones step down from the --font-size-p (21.6px) the Figma phone
            frame specified: at that size the tagline out-weighed the wordmark
            under it and crowded the column. --font-size-footer-heading is the
-           footer's own approved 16px; at regular weight it sits clearly below
-           the 24px wordmark while still reading as a statement rather than
-           fine print (15px tested and rejected for that reason). The width
-           keeps the two-line "that" / "works" break the frame has,
-           re-measured for this size. */
-        max-width: 15rem;
+           footer's own approved 16px. The 20rem width and balanced
+           wrapping keep it to even lines under the 24px wordmark. */
+        max-width: 20rem;
         font-size: var(--font-size-footer-heading);
-        font-weight: var(--font-weight-regular);
+        text-wrap: balance;
     }
 
     .wordmark {

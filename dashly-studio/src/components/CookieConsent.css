@@ -11,11 +11,10 @@
     align-items: end;
     padding: 1.25rem 1.5rem;
     border-radius: var(--radius-xl);
-    background: var(--color-overlay-veil);
+    /* Fully opaque: the page underneath must never show through the text. */
+    background: var(--color-surface-raised);
     border: 1px solid var(--color-border-glass);
     box-shadow: var(--shadow-lg);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
     z-index: var(--z-max);
     animation: cookie-banner-enter var(--duration-normal) var(--ease-entrance) both;
 }
@@ -501,22 +500,6 @@
     }
 }
 
-@media (min-width: 48rem) and (max-width: 64rem) {
-    .cookie-consent-banner {
-        width: min(25rem, calc(100% - (2 * var(--space-sm))));
-        right: var(--space-sm);
-        left: auto;
-        transform: none;
-        animation: none;
-        padding: var(--space-md);
-    }
-
-    .cookie-consent-banner__actions {
-        width: max-content;
-        margin-inline: auto;
-        justify-content: center;
-    }
-}
 
 @media (max-width: 47.999rem) {
     .cookie-consent-banner {
@@ -780,68 +763,6 @@
     }
 }
 
-/* ---- Phone: cookie button ----------------------------------------------------
-   Phones first show only this small round button (bottom-left, out of the way
-   of the content). The banner (unchanged design) appears after a delay or when
-   it is tapped — see BANNER_DELAY_MS in CookieConsent.jsx. */
-.cookie-consent-fab {
-    position: fixed;
-    left: max(var(--space-sm), env(safe-area-inset-left));
-    bottom: max(var(--space-sm), env(safe-area-inset-bottom));
-    z-index: var(--z-max);
-    display: grid;
-    width: var(--space-xl);
-    height: var(--space-xl);
-    place-items: center;
-    padding: var(--space-0);
-    border: 1px solid var(--color-border-glass);
-    border-radius: var(--radius-circle);
-    background: var(--color-overlay-veil);
-    box-shadow: var(--shadow-md);
-    color: var(--color-text-primary);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    cursor: pointer;
-    animation: cookie-fab-enter var(--duration-normal) var(--ease-entrance) both;
-}
-
-.cookie-consent-fab svg {
-    width: var(--space-md);
-    height: var(--space-md);
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linejoin: round;
-}
-
-.cookie-consent-fab svg circle {
-    fill: currentColor;
-    stroke: none;
-}
-
-.cookie-consent-fab:focus-visible {
-    outline: 3px solid var(--color-focus-ring);
-    outline-offset: 3px;
-}
-
-@keyframes cookie-fab-enter {
-    from {
-        opacity: 0;
-        transform: scale(0.8);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .cookie-consent-fab {
-        animation: none;
-    }
-}
-
 /* ---- Minimal preferences dialog ----------------------------------------------
    One clean list: a row per category (name + one-line summary on the left,
    switch on the right), thin dividers instead of boxed cards, the Privacy
@@ -1004,4 +925,53 @@
 .cookie-consent-modal .cookie-consent-modal__actions > :first-child {
     margin-inline-end: auto;
     color: var(--color-text-secondary);
+}
+
+/* Tablet, laptop and desktop: a low, wide strip in the bottom-right corner
+   with the short wording, so it covers as little of the Hero as possible.
+   Kept last so it wins over the generic max-width: 64rem rules above. */
+@keyframes cookie-banner-enter-corner {
+    from {
+        opacity: 0;
+        transform: translate3d(0, var(--space-sm), 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@media (min-width: 48rem) {
+    .cookie-consent-banner {
+        right: var(--space-md);
+        bottom: var(--space-md);
+        left: auto;
+        width: min(56rem, calc(100% - (2 * var(--space-md))));
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: var(--space-md);
+        padding: var(--space-sm) var(--space-md);
+        border-radius: var(--radius-lg);
+        transform: none;
+        animation-name: cookie-banner-enter-corner;
+    }
+
+    .cookie-consent-banner__content p {
+        margin: var(--space-0);
+        line-height: var(--line-height-small);
+    }
+
+    .cookie-consent-banner__copy--full {
+        display: none;
+    }
+
+    .cookie-consent-banner__copy--short {
+        display: inline;
+    }
+
+    .cookie-consent-banner__actions {
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+    }
 }

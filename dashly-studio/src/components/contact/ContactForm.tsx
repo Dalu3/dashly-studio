@@ -5,6 +5,7 @@ import type { ChangeEvent, FocusEvent, FormEvent } from "react";
 import { cn } from "@/utils/cn";
 import { thankYouPage } from "@/seo/siteMetadata.js";
 import { trackSuccessfulEnquiry } from "@/utils/consentScripts";
+import { LANDING_ATTRIBUTION } from "@/utils/attribution";
 import {
     PROJECT_TYPE_OPTIONS,
     PROJECT_TYPE_SELECT_EVENT,
@@ -27,6 +28,23 @@ const BUDGET_OPTIONS = [
 ] as const;
 
 type Budget = "" | (typeof BUDGET_OPTIONS)[number];
+
+/** Optional "how did you hear about us" answer. It is the only attribution a
+ *  visitor gives us directly, so it covers word of mouth and outreach, which
+ *  the hidden gclid/UTM fields cannot see. */
+const SOURCE_OPTIONS = [
+    "Google search",
+    "Google ad",
+    "LinkedIn",
+    "Instagram or Facebook",
+    "Recommendation",
+    "Email from Dashly",
+    "Other",
+] as const;
+
+/** Picking "Other" swaps the dropdown for a text field, so the visitor
+ *  writes where they heard about us instead of sending a bare "Other". */
+const SOURCE_OTHER = "Other";
 
 /**
  * Anti-spam, layer two. A person cannot focus the first field and complete a
@@ -56,6 +74,8 @@ type FormValues = {
     projectType: ProjectType | "";
     budget: Budget;
     timeline: string;
+    /** A SOURCE_OPTIONS value, or free text once "Other" was picked. */
+    source: string;
     message: string;
 };
 
@@ -65,6 +85,7 @@ const INITIAL_FORM_VALUES: FormValues = {
     projectType: "",
     budget: "",
     timeline: "",
+    source: "",
     message: "",
 };
 
@@ -76,6 +97,7 @@ const INITIAL_ERRORS: FormErrors = {
     projectType: "",
     budget: "",
     timeline: "",
+    source: "",
     message: "",
 };
 
@@ -85,6 +107,7 @@ const INITIAL_TOUCHED: Record<keyof FormValues, boolean> = {
     projectType: false,
     budget: false,
     timeline: false,
+    source: false,
     message: false,
 };
 
@@ -100,6 +123,7 @@ const FIELD_INPUT_IDS: ReadonlyArray<[keyof FormValues, string]> = [
     ["projectType", "contact-project-type"],
     ["budget", "contact-budget"],
     ["timeline", "contact-timeline"],
+    ["source", "contact-source"],
     ["message", "contact-message"],
 ];
 
@@ -183,6 +207,7 @@ function validateForm(values: FormValues): FormErrors {
         projectType: validateField("projectType", values.projectType),
         budget: validateField("budget", values.budget),
         timeline: "",
+        source: "",
         message: validateField("message", values.message),
     };
 }
@@ -202,6 +227,7 @@ export function ContactForm() {
     const [errors, setErrors] = useState<FormErrors>(INITIAL_ERRORS);
     const [touched, setTouched] =
         useState<Record<keyof FormValues, boolean>>(INITIAL_TOUCHED);
+    const [isSourceOther, setIsSourceOther] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     // Bots fill this; real visitors never see it. See `handleSubmit`.
     const [honeypot, setHoneypot] = useState("");
@@ -320,7 +346,23 @@ export function ContactForm() {
         }
     };
 
-    const handleSelectChange = (field: "projectType" | "budget", value: string) => {
+    // Focus the free-text field as soon as it replaces the dropdown.
+    useEffect(() => {
+        if (isSourceOther) {
+            document.getElementById("contact-source")?.focus();
+        }
+    }, [isSourceOther]);
+
+    const handleSelectChange = (
+        field: "projectType" | "budget" | "source",
+        value: string,
+    ) => {
+        if (field === "source" && value === SOURCE_OTHER) {
+            setIsSourceOther(true);
+            setFormValues((current) => ({ ...current, source: "" }));
+            return;
+        }
+
         setFormValues((current) => ({ ...current, [field]: value }));
 
         if (touched[field]) {
@@ -338,8 +380,20 @@ export function ContactForm() {
         setErrors((current) => ({ ...current, [field]: validateField(field, value) }));
     };
 
+    // Leaving the free-text field empty brings the dropdown back, so a
+    // visitor who picked "Other" by mistake can still choose from the list.
+    const handleSourceOtherBlur = (
+        event: FocusEvent<HTMLInputElement | HTMLTextAreaElement>,
+    ) => {
+        if (!event.target.value.trim()) {
+            setIsSourceOther(false);
+            setFormValues((current) => ({ ...current, source: "" }));
+        }
+    };
+
     const resetForm = () => {
         setFormValues(INITIAL_FORM_VALUES);
+        setIsSourceOther(false);
         setErrors(INITIAL_ERRORS);
         setTouched(INITIAL_TOUCHED);
         // Re-arm the fill-time trap for a second enquiry in the same session.
@@ -380,6 +434,7 @@ export function ContactForm() {
             projectType: true,
             budget: true,
             timeline: true,
+            source: true,
             message: true,
         });
         setErrors(nextErrors);
@@ -493,6 +548,12 @@ export function ContactForm() {
             <input type="hidden" name="estimatorEstimate" value={estimator.estimate} />
             <input type="hidden" name="estimatorRange" value={estimator.range} />
             <input type="hidden" name="estimatorRaw" value={estimateSummary ? JSON.stringify(estimateSummary) : ""} />
+            {/* Landing-page attribution (see utils/attribution.js). Empty for
+                visitors who did not arrive from a tagged link. */}
+            <input type="hidden" name="gclid" value={LANDING_ATTRIBUTION.gclid} />
+            <input type="hidden" name="utm_source" value={LANDING_ATTRIBUTION.utm_source} />
+            <input type="hidden" name="utm_medium" value={LANDING_ATTRIBUTION.utm_medium} />
+            <input type="hidden" name="utm_campaign" value={LANDING_ATTRIBUTION.utm_campaign} />
             <FormField
                 id="contact-name"
                 name="name"
@@ -547,13 +608,38 @@ export function ContactForm() {
             <FormField
                 id="contact-timeline"
                 name="timeline"
-                label="When do you need the website?"
-                className={cn(styles.fullWidth, styles.noErrorSlot)}
-                placeholder="Within 2-3 months/flexible/need immediately"
+                label="When do you need it?"
+                className={styles.noErrorSlot}
+                placeholder="2–3 months, flexible, ASAP"
                 value={formValues.timeline}
                 onChange={handleChange}
                 onBlur={handleBlur}
             />
+
+            {/* Pairs with the timeline on laptop: two short, optional
+                questions side by side before the message. */}
+            {isSourceOther ? (
+                <FormField
+                    id="contact-source"
+                    name="source"
+                    label="How did you hear about us?"
+                    className={styles.noErrorSlot}
+                    placeholder="Tell us where"
+                    value={formValues.source}
+                    onChange={handleChange}
+                    onBlur={handleSourceOtherBlur}
+                />
+            ) : (
+                <FormSelect
+                    id="contact-source"
+                    name="source"
+                    label="How did you hear about us?"
+                    value={formValues.source}
+                    onChange={(value) => handleSelectChange("source", value)}
+                    options={SOURCE_OPTIONS}
+                    placeholder="Select an option"
+                />
+            )}
 
             <FormField
                 id="contact-message"

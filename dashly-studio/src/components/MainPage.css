@@ -68,6 +68,11 @@
     display: inline;
 }
 
+/* Shown only in the phone range below, under the hero subtitle. */
+.hero-copy__message .hero-copy__call {
+    display: none;
+}
+
 .hero-copy__meta-break {
     display: none;
 }
@@ -91,9 +96,10 @@
         position: absolute;
         top: auto;
         right: var(--hero-mobile-copy-inline);
+        /* Leaves --space-xl (48px) between "Request a call" and the
+           Aberdeen / UK-wide row (16px from the bottom, 32px tall). */
         bottom: calc(
-            env(safe-area-inset-bottom) + var(--space-2xl) + var(--space-xl) +
-                var(--space-sm)
+            env(safe-area-inset-bottom) + var(--space-2xl) + var(--space-lg)
         );
         left: var(--hero-mobile-copy-inline);
         display: grid;
@@ -122,7 +128,9 @@
         );
         left: var(--hero-mobile-copy-inline);
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        /* Two columns: the scroll control is hidden on phones, where the
+           "Request a call" action under the subtitle takes its place. */
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: center;
         gap: var(--hero-mobile-meta-gap);
         font-size: var(--hero-mobile-meta-size);
@@ -143,7 +151,14 @@
     }
 
     .hero-copy__meta a {
-        justify-self: center;
+        display: none;
+    }
+
+    .hero-copy__message .hero-copy__call {
+        display: inline-flex;
+        justify-self: start;
+        font-size: var(--type-body);
+        line-height: var(--line-height-type-body);
     }
 
     .hero-copy__scroll-label {
@@ -262,8 +277,11 @@
 }
 
 /* Tablet uses the phone's stacked Hero language, while the semantic fluid
-   type scale supplies tablet-sized copy. Laptop composition begins at --bp-lg. */
-@media (min-width: 48rem) and (max-width: 63.999rem) {
+   type scale supplies tablet-sized copy. Laptop composition begins at --bp-lg.
+   It also covers 30–48rem (large phones in landscape, small tablets,
+   narrow windows), which otherwise had no composition: the meta row
+   stacked into a column under the copy. */
+@media (min-width: 30rem) and (max-width: 63.999rem) {
     .hero-copy {
         position: relative;
         display: block;

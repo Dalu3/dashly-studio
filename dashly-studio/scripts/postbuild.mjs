@@ -183,7 +183,7 @@ function renderHomeFallback() {
     <section aria-labelledby="hero-title">
         <h1 id="hero-title">${homeContent.heroTitleLines.map(escapeHtml).join(" ")}</h1>
         <p>${escapeHtml(homeContent.heroSubtitle)}</p>
-        <p>Based in Scotland</p>
+        <p>Based in Aberdeen</p>
         <p>Working UK-wide</p>
         <p>${renderLink("/#contact", "Start a project conversation")}</p>
     </section>
