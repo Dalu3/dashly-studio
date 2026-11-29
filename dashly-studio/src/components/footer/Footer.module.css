@@ -135,6 +135,13 @@
     border-radius: var(--radius-xs);
 }
 
+.touchEmail {
+    margin: 0 0 1.25rem;
+    font-size: var(--font-size-footer-link);
+    font-weight: var(--font-weight-extralight);
+    letter-spacing: var(--letter-spacing-wide-plus);
+}
+
 .touchBlurb {
     margin: 0 0 1.75rem;
     /* Forces the exact Figma break ("...for" / "updates,...") — measured in
@@ -323,14 +330,27 @@
     }
 }
 
-/* FAQ and Contact apply this existing visual inset to their headings through
-   the standard desktop range. Keep Footer's primary content on that same
-   line while its container and right edge continue to use the shared gutter. */
-@media (min-width: 64rem) and (max-width: 107.999rem) {
-    .top {
-        padding-inline-start: calc(
-            var(--container-gutter) + var(--space-xs)
+/* Laptop and up: same box as the header, so footer text starts under the logo
+   and ends under the "Let's Talk" arrow; the divider spans the same edges. */
+@media (min-width: 64rem) {
+    .top,
+    .bottom {
+        max-width: calc(
+            var(--container-wide) + var(--container-gutter) +
+                var(--container-gutter)
         );
+    }
+
+    .divider {
+        width: calc(100% - var(--container-gutter) - var(--container-gutter));
+        max-width: var(--container-wide);
+    }
+}
+
+/* Laptop only: more air between the divider and the copyright/legal row. */
+@media (min-width: 64rem) and (max-width: 107.999rem) {
+    .bottom {
+        padding-block-start: 2.25rem;
     }
 }
 
@@ -397,7 +417,6 @@
 
     .divider {
         position: static;
-        width: auto;
         margin-inline: auto;
         height: 1px;
     }
@@ -492,13 +511,43 @@
 @media (max-width: 63.999rem) {
     .columns {
         grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-        align-items: start;
+        align-items: stretch;
         column-gap: var(--space-lg);
         row-gap: var(--space-2xl);
     }
 
     .touchBlurb {
         max-width: 100%;
+        margin-block-end: var(--space-sm);
+    }
+
+    /* Tighter stack in the contact column, which also shortens the column
+       the Navigation links are spread to match. */
+    .touchEmail {
+        margin-block-end: var(--space-xs);
+    }
+
+    /* Equal-length columns: the shorter Navigation list spreads its links
+       down to the same bottom edge as the taller contact column. */
+    .nav,
+    .touch {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        min-width: 0;
+    }
+
+    .nav .linkList {
+        justify-content: space-between;
+    }
+
+    .touchBody {
+        display: flex;
+        min-height: 0;
+        flex-direction: column;
+    }
+
+    .touchBody .linkList {
+        margin-block-start: auto;
     }
 }
 
@@ -532,11 +581,16 @@
     }
 
     .tagline {
-        /* Matches the Figma text box (308.17px) so the line break lands on
-           "that" / "works" exactly like the frame, not wherever the
-        inherited --footer-responsive-copy-width happens to wrap it. */
-        max-width: 19.25rem;
-        font-size: var(--font-size-p);
+        /* Phones step down from the --font-size-p (21.6px) the Figma phone
+           frame specified: at that size the tagline out-weighed the wordmark
+           under it and crowded the column. --font-size-footer-heading is the
+           footer's own approved 16px; at regular weight it sits clearly below
+           the 24px wordmark while still reading as a statement rather than
+           fine print (15px tested and rejected for that reason). The width
+           keeps the two-line "that" / "works" break the frame has,
+           re-measured for this size. */
+        max-width: 15rem;
+        font-size: var(--font-size-footer-heading);
         font-weight: var(--font-weight-regular);
     }
 

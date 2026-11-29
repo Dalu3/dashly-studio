@@ -1,6 +1,6 @@
 export const SITE_URL = "https://dashly.studio";
 export const SITE_NAME = "Dashly Studio";
-export const SITE_EMAIL = "dashly.studio.webdev@gmail.com";
+export const SITE_EMAIL = "hello@dashly.studio";
 export const SITE_IMAGE = "/og-image.jpg";
 export const SITE_IMAGE_ALT =
     "Dashly Studio website design preview, based in Aberdeen, Scotland and serving businesses worldwide";
@@ -19,7 +19,7 @@ export const SOCIAL_LINKS = [
 
 export const faqItems = [
     { question: "How long will my project take?", answer: "Most projects take one to three months, depending on the scope, complexity, and how quickly feedback and content are provided. We’ll confirm a clear timeline before work begins." },
-    { question: "How much will my website cost?", answerBeforeEstimator: "Website costs depend on the scope, number of pages and features you need. Use our ", estimatorLabel: "Price Estimator", answerAfterEstimator: " to answer five quick questions and get an initial estimate for your project." },
+    { question: "How much will my website cost?", answerBeforeEstimator: "Website costs depend on the scope, number of pages and features you need. Use our ", estimatorLabel: "Price Estimator", answerAfterEstimator: " to answer four quick questions and get an initial estimate for your project." },
     { question: "What’s included in the price?", answer: "Your project can include strategy, custom UI/UX design, responsive development, mobile and tablet optimisation, animations and interactions, contact forms, CMS integration, SEO setup, performance optimisation, analytics, domain and hosting setup, testing, and launch support. The exact features depend on your project, and everything included will be clearly outlined in your quote before we start." },
     { question: "Do you create custom websites from scratch?", answer: "Yes. We design and develop custom websites around your business, rather than relying on generic templates. This gives us more control over the design, performance and functionality of your site." },
     { question: "Will the website be SEO-friendly from launch?", answer: "Yes. We build websites with clear heading structure, metadata, mobile responsiveness, and technical foundations that support Google visibility." },
@@ -27,13 +27,11 @@ export const faqItems = [
 ];
 
 export const homeContent = {
-    heroSubtitle: "Dashly Studio is a web design and development studio based in Aberdeen, Scotland, serving businesses worldwide",
+    heroSubtitle: "Dashly Studio is a web design and development studio building fast, custom websites for UK businesses",
     heroTitleLines: ["We create websites", "That perform"],
     packagesIntro: "Choose the type of website you need, then move into a build that is designed to rank, load quickly, and turn visits into enquiries.",
     stagesIntro: "A clear process keeps your website project moving from planning to launch without guesswork, missed pages, or weak structure.",
     faqIntro: "These are the questions we hear most often from small businesses planning a new website, landing page, or redesign.",
-    contactEyebrow: "Project Enquiries",
-    contactIntro: "Tell us what you need and we will recommend the best next step for your website, landing page, or redesign project.",
 };
 
 const serviceAreas = [
@@ -44,14 +42,21 @@ const serviceAreas = [
 
 export const homePage = {
     key: "home", kind: "home", path: "/",
-    title: "Web Design & Development Studio in Scotland | Dashly Studio",
-    description: "Dashly Studio is a Scotland-based web design and development studio creating custom websites for businesses worldwide.",
+    title: "Custom Web Design & Development UK | Dashly Studio",
+    description: "Scotland-based web design and development studio creating custom websites for businesses across the UK. Built without templates. Explore our work and get an estimate.",
     robots: PAGE_ROBOTS_INDEX, indexable: true,
 };
 
 export const legalPages = {
     privacy: { key: "privacy", kind: "legal", path: "/privacy/", title: "Privacy Policy | Dashly Studio", description: "Privacy policy for Dashly Studio, a web design and website development studio based in Aberdeen, Scotland and serving businesses worldwide.", robots: PAGE_ROBOTS_NOINDEX, indexable: false },
     terms: { key: "terms", kind: "legal", path: "/terms/", title: "Terms and Conditions | Dashly Studio", description: "Terms and conditions for Dashly Studio, a web design and website development studio based in Aberdeen, Scotland and serving businesses worldwide.", robots: PAGE_ROBOTS_NOINDEX, indexable: false },
+};
+
+export const thankYouPage = {
+    key: "thankYou", kind: "utility", path: "/thank-you/",
+    title: "Thank You | Dashly Studio",
+    description: "Your project enquiry has reached Dashly Studio. We reply to every enquiry within one business day.",
+    robots: PAGE_ROBOTS_NOINDEX, indexable: false,
 };
 
 export const notFoundPage = {
@@ -65,6 +70,7 @@ export const pageMetadata = {
     [homePage.key]: homePage,
     [legalPages.privacy.key]: legalPages.privacy,
     [legalPages.terms.key]: legalPages.terms,
+    [thankYouPage.key]: thankYouPage,
 };
 
 export const staticPages = Object.values(pageMetadata);
@@ -93,6 +99,7 @@ function getBusinessSchema() {
         name: SITE_NAME,
         url: `${SITE_URL}/`,
         description: homeContent.heroSubtitle + ".",
+        email: SITE_EMAIL,
         areaServed: serviceAreas,
         serviceType: ["Web design", "Website development", "Landing page design"],
         sameAs: SOCIAL_LINKS,

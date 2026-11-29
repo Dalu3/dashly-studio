@@ -1,0 +1,55 @@
+/**
+ * Endless review row. It is a native horizontal scroll container, so swiping
+ * and momentum are the device's own; TestimonialLoop.jsx only adds the slow
+ * drift and the invisible re-centring between identical copies.
+ */
+
+.root {
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+
+    /* Hide the scrollbar — the moving row is its own affordance. */
+    scrollbar-width: none;
+
+    /* A flick at the end of the row must not drag the whole page sideways
+       or trigger browser back/forward navigation. */
+    overscroll-behavior-x: contain;
+
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: grab;
+
+    /* Avoid a one-frame flash at scroll position 0 before the row is placed
+       on its home copy. */
+    opacity: 0;
+}
+
+.root[data-ready="true"] {
+    opacity: 1;
+}
+
+.root[data-dragging="true"] {
+    cursor: grabbing;
+}
+
+.root::-webkit-scrollbar {
+    display: none;
+}
+
+.track {
+    display: flex;
+    width: max-content;
+    flex-wrap: nowrap;
+    /* The slow drift is a transform (see TestimonialLoop.jsx): promote the
+       track up front so it moves on the compositor. */
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+}
+
+/* The gap between repeats lives inside each copy so one copy's measured width
+   is exactly the re-centring distance. */
+.copy {
+    flex: none;
+    padding-inline-end: var(--loop-gap, var(--space-lg));
+}

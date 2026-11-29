@@ -7,6 +7,9 @@ import {
 const GOOGLE_ANALYTICS_SCRIPT_ID = "dashly-google-analytics";
 const GOOGLE_ANALYTICS_SCRIPT_SRC = `https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_MEASUREMENT_ID}`;
 const ANALYTICS_COOKIE_PREFIXES = ["_ga", "_gid", "_gat"];
+// Google's click/conversion identifiers, cleared when advertising
+// consent is absent or withdrawn, mirroring the analytics cleanup.
+const ADVERTISING_COOKIE_PREFIXES = ["_gcl", "_gac"];
 
 let analyticsScriptPromise = null;
 let analyticsConfigured = false;
@@ -17,6 +20,7 @@ let lastConsentModeSignature = null;
 export const COOKIE_INTEGRATIONS = {
     necessary: [],
     analytics: ["Google Analytics 4"],
+    advertising: ["Google Ads"],
 };
 
 function ensureGtag() {
@@ -202,14 +206,20 @@ function disableAnalytics() {
     clearCookiesByPrefixes(ANALYTICS_COOKIE_PREFIXES);
 }
 
+function disableAdvertising() {
+    if (typeof window === "undefined") {
+        return;
+    }
+
+    clearCookiesByPrefixes(ADVERTISING_COOKIE_PREFIXES);
+}
+
 export function syncConsentScripts(consent) {
     initializeGoogleConsentMode();
 
-    const preferences = consent?.preferences ?? {
-        ...getDefaultConsentPreferences(),
-        analytics: false,
-    };
+    const preferences = consent?.preferences ?? getDefaultConsentPreferences();
     const analyticsEnabled = Boolean(preferences.analytics);
+    const advertisingEnabled = Boolean(preferences.advertising);
     const hasConsentDecision = Boolean(consent);
 
     applyGoogleConsentState(hasConsentDecision, preferences);
@@ -220,24 +230,96 @@ export function syncConsentScripts(consent) {
     } else {
         disableAnalytics();
     }
+
+    if (!advertisingEnabled) {
+        disableAdvertising();
+    }
 }
 
+// Must wait for the tag like trackConsentedEvent does. gtag.js drains the
+// dataLayer in order and discards any event queued ahead of the `config`
+// command for its measurement ID, so a page view pushed the moment consent
+// lands — while the script is still downloading — is thrown away. With
+// send_page_view disabled nothing takes its place, and the view is simply
+// lost, which on a first load is every landing page view there is.
 export function trackAnalyticsPageView({
     pagePath,
     pageLocation,
     pageTitle,
 } = {}) {
-    if (
-        typeof window === "undefined" ||
-        typeof window.gtag !== "function" ||
-        window[`ga-disable-${ANALYTICS_MEASUREMENT_ID}`]
-    ) {
+    if (typeof window === "undefined" || !analyticsConsentGranted) {
         return;
     }
 
-    window.gtag("event", "page_view", {
+    // Read the page identity now rather than after the await: a route change
+    // can land while the tag loads, and resolving the defaults later would
+    // attribute this view to whichever page won that race.
+    const pageParameters = {
         page_path: pagePath ?? window.location.pathname,
         page_location: pageLocation ?? window.location.href,
         page_title: pageTitle ?? document.title,
-    });
+    };
+
+    void enableAnalytics()
+        .then(() => {
+            // Consent may have been withdrawn while the tag was loading.
+            if (
+                !analyticsConsentGranted ||
+                !analyticsConfigured ||
+                window[`ga-disable-${ANALYTICS_MEASUREMENT_ID}`]
+            ) {
+                return;
+            }
+
+            window.gtag("event", "page_view", {
+                send_to: ANALYTICS_MEASUREMENT_ID,
+                ...pageParameters,
+            });
+        })
+        .catch(() => {
+            // Analytics is best effort; a lost page view changes no UI.
+        });
+}
+
+// Tracking failures must never change the UI state of the action that
+// triggered them, so every send is best effort and swallows its errors.
+function trackConsentedEvent(eventName, parameters) {
+    if (typeof window === "undefined" || !analyticsConsentGranted) {
+        return;
+    }
+
+    void enableAnalytics()
+        .then(() => {
+            // Consent may have been withdrawn while the tag was loading.
+            if (
+                !analyticsConsentGranted ||
+                !analyticsConfigured ||
+                window[`ga-disable-${ANALYTICS_MEASUREMENT_ID}`]
+            ) {
+                return;
+            }
+
+            window.gtag("event", eventName, {
+                send_to: ANALYTICS_MEASUREMENT_ID,
+                ...parameters,
+            });
+        })
+        .catch(() => {
+            // The user action already succeeded; analytics is best effort.
+        });
+}
+
+// Call only after EmailJS accepts the enquiry. Never include form contents.
+export function trackSuccessfulEnquiry() {
+    trackConsentedEvent("generate_lead", { form_name: "project_enquiry" });
+}
+
+export function trackEmailClick() {
+    trackConsentedEvent("email_click", { link_location: "contact_section" });
+}
+
+// `platform` is the stable identity from constants/socialLinks.ts, never the
+// profile URL, so the GA4 dimension stays a small closed set of values.
+export function trackSocialClick(platform) {
+    trackConsentedEvent("social_click", { platform });
 }

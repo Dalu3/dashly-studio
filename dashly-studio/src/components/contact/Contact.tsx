@@ -24,8 +24,13 @@ export default function Contact() {
                         </span>
                     </h2>
                     <p className={styles.body}>
-                        We&rsquo;d love to hear about your idea. Fill out the form and
-                        we&rsquo;ll get back to you within one business day.
+                        We&rsquo;d love to hear about your idea.{" "}
+                        <span className={styles.bodySentence}>
+                            Fill out the form and we&rsquo;ll get back to you{" "}
+                            <span className={styles.bodyPhrase}>
+                                within one business day.
+                            </span>
+                        </span>
                     </p>
                 </header>
 

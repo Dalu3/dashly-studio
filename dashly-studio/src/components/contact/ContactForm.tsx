@@ -1,14 +1,16 @@
 import emailjs from "@emailjs/browser";
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import type { ChangeEvent, FocusEvent, FormEvent } from "react";
 
 import { cn } from "@/utils/cn";
+import { thankYouPage } from "@/seo/siteMetadata.js";
+import { trackSuccessfulEnquiry } from "@/utils/consentScripts";
 import {
     PROJECT_TYPE_OPTIONS,
     PROJECT_TYPE_SELECT_EVENT,
     type ProjectType,
 } from "@/constants/projectTypes";
+import { CALL_REQUEST_EVENT, CALL_REQUEST_MESSAGE } from "@/constants/callRequest";
 
 import styles from "./Contact.module.css";
 import { FormField } from "./FormField";
@@ -25,6 +27,28 @@ const BUDGET_OPTIONS = [
 ] as const;
 
 type Budget = "" | (typeof BUDGET_OPTIONS)[number];
+
+/**
+ * Anti-spam, layer two. A person cannot focus the first field and complete a
+ * valid enquiry inside this window, but a script that fills the DOM and
+ * submits can. Deliberately generous: the cost of a false positive (a real
+ * lead silently dropped) is far higher than the cost of letting a slow bot
+ * through to the honeypot.
+ */
+const MIN_FILL_MS = 3000;
+
+/**
+ * Anti-spam, layer three. Google reCAPTCHA v2 site key — public by design, it
+ * ships in the HTML whatever we do, exactly like the EmailJS public key in
+ * `handleSubmit`. The matching SECRET key is never stored here: it goes into
+ * the EmailJS template editor, Settings tab, "Enable reCAPTCHA V2
+ * verification".
+ *
+ * Empty string = reCAPTCHA off. The widget is not rendered, the script is not
+ * loaded and the form behaves exactly as it did before, so the key can be
+ * filled in whenever the EmailJS side is ready without touching anything else.
+ */
+const RECAPTCHA_SITE_KEY = "";
 
 type FormValues = {
     name: string;
@@ -66,6 +90,19 @@ const INITIAL_TOUCHED: Record<keyof FormValues, boolean> = {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** Submit order, and the element id each field focuses. `FormField` puts the
+ *  id on its input/textarea and `FormSelect` on its trigger button, so one
+ *  `getElementById` works for both. Replaces the removed error summary as the
+ *  thing that tells a keyboard or screen-reader user the submit failed. */
+const FIELD_INPUT_IDS: ReadonlyArray<[keyof FormValues, string]> = [
+    ["name", "contact-name"],
+    ["email", "contact-email"],
+    ["projectType", "contact-project-type"],
+    ["budget", "contact-budget"],
+    ["timeline", "contact-timeline"],
+    ["message", "contact-message"],
+];
+
 /** Name, email, project type, budget and message are required. A project type
  *  is prefilled only when the visitor arrives from a service or estimator. */
 function validateField(field: keyof FormValues, rawValue: string): string {
@@ -100,23 +137,43 @@ function validateField(field: keyof FormValues, rawValue: string): string {
     return "";
 }
 
-function estimatorMessage(summary: Record<string, unknown>): string {
+const formatPounds = (amount: number) => `£${Math.round(amount).toLocaleString("en-GB")}`;
+
+/** Flattens the estimator hand-off into one hidden field per answer so the
+ *  EmailJS template can label each line instead of printing raw JSON. Empty
+ *  strings matter: the template renders its "—" placeholder through an
+ *  inverted `{{^field}}` section exactly when a value is missing. */
+function estimatorFields(summary: Record<string, unknown> | null) {
+    if (!summary) {
+        return {
+            websiteType: "",
+            pages: "",
+            features: "",
+            startingPoint: "",
+            estimate: "",
+            range: "",
+        };
+    }
+
     const features = Array.isArray(summary.features) ? summary.features.map(String) : [];
-    const estimateRange = summary.estimateRange && typeof summary.estimateRange === "object"
+    const range = summary.estimateRange && typeof summary.estimateRange === "object"
         ? summary.estimateRange as Record<string, unknown>
         : null;
-    const rangeText = estimateRange && estimateRange.minimum !== undefined && estimateRange.maximum !== undefined
-        ? `£${estimateRange.minimum}–£${estimateRange.maximum}`
-        : "To be confirmed";
+    const minimum = range?.minimum;
+    const maximum = range?.maximum;
 
-    return [
-        "Estimator selections:",
-        `Website: ${String(summary.websiteType ?? "Not specified")}`,
-        `Pages: ${String(summary.pageCount ?? "Not specified")}`,
-        `Add-ons: ${features.length > 0 ? features.join(", ") : "None"}`,
-        `Starting point: ${String(summary.startingPoint ?? "Not specified")}`,
-        `Estimated range: ${rangeText}`,
-    ].join("\n");
+    return {
+        websiteType: String(summary.websiteType ?? ""),
+        pages: typeof summary.pageCount === "number" ? String(summary.pageCount) : "",
+        features: features.join(", "),
+        startingPoint: String(summary.startingPoint ?? ""),
+        estimate: typeof summary.estimate === "number" && Number.isFinite(summary.estimate)
+            ? formatPounds(summary.estimate)
+            : "",
+        range: typeof minimum === "number" && typeof maximum === "number"
+            ? `${formatPounds(minimum)} – ${formatPounds(maximum)}`
+            : "",
+    };
 }
 
 function validateForm(values: FormValues): FormErrors {
@@ -140,21 +197,20 @@ function validateForm(values: FormValues): FormErrors {
  */
 export function ContactForm() {
     const formRef = useRef<HTMLFormElement>(null);
-    const errorSummaryRef = useRef<HTMLDivElement>(null);
+    const firstFocusAtRef = useRef<number | null>(null);
     const [formValues, setFormValues] = useState<FormValues>(INITIAL_FORM_VALUES);
     const [errors, setErrors] = useState<FormErrors>(INITIAL_ERRORS);
     const [touched, setTouched] =
         useState<Record<keyof FormValues, boolean>>(INITIAL_TOUCHED);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    // Bots fill this; real visitors never see it. See `handleSubmit`.
+    const [honeypot, setHoneypot] = useState("");
     const [statusMessage, setStatusMessage] = useState("");
     const [isError, setIsError] = useState(false);
     const [showStatus, setShowStatus] = useState(false);
-    const [formErrorSummary, setFormErrorSummary] = useState("");
+    const [captchaError, setCaptchaError] = useState("");
     const [estimateSummary, setEstimateSummary] = useState<Record<string, unknown> | null>(null);
-    const savedEstimate = typeof estimateSummary?.estimate === "number"
-        ? estimateSummary.estimate
-        : null;
-    const hasSavedEstimate = savedEstimate !== null && Number.isFinite(savedEstimate);
+    const estimator = estimatorFields(estimateSummary);
 
     useEffect(() => {
         const handleEstimateHandoff = (event: Event) => {
@@ -175,11 +231,29 @@ export function ContactForm() {
                 ...current,
                 projectType,
                 timeline: String(summary.timeline ?? current.timeline),
-                message: projectType === "Web Application" ? "" : estimatorMessage(summary),
             }));
         };
         window.addEventListener(ESTIMATE_HANDOFF_EVENT, handleEstimateHandoff);
         return () => window.removeEventListener(ESTIMATE_HANDOFF_EVENT, handleEstimateHandoff);
+    }, []);
+
+    // Loaded here rather than in index.html so a visitor who never reaches the
+    // contact section never pays for Google's script, and so the widget's
+    // container already exists when api.js auto-renders `.g-recaptcha`.
+    useEffect(() => {
+        if (!RECAPTCHA_SITE_KEY || window.grecaptcha) {
+            return undefined;
+        }
+
+        const script = document.createElement("script");
+        script.src = "https://www.google.com/recaptcha/api.js";
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+
+        // Intentionally not removed on unmount: grecaptcha registers globals
+        // that a second load would re-register, and the form can remount.
+        return undefined;
     }, []);
 
     useEffect(() => {
@@ -190,27 +264,6 @@ export function ContactForm() {
         const timer = setTimeout(() => setShowStatus(false), 4000);
         return () => clearTimeout(timer);
     }, [showStatus]);
-
-    useEffect(() => {
-        if (!showStatus || isError) {
-            return undefined;
-        }
-
-        const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") {
-                setShowStatus(false);
-            }
-        };
-
-        document.addEventListener("keydown", handleKeyDown);
-        return () => document.removeEventListener("keydown", handleKeyDown);
-    }, [isError, showStatus]);
-
-    useEffect(() => {
-        if (formErrorSummary) {
-            errorSummaryRef.current?.focus();
-        }
-    }, [formErrorSummary]);
 
     useEffect(() => {
         const handleProjectTypeSelect = (event: Event) => {
@@ -237,6 +290,21 @@ export function ContactForm() {
                 handleProjectTypeSelect,
             );
         };
+    }, []);
+
+    useEffect(() => {
+        const handleCallRequest = () => {
+            // Never overwrite something the visitor has already written.
+            setFormValues((current) =>
+                current.message.trim()
+                    ? current
+                    : { ...current, message: CALL_REQUEST_MESSAGE },
+            );
+            setErrors((current) => ({ ...current, message: "" }));
+        };
+
+        window.addEventListener(CALL_REQUEST_EVENT, handleCallRequest);
+        return () => window.removeEventListener(CALL_REQUEST_EVENT, handleCallRequest);
     }, []);
 
     const handleChange = (
@@ -270,8 +338,38 @@ export function ContactForm() {
         setErrors((current) => ({ ...current, [field]: validateField(field, value) }));
     };
 
+    const resetForm = () => {
+        setFormValues(INITIAL_FORM_VALUES);
+        setErrors(INITIAL_ERRORS);
+        setTouched(INITIAL_TOUCHED);
+        // Re-arm the fill-time trap for a second enquiry in the same session.
+        // If the caret is still inside the form, restart the clock from now
+        // rather than nulling it: refocusing an already-focused field fires
+        // no focus event, so a null here would lock a real person out of
+        // every later attempt once they had tripped a trap.
+        firstFocusAtRef.current = formRef.current?.contains(document.activeElement)
+            ? Date.now()
+            : null;
+        window.grecaptcha?.reset();
+    };
+
+    // Capture phase on the form, so every field feeds the trap without
+    // FormField and FormSelect each needing an onFocus prop.
+    const handleFormFocus = () => {
+        firstFocusAtRef.current ??= Date.now();
+    };
+
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+
+        // A filled honeypot means a bot. Mirror the reset a person sees on
+        // success without sending the email, tracking a lead or navigating,
+        // so the submission looks accepted and reveals nothing.
+        if (honeypot) {
+            setHoneypot("");
+            resetForm();
+            return;
+        }
 
         const nextErrors = validateForm(formValues);
         const hasErrors = Object.values(nextErrors).some(Boolean);
@@ -287,11 +385,49 @@ export function ContactForm() {
         setErrors(nextErrors);
 
         if (hasErrors) {
-            setFormErrorSummary("Please correct the highlighted fields before sending your enquiry.");
+            // No summary banner: each field shows its own message, and moving
+            // focus to the first bad one is what announces the failure to a
+            // keyboard or screen-reader user.
+            const firstInvalid = FIELD_INPUT_IDS.find(
+                ([field]) => nextErrors[field],
+            );
+
+            if (firstInvalid) {
+                document.getElementById(firstInvalid[1])?.focus();
+            }
+
             return;
         }
 
-        setFormErrorSummary("");
+        // Only now, once the submission is otherwise valid, do the silent
+        // traps run. Validation has to come first: a person who clicks Send
+        // on an empty form has not focused anything, which would trip the
+        // no-focus trap and reset the form without ever showing them why.
+        // Running the traps last means they only ever swallow submissions
+        // that would actually have been sent.
+        //
+        // A null `firstFocusAt` is its own signal, not a missing measurement:
+        // there is no way to type a name, email and message without focusing
+        // a field, so no focus at all means a script wrote the DOM. Measuring
+        // from mount instead would let exactly that bot through by waiting.
+        //
+        // Nothing here is announced — no email, no lead tracked, no redirect,
+        // and nothing in the UI that tells a script which check it tripped.
+        const firstFocusAt = firstFocusAtRef.current;
+
+        if (firstFocusAt === null || Date.now() - firstFocusAt < MIN_FILL_MS) {
+            resetForm();
+            return;
+        }
+
+        // Unlike the two traps above this one is visible: a person who simply
+        // has not ticked the box must be told, not silently ignored.
+        if (RECAPTCHA_SITE_KEY && !window.grecaptcha?.getResponse()) {
+            setCaptchaError("Please confirm you are not a robot.");
+            return;
+        }
+
+        setCaptchaError("");
 
         if (isSubmitting || !formRef.current) {
             return;
@@ -306,13 +442,18 @@ export function ContactForm() {
                 formRef.current,
                 "OTcxOIk9MP9dFnPQG",
             );
-            setStatusMessage("Thanks — we'll get back to you within one business day.");
-            setIsError(false);
-            setShowStatus(true);
-            setFormValues(INITIAL_FORM_VALUES);
-            setErrors(INITIAL_ERRORS);
-            setTouched(INITIAL_TOUCHED);
+            resetForm();
+            // Track the lead before navigating: the event is queued on the
+            // same gtag instance either way, but firing first keeps the
+            // conversion independent of the route transition.
+            trackSuccessfulEnquiry();
+            window.scrollTo(0, 0);
+            window.history.pushState({}, "", thankYouPage.path);
+            window.dispatchEvent(new PopStateEvent("popstate"));
         } catch {
+            // A spent token cannot be submitted twice, so the retry needs a
+            // fresh tick of the box.
+            window.grecaptcha?.reset();
             setStatusMessage("Something went wrong. Please try again shortly.");
             setIsError(true);
             setShowStatus(true);
@@ -322,19 +463,36 @@ export function ContactForm() {
     };
 
     return (
-        <form ref={formRef} className={styles.card} onSubmit={handleSubmit} noValidate>
-            {formErrorSummary && (
-                <div
-                    ref={errorSummaryRef}
-                    className={cn(styles.status, styles.statusError)}
-                    role="alert"
+        <form
+            ref={formRef}
+            className={styles.card}
+            onSubmit={handleSubmit}
+            onFocusCapture={handleFormFocus}
+            noValidate
+        >
+            {/* Honeypot: rendered (so bots fill it) but hidden from sight,
+                assistive technology and the tab order. */}
+            <div className={styles.honeypot} aria-hidden="true">
+                <label htmlFor="contact-company-website">Company website</label>
+                <input
+                    id="contact-company-website"
+                    name="company_website"
+                    type="text"
                     tabIndex={-1}
-                >
-                    {formErrorSummary}
-                </div>
-            )}
-            <input type="hidden" name="estimator_summary" value={estimateSummary ? JSON.stringify(estimateSummary) : ""} />
-            <input type="hidden" name="estimated_price" value={hasSavedEstimate ? String(savedEstimate) : ""} />
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(event) => setHoneypot(event.target.value)}
+                />
+            </div>
+            {/* Estimator hand-off: one named field per answer so the EmailJS
+                template can label them, plus the raw payload as a fallback. */}
+            <input type="hidden" name="estimatorWebsiteType" value={estimator.websiteType} />
+            <input type="hidden" name="estimatorPages" value={estimator.pages} />
+            <input type="hidden" name="estimatorFeatures" value={estimator.features} />
+            <input type="hidden" name="estimatorStartingPoint" value={estimator.startingPoint} />
+            <input type="hidden" name="estimatorEstimate" value={estimator.estimate} />
+            <input type="hidden" name="estimatorRange" value={estimator.range} />
+            <input type="hidden" name="estimatorRaw" value={estimateSummary ? JSON.stringify(estimateSummary) : ""} />
             <FormField
                 id="contact-name"
                 name="name"
@@ -390,7 +548,7 @@ export function ContactForm() {
                 id="contact-timeline"
                 name="timeline"
                 label="When do you need the website?"
-                className={styles.fullWidth}
+                className={cn(styles.fullWidth, styles.noErrorSlot)}
                 placeholder="Within 2-3 months/flexible/need immediately"
                 value={formValues.timeline}
                 onChange={handleChange}
@@ -411,6 +569,27 @@ export function ContactForm() {
                 error={touched.message ? errors.message : undefined}
             />
 
+            {RECAPTCHA_SITE_KEY && (
+                /* api.js finds this by class and renders the widget into it.
+                   The hidden `g-recaptcha-response` field it injects sits
+                   inside the form, so `emailjs.sendForm` serialises it along
+                   with everything else — no extra wiring needed. */
+                <div className={cn(styles.fullWidth, styles.captcha)}>
+                    <div
+                        className="g-recaptcha"
+                        data-sitekey={RECAPTCHA_SITE_KEY}
+                    />
+                    {captchaError && (
+                        <span
+                            className={cn(styles.status, styles.statusError)}
+                            role="alert"
+                        >
+                            {captchaError}
+                        </span>
+                    )}
+                </div>
+            )}
+
             <button type="submit" className={styles.submit} disabled={isSubmitting}>
                 {isSubmitting ? "Sending…" : "Send"}
             </button>
@@ -430,31 +609,6 @@ export function ContactForm() {
                 </span>
             )}
 
-            {showStatus && !isError && typeof document !== "undefined" &&
-                createPortal(
-                    <div
-                        className={styles.successModalBackdrop}
-                        onClick={() => setShowStatus(false)}
-                    >
-                        <div
-                            className={styles.successModal}
-                            role="dialog"
-                            aria-modal="true"
-                            aria-labelledby="contact-success-title"
-                            aria-describedby="contact-success-description"
-                            onClick={(event) => event.stopPropagation()}
-                        >
-                            <div className={styles.successIcon} aria-hidden="true">
-                                <span />
-                            </div>
-                            <h2 id="contact-success-title">Thank you!</h2>
-                            <p id="contact-success-description">
-                                We&rsquo;ll get back to you within one business day.
-                            </p>
-                        </div>
-                    </div>,
-                    document.body,
-                )}
         </form>
     );
 }

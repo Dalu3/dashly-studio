@@ -23,7 +23,11 @@ import {
     type PreparedFurData,
 } from "./fur/furDataWorker";
 import { createFrameLoop } from "./fur/frameLoop";
-import { resolveFurPixelRatio, resolveFurQuality } from "./fur/quality";
+import {
+    MOBILE_QUALITY_MAX_WIDTH,
+    resolveFurPixelRatio,
+    resolveFurQuality,
+} from "./fur/quality";
 import type { FurQualityPreset } from "./fur/quality";
 import type { StrandMaterial } from "./fur/createStrandMaterial";
 import type { SupportMaterial } from "./fur/createSupportMaterial";
@@ -78,8 +82,15 @@ export interface HelloModelDebugHandle {
 
 export interface HelloModelProps {
     className?: string;
-    onReady?: (handles: HelloModelHandles | null) => void;
     debug?: boolean;
+    /**
+     * Fires `true` on the frame the word is actually on screen, and `false`
+     * whenever it leaves again (a lost context, an unmount). The Hero keeps
+     * its static wordmark painted until this says the 3D word has taken
+     * over, so the two never show at once and the hero is never wordless.
+     * A scene that never gets there simply never fires it.
+     */
+    onWordVisibleChange?: (visible: boolean) => void;
 }
 
 /**
@@ -132,6 +143,45 @@ const LAYOUT = {
     },
 } as const;
 
+/**
+ * Markers used by the software rasterisers that stand in for a GPU: Chrome's
+ * SwiftShader, Mesa's llvmpipe, and the Windows/ANGLE software paths. Audit
+ * runners (PageSpeed, CI containers) and GPU-blocklisted machines land here,
+ * and ~160k strand instances cost them seconds per frame rather than
+ * milliseconds — long enough to exhaust the renderer before it ever settles.
+ */
+const SOFTWARE_RENDERER_MARKERS = [
+    "swiftshader",
+    "llvmpipe",
+    "softpipe",
+    "software",
+    "basic render",
+    "microsoft basic",
+    "mesa offscreen",
+];
+
+function isSoftwareRenderer(
+    context: WebGLRenderingContext | WebGL2RenderingContext,
+): boolean {
+    const debugInfo = context.getExtension("WEBGL_debug_renderer_info");
+    const renderer = debugInfo
+        ? context.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)
+        : context.getParameter(context.RENDERER);
+
+    // A masked or missing renderer string tells us nothing, so it counts as
+    // hardware: privacy-hardened browsers on perfectly capable devices must
+    // keep the hero rather than silently dropping to the poster.
+    if (typeof renderer !== "string") {
+        return false;
+    }
+
+    const normalized = renderer.toLowerCase();
+
+    return SOFTWARE_RENDERER_MARKERS.some((marker) =>
+        normalized.includes(marker),
+    );
+}
+
 const CAMERA_FOV = 20;
 const CAMERA_Z = 6.5;
 const LAYOUT_EPSILON = 1e-7;
@@ -159,12 +209,21 @@ const FUR_ROOT_COLOR = "#159fdf";
  * lives in `fur/` — this component only calls `createFur()` and places the
  * result.
  */
-export function HelloModel({ className, onReady, debug = false }: HelloModelProps) {
+export function HelloModel({
+    className,
+    debug = false,
+    onWordVisibleChange,
+}: HelloModelProps) {
     const hostRef = useRef<HTMLDivElement>(null);
-    const onReadyRef = useRef(onReady);
-    onReadyRef.current = onReady;
 
-    // Read once per mount via a ref, same pattern as onReadyRef above — the
+    // Same reasoning as `reducedMotionRef` below: the scene effect runs once
+    // ([] deps), so it reads the callback through a ref rather than taking a
+    // dependency that would tear the whole scene down and rebuild it every
+    // time the Hero re-renders with a new inline function.
+    const onWordVisibleChangeRef = useRef(onWordVisibleChange);
+    onWordVisibleChangeRef.current = onWordVisibleChange;
+
+    // Read once per mount via a ref — the
     // effect below builds the whole scene exactly once ([] deps); a live
     // mid-session change to this OS-level preference re-triggering that
     // whole rebuild would be a much bigger disruption than just not
@@ -196,23 +255,40 @@ export function HelloModel({ className, onReady, debug = false }: HelloModelProp
         const webglContext =
             probeCanvas.getContext("webgl2") ?? probeCanvas.getContext("webgl");
 
-        if (!webglContext) {
+        // Leaving the host at its default zero opacity keeps the Hero's
+        // poster as the finished background; nothing further is needed to
+        // "fall back", because the fallback is what is already on screen.
+        if (!webglContext || isSoftwareRenderer(webglContext)) {
             host.dataset.webglUnavailable = "true";
-            onReadyRef.current?.(null);
             return undefined;
         }
+
+        // Context attributes are fixed at creation, before any layout pass
+        // has measured the host, so this resolves the profile from the
+        // viewport — the same call, and the same `?furQuality=` override,
+        // that `applyLayout` will use once it can measure.
+        const initialQuality = resolveFurQuality(
+            window.innerWidth,
+            reducedMotionRef.current,
+        );
+        const lightweightRaster =
+            window.innerWidth <= MOBILE_QUALITY_MAX_WIDTH;
 
         let renderer: WebGLRenderer;
 
         try {
             renderer = new WebGLRenderer({
-                antialias: true,
+                // Owned by the profile now, not by the viewport width. A
+                // phone that can afford the pile at all can afford to
+                // resolve its edges, and on a tile-based mobile GPU the
+                // resolve happens in tile memory rather than over the whole
+                // framebuffer.
+                antialias: initialQuality.msaa,
                 alpha: true,
                 powerPreference: "high-performance",
             });
         } catch {
             host.dataset.webglUnavailable = "true";
-            onReadyRef.current?.(null);
             return undefined;
         }
         renderer.setClearAlpha(0);
@@ -222,6 +298,7 @@ export function HelloModel({ className, onReady, debug = false }: HelloModelProp
         // on layout changes only, not for every moving-fibre render.
         renderer.shadowMap.autoUpdate = false;
         host.appendChild(renderer.domElement);
+
         const touchSurface = document.createElement("div");
         touchSurface.className = styles.interactionSurface!;
         // This must be a sibling after Hero content. The content layer covers
@@ -240,7 +317,10 @@ export function HelloModel({ className, onReady, debug = false }: HelloModelProp
         const key = new DirectionalLight(0xffffff, 1.4);
         key.position.set(-1.1, 2.0, 3.4);
         key.castShadow = true;
-        key.shadow.mapSize.set(2048, 2048);
+        key.shadow.mapSize.set(
+            lightweightRaster ? 1024 : 2048,
+            lightweightRaster ? 1024 : 2048,
+        );
         key.shadow.bias = -0.0008;
         key.shadow.normalBias = 0.015;
         key.shadow.camera.left = -2;
@@ -277,8 +357,12 @@ export function HelloModel({ className, onReady, debug = false }: HelloModelProp
         const handleContextLost = (event: Event) => {
             event.preventDefault();
             webglContextAvailable = false;
-            renderer.domElement.style.visibility = "hidden";
             host.dataset.webglUnavailable = "true";
+            // Fade back out rather than cutting to the poster: a context can
+            // be lost after the word is already on screen, and an abrupt
+            // disappearance reads as a glitch.
+            delete host.dataset.ready;
+            onWordVisibleChangeRef.current?.(false);
         };
 
         renderer.domElement.addEventListener("webglcontextlost", handleContextLost);
@@ -933,14 +1017,15 @@ export function HelloModel({ className, onReady, debug = false }: HelloModelProp
                 ).__helloFur = { ...handles, furHandles };
             }
 
-            // One more frame boundary before announcing "ready": by the
-            // time THIS callback runs, the browser has had a real
-            // opportunity to composite the frame render() just issued, so
-            // the caller (Hero -> App's loader gate) is reacting to an
-            // actually-presented frame, not just "the JS finished running".
+            // One more frame boundary before starting the fade: by the time
+            // THIS callback runs, the browser has had a real opportunity to
+            // composite the frame render() just issued, so the word crosses
+            // in over an actually-presented frame rather than fading up on
+            // an empty canvas while the shaders are still compiling.
             readyFrameId = requestAnimationFrame(() => {
                 if (!disposed) {
-                    onReadyRef.current?.(handles);
+                    host.dataset.ready = "true";
+                    onWordVisibleChangeRef.current?.(true);
                 }
             });
         };
@@ -980,6 +1065,9 @@ export function HelloModel({ className, onReady, debug = false }: HelloModelProp
 
         return () => {
             disposed = true;
+            // The canvas is about to go; hand the hero back to the static
+            // wordmark so no teardown can leave the word missing entirely.
+            onWordVisibleChangeRef.current?.(false);
             rebuildGeneration += 1;
             cancelAnimationFrame(buildFrameId);
             cancelAnimationFrame(readyFrameId);

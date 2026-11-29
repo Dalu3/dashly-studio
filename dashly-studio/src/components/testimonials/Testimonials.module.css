@@ -1,0 +1,392 @@
+/**
+ * Testimonials section.
+ *
+ * Header copy sits in the shared wide content column; the card row reuses the
+ * Selected Work <DragCarousel>, so dragging, inertia and keyboard control
+ * behave the same everywhere on the page. Typography uses approved global
+ * roles only (see DEVELOPMENT.md).
+ */
+
+.root {
+    /* Card geometry — a share of the viewport on phones so the next card
+       peeks in, capped at the reference width on desktop. */
+    --testimonial-card-width: clamp(16.5rem, 80vw, 26rem);
+    --testimonial-card-gap: clamp(var(--space-sm), 0.4rem + 2vw, var(--space-lg));
+    --carousel-gap: var(--testimonial-card-gap);
+
+    position: relative;
+    /* No bottom padding: the card row already carries room below for its
+       shadows, and the FAQ adds its own top padding. */
+    padding-block: var(--space-section-padding) var(--space-0);
+    /* Page → soft blue behind and below the cards. The section ends on blue;
+       the FAQ's top fades it back to page (see FAQ.css). */
+    background: linear-gradient(
+        to bottom,
+        var(--color-surface-page) 0%,
+        var(--color-surface-page) 30%,
+        var(--color-surface-accent-subtle) 62%,
+        var(--color-surface-accent-subtle) 100%
+    );
+    color: var(--color-text-primary);
+    font-family: var(--font-family-sans);
+    overflow: clip;
+}
+
+.content {
+    box-sizing: border-box;
+    max-width: var(--content-max-width-wide);
+    margin-inline: auto;
+    padding-inline: var(--container-gutter);
+}
+
+.header {
+    display: grid;
+    /* Extra room so the hand-drawn underline does not crowd the intro. */
+    gap: var(--space-lg);
+}
+
+.title {
+    max-width: var(--container-default);
+    margin: var(--space-0);
+    /* Identical to the Packages and Process section titles: --type-h2 on
+       phones and tablets, --font-size-4xl from --bp-lg (below). */
+    font-size: var(--type-h2);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-type-h2);
+    letter-spacing: var(--letter-spacing-wide);
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+.titleLine {
+    position: relative;
+    display: block;
+}
+
+.titleUnderline {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Hand-drawn accent stroke: under "we build for" on phones and tablets, under
+   the whole second line on laptop (see the --bp-lg block below). The SVG is a
+   mask, so the colour still comes from the accent token. It runs slightly
+   past the text, rises gently and dips at the right end, like a marker. */
+.titleUnderline::after,
+.titleLine::after {
+    position: absolute;
+    right: -0.12em;
+    bottom: -0.24em;
+    left: -0.08em;
+    height: 0.3em;
+    transform: rotate(-0.8deg);
+    transform-origin: left center;
+    background: var(--color-text-accent);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M4 17C110 8 230 4 318 6c38 1 64 6 78 13' fill='none' stroke='%23000' stroke-width='6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+        center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M4 17C110 8 230 4 318 6c38 1 64 6 78 13' fill='none' stroke='%23000' stroke-width='6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+        center / 100% 100% no-repeat;
+    content: "";
+    pointer-events: none;
+}
+
+.titleUnderline::after {
+    display: block;
+}
+
+.titleLine::after {
+    display: none;
+}
+
+.introRow {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.intro {
+    max-width: calc(var(--measure-narrow) + var(--space-lg));
+    margin: var(--space-0);
+    /* Same role as the Packages and Process intro copy. */
+    color: var(--color-text-secondary);
+    font-size: var(--type-body);
+    font-weight: var(--font-weight-regular);
+    /* Matches the Hero, FAQ and Contact intro copy. */
+    line-height: var(--line-height-body-compact);
+    letter-spacing: var(--letter-spacing-wide-plus);
+}
+
+/* Each sentence starts its own line; balance avoids a lone last word. */
+.introSentence {
+    display: block;
+    text-wrap: balance;
+}
+
+/* Phones get a shorter second sentence; tablets and up keep the longer one. */
+.introWide {
+    display: none;
+}
+
+/* --bp-md: tablet and up. */
+@media (min-width: 48rem) {
+    .introPhone {
+        display: none;
+    }
+
+    .introWide {
+        display: inline;
+    }
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm) var(--space-lg);
+    font-size: var(--type-body);
+    line-height: var(--line-height-type-body);
+}
+
+.primaryAction {
+    font-weight: var(--font-weight-semibold);
+}
+
+/* ---- Carousel -------------------------------------------------------------- */
+
+.carousel {
+    margin-block-start: clamp(var(--space-lg), 1rem + 2vw, var(--space-xl));
+    /* Room for the resting tilt and shadows so nothing is cropped. */
+    padding-block: var(--space-md) var(--space-xl);
+}
+
+/* ---- Phone/tablet loop ------------------------------------------------------ */
+
+.loop {
+    --loop-gap: var(--testimonial-card-gap);
+    margin-block-start: clamp(var(--space-lg), 1rem + 2vw, var(--space-xl));
+}
+
+/* One copy of the loop: all cards in a row. Block padding keeps the tilt and
+   shadow inside the Marquee's clipped box. */
+.loopRow {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--testimonial-card-gap);
+    padding-block: var(--space-md) var(--space-xl);
+}
+
+/* Phones: a tighter stack from the title down to the cards. */
+@media (max-width: 47.999rem) {
+    .header {
+        gap: var(--space-md);
+    }
+
+    .introRow {
+        gap: var(--space-sm);
+    }
+
+    .loop,
+    .carousel {
+        margin-block-start: var(--space-xs);
+    }
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* DragCarousel hides the cursor on desktop for Selected Work's custom
+   DISCOVER cursor. This section has no custom cursor, so restore grab. */
+.root .carousel,
+.root .carousel * {
+    cursor: grab;
+}
+
+.root .carousel:active,
+.root .carousel:active * {
+    cursor: grabbing;
+}
+
+/* Cards that open the Google reviews on tap or click. */
+.root .cardLinked,
+.root .cardLinked * {
+    cursor: pointer;
+}
+
+.card {
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 var(--testimonial-card-width);
+    flex-direction: column;
+    gap: var(--space-sm);
+    width: var(--testimonial-card-width);
+    margin: var(--space-0);
+    padding: var(--space-md);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-lg);
+    transform: perspective(55rem)
+        rotateY(var(--tilt-rotate-y, 0deg))
+        rotateX(var(--tilt-rotate-x, 0deg))
+        rotate(var(--card-tilt, 0deg));
+    transition: transform var(--duration-slow) var(--ease-standard);
+}
+
+/* Rating-only review: no quote to read, so the card hugs its stars and the
+   reviewer's name instead of taking a full card width. */
+.cardCompact {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: var(--testimonial-card-width);
+}
+
+.stars {
+    display: inline-flex;
+    gap: var(--space-3xs);
+    /* The star glyph sits ~2.5px inside its 24px box (≈0.104em of the
+       box); pull the row left so the first star lines up with the text and
+       the card's padding reads equal on both sides. */
+    margin-inline-start: calc(var(--space-md) * -0.104);
+}
+
+/* Rating-only card: the stars span the full card width, edge to edge with
+   the name row below. The glyph inset is trimmed on both sides so the first
+   and last star line up with the card padding. */
+.cardCompact .stars {
+    display: flex;
+    justify-content: space-between;
+    margin-inline: calc(var(--space-md) * -0.104);
+}
+
+.stars svg {
+    width: var(--space-md);
+    height: var(--space-md);
+    fill: var(--color-rating-star);
+}
+
+/* A soft warm halo around each earned star. */
+.stars svg[data-filled="true"] {
+    filter: drop-shadow(0 0 var(--space-2xs) color-mix(in srgb, var(--color-rating-star) 75%, transparent));
+}
+
+.stars svg[data-filled="false"] {
+    fill: var(--color-border-default);
+}
+
+.quote {
+    flex: 1 1 auto;
+    margin: var(--space-0);
+}
+
+/* User-approved sizes (2026-11-28): 14px on phones and tablets, 16px on
+   laptop. No semantic role gives these fixed values, so the existing
+   --font-size-small (14px) and --font-size-body (16px) tokens are used. */
+.quote p {
+    margin: var(--space-0);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-snug);
+}
+
+/* --bp-lg: laptop and up. */
+@media (min-width: 64rem) {
+    .quote p {
+        font-size: var(--font-size-body);
+    }
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+}
+
+.avatar {
+    display: grid;
+    flex: 0 0 var(--space-lg);
+    width: var(--space-lg);
+    height: var(--space-lg);
+    place-items: center;
+    border-radius: var(--radius-circle);
+    background: var(--color-action-accent-bg-subtle);
+    color: var(--color-text-primary);
+}
+
+.avatar svg {
+    width: var(--space-md);
+    height: var(--space-md);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+}
+
+.authorText {
+    display: grid;
+    gap: var(--space-3xs);
+    min-width: 0;
+}
+
+.name {
+    font-size: var(--type-small);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+}
+
+.role {
+    color: var(--color-text-secondary);
+    font-size: var(--type-small);
+    line-height: var(--line-height-small);
+}
+
+/* --bp-lg: intro copy on the left, actions on the right. */
+@media (min-width: 64rem) {
+    /* Same box as the header, so the title starts under the logo and the
+       action ends under "Let's Talk". The card loop stays full-bleed. */
+    .content {
+        max-width: calc(
+            var(--container-wide) + var(--container-gutter) +
+                var(--container-gutter)
+        );
+    }
+
+    /* Matches .packages-intro h2 and --process-heading-size at --bp-lg. */
+    .title {
+        font-size: var(--font-size-4xl);
+    }
+
+    .introRow {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: var(--space-xl);
+    }
+
+    .actions {
+        flex-direction: row-reverse;
+        justify-content: flex-start;
+    }
+
+    .titleUnderline::after {
+        display: none;
+    }
+
+    .titleLine {
+        width: fit-content;
+    }
+
+    .titleLine::after {
+        display: block;
+    }
+
+    .carousel {
+        padding-block-end: var(--space-0);
+    }
+}

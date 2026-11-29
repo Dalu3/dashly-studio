@@ -7,18 +7,20 @@ import { EstimatorHost } from "./estimator/EstimatorHost.jsx";
 import { SelectedWork } from "./selected-work/SelectedWork";
 import Packages from "./Packages.jsx";
 import Stages from "./Stages.jsx";
+import Testimonials from "./testimonials/Testimonials.jsx";
 import FAQ from "./FAQ.jsx";
 import Contact from "./contact/Contact";
 
-export default function HomePage({ onHeroReady }) {
+export default function HomePage() {
     return (
         <main id="main-content" tabIndex={-1}>
-            <Hero onReady={onHeroReady}>
+            <Hero>
                 <MainPage />
             </Hero>
             <SelectedWork />
             <Packages />
             <Stages />
+            <Testimonials />
             <FAQ />
             <Contact />
             <EstimatorHost />
