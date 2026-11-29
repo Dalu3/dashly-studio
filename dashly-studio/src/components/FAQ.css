@@ -149,6 +149,14 @@
         var(--space-sm) var(--space-0);
 }
 
+/* Phones and tablets: the answer uses the full width, under the chevron too,
+   so it wraps into fewer, longer lines. Laptop keeps the chevron gutter. */
+@media (max-width: 63.999rem) {
+    .faq-answer p {
+        padding-right: var(--space-0);
+    }
+}
+
 .faq-estimator-inline-link {
     padding: var(--space-0);
     border: 0;

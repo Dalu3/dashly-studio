@@ -231,7 +231,7 @@
     }
 
     .packages-estimate {
-        padding-block-start: var(--space-lg);
+        padding: var(--space-lg) var(--space-0) var(--space-0);
     }
 }
 
@@ -251,13 +251,50 @@
         gap: var(--space-2xs);
     }
 
+    /* Phone/tablet: a raised card so the estimator reads as a tappable
+       action, not another plain text row. Title and caption on the left,
+       the arrow badge on the right; the whole card is the button. */
+    .packages-estimate .packages-estimate__button {
+        box-sizing: border-box;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: var(--space-sm);
+        row-gap: var(--space-3xs);
+        width: 100%;
+        padding: var(--space-sm);
+        text-align: left;
+        background: var(--color-surface-raised);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition-colors), var(--transition-transform);
+    }
+
+    .packages-estimate__button:focus-visible {
+        outline: none;
+        box-shadow: var(--shadow-focus-ring);
+    }
+
+    .packages-estimate__button:active {
+        transform: scale(0.99);
+    }
+
+    .packages-estimate__label {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
     .packages-estimate__icon {
-        width: var(--space-md);
-        height: var(--space-md);
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        width: var(--space-lg);
+        height: var(--space-lg);
     }
 
     .packages-estimate .packages-estimate__mobile-caption {
         display: block;
+        grid-column: 1;
+        grid-row: 2;
         color: var(--color-text-secondary);
         font-size: var(--font-size-sm);
         font-weight: var(--font-weight-regular);
@@ -292,7 +329,7 @@
 
     .packages-estimate {
         gap: var(--space-2xs);
-        padding: var(--space-lg) var(--space-xs) var(--space-0);
+        padding: var(--space-lg) var(--space-0) var(--space-0);
     }
 }
 

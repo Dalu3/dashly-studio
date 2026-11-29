@@ -197,3 +197,21 @@
         background: var(--color-surface-sunken);
     }
 }
+
+/* Phone: a shorter form. Controls keep the 16px type (so iOS Safari never
+   zooms on focus) and only lose vertical padding; labels sit closer to
+   their control and the message box starts at three lines instead of four. */
+@media (max-width: 47.999rem) {
+    .label {
+        margin-bottom: var(--space-3xs);
+    }
+
+    .control {
+        padding-block: var(--space-2xs);
+    }
+
+    .textarea {
+        min-height: calc(var(--space-3xl) - var(--space-sm));
+        height: calc(var(--space-3xl) - var(--space-sm));
+    }
+}

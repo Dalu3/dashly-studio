@@ -368,9 +368,10 @@ export default function Packages() {
                     </p>
                     <button
                         type="button"
+                        className="packages-estimate__button"
                         onClick={(event) => openEstimator(event.currentTarget)}
                     >
-                        Get My Estimate
+                        <span className="packages-estimate__label">Get My Estimate</span>
                         <img
                             src={arrowImage}
                             className="packages-estimate__icon"
@@ -379,10 +380,12 @@ export default function Packages() {
                             height="1350"
                             aria-hidden="true"
                         />
+                        {/* Inside the button so the whole phone/tablet card is
+                            one tap target; hidden on desktop. */}
+                        <span className="packages-estimate__mobile-caption">
+                            Answer 4 quick questions to get a tailored estimate.
+                        </span>
                     </button>
-                    <p className="packages-estimate__mobile-caption">
-                        Answer 4 quick questions to get a tailored estimate.
-                    </p>
                 </div>
             </div>
         </section>
