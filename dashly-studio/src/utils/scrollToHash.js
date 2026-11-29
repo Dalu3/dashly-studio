@@ -70,7 +70,12 @@ function getSectionContentScrollTop(element, elementTop) {
     const sectionPaddingTop = Number.parseFloat(
         window.getComputedStyle(element).paddingTop,
     );
-    const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+    // Between 30rem and 48rem the header is not pinned and scrolls away, so its
+    // bottom goes negative and would push the target past the section.
+    const headerBottom = Math.max(
+        0,
+        header?.getBoundingClientRect().bottom ?? 0,
+    );
     const contentStart =
         elementTop + (Number.isFinite(sectionPaddingTop) ? sectionPaddingTop : 0);
     const contentScrollClearance = getContentScrollClearance();
@@ -126,7 +131,10 @@ function getWorkScrollTop(element, elementTop) {
     const shouldClearHeroShell =
         !Number.isFinite(sectionPaddingTop) || sectionPaddingTop >= headerBottom;
     const heroBoundary = shouldClearHeroShell ? heroBottom : heroMetaBottom;
-    const lastSafeTickerScrollTop = visualTickerTop - headerBottom;
+    // Leave the same small clearance under the header that every other
+    // section gets, so the marquee does not sit flush against the header.
+    const lastSafeTickerScrollTop =
+        visualTickerTop - headerBottom - getContentScrollClearance();
 
     return Math.ceil(Math.min(heroBoundary, lastSafeTickerScrollTop));
 }

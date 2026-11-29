@@ -10,6 +10,7 @@ import {
     PROJECT_TYPE_SELECT_EVENT,
     type ProjectType,
 } from "@/constants/projectTypes";
+import { CALL_REQUEST_EVENT, CALL_REQUEST_MESSAGE } from "@/constants/callRequest";
 
 import styles from "./Contact.module.css";
 import { FormField } from "./FormField";
@@ -289,6 +290,21 @@ export function ContactForm() {
                 handleProjectTypeSelect,
             );
         };
+    }, []);
+
+    useEffect(() => {
+        const handleCallRequest = () => {
+            // Never overwrite something the visitor has already written.
+            setFormValues((current) =>
+                current.message.trim()
+                    ? current
+                    : { ...current, message: CALL_REQUEST_MESSAGE },
+            );
+            setErrors((current) => ({ ...current, message: "" }));
+        };
+
+        window.addEventListener(CALL_REQUEST_EVENT, handleCallRequest);
+        return () => window.removeEventListener(CALL_REQUEST_EVENT, handleCallRequest);
     }, []);
 
     const handleChange = (

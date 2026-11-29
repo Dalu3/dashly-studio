@@ -7,16 +7,19 @@ export const COOKIE_CATEGORY_DETAILS = {
         label: "Necessary",
         description:
             "These cookies keep the website secure and working properly. They are always active.",
+        summary: "Keep the site secure and working.",
     },
     analytics: {
         label: "Analytics",
         description:
             "These cookies help us understand how visitors use the website so we can improve performance and content. They are off until you allow them.",
+        summary: "Help us see how the site is used.",
     },
     advertising: {
         label: "Advertising",
         description:
             "These cookies let us measure which adverts bring people to the website and show relevant adverts elsewhere. They are off until you allow them.",
+        summary: "Measure our ads and show relevant ones.",
     },
 };
 

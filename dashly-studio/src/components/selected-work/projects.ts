@@ -25,6 +25,7 @@
 import cvWebWork from "@/assets/work/cv-web-work.webp";
 import forPeopleWork from "@/assets/work/forpeople-work.webp";
 import privateDocWork from "@/assets/work/private-doc-work.webp";
+import soWhiteWork from "@/assets/work/sowhite-work.webp";
 import { PROJECT_METADATA } from "@/data/projects.js";
 
 export interface Project {
@@ -53,6 +54,7 @@ const projectImages: Record<string, string> = {
     "digital-cv": cvWebWork,
     "for-people": forPeopleWork,
     "private-practice": privateDocWork,
+    sowhite: soWhiteWork,
 };
 
 export const PROJECTS: Project[] = PROJECT_METADATA.map((project) => ({

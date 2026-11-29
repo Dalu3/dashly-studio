@@ -32,6 +32,9 @@
     --c-accent-400: #63d5ff;
     --c-accent-500: #29c9ff;
 
+    /* ---- Primitives: rating -------------------------------------------- */
+    --c-star-400: #ffb800;
+
     /* ---- Primitives: feedback ------------------------------------------ */
     --c-error-500: #d92d20;
     --c-success-500: #52b83c;
@@ -91,6 +94,10 @@
     /* Focus ring is a token, not a per-component decision — accessibility
        depends on it being consistent and never removed. */
     --color-focus-ring: var(--c-accent-500);
+
+    /* ---- Semantic: rating ----------------------------------------------- */
+    /* Filled review stars (Testimonials). */
+    --color-rating-star: var(--c-star-400);
 
     /* ---- Semantic: feedback --------------------------------------------- */
     --color-feedback-error: var(--c-error-500);

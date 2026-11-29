@@ -44,6 +44,10 @@
     line-height: 1.65;
 }
 
+.cookie-consent-banner__copy--short {
+    display: none;
+}
+
 .cookie-consent-banner__link,
 .cookie-consent-modal__policy-link {
     color: var(--color-text-primary);
@@ -524,7 +528,7 @@
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
         gap: var(--space-xs);
-        padding: var(--space-md);
+        padding: var(--space-sm) var(--space-md);
         border-radius: var(--radius-lg);
         overscroll-behavior: auto;
         box-sizing: border-box;
@@ -540,6 +544,14 @@
 
     .cookie-consent-banner__content {
         padding-inline: var(--space-0);
+    }
+
+    .cookie-consent-banner__copy--full {
+        display: none;
+    }
+
+    .cookie-consent-banner__copy--short {
+        display: inline;
     }
 
     .cookie-consent-banner__actions,
@@ -590,6 +602,7 @@
         border-radius: 0;
         background: transparent;
         font-size: var(--font-size-sm);
+        white-space: nowrap;
     }
 
     .cookie-consent-banner button.cookie-consent-banner__manage {
@@ -714,10 +727,23 @@
     }
 }
 
-@media (min-width: 22rem) and (max-width: 47.999rem) {
+@media (min-width: 22.5rem) and (max-width: 47.999rem) {
     .cookie-consent-banner__actions {
         flex-wrap: nowrap;
-        gap: var(--space-2xs);
+        gap: var(--space-3xs);
+    }
+}
+
+/* Narrower side padding keeps all three actions on one row on small phones. */
+@media (max-width: 26.249rem) {
+    .cookie-consent-banner {
+        padding-inline: var(--space-sm);
+    }
+}
+
+@media (max-width: 23.437rem) {
+    .cookie-consent-banner {
+        padding-inline: var(--space-xs);
     }
 }
 
@@ -752,4 +778,230 @@
         grid-row: auto;
         justify-self: auto;
     }
+}
+
+/* ---- Phone: cookie button ----------------------------------------------------
+   Phones first show only this small round button (bottom-left, out of the way
+   of the content). The banner (unchanged design) appears after a delay or when
+   it is tapped — see BANNER_DELAY_MS in CookieConsent.jsx. */
+.cookie-consent-fab {
+    position: fixed;
+    left: max(var(--space-sm), env(safe-area-inset-left));
+    bottom: max(var(--space-sm), env(safe-area-inset-bottom));
+    z-index: var(--z-max);
+    display: grid;
+    width: var(--space-xl);
+    height: var(--space-xl);
+    place-items: center;
+    padding: var(--space-0);
+    border: 1px solid var(--color-border-glass);
+    border-radius: var(--radius-circle);
+    background: var(--color-overlay-veil);
+    box-shadow: var(--shadow-md);
+    color: var(--color-text-primary);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    cursor: pointer;
+    animation: cookie-fab-enter var(--duration-normal) var(--ease-entrance) both;
+}
+
+.cookie-consent-fab svg {
+    width: var(--space-md);
+    height: var(--space-md);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+}
+
+.cookie-consent-fab svg circle {
+    fill: currentColor;
+    stroke: none;
+}
+
+.cookie-consent-fab:focus-visible {
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 3px;
+}
+
+@keyframes cookie-fab-enter {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cookie-consent-fab {
+        animation: none;
+    }
+}
+
+/* ---- Minimal preferences dialog ----------------------------------------------
+   One clean list: a row per category (name + one-line summary on the left,
+   switch on the right), thin dividers instead of boxed cards, the Privacy
+   Policy link inside the intro, and the three actions in one row. Placed last
+   so it overrides the older per-breakpoint dialog rules above. */
+.cookie-consent-modal,
+.cookie-consent-modal-backdrop .cookie-consent-modal {
+    position: relative;
+    width: min(100%, 26rem);
+    /* More breathing room above the title and below the actions. */
+    padding: var(--space-lg) var(--space-md);
+    border-radius: var(--radius-xl);
+    background: var(--color-surface-raised);
+}
+
+.cookie-consent-modal__header {
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.cookie-consent-modal__header h2 {
+    margin: var(--space-0);
+    /* Keep a long title clear of the corner close button. */
+    padding-inline-end: var(--space-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+.cookie-consent-modal__close {
+    /* Pinned to the top-right corner with EQUAL top and right insets: the
+       visible × sits exactly --space-md (24px) from both edges. 0.625rem is
+       the space between the button edge and the drawn × (4px button padding
+       around the 24px icon + 6px inside the icon). */
+    position: absolute;
+    top: calc(var(--space-md) - 0.625rem);
+    right: calc(var(--space-md) - 0.625rem);
+    min-width: var(--space-lg);
+    min-height: var(--space-lg);
+    margin: var(--space-0);
+    border-radius: var(--radius-circle);
+    color: var(--color-text-secondary);
+}
+
+.cookie-consent-modal__close svg {
+    width: var(--space-md);
+    height: var(--space-md);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+}
+
+.cookie-consent-modal__close:hover {
+    color: var(--color-text-primary);
+}
+
+.cookie-consent-modal__intro {
+    margin: var(--space-2xs) var(--space-0) var(--space-0);
+    line-height: var(--line-height-normal);
+}
+
+.cookie-consent-modal__inline-link {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: underline;
+    text-decoration-color: var(--color-border-default);
+    text-underline-offset: 0.2em;
+}
+
+.cookie-consent-modal__inline-link:focus-visible {
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 3px;
+}
+
+.cookie-consent-modal__categories {
+    display: block;
+    gap: var(--space-0);
+    margin-top: var(--space-sm);
+    border-top: 1px solid var(--color-border-subtle);
+}
+
+.cookie-consent-modal .cookie-consent-category {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-0);
+    border: 0;
+    border-bottom: 1px solid var(--color-border-subtle);
+    border-radius: 0;
+    background: transparent;
+}
+
+.cookie-consent-modal .cookie-consent-category__copy {
+    min-width: 0;
+    max-width: none;
+}
+
+.cookie-consent-modal .cookie-consent-category__copy h3 {
+    margin: var(--space-0);
+}
+
+.cookie-consent-modal .cookie-consent-category__copy p {
+    margin-top: var(--space-3xs);
+    line-height: var(--line-height-snug);
+}
+
+/* "Always on": quiet text instead of a pill. */
+.cookie-consent-modal .cookie-consent-category__badge {
+    margin-top: var(--space-0);
+    padding: var(--space-0);
+    background: transparent;
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-medium);
+}
+
+/* Smaller switch. */
+.cookie-consent-modal .cookie-toggle {
+    width: 2.75rem;
+    height: 1.625rem;
+    margin-top: var(--space-0);
+    background: var(--color-border-default);
+}
+
+.cookie-consent-modal .cookie-toggle.is-active {
+    background: var(--color-action-accent-bg);
+}
+
+.cookie-consent-modal .cookie-toggle__handle {
+    top: 3px;
+    left: 3px;
+    width: 1.25rem;
+    height: 1.25rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.cookie-consent-modal .cookie-toggle.is-active .cookie-toggle__handle {
+    transform: translateX(1.125rem);
+}
+
+/* Actions: one row — Reject left, Save + Accept right. */
+.cookie-consent-modal .cookie-consent-modal__footer {
+    display: block;
+    margin-top: var(--space-md);
+}
+
+.cookie-consent-modal .cookie-consent-modal__actions {
+    display: flex;
+    width: 100%;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-md);
+}
+
+.cookie-consent-modal .cookie-consent-modal__actions > * {
+    grid-column: auto;
+    grid-row: auto;
+    white-space: nowrap;
+}
+
+.cookie-consent-modal .cookie-consent-modal__actions > :first-child {
+    margin-inline-end: auto;
+    color: var(--color-text-secondary);
 }

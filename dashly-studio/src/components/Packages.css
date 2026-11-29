@@ -500,6 +500,22 @@
 }
 
 @media (min-width: 64rem) {
+    /* Same box as the header at every laptop width, so the title and rows
+       start under the logo and end under the "Let's Talk" arrow. */
+    .packages-content {
+        box-sizing: border-box;
+        max-width: calc(
+            var(--container-wide) + var(--container-gutter) +
+                var(--container-gutter)
+        );
+    }
+
+    /* Rows carry no inline inset here, so their text sits on those edges. */
+    .package-row,
+    .packages-estimate {
+        padding-inline: var(--space-0);
+    }
+
     .packages-intro h2 {
         font-size: var(--font-size-4xl);
     }

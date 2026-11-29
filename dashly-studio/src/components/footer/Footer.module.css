@@ -330,17 +330,25 @@
     }
 }
 
-/* FAQ and Contact apply this existing visual inset to their headings through
-   the standard desktop range. Keep Footer's primary content on that same
-   line while its container and right edge continue to use the shared gutter. */
-@media (min-width: 64rem) and (max-width: 107.999rem) {
-    .top {
-        padding-inline-start: calc(
-            var(--container-gutter) + var(--space-xs)
+/* Laptop and up: same box as the header, so footer text starts under the logo
+   and ends under the "Let's Talk" arrow; the divider spans the same edges. */
+@media (min-width: 64rem) {
+    .top,
+    .bottom {
+        max-width: calc(
+            var(--container-wide) + var(--container-gutter) +
+                var(--container-gutter)
         );
     }
 
-    /* Laptop only: more air between the divider and the copyright/legal row. */
+    .divider {
+        width: calc(100% - var(--container-gutter) - var(--container-gutter));
+        max-width: var(--container-wide);
+    }
+}
+
+/* Laptop only: more air between the divider and the copyright/legal row. */
+@media (min-width: 64rem) and (max-width: 107.999rem) {
     .bottom {
         padding-block-start: 2.25rem;
     }
@@ -409,7 +417,6 @@
 
     .divider {
         position: static;
-        width: auto;
         margin-inline: auto;
         height: 1px;
     }
