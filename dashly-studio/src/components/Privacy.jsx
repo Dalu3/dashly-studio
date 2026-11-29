@@ -569,6 +569,10 @@ export default function Privacy() {
                     EmailJS so that we can respond to your enquiry.
                 </p>
                 <p>
+                    <strong>Cloudflare</strong> runs the website chat and stores
+                    chat enquiries.
+                </p>
+                <p>
                     We store your cookie consent choice in your browser&apos;s local
                     storage. This helps the website remember your preference and
                     is not shared with a third party by the storage mechanism
