@@ -19,10 +19,61 @@ export interface HeroBackgroundProps {
     staticOnly?: boolean;
 }
 
+/**
+ * Chromium paints a suspended video layer black when the window or tab comes
+ * back, before the page gets a chance to react. Where frames can be copied,
+ * the video is therefore never shown: a canvas displays it and simply keeps
+ * the last good frame while the decoder wakes up.
+ */
+function canMirrorVideo(): boolean {
+    return (
+        !isAppleSafari() &&
+        "requestVideoFrameCallback" in HTMLVideoElement.prototype
+    );
+}
+
 export function HeroBackground({ staticOnly = false }: HeroBackgroundProps) {
     const videoRef = useRef<HTMLVideoElement>(null);
+    const canvasRef = useRef<HTMLCanvasElement>(null);
     const [autoplayDenied, setAutoplayDenied] = useState(false);
     const isMobileBackground = useMediaQuery(MOBILE_BACKGROUND_QUERY);
+    const mirrorVideo =
+        !staticOnly && !isMobileBackground && canMirrorVideo();
+
+    useEffect(() => {
+        const video = videoRef.current;
+        const canvas = canvasRef.current;
+        const context = canvas?.getContext("2d");
+
+        if (!mirrorVideo || !video || !canvas || !context) {
+            return undefined;
+        }
+
+        let frameRequest = 0;
+
+        const drawFrame = () => {
+            const { videoWidth, videoHeight } = video;
+
+            if (videoWidth && videoHeight) {
+                // Resizing clears the canvas, so only do it on a real change.
+                if (
+                    canvas.width !== videoWidth ||
+                    canvas.height !== videoHeight
+                ) {
+                    canvas.width = videoWidth;
+                    canvas.height = videoHeight;
+                }
+
+                context.drawImage(video, 0, 0);
+            }
+
+            frameRequest = video.requestVideoFrameCallback(drawFrame);
+        };
+
+        frameRequest = video.requestVideoFrameCallback(drawFrame);
+
+        return () => video.cancelVideoFrameCallback(frameRequest);
+    }, [mirrorVideo, autoplayDenied]);
 
     useEffect(() => {
         const video = videoRef.current;
@@ -102,48 +153,12 @@ export function HeroBackground({ staticOnly = false }: HeroBackgroundProps) {
             });
         };
 
-        // Chromium suspends a background video while the window is hidden and
-        // paints its layer black until the decoder delivers a frame again.
-        // Hide the video for that window so the poster underneath (see
-        // HeroBackground.module.css) shows, and bring it back only once a
-        // real frame has been presented.
-        const hideUntilNextFrame = () => {
-            video.dataset.frameReady = "false";
-        };
-
-        const revealOnNextFrame = () => {
-            if (disposed || video.dataset.frameReady !== "false") {
-                return;
-            }
-
-            const reveal = () => {
-                if (!disposed && !document.hidden) {
-                    video.dataset.frameReady = "true";
-                }
-            };
-
-            if (typeof video.requestVideoFrameCallback === "function") {
-                video.requestVideoFrameCallback(reveal);
-            } else if (!video.paused) {
-                reveal();
-            }
-        };
-
         const handleVisibilityChange = () => {
-            if (document.hidden) {
-                hideUntilNextFrame();
-                return;
+            if (!document.hidden) {
+                schedulePlayback();
             }
-
-            revealOnNextFrame();
-            schedulePlayback();
         };
-        const handlePageHide = () => hideUntilNextFrame();
-        const handlePageShow = () => {
-            revealOnNextFrame();
-            schedulePlayback();
-        };
-        const handlePlaying = () => revealOnNextFrame();
+        const handlePageShow = () => schedulePlayback();
         const handleMediaReady = () => schedulePlayback();
         const handleUnexpectedPause = () => {
             if (!video.ended) {
@@ -154,9 +169,7 @@ export function HeroBackground({ staticOnly = false }: HeroBackgroundProps) {
         video.addEventListener("canplay", handleMediaReady);
         video.addEventListener("loadeddata", handleMediaReady);
         video.addEventListener("pause", handleUnexpectedPause);
-        video.addEventListener("playing", handlePlaying);
         document.addEventListener("visibilitychange", handleVisibilityChange);
-        window.addEventListener("pagehide", handlePageHide);
         window.addEventListener("pageshow", handlePageShow);
 
         schedulePlayback();
@@ -167,14 +180,11 @@ export function HeroBackground({ staticOnly = false }: HeroBackgroundProps) {
             video.removeEventListener("canplay", handleMediaReady);
             video.removeEventListener("loadeddata", handleMediaReady);
             video.removeEventListener("pause", handleUnexpectedPause);
-            video.removeEventListener("playing", handlePlaying);
             document.removeEventListener(
                 "visibilitychange",
                 handleVisibilityChange,
             );
-            window.removeEventListener("pagehide", handlePageHide);
             window.removeEventListener("pageshow", handlePageShow);
-            delete video.dataset.frameReady;
         };
     }, [staticOnly, autoplayDenied]);
 
@@ -201,37 +211,42 @@ export function HeroBackground({ staticOnly = false }: HeroBackgroundProps) {
                     height={isMobileBackground ? "720" : "1080"}
                 />
             ) : (
-                <video
-                    className={styles.video}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                    width="1920"
-                    height="1080"
-                    poster="/videos/hero-background-poster.webp"
-                    ref={videoRef}
-                >
-                    <source
-                        media="(max-width: 47.999rem)"
-                        src="/videos/hero-background-loop-mobile.webm"
-                        type="video/webm"
-                    />
-                    {/* Safari decodes no WebM, so without a phone-sized MP4
-                        here iOS skips straight past both WebM sources and
-                        downloads the 2.1 MB desktop encode on mobile data. */}
-                    <source
-                        media="(max-width: 47.999rem)"
-                        src="/videos/hero-background-loop-mobile.mp4"
-                        type="video/mp4"
-                    />
-                    <source
-                        src="/videos/hero-background-loop.webm"
-                        type="video/webm"
-                    />
-                    <source src="/videos/hero-background-loop.mp4" type="video/mp4" />
-                </video>
+                <>
+                    <video
+                        className={mirrorVideo ? styles.mirroredSource : styles.video}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="metadata"
+                        width="1920"
+                        height="1080"
+                        poster="/videos/hero-background-poster.webp"
+                        ref={videoRef}
+                    >
+                        <source
+                            media="(max-width: 47.999rem)"
+                            src="/videos/hero-background-loop-mobile.webm"
+                            type="video/webm"
+                        />
+                        {/* Safari decodes no WebM, so without a phone-sized MP4
+                            here iOS skips straight past both WebM sources and
+                            downloads the 2.1 MB desktop encode on mobile data. */}
+                        <source
+                            media="(max-width: 47.999rem)"
+                            src="/videos/hero-background-loop-mobile.mp4"
+                            type="video/mp4"
+                        />
+                        <source
+                            src="/videos/hero-background-loop.webm"
+                            type="video/webm"
+                        />
+                        <source src="/videos/hero-background-loop.mp4" type="video/mp4" />
+                    </video>
+                    {mirrorVideo ? (
+                        <canvas ref={canvasRef} className={styles.mirror} />
+                    ) : null}
+                </>
             )}
         </div>
     );

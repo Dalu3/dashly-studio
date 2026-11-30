@@ -3,10 +3,8 @@
     inset: 0;
     z-index: var(--z-base);
     overflow: clip;
-    /* The poster sits permanently beneath the video. While Chromium has the
-       video suspended (hidden window, another Space, Mission Control) its
-       layer paints black; the video is made transparent then, so this light
-       poster shows instead of a dark frame. */
+    /* The poster sits permanently beneath the video and its canvas mirror, so
+       there is something light to see before the first frame arrives. */
     background-color: var(--color-surface-page);
     background-image: url("/videos/hero-background-poster.webp");
     background-position: center;
@@ -17,6 +15,8 @@
 }
 
 .video,
+.mirroredSource,
+.mirror,
 .poster {
     display: block;
     width: 100%;
@@ -25,19 +25,10 @@
     object-position: center;
 }
 
-.video {
-    transition: opacity var(--duration-normal) var(--ease-entrance);
-}
-
-/* Hidden instantly (no transition) so a suspended, black video never shows;
-   it fades back in only once a real frame has been presented. */
-.video[data-frame-ready="false"] {
+/* Still decoding and in layout, but never painted: see canMirrorVideo() in
+   HeroBackground.tsx. The canvas takes its place on screen. */
+.mirroredSource {
+    position: absolute;
+    inset: 0;
     opacity: 0;
-    transition: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .video {
-        transition: none;
-    }
 }
