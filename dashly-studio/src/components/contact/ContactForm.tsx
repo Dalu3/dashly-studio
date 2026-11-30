@@ -34,11 +34,9 @@ type Budget = "" | (typeof BUDGET_OPTIONS)[number];
  *  the hidden gclid/UTM fields cannot see. */
 const SOURCE_OPTIONS = [
     "Google search",
-    "Google ad",
     "LinkedIn",
     "Instagram or Facebook",
     "Recommendation",
-    "Email from Dashly",
     "Other",
 ] as const;
 
