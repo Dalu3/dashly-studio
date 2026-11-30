@@ -5,18 +5,19 @@ import styles from "./TestimonialLoop.module.css";
 
 /** Auto-scroll speed in CSS px per second — slow enough to read in passing. */
 const AUTO_SPEED = 28;
-/** Quiet time (ms) after the last touch or scroll event before the drift
- *  resumes. Every momentum scroll event restarts this timer, so it counts from
- *  the moment the row actually comes to rest. Just long enough to bridge the
- *  gap between momentum scroll events, so the restart feels immediate. */
-const RESUME_DELAY = 80;
+/** Quiet time (ms) after the last touch or scroll movement before the drift
+ *  resumes. Long enough to cover the slow tail of a momentum scroll, where
+ *  one-pixel steps arrive far apart: resuming (and re-centring) inside that
+ *  tail cuts the momentum off with a visible jerk. */
+const RESUME_DELAY = 150;
 /** The drift eases from 0 to full speed over this long (ms) on resume. */
 const RESUME_RAMP = 150;
 /** Identical copies of the cards. Enough that a hard flick never runs out of
  *  content before the row is silently re-centred while idle. */
 const COPIES = 5;
-/** The copy the row is kept within while idle (0-based). */
-const HOME_COPY = 1;
+/** The middle copy (0-based). The scroll offset is kept within half a copy of
+ *  its start, leaving room to flick in both directions. */
+const HOME_COPY = 2;
 
 /**
  * Endless, slowly drifting row of cards that people can swipe natively.
@@ -34,10 +35,12 @@ const HOME_COPY = 1;
  * - Once touch and momentum have been quiet for RESUME_DELAY: the drift
  *   resumes from wherever the row was left.
  *
- * The loop is endless because the cards are repeated COPIES times. Only while
- * idle (never during a gesture, which would kill iOS momentum) the scroll
- * position is shifted by exactly one copy width to stay near HOME_COPY — the
- * copies are identical, so the jump is invisible.
+ * The loop is endless because the cards are repeated COPIES times. The scroll
+ * position is only written while idle (never as a gesture starts or runs, which
+ * would hitch it or kill iOS momentum), and only once it has strayed more than
+ * half a copy from HOME_COPY. It then shifts by whole copies — they are
+ * identical, so the jump is invisible. The drift's transform stays in place
+ * through a gesture, so touching the row writes nothing at all.
  *
  * Decorative copy only (aria-hidden); the section renders an accessible,
  * static list of the same reviews for assistive technology.
@@ -61,7 +64,7 @@ export function TestimonialLoop({ children, className = "" }) {
         // them on the main thread, which made a 28px/s drift step and stutter.
         // A transform is composited and moves smoothly at any speed.
         let drift = 0; // px, within (-copyWidth, 0]
-        let lastWritten = -1; // scrollLeft as read back after our last write
+        let lastSeen = -1; // scrollLeft after our last write or the last movement
         let frame = 0;
         let lastTime = 0;
         let resumedAt = 0; // timestamp the drift last resumed (for the ramp)
@@ -74,37 +77,24 @@ export function TestimonialLoop({ children, className = "" }) {
         let dragStartX = 0;
         let resumeTimer = 0;
 
-        const homeStart = () => copyWidth * HOME_COPY;
-
-        // Shift by whole copies so the row sits within the home copy.
-        const recentre = () => {
-            if (copyWidth <= 0) return;
-            const start = homeStart();
-            let next = root.scrollLeft;
-            while (next >= start + copyWidth) next -= copyWidth;
-            while (next < start) next += copyWidth;
-            setScroll(next);
-        };
-
         const setScroll = (value) => {
             root.scrollLeft = value;
-            lastWritten = root.scrollLeft;
+            lastSeen = root.scrollLeft;
         };
+
+        // Shift by whole copies back towards the home copy. Writes nothing
+        // while the row is already within half a copy of it.
+        const recentre = () => {
+            if (copyWidth <= 0) return;
+            const offset = root.scrollLeft - copyWidth * HOME_COPY;
+            const copiesAway = Math.round(offset / copyWidth);
+            if (copiesAway) setScroll(root.scrollLeft - copiesAway * copyWidth);
+        };
+
+        const hasMoved = () => Math.abs(root.scrollLeft - lastSeen) >= 0.5;
 
         const applyDrift = () => {
             track.style.transform = `translate3d(${drift}px, 0, 0)`;
-        };
-
-        // Hand the accumulated drift over to the native scroll offset before
-        // the visitor takes control, so their swipe starts from what they see.
-        // Only whole pixels move into scrollLeft; the sub-pixel rest stays in
-        // the transform, so nothing visibly jumps.
-        const bakeDrift = () => {
-            const whole = Math.round(-drift);
-            if (!whole) return;
-            setScroll(root.scrollLeft + whole);
-            drift += whole;
-            applyDrift();
         };
 
         const measure = () => {
@@ -157,6 +147,12 @@ export function TestimonialLoop({ children, className = "" }) {
             window.clearTimeout(resumeTimer);
             resumeTimer = window.setTimeout(() => {
                 if (isTouching || dragPointerId !== null) return;
+                // Still coasting, but its scroll event has not arrived yet.
+                if (hasMoved()) {
+                    lastSeen = root.scrollLeft;
+                    scheduleResume();
+                    return;
+                }
                 isUserScrolling = false;
                 recentre(); // safe: the gesture and its momentum are over
                 lastTime = 0;
@@ -173,7 +169,6 @@ export function TestimonialLoop({ children, className = "" }) {
             touchStartY = touch?.clientY ?? 0;
             isTouching = true; // a finger resting on a card holds the row
             window.clearTimeout(resumeTimer);
-            bakeDrift();
         };
 
         // A mostly vertical move means the visitor is scrolling the page past
@@ -197,10 +192,10 @@ export function TestimonialLoop({ children, className = "" }) {
         };
 
         const onScroll = () => {
-            // Ignore the scroll events our own drift produces.
-            if (Math.abs(root.scrollLeft - lastWritten) < 1.5) return;
+            // Ignore the scroll events our own writes produce.
+            if (!hasMoved()) return;
             isUserScrolling = true;
-            lastWritten = root.scrollLeft;
+            lastSeen = root.scrollLeft;
             if (!isTouching) scheduleResume();
         };
 
@@ -210,7 +205,6 @@ export function TestimonialLoop({ children, className = "" }) {
             dragLastX = event.clientX;
             window.clearTimeout(resumeTimer);
             dragStartX = event.clientX;
-            bakeDrift();
         };
 
         const onPointerMove = (event) => {

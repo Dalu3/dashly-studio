@@ -178,6 +178,14 @@
     padding-block: var(--space-md) var(--space-xl);
 }
 
+/* The loop's cards only keep their resting tilt: nothing drives the 3D axes
+   here, and a 3D transform on every repeated card costs a compositor layer
+   each, which makes swiping stutter on phones. */
+.loopRow .card {
+    transform: rotate(var(--card-tilt, 0deg));
+    transition: none;
+}
+
 /* Phones: a tighter stack from the title down to the cards. */
 @media (max-width: 47.999rem) {
     .header {
