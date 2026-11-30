@@ -107,6 +107,27 @@ export interface HeroProps {
 }
 
 /**
+ * Starts hello.glb downloading alongside the three.js chunks instead of after
+ * them. A preload hint rather than a loader call, so three.js stays out of the
+ * main bundle; GLTFLoader's own request then reuses this response. Same gate as
+ * the render below, so a device that never shows the word never pays for it.
+ */
+function preloadHelloModel(): void {
+    if (window.location.pathname !== "/" || !canEnhanceHero()) {
+        return;
+    }
+
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "fetch";
+    link.crossOrigin = "anonymous";
+    link.href = `${import.meta.env.BASE_URL}models/hello.glb`;
+    document.head.append(link);
+}
+
+preloadHelloModel();
+
+/**
  * Minimum Hero shell needed to preview the animated background at full size.
  *
  * Deliberately contains no Hero content, no navigation, no logo and no

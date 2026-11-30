@@ -19,7 +19,7 @@
        the poster as the final state, with nothing to flash or reflow.
        --duration-* collapses to 1ms under prefers-reduced-motion. */
     opacity: 0;
-    transition: opacity var(--duration-slow) var(--ease-entrance);
+    transition: opacity var(--duration-normal) var(--ease-entrance);
 
     /* Desktop remains click-through; the child touch surface selectively
        opts only the projected HELLO bounds back into hit testing. */

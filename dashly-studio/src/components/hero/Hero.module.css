@@ -162,7 +162,7 @@
        single shadow throughout, and the two images coincide closely enough
        (within ~1% at every breakpoint) that the body does not dip. */
     opacity: 0;
-    transition: opacity var(--duration-slow) var(--ease-entrance);
+    transition: opacity var(--duration-normal) var(--ease-entrance);
 }
 
 .wordmark[data-loaded="true"] {

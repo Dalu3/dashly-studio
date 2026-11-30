@@ -70,6 +70,16 @@ function Header() {
         };
     }, [isMenuOpen, isMenuClosing]);
 
+    // Drops as soon as closing starts, so the page is back underneath while
+    // the menu fades out.
+    useLayoutEffect(() => {
+        if (!isMenuOpen) return undefined;
+
+        const { classList } = document.documentElement;
+        classList.add("has-mobile-menu");
+        return () => classList.remove("has-mobile-menu");
+    }, [isMenuOpen]);
+
     useEffect(() => {
         if (!isMenuOpen || !menuRef.current) {
             return undefined;

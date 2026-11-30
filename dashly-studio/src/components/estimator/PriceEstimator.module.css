@@ -38,6 +38,21 @@
     }
 }
 
+/* iOS Safari shows the page around a fixed dialog (under its toolbar and the
+   keyboard). Once the estimator has opened, paint the canvas to match it. */
+@media (max-width: 48rem) {
+    :global(html):has(.backdrop:not([data-closing])),
+    :global(html):has(.backdrop:not([data-closing])) :global(body) {
+        background-color: var(--color-surface-raised);
+        transition: background-color 0s linear var(--duration-normal);
+    }
+
+    :global(html):has(.backdrop:not([data-closing])) :global(#root) {
+        opacity: 0;
+        transition: opacity 0s linear var(--duration-normal);
+    }
+}
+
 .topbar,
 .actions {
     padding-inline: var(--container-gutter);

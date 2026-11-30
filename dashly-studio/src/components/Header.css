@@ -181,6 +181,20 @@
         z-index: var(--z-max);
     }
 
+    /* iOS Safari's floating toolbar sits outside the area a fixed element can
+       cover, but still shows the document behind it. Once the menu has faded
+       in, hide the page and paint the canvas in the menu's colour. */
+    html.has-mobile-menu,
+    html.has-mobile-menu body {
+        background-color: var(--color-surface-accent-subtle);
+        transition: background-color 0s linear var(--duration-normal);
+    }
+
+    html.has-mobile-menu #root > :not(.glass-navbar) {
+        opacity: 0;
+        transition: opacity 0s linear var(--duration-normal);
+    }
+
     .mobile-menu {
         position: fixed;
         z-index: var(--z-drawer);
