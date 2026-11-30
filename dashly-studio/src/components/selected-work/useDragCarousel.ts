@@ -61,6 +61,11 @@ const DRAG_THRESHOLD = 4;
 const MIN_SETTLE_MS = 380;
 const MAX_SETTLE_MS = 900;
 const SETTLE_MS_PER_PX = 1.2;
+/** easeOutCubic starts at 3× its average speed; matching a release speed
+ *  therefore takes `3 × distance / speed`. */
+const EASE_OUT_INITIAL_SLOPE = 3;
+/** A finger held still this long before lifting has no momentum left. */
+const STALE_VELOCITY_MS = 100;
 
 /** Weight of the newest sample in the velocity average. Lower = smoother, but
  *  slower to notice a direction change mid-drag. */
@@ -142,6 +147,7 @@ export function useDragCarousel(
         let dragging = false;
         let activePointer: number | null = null;
         let startX = 0;
+        let startY = 0;
         let lastX = 0;
         let lastTime = 0;
         let velocity = 0;
@@ -229,7 +235,9 @@ export function useDragCarousel(
         const nearestSnap = (position: number) =>
             snapPoints[nearestSnapIndex(position)] ?? 0;
 
-        const settleTo = (target: number) => {
+        /** `releaseVelocity` (px/ms) makes the glide leave the finger at the
+         *  speed it was already moving, instead of lurching ahead. */
+        const settleTo = (target: number, releaseVelocity = 0) => {
             cancelSettle();
 
             const from = offset;
@@ -244,13 +252,18 @@ export function useDragCarousel(
             }
 
             const duration = clamp(
-                Math.abs(delta) * SETTLE_MS_PER_PX,
+                releaseVelocity * delta > 0
+                    ? (EASE_OUT_INITIAL_SLOPE * delta) / releaseVelocity
+                    : Math.abs(delta) * SETTLE_MS_PER_PX,
                 MIN_SETTLE_MS,
                 MAX_SETTLE_MS,
             );
-            const start = performance.now();
+            // Timed from the first frame: a frame's timestamp can be earlier
+            // than the event that requested it, which would step backwards.
+            let start: number | null = null;
 
             const step = (now: number) => {
+                start ??= now - FRAME_MS;
                 const progress = Math.min(1, (now - start) / duration);
 
                 offset = from + delta * easeOutCubic(progress);
@@ -277,7 +290,7 @@ export function useDragCarousel(
                 0,
             );
 
-            settleTo(nearestSnap(projected));
+            settleTo(nearestSnap(projected), velocity);
         };
 
         const goToIndex = (index: number) => {
@@ -295,6 +308,12 @@ export function useDragCarousel(
         const tickTilt = (now: number) => {
             const dt = Math.min(0.05, (now - tiltPrevTime) / 1000 || FRAME_MS / 1000);
             const offsetDelta = offset - tiltPrevOffset;
+
+            // The first frame can be stamped before the loop was started.
+            if (dt <= 0) {
+                tiltFrame = requestAnimationFrame(tickTilt);
+                return;
+            }
 
             if (Math.abs(offsetDelta) > 0.01) {
                 tiltVelocity = offsetDelta / dt;
@@ -384,6 +403,7 @@ export function useDragCarousel(
             activePointer = event.pointerId;
             movedPastThreshold = false;
             startX = event.clientX;
+            startY = event.clientY;
             lastX = event.clientX;
             lastTime = event.timeStamp;
             velocity = 0;
@@ -401,11 +421,23 @@ export function useDragCarousel(
 
             lastX = event.clientX;
             lastTime = event.timeStamp;
+            velocity =
+                velocity * (1 - VELOCITY_SMOOTHING) +
+                (dx / dt) * VELOCITY_SMOOTHING;
 
-            if (
-                !movedPastThreshold &&
-                Math.abs(event.clientX - startX) > DRAG_THRESHOLD
-            ) {
+            if (!movedPastThreshold) {
+                const totalX = Math.abs(event.clientX - startX);
+
+                // Nothing moves until this is clearly a sideways drag, so a
+                // tap or a vertical page scroll never nudges the cards.
+                if (
+                    totalX <= DRAG_THRESHOLD ||
+                    (event.pointerType === "touch" &&
+                        totalX < Math.abs(event.clientY - startY))
+                ) {
+                    return;
+                }
+
                 movedPastThreshold = true;
 
                 // Keep the card link hit-testable for a normal click. Only
@@ -427,10 +459,6 @@ export function useDragCarousel(
                     /* capture is an enhancement, not a requirement */
                 }
             }
-
-            velocity =
-                velocity * (1 - VELOCITY_SMOOTHING) +
-                (dx / dt) * VELOCITY_SMOOTHING;
 
             const previousOffset = offset;
             raw += dx;
@@ -459,6 +487,13 @@ export function useDragCarousel(
 
             dragging = false;
             activePointer = null;
+
+            if (
+                !movedPastThreshold ||
+                event.timeStamp - lastTime > STALE_VELOCITY_MS
+            ) {
+                velocity = 0;
+            }
 
             if (viewport.hasPointerCapture(event.pointerId)) {
                 viewport.releasePointerCapture(event.pointerId);
