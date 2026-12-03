@@ -14,6 +14,14 @@
     margin-bottom: var(--space-2xs);
 }
 
+.hint {
+    margin: 0 0 var(--space-2xs);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-small);
+}
+
 /* Shared by <input>, <textarea> and the <select> trigger — one border/radius/
    focus treatment so every control in the card reads as one family. */
 .control {

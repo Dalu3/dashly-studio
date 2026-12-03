@@ -3,7 +3,17 @@ import { ArrowControl } from "./ui/ArrowControl";
 import { TextArrowAction } from "./ui/TextArrowAction.jsx";
 import { navigateToHash } from "../utils/scrollToHash";
 import { CALL_REQUEST_EVENT } from "../constants/callRequest";
+import {
+    REVIEW_OFFER_LABEL,
+    REVIEW_REQUEST_EVENT,
+} from "../constants/reviewRequest";
+
 import { homeContent } from "../seo/siteMetadata.js";
+
+function requestReview(event) {
+    window.dispatchEvent(new Event(REVIEW_REQUEST_EVENT));
+    navigateToHash(event, "#contact");
+}
 
 export function MainPage() {
     return (
@@ -27,8 +37,8 @@ export function MainPage() {
                     className="hero-copy__call"
                     href="#contact"
                     onClick={(event) => {
-                        // Same as the testimonials CTA: the contact form
-                        // prefills a call-request message on this event.
+                        // The contact form prefills a call-request message
+                        // on this event.
                         window.dispatchEvent(new Event(CALL_REQUEST_EVENT));
                         navigateToHash(event, "#contact");
                     }}
@@ -41,16 +51,29 @@ export function MainPage() {
                 <span>
                     Based in <br className="hero-copy__meta-break" /> Aberdeen
                 </span>
-                <a
-                    href="#work"
-                    onClick={(event) => navigateToHash(event, "#work")}
-                >
-                    <span className="hero-copy__scroll-label">Scroll to explore</span>
-                    <ArrowControl
-                        className="hero-copy__scroll-icon"
-                        variant="accent"
-                    />
-                </a>
+                <div className="hero-copy__meta-center">
+                    <a
+                        href="#work"
+                        onClick={(event) => navigateToHash(event, "#work")}
+                    >
+                        <span className="hero-copy__scroll-label">Scroll to explore</span>
+                        <ArrowControl
+                            className="hero-copy__scroll-icon"
+                            variant="accent"
+                        />
+                    </a>
+                    {/* Laptop only: replaces "Scroll to explore". */}
+                    <div className="hero-copy__review">
+                        <a
+                            className="hero-copy__review-link"
+                            href="#contact"
+                            onClick={requestReview}
+                        >
+                            <span>{REVIEW_OFFER_LABEL}</span>
+                            <ArrowControl variant="accent" />
+                        </a>
+                    </div>
+                </div>
                 <span>
                     Working <br className="hero-copy__meta-break" /> UK-wide
                 </span>

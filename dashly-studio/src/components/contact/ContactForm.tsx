@@ -12,6 +12,11 @@ import {
     type ProjectType,
 } from "@/constants/projectTypes";
 import { CALL_REQUEST_EVENT, CALL_REQUEST_MESSAGE } from "@/constants/callRequest";
+import {
+    REVIEW_FORM_NOTE,
+    REVIEW_REQUEST_EVENT,
+    REVIEW_REQUEST_MESSAGE,
+} from "@/constants/reviewRequest";
 
 import styles from "./Contact.module.css";
 import { FormField } from "./FormField";
@@ -234,6 +239,8 @@ export function ContactForm() {
     const [showStatus, setShowStatus] = useState(false);
     const [captchaError, setCaptchaError] = useState("");
     const [estimateSummary, setEstimateSummary] = useState<Record<string, unknown> | null>(null);
+    // Set once the visitor arrives from a "free website review" CTA.
+    const [reviewRequested, setReviewRequested] = useState(false);
     const estimator = estimatorFields(estimateSummary);
 
     useEffect(() => {
@@ -317,7 +324,25 @@ export function ContactForm() {
     }, []);
 
     useEffect(() => {
+        const handleReviewRequest = () => {
+            setReviewRequested(true);
+            // Never overwrite something the visitor has already written.
+            setFormValues((current) =>
+                current.message.trim()
+                    ? current
+                    : { ...current, message: REVIEW_REQUEST_MESSAGE },
+            );
+            setErrors((current) => ({ ...current, message: "" }));
+        };
+
+        window.addEventListener(REVIEW_REQUEST_EVENT, handleReviewRequest);
+        return () => window.removeEventListener(REVIEW_REQUEST_EVENT, handleReviewRequest);
+    }, []);
+
+    // "Request a call" (phone hero): start a message about arranging a call.
+    useEffect(() => {
         const handleCallRequest = () => {
+            setReviewRequested(false);
             // Never overwrite something the visitor has already written.
             setFormValues((current) =>
                 current.message.trim()
@@ -643,9 +668,11 @@ export function ContactForm() {
                 id="contact-message"
                 name="message"
                 label="Message"
+                hint={reviewRequested ? REVIEW_FORM_NOTE : undefined}
                 className={styles.fullWidth}
                 placeholder="Tell us about your idea"
                 multiline
+                autoGrow
                 required
                 value={formValues.message}
                 onChange={handleChange}

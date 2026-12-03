@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import type { ChangeEventHandler, FocusEventHandler } from "react";
 
 import { cn } from "@/utils/cn";
@@ -8,6 +9,8 @@ export interface FormFieldProps {
     id: string;
     name: string;
     label: string;
+    /** Short helper line between the label and the control. */
+    hint?: string;
     className?: string;
     placeholder?: string;
     value: string;
@@ -21,6 +24,9 @@ export interface FormFieldProps {
     /** Renders a <textarea> instead of an <input>. */
     multiline?: boolean;
     rows?: number;
+    /** Textarea only: grows with its content so prefilled text is never
+     *  hidden behind a scrollbar. Never shrinks below `rows`. */
+    autoGrow?: boolean;
 }
 
 /**
@@ -35,6 +41,7 @@ export function FormField({
     id,
     name,
     label,
+    hint,
     className,
     placeholder,
     value,
@@ -46,7 +53,22 @@ export function FormField({
     type = "text",
     multiline = false,
     rows = 4,
+    autoGrow = false,
 }: FormFieldProps) {
+    const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+    useLayoutEffect(() => {
+        const element = textareaRef.current;
+
+        if (!autoGrow || !element) {
+            return;
+        }
+
+        // Reset first so the height can also shrink after text is deleted.
+        element.style.height = "auto";
+        element.style.height = `${element.scrollHeight}px`;
+    }, [autoGrow, value]);
+
     const errorId = `${id}-error`;
     const hasError = Boolean(error);
 
@@ -55,8 +77,10 @@ export function FormField({
             <label className={styles.label} htmlFor={id}>
                 {label}
             </label>
+            {hint && <p className={styles.hint}>{hint}</p>}
             {multiline ? (
                 <textarea
+                    ref={textareaRef}
                     id={id}
                     name={name}
                     className={cn(styles.control, styles.textarea, hasError && styles.isInvalid)}

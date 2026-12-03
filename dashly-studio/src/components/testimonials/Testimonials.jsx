@@ -6,7 +6,7 @@ import { TestimonialLoop } from "./TestimonialLoop.jsx";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import { TextArrowAction } from "../ui/TextArrowAction.jsx";
 import { navigateToHash } from "../../utils/scrollToHash";
-import { CALL_REQUEST_EVENT } from "../../constants/callRequest";
+import { REVIEW_OFFER_LABEL, REVIEW_REQUEST_EVENT } from "../../constants/reviewRequest";
 import { GOOGLE_REVIEWS_URL, TESTIMONIALS } from "../../data/testimonials.js";
 
 /* A small resting tilt per card, cycled, so the row reads as hand-placed
@@ -58,7 +58,7 @@ function Stars({ rating }) {
 /* Under the intro on phones and tablets, beside it on laptop. */
 function Actions() {
     const requestCall = (event) => {
-        window.dispatchEvent(new Event(CALL_REQUEST_EVENT));
+        window.dispatchEvent(new Event(REVIEW_REQUEST_EVENT));
         navigateToHash(event, "#contact");
     };
 
@@ -69,7 +69,7 @@ function Actions() {
                 className={styles.primaryAction}
                 onClick={requestCall}
             >
-                Request a call
+                {REVIEW_OFFER_LABEL}
             </TextArrowAction>
         </div>
     );

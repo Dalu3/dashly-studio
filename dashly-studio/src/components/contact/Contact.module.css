@@ -200,6 +200,9 @@
 }
 
 .privacyNotice {
+    /* Tighter than the field rhythm: the note belongs to the Send button, so
+       it sits closer to it and the card closes up beneath it. */
+    margin-block: calc(var(--space-xs) * -1) calc(var(--space-2xs) * -1);
     color: var(--color-text-muted);
     font-size: var(--font-size-xs);
     line-height: var(--line-height-small);

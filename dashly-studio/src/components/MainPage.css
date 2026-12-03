@@ -73,6 +73,16 @@
     display: none;
 }
 
+/* Below laptop the meta centre cell is transparent to the grid, so the
+   scroll control keeps its old place; the laptop offer is hidden. */
+.hero-copy__meta-center {
+    display: contents;
+}
+
+.hero-copy__review {
+    display: none;
+}
+
 .hero-copy__meta-break {
     display: none;
 }
@@ -363,4 +373,32 @@
     .hero-copy__scroll-label {
         display: none;
     }
+}
+
+/* Laptop: the offer replaces "Scroll to explore" in the middle of the bottom
+   row. */
+@media (min-width: 64rem) {
+    .hero-copy__meta-center {
+        position: relative;
+        display: flex;
+        justify-content: center;
+    }
+
+    .hero-copy__meta-center > a {
+        display: none;
+    }
+
+    .hero-copy__review {
+        position: relative;
+        display: block;
+    }
+
+    .hero-copy__review-link {
+        white-space: nowrap;
+    }
+}
+
+/* Laptop's review offer points down: it scrolls to the contact form below. */
+.hero-copy__review-link svg {
+    transform: rotate(135deg);
 }
