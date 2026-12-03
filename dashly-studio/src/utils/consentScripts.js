@@ -6,7 +6,10 @@ import {
 
 const GOOGLE_ANALYTICS_SCRIPT_ID = "dashly-google-analytics";
 const GOOGLE_ANALYTICS_SCRIPT_SRC = `https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_MEASUREMENT_ID}`;
-const ANALYTICS_COOKIE_PREFIXES = ["_ga", "_gid", "_gat"];
+const CLARITY_PROJECT_ID = "znc93wiy53";
+const CLARITY_SCRIPT_ID = "dashly-microsoft-clarity";
+const CLARITY_SCRIPT_SRC = `https://www.clarity.ms/tag/${CLARITY_PROJECT_ID}`;
+const ANALYTICS_COOKIE_PREFIXES = ["_ga", "_gid", "_gat", "_clck", "_clsk"];
 // Google's click/conversion identifiers, cleared when advertising
 // consent is absent or withdrawn, mirroring the analytics cleanup.
 const ADVERTISING_COOKIE_PREFIXES = ["_gcl", "_gac"];
@@ -19,7 +22,7 @@ let lastConsentModeSignature = null;
 
 export const COOKIE_INTEGRATIONS = {
     necessary: [],
-    analytics: ["Google Analytics 4"],
+    analytics: ["Google Analytics 4", "Microsoft Clarity"],
     advertising: ["Google Ads"],
 };
 
@@ -107,6 +110,39 @@ function loadGoogleAnalyticsScript() {
     });
 
     return analyticsScriptPromise;
+}
+
+// Mirrors Microsoft's install snippet, but only ever runs after analytics
+// consent. Clarity queues calls on window.clarity until its tag arrives.
+function loadClarity() {
+    if (typeof window === "undefined" || document.getElementById(CLARITY_SCRIPT_ID)) {
+        return;
+    }
+
+    window.clarity =
+        window.clarity ||
+        function clarity() {
+            (window.clarity.q = window.clarity.q || []).push(arguments);
+        };
+
+    const script = document.createElement("script");
+    script.id = CLARITY_SCRIPT_ID;
+    script.async = true;
+    script.src = CLARITY_SCRIPT_SRC;
+    script.onerror = () => script.remove();
+    document.head.appendChild(script);
+}
+
+function disableClarity() {
+    if (typeof window === "undefined") {
+        return;
+    }
+
+    // Tell a loaded tag to stop recording; cookies are cleared with the
+    // analytics prefixes. A fresh load is needed to resume after re-consent.
+    if (typeof window.clarity === "function") {
+        window.clarity("consent", false);
+    }
 }
 
 function removeCookie(name, domain) {
@@ -203,6 +239,7 @@ function disableAnalytics() {
 
     analyticsConsentGranted = false;
     setGoogleAnalyticsDisabled(true);
+    disableClarity();
     clearCookiesByPrefixes(ANALYTICS_COOKIE_PREFIXES);
 }
 
@@ -227,6 +264,7 @@ export function syncConsentScripts(consent) {
     if (analyticsEnabled) {
         analyticsConsentGranted = true;
         void enableAnalytics();
+        loadClarity();
     } else {
         disableAnalytics();
     }

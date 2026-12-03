@@ -555,6 +555,16 @@ export default function Privacy() {
                     analytics category.
                 </p>
                 <p>
+                    <strong>Microsoft Clarity</strong> is loaded only when you
+                    allow analytics cookies. It records anonymised session
+                    replays and heatmaps showing how visitors click, scroll and
+                    move through the website, so we can find usability problems,
+                    and it may set the first-party cookies{" "}
+                    <code>_clck</code> and <code>_clsk</code>. It is not loaded,
+                    and sets no cookies, before you allow the analytics
+                    category. If you withdraw consent, those cookies are removed.
+                </p>
+                <p>
                     <strong>Google Ads</strong> measurement is used only when you
                     allow advertising cookies. It lets us see which adverts led
                     to an enquiry and may set advertising cookies. While the
