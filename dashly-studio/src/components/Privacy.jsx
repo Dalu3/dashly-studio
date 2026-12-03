@@ -399,11 +399,12 @@ export default function Privacy() {
                 <p>
                     <strong>Instagram chat assistant.</strong> The same assistant
                     can answer direct messages sent to our Instagram account. It
-                    only replies after you tap one of its options or send the
-                    word &ldquo;menu&rdquo;. It does not reply to, or keep, other
-                    messages sent to us, which we read and answer ourselves. It
-                    follows set rules, does not use artificial intelligence, and
-                    tells you it is an automated assistant.
+                    only replies after you tap one of its options, send the word
+                    &ldquo;menu&rdquo;, or start with a greeting or a short
+                    message about our prices or services. It does not reply to,
+                    or keep, other messages sent to us, which we read and answer
+                    ourselves. It follows set rules, does not use artificial
+                    intelligence, and tells you it is an automated assistant.
                 </p>
                 <p>
                     Messages on Instagram are delivered through Meta Platforms,
