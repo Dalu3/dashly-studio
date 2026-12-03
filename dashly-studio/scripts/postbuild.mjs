@@ -135,7 +135,7 @@ function renderSiteNavigation() {
 
 function renderSiteFooter() {
     return `<footer>
-    <p>Dashly Studio — web design and development studio based in Aberdeen, Scotland, serving businesses worldwide.</p>
+    <p>Dashly Studio — web design and development studio based in Aberdeen, Scotland, serving businesses across the UK.</p>
     <nav aria-label="Footer navigation">
         ${renderLink("/#work", "Work")}
         ${renderLink("/#packages", "Services")}

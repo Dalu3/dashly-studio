@@ -3,7 +3,7 @@ export const SITE_NAME = "Dashly Studio";
 export const SITE_EMAIL = "hello@dashly.studio";
 export const SITE_IMAGE = "/og-image.jpg";
 export const SITE_IMAGE_ALT =
-    "Dashly Studio website design preview, based in Aberdeen, Scotland and serving businesses worldwide";
+    "Dashly Studio website design preview, based in Aberdeen, Scotland and serving businesses across the UK";
 export const PAGE_ROBOTS_INDEX =
     "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1";
 export const PAGE_ROBOTS_NOINDEX = "noindex,follow";
@@ -51,8 +51,8 @@ export const homePage = {
 };
 
 export const legalPages = {
-    privacy: { key: "privacy", kind: "legal", path: "/privacy/", title: "Privacy Policy | Dashly Studio", description: "Privacy policy for Dashly Studio, a web design and website development studio based in Aberdeen, Scotland and serving businesses worldwide.", robots: PAGE_ROBOTS_NOINDEX, indexable: false },
-    terms: { key: "terms", kind: "legal", path: "/terms/", title: "Terms and Conditions | Dashly Studio", description: "Terms and conditions for Dashly Studio, a web design and website development studio based in Aberdeen, Scotland and serving businesses worldwide.", robots: PAGE_ROBOTS_NOINDEX, indexable: false },
+    privacy: { key: "privacy", kind: "legal", path: "/privacy/", title: "Privacy Policy | Dashly Studio", description: "Privacy policy for Dashly Studio, a web design and website development studio based in Aberdeen, Scotland and serving businesses across the UK.", robots: PAGE_ROBOTS_NOINDEX, indexable: false },
+    terms: { key: "terms", kind: "legal", path: "/terms/", title: "Terms and Conditions | Dashly Studio", description: "Terms and conditions for Dashly Studio, a web design and website development studio based in Aberdeen, Scotland and serving businesses across the UK.", robots: PAGE_ROBOTS_NOINDEX, indexable: false },
 };
 
 export const thankYouPage = {
