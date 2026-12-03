@@ -9,7 +9,7 @@ export default function Privacy() {
     return (
         <main className="privacy-container" id="main-content" tabIndex={-1}>
             <h1>Privacy Policy</h1>
-            <p>Last updated: 29 November 2026</p>
+            <p>Last updated: 3 December 2026</p>
 
             <section>
                 <h2>1. Who We Are</h2>
@@ -393,8 +393,33 @@ export default function Privacy() {
                 </p>
                 <p>
                     You can ask us to delete your details by emailing{" "}
-                    {SITE_EMAIL}, or by typing DELETE MY DATA before you leave the
-                    page.
+                    {SITE_EMAIL}, or by typing DELETE MY DATA in the chat. On the
+                    website, do this before you leave the page.
+                </p>
+                <p>
+                    <strong>Instagram chat assistant.</strong> The same assistant
+                    can answer direct messages sent to our Instagram account. It
+                    only replies after you tap one of its options or send the
+                    word &ldquo;menu&rdquo;. It does not reply to, or keep, other
+                    messages sent to us, which we read and answer ourselves. It
+                    follows set rules, does not use artificial intelligence, and
+                    tells you it is an automated assistant.
+                </p>
+                <p>
+                    Messages on Instagram are delivered through Meta Platforms,
+                    which handles them under its own terms and privacy policy. If
+                    you leave an enquiry in the Instagram chat, we collect the
+                    same details as on the website and use them only to respond
+                    to you. We do not store your Instagram username or Instagram
+                    ID. We keep a one-way coded version of your Instagram ID so
+                    the assistant can recognise the conversation and so that we
+                    can find and delete your enquiry if you ask.
+                </p>
+                <p>
+                    As on the website, the conversation is stored for up to 24
+                    hours after your last message and enquiries for up to 12
+                    months. In the Instagram chat you can type DELETE MY DATA at
+                    any time.
                 </p>
             </section>
 
@@ -579,8 +604,14 @@ export default function Privacy() {
                     EmailJS so that we can respond to your enquiry.
                 </p>
                 <p>
-                    <strong>Cloudflare</strong> runs the website chat and stores
-                    chat enquiries.
+                    <strong>Cloudflare</strong> runs the website and Instagram
+                    chat and stores chat enquiries.
+                </p>
+                <p>
+                    <strong>Meta Platforms (Instagram)</strong> delivers messages
+                    between you and our Instagram account, including our
+                    Instagram chat assistant. Meta handles those messages under
+                    its own terms and privacy policy.
                 </p>
                 <p>
                     We store your cookie consent choice in your browser&apos;s local
