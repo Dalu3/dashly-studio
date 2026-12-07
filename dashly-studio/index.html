@@ -81,6 +81,18 @@
         </style>
         <script>
             document.documentElement.setAttribute("data-js-loading", "");
+            const isPageReload = performance.getEntriesByType("navigation")
+                .some((entry) => entry.type === "reload");
+            window.__dashlyInitialLoader = {
+                startedAt: performance.now(),
+                minimumDuration: isPageReload ? 500 : 0,
+            };
+            // Reloads show the loader on every route, including the home page.
+            if (isPageReload) {
+                document.documentElement.setAttribute("data-loader", "");
+            } else if (/^\/(index\.html)?$/.test(window.location.pathname)) {
+                document.documentElement.setAttribute("data-home-poster", "");
+            }
         </script>
         <style>
             /*
@@ -97,7 +109,7 @@
                 display: none;
             }
 
-            html[data-js-loading] #initial-hero-poster {
+            html[data-js-loading][data-home-poster] #initial-hero-poster {
                 position: fixed;
                 inset: 0;
                 z-index: var(--z-max, 100);
@@ -106,6 +118,60 @@
                 height: 100%;
                 object-fit: cover;
                 background-color: var(--color-surface-page, #f6f6f6);
+            }
+
+            html[data-js-loading][data-loader] #initial-hero-poster,
+            #initial-loader {
+                display: none;
+            }
+
+            html[data-js-loading][data-loader] #initial-loader {
+                display: grid;
+            }
+
+            /*
+             * Page loader, shared with src/components/ui/PageLoader.jsx. It
+             * lives here so it can paint before any bundled stylesheet.
+             */
+            .dl-loader {
+                position: fixed;
+                inset: 0;
+                z-index: 2147483000;
+                display: grid;
+                place-items: center;
+                background-color: var(--color-surface-page, #f6f6f6);
+            }
+
+            .dl-loader__spinner {
+                width: 48px;
+                height: 48px;
+                box-sizing: border-box;
+                border: 6px solid rgb(99 213 255 / 0.2);
+                border-top-color: #63d5ff;
+                border-radius: 50%;
+                animation: dl-spin 0.25s linear infinite;
+            }
+
+            .dl-loader__label {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+
+            @keyframes dl-spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            /* Reduced motion: keep it turning, slowly, so it still reads as loading. */
+            @media (prefers-reduced-motion: reduce) {
+                .dl-loader__spinner {
+                    animation-duration: 2.4s;
+                }
             }
         </style>
     </head>
@@ -121,6 +187,9 @@
             width="1920"
             height="1080"
         />
+        <div id="initial-loader" class="dl-loader" aria-hidden="true">
+            <span class="dl-loader__spinner"></span>
+        </div>
         <div id="root"></div>
         <script type="module" src="/src/main.jsx"></script>
         <!-- Website chat. Code and styles are served by the bot itself (a

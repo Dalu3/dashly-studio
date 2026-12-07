@@ -5,6 +5,7 @@ import "./styles/tokens/pendulum.css";
 import "./components/pendulum/PendulumPage.css";
 import Header from "./components/Header.jsx";
 import Footer from "./components/footer/Footer";
+import { RouteLoader } from "./components/ui/PageLoader.jsx";
 import CookieConsent from "./components/CookieConsent.jsx";
 import HomePage from "./components/HomePage.jsx";
 import ThankYou from "./components/ThankYou.jsx";
@@ -75,7 +76,7 @@ function AppFrame({ pathname }) {
         return (
             <>
                 <Header />
-                <Suspense fallback={<main id="main-content" aria-busy="true" />}>
+                <Suspense fallback={<RouteLoader />}>
                     <PendulumPage />
                 </Suspense>
                 <Footer />
@@ -88,7 +89,7 @@ function AppFrame({ pathname }) {
         return (
             <>
                 <Header />
-                <Suspense fallback={<main id="main-content" aria-busy="true" />}>
+                <Suspense fallback={<RouteLoader />}>
                     <ServiceDetailPage serviceId={page.serviceId} />
                 </Suspense>
                 <Footer />
@@ -133,16 +134,7 @@ function AppFrame({ pathname }) {
         return (
             <>
                 <Header />
-                <Suspense
-                    fallback={
-                        <main
-                            className="journal-route-fallback"
-                            id="main-content"
-                            tabIndex={-1}
-                            aria-busy="true"
-                        />
-                    }
-                >
+                <Suspense fallback={<RouteLoader />}>
                     {page.kind === "journal" ? (
                         <JournalPage />
                     ) : (
@@ -187,12 +179,23 @@ function AppFrame({ pathname }) {
 
 function App() {
     useLayoutEffect(() => {
-        // The pre-mount backdrop holds the hero's own poster so the first
-        // paint is already the finished hero background rather than the
-        // prerendered no-JS fallback. Hand off only once React has committed
-        // its first tree, so the two never both show.
-        document.getElementById("initial-hero-poster")?.remove();
-        document.documentElement.removeAttribute("data-js-loading");
+        const loader = window.__dashlyInitialLoader;
+        const remaining = loader
+            ? Math.max(0, loader.minimumDuration - (performance.now() - loader.startedAt))
+            : 0;
+        const revealPage = () => {
+            document.getElementById("initial-hero-poster")?.remove();
+            document.getElementById("initial-loader")?.remove();
+            document.documentElement.removeAttribute("data-js-loading");
+            document.documentElement.removeAttribute("data-loader");
+            document.documentElement.removeAttribute("data-home-poster");
+        };
+        if (!remaining) {
+            revealPage();
+            return undefined;
+        }
+        const timer = window.setTimeout(revealPage, remaining);
+        return () => window.clearTimeout(timer);
     }, []);
 
     const initialPathname = normalizePathname(window.location.pathname);

@@ -22,9 +22,7 @@
     box-shadow: var(--shadow-focus-ring), var(--shadow-md);
 }
 
-/* Holds the page's height while a lazily loaded journal route arrives, so the
-   footer does not flash up the screen first. */
-.journal-route-fallback {
+/* Hold the viewport while a lazy page loads, so the footer cannot jump up. */
+.route-loader {
     min-height: 100svh;
-    background: var(--color-surface-page);
 }
