@@ -13,6 +13,7 @@ import {
 } from "@/constants/projectTypes";
 import { CALL_REQUEST_EVENT, CALL_REQUEST_MESSAGE } from "@/constants/callRequest";
 import {
+    consumeReviewRequest,
     REVIEW_FORM_NOTE,
     REVIEW_REQUEST_EVENT,
     REVIEW_REQUEST_MESSAGE,
@@ -335,6 +336,7 @@ export function ContactForm() {
             setErrors((current) => ({ ...current, message: "" }));
         };
 
+        if (consumeReviewRequest()) handleReviewRequest();
         window.addEventListener(REVIEW_REQUEST_EVENT, handleReviewRequest);
         return () => window.removeEventListener(REVIEW_REQUEST_EVENT, handleReviewRequest);
     }, []);

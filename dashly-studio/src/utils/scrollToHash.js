@@ -65,7 +65,10 @@ function normalizePathname(pathname = "/") {
     return normalized || "/";
 }
 
-function getSectionContentScrollTop(element, elementTop) {
+export function getSectionContentScrollTop(
+    element,
+    elementTop = window.scrollY + element.getBoundingClientRect().top,
+) {
     const header = document.querySelector(".glass-navbar");
     const sectionPaddingTop = Number.parseFloat(
         window.getComputedStyle(element).paddingTop,
@@ -362,9 +365,13 @@ export function navigateToHash(event, hash, pathname = "/") {
         window.history.pushState({}, "", targetUrl);
         window.dispatchEvent(new PopStateEvent("popstate"));
 
-        requestAnimationFrame(() => {
-            scrollToHash(hash);
-        });
+        let attempts = 0;
+        const scrollWhenTargetIsReady = () => {
+            if (scrollToHash(hash) || attempts >= 120) return;
+            attempts += 1;
+            requestAnimationFrame(scrollWhenTargetIsReady);
+        };
+        requestAnimationFrame(scrollWhenTargetIsReady);
 
         return;
     }
