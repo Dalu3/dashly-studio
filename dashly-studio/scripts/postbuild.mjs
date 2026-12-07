@@ -18,8 +18,20 @@ import {
     staticPages,
 } from "../src/seo/siteMetadata.js";
 import { SERVICE_OFFERINGS } from "../src/data/services.js";
+import { SERVICE_DETAILS } from "../src/data/serviceDetails.js";
 import { PROJECT_METADATA } from "../src/data/projects.js";
 import { PROCESS_STAGES } from "../src/data/stages.js";
+import {
+    JOURNAL_ARTICLES,
+    JOURNAL_AUTHOR,
+    JOURNAL_COPY,
+    JOURNAL_PATH,
+    formatArticleDate,
+    getArticleBySlug,
+    getArticlePath,
+    getCategory,
+    getSectionId,
+} from "../src/data/journal.js";
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(scriptDirectory, "..");
@@ -125,7 +137,7 @@ function renderSiteNavigation() {
     <a href="/" aria-label="Dashly Studio home">Dashly Studio</a>
     <nav aria-label="Primary">
         ${renderLink("/#work", "Work")}
-        ${renderLink("/#packages", "Services")}
+        ${renderLink("/services/", "Services")}
         ${renderLink("/#stages", "Process")}
         ${renderLink("/#faq", "FAQ")}
         ${renderLink("/#contact", "Contact")}
@@ -138,8 +150,9 @@ function renderSiteFooter() {
     <p>Dashly Studio — web design and development studio based in Aberdeen, Scotland, serving businesses worldwide.</p>
     <nav aria-label="Footer navigation">
         ${renderLink("/#work", "Work")}
-        ${renderLink("/#packages", "Services")}
+        ${renderLink("/services/", "Services")}
         ${renderLink("/#stages", "Process")}
+        ${renderLink(JOURNAL_PATH, "Blog")}
         ${renderLink("/#faq", "FAQ")}
         ${renderLink("/#contact", "Contact")}
         ${renderLink("/terms/", "Terms and Conditions")}
@@ -213,6 +226,33 @@ function renderHomeFallback() {
 </main>`;
 }
 
+function renderServicesFallback() {
+    const services = SERVICE_OFFERINGS.map((service) =>
+        `<li>${renderLink(`/services/${service.slug}/`, `${service.label} — ${service.teaser}`)}</li>`,
+    ).join("\n");
+
+    return `<main id="main-content" tabindex="-1">
+    <section><h1>Need a website? We got you.</h1><p>${renderLink("/#contact", "Let’s make yours")}</p></section>
+    <section id="services-overview"><h2>Websites we build</h2><p>Choose a service to see more.</p><ol>${services}</ol><p>Not sure which one fits? ${renderLink("/#estimator", "Take the price quiz")} or ${renderLink("/#contact", "Ask us a question")}.</p></section>
+</main>`;
+}
+
+function renderServiceDetailFallback(page) {
+    const service = SERVICE_OFFERINGS.find((item) => item.id === page.serviceId);
+    const detail = SERVICE_DETAILS[page.serviceId];
+
+    return `<main id="main-content" tabindex="-1">
+    <p>${renderLink("/services/", "All services")}</p>
+    <h1>${escapeHtml(service.label)}</h1>
+    <p>${escapeHtml(detail.heading)}</p>
+    <p>${escapeHtml(detail.detail)}</p>
+    <h2>What’s included</h2>
+    <ul>${detail.includes.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+    <p>${escapeHtml(detail.ideal)}</p>
+    <p>${renderLink("/#contact", "Discuss your project")}</p>
+</main>`;
+}
+
 function renderLegalFallback(page) {
     const isPrivacy = page.key === "privacy";
     const sections = isPrivacy
@@ -224,6 +264,91 @@ function renderLegalFallback(page) {
     <p>Last updated: ${isPrivacy ? "29 November 2026" : "14 August 2026"}</p>
     ${sections}
     <p>${renderLink("/", "Return to the Dashly Studio homepage")}</p>
+</main>`;
+}
+
+function renderJournalBlock(block) {
+    switch (block.type) {
+        case "p":
+            return `<p>${escapeHtml(block.text)}</p>`;
+        case "h3":
+            return `<h3>${escapeHtml(block.text)}</h3>`;
+        case "list": {
+            const tag = block.ordered ? "ol" : "ul";
+            const items = block.items
+                .map((item) => `<li>${escapeHtml(item)}</li>`)
+                .join("");
+            return `<${tag}>${items}</${tag}>`;
+        }
+        case "quote":
+            return `<blockquote><p>${escapeHtml(block.text)}</p></blockquote>`;
+        case "image":
+            return `<p>${escapeHtml(block.caption)}</p>`;
+        case "table": {
+            const head = block.head
+                .map((cell) => `<th scope="col">${escapeHtml(cell)}</th>`)
+                .join("");
+            const rows = block.rows
+                .map(
+                    (row) =>
+                        `<tr>${row
+                            .map((cell, index) =>
+                                index === 0
+                                    ? `<th scope="row">${escapeHtml(cell)}</th>`
+                                    : `<td>${escapeHtml(cell)}</td>`,
+                            )
+                            .join("")}</tr>`,
+                )
+                .join("");
+            return `<table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+        }
+        case "code":
+            return `<pre><code>${escapeHtml(block.code)}</code></pre>`;
+        default:
+            return `<p>${escapeHtml(block.text)}</p>`;
+    }
+}
+
+function renderJournalFallback() {
+    const articles = JOURNAL_ARTICLES.map(
+        (article) =>
+            `<article><h2>${renderLink(getArticlePath(article.slug), article.title)}</h2><p>${escapeHtml(getCategory(article.category)?.label ?? "")} · ${escapeHtml(formatArticleDate(article.publishedAt))} · ${article.readingMinutes} min read</p><p>${escapeHtml(article.listingExcerpt)}</p></article>`,
+    ).join("\n");
+
+    return `<main id="main-content" tabindex="-1">
+    <h1>${escapeHtml(JOURNAL_COPY.titleLines.join(" "))}</h1>
+    <p>${escapeHtml(JOURNAL_COPY.intro)}</p>
+    ${articles}
+</main>`;
+}
+
+function renderArticleFallback(page) {
+    const article = getArticleBySlug(page.slug);
+    const category = getCategory(article.category)?.label ?? "";
+    const sections = article.sections
+        .map(
+            (section) =>
+                `<section id="${escapeHtml(getSectionId(section.heading))}"><h2>${escapeHtml(section.heading)}</h2>${section.blocks.map(renderJournalBlock).join("")}</section>`,
+        )
+        .join("\n");
+    const takeaways = article.takeaways
+        .map((item) => `<li>${escapeHtml(item)}</li>`)
+        .join("");
+
+    return `<main id="main-content" tabindex="-1">
+    <nav aria-label="Breadcrumb">${renderLink("/", "Home")} / ${renderLink(JOURNAL_PATH, "Blog")} / ${escapeHtml(category)}</nav>
+    <article>
+        <header>
+            <p>${escapeHtml(category)}</p>
+            <h1>${escapeHtml(article.title)}</h1>
+            <p>By ${escapeHtml(JOURNAL_AUTHOR.name)}, ${escapeHtml(JOURNAL_AUTHOR.role)}. Published <time datetime="${article.publishedAt}">${escapeHtml(formatArticleDate(article.publishedAt))}</time> · ${article.readingMinutes} min read</p>
+        </header>
+        <aside aria-label="Key takeaways"><p>Key takeaways</p><ul>${takeaways}</ul></aside>
+        <p>${escapeHtml(article.intro)}</p>
+        ${sections}
+        <footer><p>${escapeHtml(JOURNAL_AUTHOR.name)}. ${escapeHtml(JOURNAL_AUTHOR.bio)}</p></footer>
+    </article>
+    <p>${renderLink(JOURNAL_PATH, "Back to the blog")}</p>
 </main>`;
 }
 
@@ -252,6 +377,14 @@ function renderNotFoundFallback() {
 function renderStaticFallback(page) {
     const content = page.key === "home"
         ? renderHomeFallback()
+        : page.kind === "services"
+            ? renderServicesFallback()
+        : page.kind === "service-detail"
+            ? renderServiceDetailFallback(page)
+        : page.kind === "journal"
+            ? renderJournalFallback()
+        : page.kind === "article"
+            ? renderArticleFallback(page)
         : page.key === "privacy" || page.key === "terms"
             ? renderLegalFallback(page)
             : page.key === "thankYou"
@@ -272,7 +405,9 @@ function injectStaticFallback(html, page) {
 
 function renderHtml(baseHtml, page) {
     const absoluteUrl = new URL(page.path, SITE_URL).toString();
-    const absoluteImage = new URL(SITE_IMAGE, SITE_URL).toString();
+    const absoluteImage = new URL(page.image ?? SITE_IMAGE, SITE_URL).toString();
+    const imageAlt = page.imageAlt ?? SITE_IMAGE_ALT;
+    const isArticle = page.kind === "article";
     const schema = getSchemaForPage(page);
     const isNotFoundPage = page.key === "notFound";
     let html = baseHtml;
@@ -302,7 +437,11 @@ function renderHtml(baseHtml, page) {
         );
     }
     html = upsertMetaByProperty(html, "og:locale", "en_GB");
-    html = upsertMetaByProperty(html, "og:type", "website");
+    html = upsertMetaByProperty(html, "og:type", isArticle ? "article" : "website");
+    if (isArticle) {
+        html = upsertMetaByProperty(html, "article:published_time", page.publishedAt);
+        html = upsertMetaByProperty(html, "article:modified_time", page.updatedAt);
+    }
     html = upsertMetaByProperty(html, "og:site_name", SITE_NAME);
     html = upsertMetaByProperty(html, "og:title", page.title);
     html = upsertMetaByProperty(html, "og:description", page.description);
@@ -311,14 +450,14 @@ function renderHtml(baseHtml, page) {
     }
     html = upsertMetaByProperty(html, "og:image", absoluteImage);
     html = upsertMetaByProperty(html, "og:image:type", "image/jpeg");
-    html = upsertMetaByProperty(html, "og:image:alt", SITE_IMAGE_ALT);
-    html = upsertMetaByProperty(html, "og:image:width", "1200");
-    html = upsertMetaByProperty(html, "og:image:height", "630");
+    html = upsertMetaByProperty(html, "og:image:alt", imageAlt);
+    html = upsertMetaByProperty(html, "og:image:width", String(page.imageWidth ?? 1200));
+    html = upsertMetaByProperty(html, "og:image:height", String(page.imageHeight ?? 630));
     html = upsertMetaByName(html, "twitter:card", "summary_large_image");
     html = upsertMetaByName(html, "twitter:title", page.title);
     html = upsertMetaByName(html, "twitter:description", page.description);
     html = upsertMetaByName(html, "twitter:image", absoluteImage);
-    html = upsertMetaByName(html, "twitter:image:alt", SITE_IMAGE_ALT);
+    html = upsertMetaByName(html, "twitter:image:alt", imageAlt);
     html = replaceSchemaScript(html, schema);
     html = injectStaticFallback(html, page);
 
@@ -512,7 +651,11 @@ async function writeRobotsAndSitemap() {
     const sitemapEntries = indexablePages
         .map(
             (page) =>
-                `    <url>\n        <loc>${SITE_URL}${page.path}</loc>\n    </url>`,
+                `    <url>\n        <loc>${SITE_URL}${page.path}</loc>${
+                    page.updatedAt
+                        ? `\n        <lastmod>${page.updatedAt}</lastmod>`
+                        : ""
+                }\n    </url>`,
         )
         .join("\n");
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries}\n</urlset>\n`;

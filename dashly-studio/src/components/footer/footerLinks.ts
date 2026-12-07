@@ -21,8 +21,9 @@ export type FooterSocialLink = SocialProfileLink;
  */
 export const FOOTER_NAV_LINKS: readonly FooterNavLink[] = [
     { label: "Work", href: "/#work" },
-    { label: "Services", href: "/#packages" },
+    { label: "Services", href: "/services/" },
     { label: "Process", href: "/#stages" },
+    { label: "Blog", href: "/blog/" },
     { label: "FAQ", href: "/#faq" },
     { label: "Contact", href: "/#contact" },
 ];

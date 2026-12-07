@@ -97,7 +97,8 @@ export function syncRouteMetadata(pathname) {
     const page = getPageMetadataByPath(pathname) ?? notFoundPage;
     const isNotFoundPage = page.key === notFoundPage.key;
     const absoluteUrl = new URL(page.path, SITE_URL).toString();
-    const absoluteImage = new URL(SITE_IMAGE, SITE_URL).toString();
+    const absoluteImage = new URL(page.image ?? SITE_IMAGE, SITE_URL).toString();
+    const imageAlt = page.imageAlt ?? SITE_IMAGE_ALT;
 
     document.title = page.title;
     setMetaByName("description", page.description);
@@ -109,7 +110,10 @@ export function syncRouteMetadata(pathname) {
     setMetaByProperty("og:title", page.title);
     setMetaByProperty("og:description", page.description);
     setMetaByProperty("og:image", absoluteImage);
-    setMetaByProperty("og:image:alt", SITE_IMAGE_ALT);
+    setMetaByProperty("og:image:alt", imageAlt);
+    setMetaByProperty("og:image:width", String(page.imageWidth ?? 1200));
+    setMetaByProperty("og:image:height", String(page.imageHeight ?? 630));
+    setMetaByProperty("og:type", page.kind === "article" ? "article" : "website");
     if (isNotFoundPage) {
         document.head.querySelector('meta[property="og:url"]')?.remove();
     } else {
@@ -119,7 +123,7 @@ export function syncRouteMetadata(pathname) {
     setMetaByName("twitter:title", page.title);
     setMetaByName("twitter:description", page.description);
     setMetaByName("twitter:image", absoluteImage);
-    setMetaByName("twitter:image:alt", SITE_IMAGE_ALT);
+    setMetaByName("twitter:image:alt", imageAlt);
 
     syncRouteSchema(page);
 }

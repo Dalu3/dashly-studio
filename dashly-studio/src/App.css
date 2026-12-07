@@ -21,3 +21,10 @@
     outline: none;
     box-shadow: var(--shadow-focus-ring), var(--shadow-md);
 }
+
+/* Holds the page's height while a lazily loaded journal route arrives, so the
+   footer does not flash up the screen first. */
+.journal-route-fallback {
+    min-height: 100svh;
+    background: var(--color-surface-page);
+}

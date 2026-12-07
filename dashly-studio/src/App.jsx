@@ -1,6 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./App.css";
 import "./components/NotFound.css";
+import "./styles/tokens/pendulum.css";
+import "./components/pendulum/PendulumPage.css";
 import Header from "./components/Header.jsx";
 import Footer from "./components/footer/Footer";
 import CookieConsent from "./components/CookieConsent.jsx";
@@ -20,6 +22,10 @@ import { syncRouteMetadata } from "./seo/routeMetadata.js";
 
 const Privacy = lazy(() => import("./components/Privacy.jsx"));
 const Terms = lazy(() => import("./components/Terms.jsx"));
+const JournalPage = lazy(() => import("./components/journal/JournalPage"));
+const ArticlePage = lazy(() => import("./components/journal/ArticlePage"));
+const PendulumPage = lazy(() => import("./components/pendulum/PendulumPage"));
+const ServiceDetailPage = lazy(() => import("./components/pendulum/ServiceDetailPage"));
 
 function LegalRouteFallback({ title }) {
     return (
@@ -65,7 +71,30 @@ function AnalyticsPageTracker({ pathname, routeKey }) {
 }
 
 function AppFrame({ pathname }) {
+    if (pathname === "/services") {
+        return (
+            <>
+                <Header />
+                <Suspense fallback={<main id="main-content" aria-busy="true" />}>
+                    <PendulumPage />
+                </Suspense>
+                <Footer />
+            </>
+        );
+    }
     const page = getPageMetadataByPath(pathname);
+
+    if (page?.kind === "service-detail") {
+        return (
+            <>
+                <Header />
+                <Suspense fallback={<main id="main-content" aria-busy="true" />}>
+                    <ServiceDetailPage serviceId={page.serviceId} />
+                </Suspense>
+                <Footer />
+            </>
+        );
+    }
 
     if (!page) {
         return (
@@ -96,6 +125,31 @@ function AppFrame({ pathname }) {
                     <Privacy />
                     <Footer />
                 </Suspense>
+            </>
+        );
+    }
+
+    if (page.kind === "journal" || page.kind === "article") {
+        return (
+            <>
+                <Header />
+                <Suspense
+                    fallback={
+                        <main
+                            className="journal-route-fallback"
+                            id="main-content"
+                            tabIndex={-1}
+                            aria-busy="true"
+                        />
+                    }
+                >
+                    {page.kind === "journal" ? (
+                        <JournalPage />
+                    ) : (
+                        <ArticlePage slug={page.slug} />
+                    )}
+                </Suspense>
+                <Footer />
             </>
         );
     }

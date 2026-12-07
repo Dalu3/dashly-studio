@@ -70,7 +70,8 @@
     transition: var(--transition-colors);
 }
 
-.nav-links a:not(.text-arrow-action):hover {
+.nav-links a:not(.text-arrow-action):hover,
+.nav-links a[aria-current="page"] {
     color: var(--color-text-accent);
 }
 
@@ -315,9 +316,12 @@
     .mobile-menu--open .mobile-menu__links a:nth-child(4) { transition-delay: var(--duration-normal); }
     .mobile-menu--open .mobile-menu__links a:nth-child(5) { transition-delay: calc(var(--duration-normal) + var(--duration-instant)); }
     .mobile-menu--open .mobile-menu__links a:nth-child(6) { transition-delay: calc(var(--duration-normal) + var(--duration-fast)); }
+    .mobile-menu--open .mobile-menu__links a:nth-child(7) { transition-delay: calc(var(--duration-normal) + var(--duration-fast) + var(--duration-instant)); }
 }
 
-@media (min-width: 48rem) and (max-width: 63.999rem) {
+/* The same pill from large phones up, so 480-767px does not fall back to a
+   taller, edge-to-edge bar. */
+@media (min-width: 30rem) and (max-width: 63.999rem) {
     .glass-navbar,
     .glass-navbar--scrolling,
     .glass-navbar--floating {

@@ -2,16 +2,22 @@ import "./Header.css";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { navigateToHash, scrollToTop } from "../utils/scrollToHash";
+import { navigateToPath } from "../utils/navigateToPath";
 import { openEstimator } from "./estimator/estimatorEvents";
 import { TextArrowAction } from "./ui/TextArrowAction.jsx";
 
-const mobileLinks = [
-    ["Work", "#work"],
-    ["Services", "#packages"],
-    ["Stages", "#stages"],
-    ["FAQ", "#faq"],
-    ["Price Estimator", "#estimator"],
+// A link is either an in-page section (`hash`) or another page (`path`).
+const navLinks = [
+    { label: "Work", hash: "#work" },
+    { label: "Services", path: "/services/" },
+    { label: "Stages", hash: "#stages" },
+    { label: "FAQ", hash: "#faq" },
+    { label: "Price Estimator", hash: "#estimator" },
 ];
+
+function isJournalPath(pathname) {
+    return pathname === "/blog" || pathname.startsWith("/blog/");
+}
 
 function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -23,6 +29,7 @@ function Header() {
     const pendingLogoScrollRef = useRef(false);
     const pendingHashScrollRef = useRef(null);
     const pendingEstimatorOpenRef = useRef(null);
+    const pendingPathRef = useRef(null);
     const menuCloseCompletedRef = useRef(true);
     const menuRef = useRef(null);
     const menuTriggerRef = useRef(null);
@@ -143,10 +150,13 @@ function Header() {
         commitScrolledState();
         window.addEventListener("scroll", scheduleScrolledState, { passive: true });
         window.addEventListener("resize", scheduleScrolledState);
+        // In-app route changes do not scroll, so re-evaluate on navigation too.
+        window.addEventListener("popstate", scheduleScrolledState);
 
         return () => {
             window.removeEventListener("scroll", scheduleScrolledState);
             window.removeEventListener("resize", scheduleScrolledState);
+            window.removeEventListener("popstate", scheduleScrolledState);
             if (frameId) window.cancelAnimationFrame(frameId);
         };
     }, []);
@@ -182,6 +192,38 @@ function Header() {
 
         navigateToHash(null, hash, "/");
     };
+
+    const handlePathLinkClick = (event, path) => {
+        event.preventDefault();
+
+        if (isMenuOpen) {
+            pendingPathRef.current = path;
+            closeMobileMenu();
+            return;
+        }
+
+        navigateToPath(path);
+    };
+
+    const renderNavLink = ({ label, hash, path }) =>
+        path ? (
+            <a
+                key={path}
+                href={path}
+                aria-current={isJournalPath(window.location.pathname) ? "page" : undefined}
+                onClick={(event) => handlePathLinkClick(event, path)}
+            >
+                {label}
+            </a>
+        ) : (
+            <a
+                key={hash}
+                href={`/${hash}`}
+                onClick={(event) => handleHashLinkClick(event, hash)}
+            >
+                {label}
+            </a>
+        );
 
     const handleLogoClick = (event) => {
         event.preventDefault();
@@ -230,6 +272,13 @@ function Header() {
         if (pendingLogoScrollRef.current) {
             pendingLogoScrollRef.current = false;
             scrollToTop();
+        }
+
+        if (pendingPathRef.current) {
+            const path = pendingPathRef.current;
+            pendingPathRef.current = null;
+
+            window.requestAnimationFrame(() => navigateToPath(path));
         }
 
         if (pendingHashScrollRef.current) {
@@ -311,15 +360,7 @@ function Header() {
                 </button>
 
                 <nav className="nav-links" aria-label="Primary">
-                    {mobileLinks.map(([label, hash]) => (
-                        <a
-                            key={hash}
-                            href={`/${hash}`}
-                            onClick={(event) => handleHashLinkClick(event, hash)}
-                        >
-                            {label}
-                        </a>
-                    ))}
+                    {navLinks.map(renderNavLink)}
                     <TextArrowAction
                         href="/#contact"
                         onClick={(event) => handleHashLinkClick(event, "#contact")}
@@ -358,15 +399,7 @@ function Header() {
                     </div>
 
                     <nav className="mobile-menu__links" aria-label="Mobile primary">
-                        {mobileLinks.map(([label, hash]) => (
-                            <a
-                                key={hash}
-                                href={`/${hash}`}
-                                onClick={(event) => handleHashLinkClick(event, hash)}
-                            >
-                                {label}
-                            </a>
-                        ))}
+                        {navLinks.map(renderNavLink)}
                         <TextArrowAction
                             href="/#contact"
                             className="mobile-menu__cta"

@@ -1,3 +1,14 @@
+import {
+    JOURNAL_ARTICLES,
+    JOURNAL_AUTHOR,
+    JOURNAL_COPY,
+    JOURNAL_IS_PLACEHOLDER,
+    JOURNAL_PATH,
+    getArticlePath,
+    getCategory,
+} from "../data/journal.js";
+import { SERVICE_OFFERINGS } from "../data/services.js";
+
 export const SITE_URL = "https://dashly.studio";
 export const SITE_NAME = "Dashly Studio";
 export const SITE_EMAIL = "hello@dashly.studio";
@@ -50,6 +61,24 @@ export const homePage = {
     robots: PAGE_ROBOTS_INDEX, indexable: true,
 };
 
+export const servicesPage = {
+    key: "services", kind: "services", path: "/services/",
+    title: "Website Design Services | Dashly Studio",
+    description: "Explore custom landing pages, business websites, catalogues, online stores and web applications by Dashly Studio.",
+    robots: PAGE_ROBOTS_NOINDEX, indexable: false,
+};
+
+export const serviceDetailPages = SERVICE_OFFERINGS.map((service) => ({
+    key: `service:${service.id}`,
+    kind: "service-detail",
+    path: `/services/${service.slug}/`,
+    serviceId: service.id,
+    title: `${service.label} | Dashly Studio`,
+    description: service.description,
+    robots: PAGE_ROBOTS_NOINDEX,
+    indexable: false,
+}));
+
 export const legalPages = {
     privacy: { key: "privacy", kind: "legal", path: "/privacy/", title: "Privacy Policy | Dashly Studio", description: "Privacy policy for Dashly Studio, a web design and website development studio based in Aberdeen, Scotland and serving businesses worldwide.", robots: PAGE_ROBOTS_NOINDEX, indexable: false },
     terms: { key: "terms", kind: "legal", path: "/terms/", title: "Terms and Conditions | Dashly Studio", description: "Terms and conditions for Dashly Studio, a web design and website development studio based in Aberdeen, Scotland and serving businesses worldwide.", robots: PAGE_ROBOTS_NOINDEX, indexable: false },
@@ -69,8 +98,46 @@ export const notFoundPage = {
     robots: PAGE_ROBOTS_NOINDEX, indexable: false,
 };
 
+// The journal stays noindex (and out of the sitemap) while its articles are
+// placeholder copy. See JOURNAL_IS_PLACEHOLDER in src/data/journal.js.
+const JOURNAL_ROBOTS = JOURNAL_IS_PLACEHOLDER
+    ? PAGE_ROBOTS_NOINDEX
+    : PAGE_ROBOTS_INDEX;
+
+export const journalPage = {
+    key: "journal", kind: "journal", path: JOURNAL_PATH,
+    title: JOURNAL_COPY.seoTitle,
+    description: JOURNAL_COPY.seoDescription,
+    robots: JOURNAL_ROBOTS, indexable: !JOURNAL_IS_PLACEHOLDER,
+};
+
+// Each article is shared with its own cover: a 1200x628 JPEG made from the
+// cover (public/images/blog/og/<name>.jpg), which every social network reads.
+function getArticleSocialImage(article) {
+    const name = article.cover?.src?.match(/\/([^/]+)\.webp$/)?.[1];
+    return name ? `/images/blog/og/${name}.jpg` : null;
+}
+
+export const articlePages = JOURNAL_ARTICLES.map((article) => ({
+    key: `article:${article.slug}`, kind: "article", path: getArticlePath(article.slug),
+    slug: article.slug,
+    title: `${article.title} | Dashly Studio`,
+    description: article.seoDescription,
+    robots: JOURNAL_ROBOTS, indexable: !JOURNAL_IS_PLACEHOLDER,
+    image: getArticleSocialImage(article),
+    imageAlt: article.cover?.alt ?? null,
+    imageWidth: 1200,
+    imageHeight: 628,
+    publishedAt: article.publishedAt,
+    updatedAt: article.updatedAt,
+}));
+
 export const pageMetadata = {
     [homePage.key]: homePage,
+    [servicesPage.key]: servicesPage,
+    ...Object.fromEntries(serviceDetailPages.map((page) => [page.key, page])),
+    [journalPage.key]: journalPage,
+    ...Object.fromEntries(articlePages.map((page) => [page.key, page])),
     [legalPages.privacy.key]: legalPages.privacy,
     [legalPages.terms.key]: legalPages.terms,
     [thankYouPage.key]: thankYouPage,
@@ -153,7 +220,80 @@ export function getLegalPageSchema(page) {
     return [{ "@type": "WebPage", "@id": `${SITE_URL}${page.path}#webpage`, url: `${SITE_URL}${page.path}`, name: page.title, inLanguage: "en-GB", description: page.description, isPartOf: { "@id": `${SITE_URL}/#website` } }];
 }
 
+function getBreadcrumbSchema(page, items) {
+    return {
+        "@type": "BreadcrumbList",
+        "@id": `${SITE_URL}${page.path}#breadcrumb`,
+        itemListElement: items.map((item, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: item.name,
+            item: `${SITE_URL}${item.path}`,
+        })),
+    };
+}
+
+export function getJournalSchema(page) {
+    return [
+        {
+            "@type": "Blog",
+            "@id": `${SITE_URL}${page.path}#blog`,
+            url: `${SITE_URL}${page.path}`,
+            name: "Dashly Studio Blog",
+            inLanguage: "en-GB",
+            description: page.description,
+            publisher: { "@id": `${SITE_URL}/#organization` },
+            blogPost: JOURNAL_ARTICLES.map((article) => ({
+                "@type": "BlogPosting",
+                "@id": `${SITE_URL}${getArticlePath(article.slug)}#article`,
+                headline: article.title,
+                url: `${SITE_URL}${getArticlePath(article.slug)}`,
+                datePublished: article.publishedAt,
+            })),
+        },
+        getBreadcrumbSchema(page, [
+            { name: "Home", path: "/" },
+            { name: "Blog", path: JOURNAL_PATH },
+        ]),
+    ];
+}
+
+export function getArticleSchema(page) {
+    const article = JOURNAL_ARTICLES.find((item) => item.slug === page.slug);
+    if (!article) return [];
+
+    const url = `${SITE_URL}${page.path}`;
+    const category = getCategory(article.category);
+
+    return [
+        {
+            "@type": "BlogPosting",
+            "@id": `${url}#article`,
+            url,
+            mainEntityOfPage: url,
+            headline: article.title,
+            description: article.seoDescription,
+            inLanguage: "en-GB",
+            articleSection: category?.label,
+            image: page.image ? [`${SITE_URL}${page.image}`] : undefined,
+            datePublished: article.publishedAt,
+            dateModified: article.updatedAt,
+            author: { "@type": "Person", name: JOURNAL_AUTHOR.name },
+            publisher: { "@id": `${SITE_URL}/#organization` },
+            isPartOf: { "@id": `${SITE_URL}${JOURNAL_PATH}#blog` },
+        },
+        getBreadcrumbSchema(page, [
+            { name: "Home", path: "/" },
+            { name: "Blog", path: JOURNAL_PATH },
+            { name: article.title, path: page.path },
+        ]),
+    ];
+}
+
 export function getSchemaForPage(page) {
     if (!page) return null;
-    return page.kind === "home" ? getHomeSchema() : getLegalPageSchema(page);
+    if (page.kind === "home") return getHomeSchema();
+    if (page.kind === "journal") return getJournalSchema(page);
+    if (page.kind === "article") return getArticleSchema(page);
+    return getLegalPageSchema(page);
 }
