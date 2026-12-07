@@ -15,8 +15,9 @@ const navLinks = [
     { label: "Price Estimator", hash: "#estimator" },
 ];
 
-function isJournalPath(pathname) {
-    return pathname === "/blog" || pathname.startsWith("/blog/");
+function isNavPathActive(pathname, path) {
+    const basePath = path.replace(/\/$/, "");
+    return pathname === basePath || pathname.startsWith(`${basePath}/`);
 }
 
 function Header() {
@@ -210,7 +211,7 @@ function Header() {
             <a
                 key={path}
                 href={path}
-                aria-current={isJournalPath(window.location.pathname) ? "page" : undefined}
+                aria-current={isNavPathActive(window.location.pathname, path) ? "page" : undefined}
                 onClick={(event) => handlePathLinkClick(event, path)}
             >
                 {label}

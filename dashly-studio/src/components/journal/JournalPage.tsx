@@ -610,7 +610,7 @@ export default function JournalPage() {
                                     ? activeTopic.description
                                     : JOURNAL_COPY.intro}
                             </p>
-                            {activeTopic || featured.length > 2 ? (
+                            {!activeTopic && featured.length > 2 ? (
                                 <div className={styles.arrows}>
                                     <button
                                         type="button"
@@ -669,14 +669,13 @@ export default function JournalPage() {
                                 aria-label={`${activeTopic.label} articles`}
                             >
                                 <ul
-                                    className={styles.track}
-                                    ref={trackRef}
+                                    className={styles.grid}
                                     data-cursor-area
                                 >
                                     {matching.map((article) => (
                                         <li
                                             key={article.slug}
-                                            className={styles.slide}
+                                            className={styles.gridItem}
                                         >
                                             <ArticleCard
                                                 article={article}
@@ -722,7 +721,8 @@ export default function JournalPage() {
                 ) : null}
             </div>
 
-            {submitted === null ? (
+            {submitted === null &&
+            (latest.length > 0 || sections.length > 0 || matching.length === 0) ? (
                 <div className={styles.sections}>
                     {latest.length > 0 ? (
                         <section
