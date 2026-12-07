@@ -105,6 +105,8 @@
         calc(1.126761rem + 3.192488vw),
         4rem
     );
+    /* Approved for the two alternating lines on the Services pendulum hero. */
+    --type-services-pendulum: clamp(2.5rem, calc(1.179577rem + 5.633803vw), 6.25rem);
     --type-display-marquee: clamp(
         2.1875rem,
         calc(1.549296rem + 2.723005vw),
@@ -137,6 +139,8 @@
     );
 
     /* Supporting semantic roles. */
+    /* Journal reading size: 14px on phones, restored to 16px on laptops. */
+    --type-article-body: 0.875rem;
     --type-small: clamp(
         0.8125rem,
         calc(0.790493rem + 0.093897vw),
@@ -221,4 +225,11 @@
     --measure-narrow: 45ch;
     --measure-default: 65ch;
     --measure-wide: 80ch;
+}
+
+/* --bp-lg: user-approved restoration of the laptop article reading size. */
+@media (min-width: 64rem) {
+    :root {
+        --type-article-body: 1rem;
+    }
 }

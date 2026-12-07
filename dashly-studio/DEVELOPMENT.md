@@ -33,6 +33,11 @@ tokens.
 
 ### Approved component-specific typography
 
+- `--type-article-body`: 14px (`0.875rem`) below the laptop breakpoint,
+  16px (`1rem`) from 64rem. The user explicitly corrected the scope: the
+  reduction to 14px applies to phones, with the laptop reading size restored.
+  Shared by article prose, Key takeaways, tables, captions and code.
+
 The following typography belongs to a controlled component composition and is
 not part of the global semantic scale:
 
