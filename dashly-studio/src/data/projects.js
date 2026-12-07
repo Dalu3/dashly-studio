@@ -18,12 +18,12 @@ export const PROJECT_METADATA = [
     {
         id: "private-practice",
         title: "Private Practice",
-        description: "Responsive website for a Ukrainian doctor.",
-        mobileDescription: "Responsive website for a Ukrainian doctor.",
-        imageAlt: "Private Practice responsive website for a Ukrainian doctor",
+        description: "Personal website for a private doctor.",
+        mobileDescription: "Personal website for a private doctor.",
+        imageAlt: "Custom responsive website for a private healthcare professional displayed on a tablet",
         assetBase: "private-doc-work",
-        width: 630,
-        height: 380,
+        width: 1260,
+        height: 760,
         // English version of the site.
         href: "https://anastasiiaponomarenko.com/en/",
     },
