@@ -114,8 +114,8 @@ function loadGoogleAnalyticsScript() {
 
 // Mirrors Microsoft's install snippet, but only ever runs after analytics
 // consent. Clarity queues calls on window.clarity until its tag arrives.
-function loadClarity() {
-    if (typeof window === "undefined" || document.getElementById(CLARITY_SCRIPT_ID)) {
+function loadClarity(preferences) {
+    if (typeof window === "undefined") {
         return;
     }
 
@@ -125,6 +125,16 @@ function loadClarity() {
             (window.clarity.q = window.clarity.q || []).push(arguments);
         };
 
+    // Required for UK/EEA visitors. Sent before the tag arrives so the
+    // queued call is the first thing Clarity processes, and re-sent when
+    // consent is granted again after a withdrawal in the same session.
+    sendClarityConsent(preferences);
+    flushClarityTags();
+
+    if (document.getElementById(CLARITY_SCRIPT_ID)) {
+        return;
+    }
+
     const script = document.createElement("script");
     script.id = CLARITY_SCRIPT_ID;
     script.async = true;
@@ -133,16 +143,57 @@ function loadClarity() {
     document.head.appendChild(script);
 }
 
+// Custom Clarity tags (clarity("set", key, value)), invisible to visitors.
+// Remembered so a tag raised before analytics consent is still sent once
+// Clarity is allowed to load; nothing is ever sent without that consent.
+const clarityTags = new Map();
+
+function flushClarityTags() {
+    if (typeof window.clarity !== "function") {
+        return;
+    }
+
+    clarityTags.forEach((values, key) => {
+        values.forEach((value) => window.clarity("set", key, value));
+    });
+    clarityTags.clear();
+}
+
+export function tagClarity(key, value) {
+    if (typeof window === "undefined") {
+        return;
+    }
+
+    if (analyticsConsentGranted && typeof window.clarity === "function") {
+        window.clarity("set", key, value);
+        return;
+    }
+
+    const values = clarityTags.get(key) ?? new Set();
+    values.add(value);
+    clarityTags.set(key, values);
+}
+
+function sendClarityConsent(preferences) {
+    if (typeof window === "undefined" || typeof window.clarity !== "function") {
+        return;
+    }
+
+    window.clarity("consentv2", {
+        ad_Storage: preferences?.advertising ? "granted" : "denied",
+        analytics_Storage: preferences?.analytics ? "granted" : "denied",
+    });
+}
+
 function disableClarity() {
     if (typeof window === "undefined") {
         return;
     }
 
-    // Tell a loaded tag to stop recording; cookies are cleared with the
-    // analytics prefixes. A fresh load is needed to resume after re-consent.
-    if (typeof window.clarity === "function") {
-        window.clarity("consent", false);
-    }
+    // Tell a loaded tag that both storages are denied so it stops recording;
+    // cookies are cleared with the analytics prefixes. Does nothing when
+    // Clarity was never loaded, so Reject All never creates window.clarity.
+    sendClarityConsent({ analytics: false, advertising: false });
 }
 
 function removeCookie(name, domain) {
@@ -264,7 +315,7 @@ export function syncConsentScripts(consent) {
     if (analyticsEnabled) {
         analyticsConsentGranted = true;
         void enableAnalytics();
-        loadClarity();
+        loadClarity(preferences);
     } else {
         disableAnalytics();
     }

@@ -9,6 +9,7 @@ import {
 } from "react";
 
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { tagClarity } from "@/utils/consentScripts";
 import { HeroBackground } from "./HeroBackground";
 
 /**
@@ -192,6 +193,19 @@ export function Hero({ children }: HeroProps) {
             window.clearTimeout(timer);
         };
     }, [enhancementAllowed, wordVisible, wordmarkNeeded]);
+
+    // Clarity cannot record WebGL, so the 3D word never shows in replays.
+    // This tag says what the visitor actually got, for filtering recordings:
+    // "word" = 3D word painted, "wordmark" = static fallback was needed,
+    // "skipped" = 3D never attempted on this device. A session carrying both
+    // "wordmark" and "word" was just slow. Invisible to visitors.
+    useEffect(() => {
+        if (wordVisible) {
+            tagClarity("hello", "word");
+        } else if (wordmarkNeeded) {
+            tagClarity("hello", enhancementAllowed ? "wordmark" : "skipped");
+        }
+    }, [wordVisible, wordmarkNeeded, enhancementAllowed]);
 
     return (
         <section className={styles.root} aria-labelledby="hero-title">
