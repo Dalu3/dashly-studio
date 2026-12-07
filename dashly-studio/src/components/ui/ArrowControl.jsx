@@ -1,3 +1,4 @@
+import arrowIcon from "../../assets/arrow.svg";
 import styles from "./ArrowControl.module.css";
 
 export function ArrowControl({ className = "", variant = "subtle" }) {
@@ -5,9 +6,7 @@ export function ArrowControl({ className = "", variant = "subtle" }) {
 
     return (
         <span className={`${styles.root} ${variantClass} ${className}`} aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false">
-                <path d="M7 17 17 7M9 7h8v8" />
-            </svg>
+            <img src={arrowIcon} alt="" width="1080" height="1350" />
         </span>
     );
 }

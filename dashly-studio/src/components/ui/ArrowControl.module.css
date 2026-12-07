@@ -5,19 +5,14 @@
     flex: 0 0 auto;
     place-items: center;
     border-radius: var(--radius-circle);
-    background: var(--color-action-accent-bg-subtle);
 }
 
 .accent {
-    background: var(--color-action-accent-bg);
+    background: transparent;
 }
 
-.root svg {
-    width: var(--font-size-md);
-    height: var(--font-size-md);
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 2.25;
+.root img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }

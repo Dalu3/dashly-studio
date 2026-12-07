@@ -1,6 +1,7 @@
 import arrowIcon from "../../assets/arrow.svg";
 import styles from "./TextArrowAction.module.css";
 
+/** @param {import("react").ComponentPropsWithoutRef<"a"> & { as?: import("react").ElementType }} props */
 export function TextArrowAction({
     as: Element = "a",
     children,
