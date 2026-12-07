@@ -24,7 +24,8 @@
     margin: var(--space-0);
 }
 
-.body section > * + * {
+.body section > * + *,
+.body .lead > * + * {
     margin-block-start: var(--space-sm);
 }
 
@@ -118,6 +119,16 @@
 }
 
 .code:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus-ring);
+}
+
+.links a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.links a:focus-visible {
     outline: none;
     box-shadow: var(--shadow-focus-ring);
 }

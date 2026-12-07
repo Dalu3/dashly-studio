@@ -20,6 +20,7 @@ export function ArticleToc({ items, inline = false }: { items: TocItem[]; inline
     const isLaptop = laptopViewport && !inline;
     const [expanded, setExpanded] = useState(true);
     const listId = useId();
+    const isOpen = isLaptop || expanded;
     const [activeId, setActiveId] = useState(items[0]?.id ?? "");
 
     // Keep the sticky offset tied to the actual list height, including wraps.
@@ -127,10 +128,18 @@ export function ArticleToc({ items, inline = false }: { items: TocItem[]; inline
 
     return (
         <nav ref={tocRef} className={styles.toc} aria-label="On this page">
-            <details className={styles.details} open={isLaptop || expanded}
-                onToggle={(event) => setExpanded(event.currentTarget.open)}>
-                <summary className={styles.summary} tabIndex={isLaptop ? -1 : 0}>On this page</summary>
-                <ol id={listId} className={styles.list}>
+            <div className={styles.details} data-open={isOpen}>
+                <button
+                    type="button"
+                    className={styles.summary}
+                    tabIndex={isLaptop ? -1 : 0}
+                    aria-expanded={isOpen}
+                    aria-controls={listId}
+                    onClick={() => { if (!isLaptop) setExpanded((value) => !value); }}
+                >On this page</button>
+                <div id={listId} className={styles.reveal} ref={(node) => { if (node) node.inert = !isOpen; }}>
+                <div className={styles.revealInner}>
+                <ol className={styles.list}>
                     {items.map((item) => (
                         <li key={item.id}>
                             <a
@@ -144,16 +153,9 @@ export function ArticleToc({ items, inline = false }: { items: TocItem[]; inline
                         </li>
                     ))}
                 </ol>
-                <button
-                    type="button"
-                    className={styles.collapse}
-                    aria-expanded={expanded}
-                    aria-controls={listId}
-                    onClick={() => setExpanded(false)}
-                >
-                    Show less <span aria-hidden="true">↑</span>
-                </button>
-            </details>
+                </div>
+                </div>
+            </div>
         </nav>
     );
 }

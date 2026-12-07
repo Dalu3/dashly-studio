@@ -16,7 +16,7 @@
 
 .shareLabel {
     margin: var(--space-0);
-    font-size: var(--type-metadata);
+    font-size: var(--type-article-body);
     font-weight: var(--font-weight-bold);
     letter-spacing: var(--letter-spacing-wider);
     line-height: var(--line-height-label);
@@ -65,7 +65,7 @@
     min-height: 1em;
     margin: var(--space-0);
     color: var(--color-text-secondary);
-    font-size: var(--type-small);
+    font-size: var(--type-article-body);
     line-height: var(--line-height-small);
 }
 
@@ -104,12 +104,27 @@
 .aboutText {
     margin: var(--space-0);
     color: var(--color-text-secondary);
-    font-size: var(--type-small);
+    font-size: var(--type-article-body);
     line-height: var(--line-height-relaxed);
 }
 
 /* The site's own text + arrow action (TextArrowAction), as in the header. */
 .aboutAction {
     margin-block-start: var(--space-3xs);
-    font-size: var(--type-small);
+    font-size: var(--type-article-body);
+}
+
+@media (max-width: 47.99rem) {
+    .share {
+        justify-items: center;
+        text-align: center;
+    }
+
+    .shareList {
+        justify-content: center;
+    }
+
+    .copied {
+        inset-inline: var(--space-0);
+    }
 }

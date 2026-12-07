@@ -7,8 +7,8 @@
  * `src/components/journal/types.ts`.
  *
  * Every article uses ONE structure, rendered by ONE template
- * (`ArticlePage`): intro, key takeaways, 3–4 headed sections, an inline CTA,
- * author card, share row, closing CTA and related articles. To add an article,
+ * (`ArticlePage`): intro, optional key takeaways, optional lead blocks, any
+ * number of headed sections, share row, closing CTA and related articles. To add an article,
  * add an object below — never a new layout.
  *
  * Body blocks (rendered by `ArticleBody`):
@@ -20,6 +20,7 @@
  *   { type: "code", language, code }
  *   { type: "note", text }
  *   { type: "table", head: string[], rows: string[][] }
+ *   { type: "links", label, items: { label, href }[] }  // external reading
  */
 
 /**
@@ -130,17 +131,17 @@ export const JOURNAL_CLOSING_CTA = {
 const ALL_JOURNAL_ARTICLES = [
     {
         slug: "what-makes-a-good-business-website",
-        title: "What makes a good business website?",
+        title: "What makes a good business website? A 15-minute test",
         excerpt:
-            "Thirteen things that separate an effective business website from a merely attractive one, from clear messaging and trust to management and measurement.",
+            "A 15-minute test: give someone one task on their phone and watch where they stop.",
         listingExcerpt:
-            "Thirteen things that separate an effective business website from a merely attractive one, from clear messaging, trust and accessibility to easy management and measurable goals.",
+            "A 15-minute test for your website: give someone one task on their phone, watch where they stop and fix the first thing that gets in their way.",
         seoDescription:
-            "What makes a good business website? Thirteen key elements, from clear messaging, trust and accessibility to easy management, plus homepage and service page guidance.",
+            "Test your business website in 15 minutes: the tasks to give a new visitor, what to watch for, what to fix first and how to tell a design issue from a broken process.",
         category: "web-design",
         publishedAt: "2026-11-26",
-        updatedAt: "2026-11-26",
-        readingMinutes: 2,
+        updatedAt: "2026-12-07",
+        readingMinutes: 5,
         cover: {
             tone: "ink",
             src: "/images/blog/what-makes-good-business-website-illustration.webp",
@@ -148,82 +149,231 @@ const ALL_JOURNAL_ARTICLES = [
             width: 1600,
             height: 800,
         },
-        intro: "A good business website helps customers understand what you offer, trust your business and take the next step. Attractive design matters, but it needs to support these goals.",
+        intro: "Open your website on a phone using mobile data. Pretend you’ve never heard of the business. Can you work out what it sells, decide whether it’s for you and take the next step without calling for missing information? A good business website passes that test. An attractive one may not.",
         takeaways: [
-            "A good website says what you do in seconds, answers customers’ questions and shows real evidence, not just claims.",
-            "It makes the next step obvious, works reliably for everyone and is easy for your team to manage.",
-            "Judge it by business outcomes such as enquiries, bookings and sales, not by looks or raw visitor numbers.",
+            "Test the site on a phone with someone who doesn’t know the business, and give them one real task.",
+            "A good site says what you offer, shows evidence and makes the next step obvious.",
+            "Fix a broken process, such as enquiries that never arrive, before redesigning the page.",
         ],
         sections: [
             {
-                heading: "1. Clear messaging",
+                heading: "1. It says what you do straight away",
                 blocks: [
                     {
                         type: "p",
-                        text: "Explain what you do, who you help and where you operate. “Bespoke furniture designed and made in Scotland” tells customers more than “Bringing your vision to life”.",
+                        text: "A visitor should not have to scroll through several sections to learn what you offer. Compare “Bringing your vision to life” with “Bespoke furniture designed and made in Scotland”. The first could belong to almost any business. The second names the product and the place.",
+                    },
+                    {
+                        type: "p",
+                        text: "Put the offer, the customer and, where it matters, the location near the top. Creative wording can follow once the visitor knows they are in the right place.",
                     },
                 ],
             },
             {
-                heading: "2. Customer-focused design",
+                heading: "2. It answers questions before they are asked",
                 blocks: [
                     {
                         type: "p",
-                        text: "Use consistent colours, typography and relevant photography. Build navigation around what customers need to find, rather than what looks unusual or creative.",
+                        text: "List the questions your team hears most often. A kitchen company might explain how the first visit works, what affects the price, whether installation is included, how long a project usually takes and what the customer should prepare. Clear answers help people decide and tend to bring better enquiries.",
+                    },
+                    {
+                        type: "p",
+                        text: "Make the information easy to find. Use familiar menu labels, and put delivery, returns and price details beside the decision they affect, not only in a policy page.",
                     },
                 ],
             },
             {
-                heading: "3. Useful content and trust",
+                heading: "3. It gives people a reason to believe you",
                 blocks: [
                     {
                         type: "p",
-                        text: "Include service details, product specifications, pricing information where possible, genuine reviews and examples of previous work. Answer common questions about delivery, timelines and returns.",
+                        text: "Saying you do excellent work is not evidence. Choose proof your customer values.",
+                    },
+                    {
+                        type: "table",
+                        head: [
+                            "Business",
+                            "Useful evidence",
+                        ],
+                        rows: [
+                            [
+                                "Builder or fitter",
+                                "Finished jobs, with the problem and what was done",
+                            ],
+                            [
+                                "Consultant",
+                                "Case studies and relevant qualifications",
+                            ],
+                            [
+                                "Online shop",
+                                "Genuine reviews, detailed photos and clear specifications",
+                            ],
+                            [
+                                "Manufacturer",
+                                "Materials, capabilities and quality standards",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Be open about who you are: contact details, how you work and your terms. UK companies must also show certain details on their website, such as the registered name, number and office address.",
                     },
                 ],
             },
             {
-                heading: "4. Easy enquiries and purchases",
+                heading: "4. It makes the next step obvious",
                 blocks: [
                     {
                         type: "p",
-                        text: "Use specific buttons such as “Request a quote” or “Book a consultation”. Test forms, checkout and confirmation messages on mobile and desktop. Add useful features, such as calculators, only where they solve a real problem.",
+                        text: "Offer the action where the visitor is ready for it. Someone reading about a service should not have to return to the homepage to ask for a quote. Name the button after what happens: “Send a photo for a quote” is clearer than “Submit”. After sending, show a confirmation and say what comes next.",
                     },
                 ],
             },
             {
-                heading: "5. Accessibility and reliability",
+                heading: "5. It works for more people",
                 blocks: [
                     {
                         type: "p",
-                        text: "Use readable text, sufficient contrast, descriptive form labels and keyboard-friendly controls. Check loading speed, broken links and errors regularly.",
+                        text: "Use readable text with strong contrast, label every form field, make the site usable with a keyboard and describe meaningful images. Don’t rely on colour alone to show an error. These choices also help someone reading on a small screen in bright sunlight.",
                     },
                 ],
             },
             {
-                heading: "6. Easy management and measurable results",
+                heading: "6. Your team can keep it accurate",
                 blocks: [
                     {
                         type: "p",
-                        text: "Choose a content management system your team can use. Track qualified enquiries, sales or bookings rather than judging success by traffic alone.",
+                        text: "Wrong prices and old opening hours undo good design. Check that the right person can change them without a developer, and test forms, links and checkout regularly.",
                     },
                 ],
             },
             {
-                heading: "7. Review your existing website",
+                heading: "7. The pages that carry the decision",
                 blocks: [
                     {
                         type: "p",
-                        text: "Ask someone unfamiliar with your business to find a product or request a quote. Note where they hesitate and what information is missing.",
+                        text: "The homepage introduces you and points people onward. It does not need every detail. Many visitors arrive straight on a service or product page from a search or an advert, so those pages must make sense on their own.",
+                    },
+                    {
+                        type: "table",
+                        head: [
+                            "Page",
+                            "It should answer",
+                        ],
+                        rows: [
+                            [
+                                "Homepage",
+                                "What you offer, who it is for and where to go next",
+                            ],
+                            [
+                                "Service page",
+                                "What is included, how it works, what affects the price and how to start",
+                            ],
+                            [
+                                "Product page",
+                                "Photos, specification, price, options, availability and delivery",
+                            ],
+                            [
+                                "About page",
+                                "Who is behind the business and why that matters to the buyer",
+                            ],
+                            [
+                                "Contact page",
+                                "How to reach you, where you work and when to expect a reply",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "You may not need all of these as separate pages. You do need the answers.",
                     },
                 ],
             },
             {
-                heading: "8. Next steps",
+                heading: "8. Design and extras should earn their place",
                 blocks: [
                     {
                         type: "p",
-                        text: "At Dashly Studio, we design and develop custom websites and online shops for UK businesses. If you are unsure what needs improving, request a free website review.",
+                        text: "Consistent colours, type and real photography help people recognise you. The right style depends on the audience: a children’s activity centre and a furniture maker should not feel the same. Animation is useful when it explains something or confirms an action, and a distraction when it delays the content.",
+                    },
+                    {
+                        type: "p",
+                        text: "The same applies to features. A flooring supplier may benefit from a calculator that estimates how much material a room needs. A product quiz helps if shoppers struggle to choose. If a feature does not solve a question or save a step, it adds upkeep and little else.",
+                    },
+                ],
+            },
+            {
+                heading: "9. It keeps working after launch",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Once a month, send a test enquiry, place or simulate an order, open the main pages on a phone and check prices, hours and links. When something fails, the site should say what happened and what to do. A visitor who cannot tell whether a message was sent may not try again.",
+                    },
+                ],
+            },
+            {
+                heading: "10. Test it with one task, not a tour",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Ask someone who does not know the business to complete a task. Don’t tell them which menu to use.",
+                    },
+                    {
+                        type: "table",
+                        head: [
+                            "Task",
+                            "Watch for",
+                            "First fix to try",
+                        ],
+                        rows: [
+                            [
+                                "Find what you sell",
+                                "They scroll twice and still can’t describe the offer.",
+                                "Put the service, customer and location in the first heading.",
+                            ],
+                            [
+                                "Compare two options",
+                                "They open three tabs to find the difference.",
+                                "Show price, size, delivery or inclusions side by side.",
+                            ],
+                            [
+                                "Decide whether to trust you",
+                                "They see logos but no examples.",
+                                "Put a relevant project or review beside the decision.",
+                            ],
+                            [
+                                "Enquire or buy",
+                                "They tap Submit and can’t tell what happened.",
+                                "Add a confirmation and check you receive the enquiry.",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "For a furniture maker, ask: “Find out whether they make wardrobes for awkward spaces and send a test quote request.” For a shop: “Find a gift under £30 and tell me when it could arrive.”",
+                    },
+                ],
+            },
+            {
+                heading: "11. Separate a design issue from a broken process",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "If people can’t find delivery information, move it before redesigning the page. If the test request never reaches you, fix that first. Then ask a different person to repeat the task and record whether they finished unaided.",
+                    },
+                    {
+                        type: "p",
+                        text: "Judge the site by outcomes such as relevant enquiries, bookings and sales. Twenty good enquiries from 500 visitors can be worth more than 5,000 visitors who do nothing.",
+                    },
+                    {
+                        type: "links",
+                        label: "Related guide",
+                        items: [
+                            {
+                                label: "7 signs your business needs a website redesign",
+                                href: "/blog/7-signs-your-business-needs-a-website-redesign/",
+                            },
+                        ],
                     },
                 ],
             },
@@ -233,15 +383,15 @@ const ALL_JOURNAL_ARTICLES = [
         slug: "wix-vs-custom-websites-which-is-better-for-your-business",
         title: "Wix vs custom websites: which is better for your business?",
         excerpt:
-            "Where Wix fits, where custom development pulls ahead, and how control, ownership, integrations and long-term cost compare.",
+            "Compare editing, integrations and portability, then test three real tasks before choosing.",
         listingExcerpt:
-            "Where Wix fits, where a custom website pulls ahead, and how control, ownership, integrations and long-term cost compare, plus signs you have outgrown Wix.",
+            "What your team needs the website to do every week should decide it. Compare editing, integrations and portability, then test three real tasks.",
         seoDescription:
-            "Wix vs custom websites: differences in control, ownership, integrations, management tools and long-term cost, when each is the better choice, and how to move from Wix.",
+            "Wix vs custom websites: compare everyday editing, integrations and portability, test three real tasks and compare quotes over the same period.",
         category: "web-development",
         publishedAt: "2026-11-04",
-        updatedAt: "2026-11-04",
-        readingMinutes: 2,
+        updatedAt: "2026-12-07",
+        readingMinutes: 4,
         cover: {
             tone: "accent",
             src: "/images/blog/wix-vs-custom-website-builder-vs-code.webp",
@@ -249,73 +399,206 @@ const ALL_JOURNAL_ARTICLES = [
             width: 1600,
             height: 800,
         },
-        intro: "Wix is a hosted website builder that can be a practical choice for straightforward business websites. Custom development is worth considering when your website needs to support more specialised operations.",
+        intro: "If you need a site for three services, a gallery and a contact form, start by seeing what Wix can already do. If your site must calculate quotes from dozens of product rules or bring separate teams into one workflow, look at custom development, after prototyping the hard part in Wix. The question is not which looks more professional. It is what your team needs it to do every week.",
         takeaways: [
-            "Wix is a convenient start for simple needs; custom development gives more control over structure, integrations and management tools.",
-            "Ask who owns the code, domain and hosting, and whether another developer could take the site over, whichever route you pick.",
-            "Compare cost over several years, including add-ons, workarounds and a possible rebuild, not only the first invoice.",
+            "Decide by what your team needs the website to do every week, not by which platform looks more professional.",
+            "Ask each supplier to demonstrate three real tasks and explain what happens if an integration fails.",
+            "Compare build, software, maintenance and manual work over the same period.",
         ],
         sections: [
             {
-                heading: "1. Design and functionality",
+                heading: "1. What you are choosing between",
                 blocks: [
                     {
                         type: "p",
-                        text: "Wix offers templates, visual editing and built-in features. Custom development allows layouts, workflows and integrations to be designed around your requirements. Wix also supports custom code, so check its capabilities before deciding to move.",
+                        text: "Wix is a hosted website builder. You edit visually, and hosting and platform security are handled for you. It includes tools for bookings, shops and forms, and developers can extend it with code and integrations.",
+                    },
+                    {
+                        type: "p",
+                        text: "A custom website is designed and built for your business. Structure, features and editing screens follow your requirements, and someone has to be responsible for hosting and maintenance.",
                     },
                 ],
             },
             {
-                heading: "2. Ownership and portability",
+                heading: "2. Test the awkward parts before choosing",
                 blocks: [
                     {
-                        type: "p",
-                        text: "A Wix website depends on its platform and generally needs rebuilding to move elsewhere. With custom development, confirm who owns the code, domain and hosting accounts and whether another developer can maintain the site.",
+                        type: "table",
+                        head: [
+                            "Decision",
+                            "Wix may suit you if…",
+                            "Scope custom development if…",
+                        ],
+                        rows: [
+                            [
+                                "Everyday editing",
+                                "Your team wants to edit pages and use standard forms or bookings.",
+                                "Staff need dedicated screens for pricing, approvals or product imports.",
+                            ],
+                            [
+                                "Features",
+                                "Built-in tools and apps cover what customers do.",
+                                "An important step only works through a workaround.",
+                            ],
+                            [
+                                "Integrations",
+                                "Your tools already connect and data arrives in the right place.",
+                                "Systems must share data both ways and existing options miss your exceptions.",
+                            ],
+                            [
+                                "Portability",
+                                "You’re happy to stay on Wix and keep your domain and original assets.",
+                                "You need code that another team can host or maintain.",
+                            ],
+                            [
+                                "Upkeep",
+                                "You want the platform to look after the technical side.",
+                                "You have someone to maintain the site.",
+                            ],
+                        ],
                     },
                 ],
             },
             {
-                heading: "3. Long-term costs",
+                heading: "3. Compare three actual tasks",
                 blocks: [
                     {
                         type: "p",
-                        text: "Compare subscriptions, paid apps and possible migration costs with custom development, hosting and maintenance. A lower initial price does not always mean lower lifetime costs.",
+                        text: "Pick three tasks, such as adding a service, updating a price and sending an enquiry to the right person. If booking is the hard part, use a real case such as rescheduling a group booking. Ask each supplier to demonstrate all three and to explain what happens if an integration fails.",
+                    },
+                    {
+                        type: "p",
+                        text: "Include the person who will use the site. An editing screen that suits a developer may not suit them. A custom site can be just as easy to edit as a builder, or much harder, depending on what is built.",
                     },
                 ],
             },
             {
-                heading: "4. Managing and expanding your website",
+                heading: "4. Two examples",
                 blocks: [
                     {
+                        type: "h3",
+                        text: "Where Wix is the sensible choice",
+                    },
+                    {
                         type: "p",
-                        text: "Both options can offer editing tools for non-technical staff. A custom admin panel may be useful for specialist tasks such as managing wholesale pricing or automated quotations.",
+                        text: "A photographer needs a portfolio, a short description of each service, prices from a given amount and a booking enquiry. They want to add new work themselves after each shoot. Built-in galleries and forms cover this. Paying to have the same things coded would not help them get a single extra booking.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Where custom work deserves a look",
+                    },
+                    {
+                        type: "p",
+                        text: "A company hires out event equipment. The price depends on dates, quantities, delivery distance and which items must go together. Today, staff check a spreadsheet before replying to every request. The value is not a nicer homepage. It is whether the site can apply those rules, show what is available and pass a complete request to the team.",
+                    },
+                    {
+                        type: "p",
+                        text: "Even here, the first step is to write down the rules and test whether an existing tool handles them.",
                     },
                 ],
             },
             {
-                heading: "5. Which option should you choose?",
+                heading: "5. Search and speed",
                 blocks: [
                     {
                         type: "p",
-                        text: "Choose Wix if its existing features meet your needs and convenience matters most. Consider custom development if workarounds, integrations or new business models are becoming difficult to support.",
+                        text: "Wix includes common SEO settings such as page titles, descriptions and redirects, and a Wix site can appear well in search. A custom build gives more control over page structure, addresses and what loads, which matters more for large or unusual catalogues.",
+                    },
+                    {
+                        type: "p",
+                        text: "Neither guarantees a ranking or a fast page. Content, images, added apps and ongoing care have a large effect on both. Compare real pages on a phone.",
                     },
                 ],
             },
             {
-                heading: "6. Moving away from Wix",
+                heading: "6. Questions to ask before you decide",
                 blocks: [
                     {
-                        type: "p",
-                        text: "Review exportable content and data, rebuild essential functionality and preserve important URLs or set up redirects. There is no need to migrate if your existing website works well.",
+                        type: "list",
+                        items: [
+                            "Which task would cost us most if it failed?",
+                            "Can we do it in Wix today, in a trial?",
+                            "Who will make changes, and how often?",
+                            "What will we pay each year once the site is live?",
+                            "What would we have to rebuild if we left?",
+                        ],
                     },
                 ],
             },
             {
-                heading: "7. Next steps",
+                heading: "7. Ownership and portability",
                 blocks: [
                     {
                         type: "p",
-                        text: "At Dashly Studio, we build custom websites around your business requirements. Get in touch to discuss your project and explore the options.",
+                        text: "With Wix you can own your domain, branding and content, but the site runs on Wix’s platform. Moving elsewhere generally means rebuilding it. Owning the domain is not the same as owning a site you can move intact.",
+                    },
+                    {
+                        type: "p",
+                        text: "Custom does not guarantee freedom either. Ask before signing:",
+                    },
+                    {
+                        type: "list",
+                        items: [
+                            "Who owns the code, and when does ownership pass?",
+                            "Are the domain and hosting accounts in your name?",
+                            "Can your data be exported?",
+                            "Is there documentation another developer could follow?",
+                            "Does anything depend on the supplier’s own licensed software?",
+                        ],
+                    },
+                ],
+            },
+            {
+                heading: "8. Compare cost over the same period",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Add the build, recurring software, hosting, maintenance and the staff time spent on anything done by hand. Look at three years rather than the first invoice.",
+                    },
+                    {
+                        type: "p",
+                        text: "Wix usually costs less to start and may stay cheaper for a simple business. Paid apps and manual steps can narrow the gap. A custom build costs more at the start and still needs maintenance, so it should solve a problem you can name.",
+                    },
+                ],
+            },
+            {
+                heading: "9. Signs you may have outgrown Wix",
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            "Staff copy information by hand because the site cannot pass it on",
+                            "You pay for several apps to complete one simple process",
+                            "A new service or pricing model does not fit without compromise",
+                            "Each change needs a more complicated workaround",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "One of these is a reason to investigate, not to rebuild. Check whether a Wix feature, app or small piece of code solves it first.",
+                    },
+                ],
+            },
+            {
+                heading: "10. If you do move",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "A move is a rebuild. List the pages that bring clicks or enquiries, the data you can export and the features that must work on day one. Redirect each changed address to its new equivalent, test forms and payments before switching and keep the old site until the new one is checked.",
+                    },
+                    {
+                        type: "p",
+                        text: "If the current site does what you need, keeping it is a perfectly good decision.",
+                    },
+                    {
+                        type: "links",
+                        label: "Further reading",
+                        items: [
+                            {
+                                label: "Wix: exporting or embedding a site",
+                                href: "https://support.wix.com/en/article/exporting-or-embedding-your-wix-site-elsewhere",
+                            },
+                        ],
                     },
                 ],
             },
@@ -325,15 +608,15 @@ const ALL_JOURNAL_ARTICLES = [
         slug: "how-to-choose-the-right-website-for-your-business",
         title: "How to choose the right website for your business",
         excerpt:
-            "Landing page, business site, online shop, booking system or custom app: how to match the website to your goals, customers and budget.",
+            "Match the website to your customer’s main task, and decide what can wait.",
         listingExcerpt:
-            "Landing page, business website, online store, booking system or custom web application: how to match the right website to your goals, customers, team and budget.",
+            "Match the website to your customer’s main task: what to build first, what can wait and a short brief you can send to any developer.",
         seoDescription:
-            "How to choose the right website for your business: landing page, business website, e-commerce, portfolio, booking, portal or custom web app, plus a planning checklist and budget guide.",
+            "How to choose the right website for your business: what to build first for each customer task, what can wait and a brief you can send to any developer.",
         category: "tips-insights",
         publishedAt: "2026-10-14",
-        updatedAt: "2026-10-14",
-        readingMinutes: 2,
+        updatedAt: "2026-12-07",
+        readingMinutes: 8,
         cover: {
             tone: "accent",
             src: "/images/blog/how-to-choose-website-team-at-laptop.webp",
@@ -341,73 +624,379 @@ const ALL_JOURNAL_ARTICLES = [
             width: 1600,
             height: 800,
         },
-        intro: "The right website depends on what customers need to do and how your business operates. Start with your main objective rather than choosing a design or platform first.",
+        intro: "Write this sentence before you ask anyone for a quote: “A visitor should be able to ___ without having to ___.” For example: “A buyer should be able to find a compatible fitting without emailing us a photo.” That tells a developer more than “We need a modern site with five pages”, and it gives you a way to judge every idea that follows.",
         takeaways: [
-            "Start from the job your website has to do, then pick the type: landing page, business site, shop, booking, portal or custom app.",
-            "Sort features into essential, valuable and future so you launch what earns money first without blocking later growth.",
-            "Plan who will manage the site and budget for hosting, maintenance and content, not only design.",
+            "Start with the task a visitor should be able to complete without extra help.",
+            "Choose the type of website from that task and your business model, not from your industry.",
+            "Separate launch essentials from later features, and decide who will run the site.",
         ],
         sections: [
             {
-                heading: "1. Landing page",
+                heading: "1. Match the website to the customer’s main task",
                 blocks: [
                     {
+                        type: "table",
+                        head: [
+                            "Customer’s main task",
+                            "What to build first",
+                            "What can wait",
+                        ],
+                        rows: [
+                            [
+                                "Respond to one campaign",
+                                "A landing page with one offer and one form.",
+                                "A large navigation menu or blog.",
+                            ],
+                            [
+                                "Compare services and request a quote",
+                                "A small site with separate pages for the services buyers compare.",
+                                "An instant quote calculator until pricing rules are clear.",
+                            ],
+                            [
+                                "Buy a product online",
+                                "A shop with a catalogue, delivery information, payments and order confirmations.",
+                                "A loyalty programme or product quiz unless the launch depends on it.",
+                            ],
+                            [
+                                "Reserve a time",
+                                "A service page tied to a booking tool and clear cancellation information.",
+                                "A bespoke calendar if your existing tool works.",
+                            ],
+                            [
+                                "Request pricing for technical products",
+                                "A searchable trade catalogue and a form that includes the selected product or SKU.",
+                                "Online payment if you still need to review each order.",
+                            ],
+                            [
+                                "See documents or manage repeat purchases",
+                                "A customer portal, if customers need a secure place to do this repeatedly.",
+                                "Building the portal before testing demand or access needs.",
+                            ],
+                        ],
+                    },
+                    {
                         type: "p",
-                        text: "A single page suits one offer, advertising campaign or product launch. Include a clear explanation, trust signals and one main action.",
+                        text: "These types combine. A business website can have a booking tool, and a shop can have a portfolio. Choose the one that carries the main task and add the others only when they have a job to do.",
                     },
                 ],
             },
             {
-                heading: "2. Multi-page business website",
+                heading: "2. What each type has to get right",
                 blocks: [
                     {
+                        type: "h3",
+                        text: "Landing page",
+                    },
+                    {
                         type: "p",
-                        text: "Choose this if you offer several services or need detailed company information. Dedicated service pages help customers find relevant information and support search visibility.",
+                        text: "A landing page suits one offer: a campaign, a launch, an event or a new idea you want to test. It needs a heading that names the offer, who it is for, the price or how pricing works, one piece of evidence and one action. If you find yourself adding a second and third offer, you probably need separate pages.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Business website",
+                    },
+                    {
+                        type: "p",
+                        text: "Choose this if you sell several services or buyers need detail before they get in touch. Give each service that people compare its own page, with what is included, an example of the work and a way to ask about that service. A builder offering kitchens, bathrooms and extensions should not make a kitchen customer read through loft conversions to find the form.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Portfolio",
+                    },
+                    {
+                        type: "p",
+                        text: "If people hire you on the strength of past work, the projects are the product. A gallery alone leaves questions open. For each project, say what the client asked for, what made it difficult and what you did. Three well explained jobs help more than thirty unlabelled photographs.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Booking website",
+                    },
+                    {
+                        type: "p",
+                        text: "Write down your booking rules before choosing a tool: services and their length, which staff can do what, deposits, cancellations, reminders and calendar syncing. A salon where only two people offer a particular treatment needs a tool that knows that. Test rescheduling as well as booking.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Online shop",
+                    },
+                    {
+                        type: "p",
+                        text: "Ten handmade items and several thousand parts from different suppliers are different projects. Before choosing a platform, list your product options, delivery rules, promotions, trade prices and how stock is updated. These decide the cost far more than the look of the homepage.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Customer portal or web application",
+                    },
+                    {
+                        type: "p",
+                        text: "A portal gives signed-in customers their own documents, prices or order history. A web application performs a task, such as calculating a quote from dimensions, materials and quantity. Both need decisions about who can see what, where the data lives and what happens when something fails.",
                     },
                 ],
             },
             {
-                heading: "3. E-commerce website",
+                heading: "3. Your business model matters more than your industry",
                 blocks: [
                     {
                         type: "p",
-                        text: "An online shop needs product pages, a basket, payment processing and order management. Consider filters, product options, delivery rules and wholesale pricing before selecting a platform.",
+                        text: "Consider three furniture businesses.",
+                    },
+                    {
+                        type: "table",
+                        head: [
+                            "Business",
+                            "What the website mainly has to do",
+                        ],
+                        rows: [
+                            [
+                                "Sells standard furniture to households",
+                                "Show products, take payment and arrange delivery.",
+                            ],
+                            [
+                                "Makes furniture to order",
+                                "Collect dimensions and finishes, then support a quote rather than a checkout.",
+                            ],
+                            [
+                                "Supplies hotels and offices",
+                                "Handle trade accounts, agreed prices, bulk orders and invoices.",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "All three sell furniture. Copying the website of the first would leave the other two working around it every day. When you look for reference sites, choose businesses that sell the way you do.",
                     },
                 ],
             },
             {
-                heading: "4. Portfolio or booking website",
+                heading: "4. Follow one customer from search to sale",
                 blocks: [
                     {
                         type: "p",
-                        text: "A portfolio suits businesses that sell through examples of their work. A booking website is useful when customers need to check availability, choose a service and reserve an appointment.",
+                        text: "Write down the steps a typical customer takes, from first hearing about you to paying. Next to each step, note what they need to know and what they might worry about. Three recent enquiries are a good source: the questions in them are the content your site is missing.",
+                    },
+                    {
+                        type: "p",
+                        text: "For someone buying expensive furniture, the steps might be: check the style, compare materials, confirm the dimensions fit, understand delivery, then order. Each one points to something the site needs. A step with no question and no action attached to it does not need a page.",
                     },
                 ],
             },
             {
-                heading: "5. Customer portal or custom web application",
+                heading: "5. Sort features before you price them",
                 blocks: [
                     {
+                        type: "table",
+                        head: [
+                            "Priority",
+                            "Meaning",
+                            "Examples",
+                        ],
+                        rows: [
+                            [
+                                "Essential",
+                                "The main task fails without it.",
+                                "Product catalogue, checkout, enquiry form",
+                            ],
+                            [
+                                "Useful",
+                                "It saves time or removes friction.",
+                                "Better filters, automatic emails, a calculator",
+                            ],
+                            [
+                                "Later",
+                                "Worth doing once demand is proven.",
+                                "Loyalty scheme, extra languages, customer dashboard",
+                            ],
+                        ],
+                    },
+                    {
                         type: "p",
-                        text: "Use a portal for personalised accounts, documents or subscriptions. Custom applications can support quotation calculators, product configurators and internal business processes.",
+                        text: "Be strict with the first row. A new retailer may need a catalogue, checkout and order management at launch, and nothing from the third row. Tell your developer about the later items anyway, because some of them affect how data should be structured from the start.",
                     },
                 ],
             },
             {
-                heading: "6. Plan features and budget",
+                heading: "6. Decide who will run it",
                 blocks: [
                     {
                         type: "p",
-                        text: "Separate essential launch features from future improvements. Budget for design, development, content, hosting and maintenance. Decide who will manage the website and discuss future expansion before development begins.",
+                        text: "Someone has to change prices, add products, update opening hours and answer enquiries. Name that person now and list the changes they will make in a normal month. Ask each supplier to show how they would make three of them.",
+                    },
+                    {
+                        type: "p",
+                        text: "A service business may only need to edit text, photos and case studies. A shop may need stock, orders, discounts and different access levels for different staff. A site that looks right but needs a developer for every price change will fall out of date.",
                     },
                 ],
             },
             {
-                heading: "7. Next steps",
+                heading: "7. Budget for the whole job",
                 blocks: [
                     {
                         type: "p",
-                        text: "At Dashly Studio, we build custom websites around your business requirements. Get in touch to discuss your project and explore the options.",
+                        text: "A quote for design and development is only part of the cost. Ask about:",
+                    },
+                    {
+                        type: "list",
+                        items: [
+                            "Copy, photography and product data, and who prepares them",
+                            "Payment, booking, accounting or delivery integrations",
+                            "Domain, hosting and software subscriptions",
+                            "Maintenance, support and who fixes faults",
+                            "Who owns the domain, content, code and accounts",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Building in phases can help: launch the essential task, watch how people use it, then add the next piece. It only works if the first version was planned with the next one in mind.",
+                    },
+                ],
+            },
+            {
+                heading: "8. Builder, shop platform or custom build",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "The type of website and the way it is built are separate decisions. Settle the first, then look at these three routes.",
+                    },
+                    {
+                        type: "table",
+                        head: [
+                            "Route",
+                            "Fits when",
+                            "Check before committing",
+                        ],
+                        rows: [
+                            [
+                                "Website builder",
+                                "Your needs are standard and you want to edit the site yourself.",
+                                "Can it do your hardest task, and what can you take with you if you leave?",
+                            ],
+                            [
+                                "Shop platform",
+                                "Selling online is the main job and your selling rules are common ones.",
+                                "Which features need a paid plan or app?",
+                            ],
+                            [
+                                "Custom build",
+                                "An important process does not fit existing tools.",
+                                "Who maintains it, who owns the code and what does a small change cost?",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "You can also mix them. A custom calculator can sit inside a standard site, and an established booking or payment service can sit inside a custom one. Build only the part that is genuinely yours.",
+                    },
+                ],
+            },
+            {
+                heading: "9. Work through an example",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "A florist wants a new website. “We need an online shop” sounds complete, but look at what customers actually do.",
+                    },
+                    {
+                        type: "p",
+                        text: "Most orders are bouquets for a particular day within a local area. So the main task is: “A customer should be able to order flowers for a chosen date without phoning to ask whether you deliver there.”",
+                    },
+                    {
+                        type: "p",
+                        text: "That sentence sets the priorities. At launch the site needs a small range, a delivery postcode check, available dates with a cut-off time, a gift message and payment. A loyalty scheme, a blog and a bouquet builder can wait. Weddings are a different journey with a different decision, so they get their own page with past work and an enquiry form, not a checkout.",
+                    },
+                    {
+                        type: "p",
+                        text: "The same exercise works for any business. Name the common order, the rule that makes it awkward and the journey that is different enough to need its own route.",
+                    },
+                ],
+            },
+            {
+                heading: "10. Test before you commit",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Ask each supplier, or try yourself in a trial account:",
+                    },
+                    {
+                        type: "list",
+                        ordered: true,
+                        items: [
+                            "Complete the main task on a phone, from first page to confirmation.",
+                            "Enter one awkward case, such as a sold-out date or an address you don’t serve.",
+                            "Make one routine change as the person who will run the site.",
+                            "Export the data you would need if you moved.",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "A demonstration using your own products tells you far more than a gallery of other people’s sites.",
+                    },
+                ],
+            },
+            {
+                heading: "11. Mistakes that make websites expensive",
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            "Choosing a design before agreeing what visitors need to do",
+                            "Asking for every feature at launch, then testing none of them properly",
+                            "Leaving copy and photographs until the design is finished",
+                            "Building a customer login because competitors have one",
+                            "Replacing a booking or stock system that already works",
+                            "Not asking who holds the domain and account passwords",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Each of these is easier to avoid in a one-page brief than to correct after launch.",
+                    },
+                ],
+            },
+            {
+                heading: "12. After launch, check the choice was right",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Pick two or three measures that match the main task before the site goes live: completed bookings, quote requests with enough detail, orders without a follow-up call. Note where you are today.",
+                    },
+                    {
+                        type: "p",
+                        text: "After a month or two, compare. Look at where people give up and what they still phone to ask. That list should decide what you build next, rather than the feature list you wrote before anyone had used the site.",
+                    },
+                ],
+            },
+            {
+                heading: "13. A brief you can send to any developer",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Keep it to one page:",
+                    },
+                    {
+                        type: "list",
+                        ordered: true,
+                        items: [
+                            "The main customer task and the one action that means success.",
+                            "The systems your team uses today.",
+                            "Three non-negotiables, such as “Stock is managed in one place”.",
+                            "Three things that can wait.",
+                            "The person who will change prices and answer enquiries after launch.",
+                            "Your budget range and any date that cannot move.",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Send the same brief to each supplier. You do not need technical answers. A good supplier will ask about the process behind each line and tell you which items they would not build yet.",
+                    },
+                    {
+                        type: "links",
+                        label: "Related guide",
+                        items: [
+                            {
+                                label: "How much does a website cost in the UK in 2027?",
+                                href: "/blog/how-much-does-a-website-cost-in-the-uk-in-2027/",
+                            },
+                        ],
                     },
                 ],
             },
@@ -417,15 +1006,15 @@ const ALL_JOURNAL_ARTICLES = [
         slug: "what-is-seo-and-why-does-your-business-need-it",
         title: "What is SEO and why does your business need it?",
         excerpt:
-            "How search engines crawl, index and rank websites, the main types of SEO, and why it should start during website development.",
+            "Match each search to the page that answers it, starting with one offer.",
         listingExcerpt:
-            "How search engines crawl, index and rank websites, the main types of SEO, how it compares with Google Ads, and why it should start when your website is built.",
+            "SEO helps people find your pages in unpaid search results. Match each search to the right page and start with one offer you already sell.",
         seoDescription:
-            "What is SEO and why does your business need it? How search engines work, the main types of SEO, SEO vs Google Ads, how to measure success and how to get started.",
+            "What is SEO and why does your business need it? How people search, which page answers each question and how to start with one offer.",
         category: "seo",
         publishedAt: "2026-09-24",
-        updatedAt: "2026-09-24",
-        readingMinutes: 2,
+        updatedAt: "2026-12-07",
+        readingMinutes: 4,
         cover: {
             tone: "accent",
             src: "/images/blog/what-is-seo-notes-notepad.webp",
@@ -433,73 +1022,259 @@ const ALL_JOURNAL_ARTICLES = [
             width: 1600,
             height: 800,
         },
-        intro: "SEO (search engine optimisation) is the process of improving your website’s visibility in unpaid search results. It helps people discover your business when searching for relevant products or services.",
+        intro: "SEO, or search engine optimisation, helps people find your pages in unpaid search results. For a small business, one distinction matters first: someone looking for an answer may not need a supplier yet, while someone searching for a specific service may be ready to get in touch. One page written for both usually serves neither well.",
         takeaways: [
-            "SEO improves your visibility in unpaid search results through crawling, indexing and ranking.",
-            "It supports steady, qualified enquiries and reduces dependence on paid ads, but it takes months, not days.",
-            "Decisions made during website development, such as structure, speed and mobile design, shape your SEO for years.",
+            "SEO helps people find your pages in unpaid search results.",
+            "Match each kind of search to the page that answers it.",
+            "Start with one offer and track relevant enquiries, not just impressions.",
         ],
         sections: [
             {
-                heading: "1. How SEO works",
+                heading: "1. How a page gets into search results",
                 blocks: [
                     {
+                        type: "list",
+                        ordered: true,
+                        items: [
+                            "Crawling: Google discovers pages by following links and reading sitemaps.",
+                            "Indexing: it analyses a page and decides whether to keep it.",
+                            "Ranking: for each search, it orders indexed pages by how useful they are likely to be.",
+                        ],
+                    },
+                    {
                         type: "p",
-                        text: "Search engines discover pages through crawling, analyse them for indexing and rank eligible pages for relevant searches. A page being indexed does not guarantee a high ranking.",
+                        text: "An indexed page is eligible to appear, but it won’t automatically rank for the search you want. A page that is not indexed will not normally appear at all.",
                     },
                 ],
             },
             {
-                heading: "2. Why SEO matters",
+                heading: "2. Match the question to the page",
                 blocks: [
                     {
+                        type: "table",
+                        head: [
+                            "Example search",
+                            "What the reader needs",
+                            "Page to create or improve",
+                        ],
+                        rows: [
+                            [
+                                "bespoke alcove cupboards Aberdeen",
+                                "A supplier, examples and an idea of cost or lead time",
+                                "Service page with finished jobs and a clear enquiry route",
+                            ],
+                            [
+                                "how to measure an alcove for cupboards",
+                                "Instructions they can use at home",
+                                "Guide with a checklist and a link to the service",
+                            ],
+                            [
+                                "a business name + opening hours",
+                                "Reliable location and hours",
+                                "Contact page and, if eligible, Google Business Profile",
+                            ],
+                        ],
+                    },
+                    {
                         type: "p",
-                        text: "Useful service pages and articles can attract potential customers who are already researching what you offer. Organic traffic can reduce reliance on advertising, although SEO requires ongoing investment.",
+                        text: "These are examples, not keyword volume data. The aim is to understand what the person is trying to do.",
                     },
                 ],
             },
             {
-                heading: "3. The main types of SEO",
+                heading: "3. The parts of SEO",
                 blocks: [
                     {
+                        type: "table",
+                        head: [
+                            "Area",
+                            "What it covers",
+                            "A first step",
+                        ],
+                        rows: [
+                            [
+                                "Content and pages",
+                                "Titles, headings, useful text, images and internal links",
+                                "Describe your main service in the words customers use.",
+                            ],
+                            [
+                                "Technical",
+                                "Crawling, indexing, mobile layout, speed and redirects",
+                                "Check that important pages are indexed.",
+                            ],
+                            [
+                                "Local",
+                                "Location details, reviews and Google Business Profile",
+                                "Make hours, address and service area accurate.",
+                            ],
+                            [
+                                "Reputation",
+                                "Links and mentions from other relevant sites",
+                                "Ask partners or trade bodies that already know you.",
+                            ],
+                        ],
+                    },
+                    {
                         type: "p",
-                        text: "On-page SEO covers content, titles, headings and internal links. Technical SEO covers crawlability, mobile usability, speed and site structure. Off-page SEO includes relevant links and reputation; local SEO helps businesses appear in location-based searches.",
+                        text: "Online shops have extra work: product data, categories, filters, variants and out-of-stock items.",
                     },
                 ],
             },
             {
-                heading: "4. SEO during website development",
+                heading: "4. Why it matters to a business",
                 blocks: [
                     {
                         type: "p",
-                        text: "Plan clear URLs, accessible content, sitemaps and mobile layouts from the start. A custom website can offer more technical control, but neither custom code nor a website builder guarantees rankings.",
+                        text: "Search reaches people at the moment they are looking. A useful service page can keep bringing visitors without a charge for each click. That does not make SEO free: it takes time, content and sometimes development.",
+                    },
+                    {
+                        type: "p",
+                        text: "It is also not suitable as your only plan if you need enquiries this week. Paid ads can show your business quickly but stop when the budget stops. Organic visibility usually builds over months and is never guaranteed. Many businesses use ads to test demand while their pages develop. Buying ads does not raise your unpaid position.",
                     },
                 ],
             },
             {
-                heading: "5. SEO vs Google Ads",
+                heading: "5. Think about SEO before a website is built",
                 blocks: [
                     {
                         type: "p",
-                        text: "Ads can generate visibility quickly while campaigns are funded. SEO builds organic visibility over time, often over several months. Both can support different stages of customer acquisition.",
+                        text: "Some decisions are expensive to change later. Agree these during planning:",
+                    },
+                    {
+                        type: "list",
+                        items: [
+                            "Which services and categories get their own page",
+                            "Readable addresses that will not need to change",
+                            "Mobile layouts and reasonable loading times",
+                            "Editing access to titles, headings and descriptions",
+                            "Redirects from old addresses if you are replacing a site",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Neither a website builder nor custom code guarantees rankings. What matters is whether the pages can be found, understood and used.",
                     },
                 ],
             },
             {
-                heading: "6. How to measure progress",
+                heading: "6. What a well prepared page looks like",
                 blocks: [
                     {
                         type: "p",
-                        text: "Use Google Search Console to track impressions, clicks and indexing. Use analytics to measure enquiries and sales from organic traffic. Focus on relevant searches rather than visitor numbers alone.",
+                        text: "Take a service page for a small accountancy practice. A weak version is titled “Our services” and says the firm is friendly and professional. A better one does this:",
+                    },
+                    {
+                        type: "table",
+                        head: [
+                            "Part of the page",
+                            "What it says",
+                        ],
+                        rows: [
+                            [
+                                "Title and heading",
+                                "Bookkeeping for small businesses in Aberdeen",
+                            ],
+                            [
+                                "Opening",
+                                "Who it is for and which problems it takes off their desk",
+                            ],
+                            [
+                                "Details",
+                                "What is included each month and what is charged separately",
+                            ],
+                            [
+                                "Evidence",
+                                "Qualifications, software used and a genuine client review",
+                            ],
+                            [
+                                "Questions",
+                                "How switching works and what records to send",
+                            ],
+                            [
+                                "Next step",
+                                "One clear way to arrange a first call",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Nothing here is written for a search engine alone. It helps a person decide, and it gives Google something specific to understand.",
                     },
                 ],
             },
             {
-                heading: "7. Next steps",
+                heading: "7. Common mistakes",
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            "Choosing popular search terms that your customers would never use",
+                            "Putting every service on one page",
+                            "Repeating keywords until the text sounds unnatural",
+                            "Publishing many thin articles to look active",
+                            "Copying supplier or competitor descriptions",
+                            "Changing page addresses without redirects",
+                            "Tracking visits but not enquiries",
+                        ],
+                    },
+                ],
+            },
+            {
+                heading: "8. Doing it yourself or getting help",
                 blocks: [
                     {
                         type: "p",
-                        text: "At Dashly Studio, we build custom websites around your business requirements. Get in touch to discuss your project and explore the options.",
+                        text: "You can check indexing, improve titles, answer customer questions and keep business details accurate yourself. Get technical help if important pages are not indexed and you cannot see why, if you are moving or rebuilding a site or if a large catalogue is creating many near-identical addresses.",
+                    },
+                    {
+                        type: "p",
+                        text: "Before paying anyone, ask what they will change, how you will see the work and how success will be judged. A useful answer names pages, tasks and measures. A promise of a position does not.",
+                    },
+                ],
+            },
+            {
+                heading: "9. Start with one offer",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Pick a service customers already buy. Read three recent enquiries and list the actual questions. Answer them on that service page before writing a blog post: what is included, where you work, what affects the price, an example and how to start.",
+                    },
+                    {
+                        type: "p",
+                        text: "Make sure the title names the service, link to the page from related pages and check that it is indexed.",
+                    },
+                ],
+            },
+            {
+                heading: "10. Know whether it is working",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Search Console shows impressions, clicks and the searches behind them. Analytics and your own records show what visitors did next. Count relevant enquiries or sales, and ask new customers how they found you. More impressions alone don’t mean SEO has brought useful business.",
+                    },
+                    {
+                        type: "p",
+                        text: "Be wary of anyone who guarantees first place or sells large numbers of links.",
+                    },
+                    {
+                        type: "links",
+                        label: "Further reading",
+                        items: [
+                            {
+                                label: "Google’s SEO Starter Guide",
+                                href: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+                            },
+                        ],
+                    },
+                    {
+                        type: "links",
+                        label: "Related guide",
+                        items: [
+                            {
+                                label: "How to get your business website to rank higher on Google",
+                                href: "/blog/how-to-get-your-business-website-to-rank-higher-on-google/",
+                            },
+                        ],
                     },
                 ],
             },
@@ -509,15 +1284,15 @@ const ALL_JOURNAL_ARTICLES = [
         slug: "how-to-get-your-business-website-to-rank-higher-on-google",
         title: "How to get your business website to rank higher on Google",
         excerpt:
-            "Ten practical steps, from keyword research and dedicated service pages to internal links, reputation and tracking, plus a 90-day plan.",
+            "Use Search Console to decide what to change first, and keep a change log.",
         listingExcerpt:
-            "Ten practical steps to rank higher on Google, from keyword research and dedicated service pages to internal links, reputation and tracking, plus a realistic 90-day plan.",
+            "Start with pages that already appear for relevant searches: read the Search Console report, make one change and keep a log of what happened.",
         seoDescription:
-            "How to get your business website to rank higher on Google: ten practical steps, from keyword research and service pages to internal linking, reputation and tracking, plus a 90-day plan.",
+            "How to rank higher on Google: use Search Console to choose what to check, make one change at a time and measure relevant clicks and enquiries.",
         category: "seo",
         publishedAt: "2026-09-09",
-        updatedAt: "2026-09-09",
-        readingMinutes: 2,
+        updatedAt: "2026-12-07",
+        readingMinutes: 8,
         cover: {
             tone: "accent",
             src: "/images/blog/how-to-rank-higher-on-google-illustration.webp",
@@ -525,73 +1300,396 @@ const ALL_JOURNAL_ARTICLES = [
             width: 1600,
             height: 800,
         },
-        intro: "Improving Google rankings starts with understanding what customers search for and making your website the most useful answer you can provide. Prioritise changes that can attract relevant enquiries or sales.",
+        intro: "Ranking higher is only useful if the extra visitors can buy from you. So start with the searches that matter to your business, work on the pages that should answer them and check whether the changes bring enquiries or sales. Nobody can promise a position, but you can choose where the effort goes.",
         takeaways: [
-            "Start from what customers actually search for and match each keyword to a page built for that intent.",
-            "Give each main service its own page, strengthen internal links and improve pages that already show up in Search Console.",
-            "Measure enquiries and sales, not just traffic, and treat the 90-day plan as a schedule, not a ranking promise.",
+            "Improve the pages that already appear for relevant searches before writing new ones.",
+            "Give each important offer its own page that answers the buyer’s real questions.",
+            "Change a few things at a time, keep a log and judge results by enquiries and sales.",
         ],
         sections: [
             {
-                heading: "1. Research customer searches",
+                heading: "1. Start with what Search Console already shows",
                 blocks: [
                     {
                         type: "p",
-                        text: "Use Search Console, keyword tools and common customer questions to identify relevant terms. A specific service or location-based search may be more valuable than a broad, competitive keyword.",
+                        text: "Google Search Console is free and shows which searches your pages appear for. In the Performance report, pick a commercially important page, filter by its URL and read the queries. Compare periods of similar length and allow for seasonality. Don’t chase impressions from people you can’t serve.",
+                    },
+                    {
+                        type: "table",
+                        head: [
+                            "What you see",
+                            "What to check first",
+                            "One change to try",
+                        ],
+                        rows: [
+                            [
+                                "Impressions for relevant searches but few clicks",
+                                "Does the title explain the service or product? Is the page far down the results?",
+                                "Write a specific title and make sure the page delivers on it.",
+                            ],
+                            [
+                                "Impressions for the wrong searches",
+                                "Does the page use broad language or mix unrelated offers?",
+                                "Make the scope explicit in the heading and opening.",
+                            ],
+                            [
+                                "Clicks but few relevant enquiries",
+                                "Does the page answer price, coverage, lead time or delivery?",
+                                "Answer the biggest missing question and test the form.",
+                            ],
+                            [
+                                "No impressions for an important page",
+                                "Is it indexed? Is it linked from a relevant page?",
+                                "Use URL Inspection before rewriting the content.",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Average position is a blend of different searches, devices and places. Use it as a direction, not as a fixed rank. A relevant page sitting just below the first page of results is often a better opportunity than a topic you have never covered.",
                     },
                 ],
             },
             {
-                heading: "2. Create focused service and product pages",
+                heading: "2. Collect the words customers use",
                 blocks: [
                     {
                         type: "p",
-                        text: "Give each important offer its own page with clear headings, useful details and a relevant page title. Compare existing search results to understand what customers expect to find.",
+                        text: "You may call your service “creating living spaces”. A customer types “living room designer Edinburgh”. Gather real wording from enquiry emails and calls, Search Console queries, Google’s search suggestions and, if you use one, a keyword tool.",
+                    },
+                    {
+                        type: "p",
+                        text: "Then sort the phrases by what the person wants.",
+                    },
+                    {
+                        type: "table",
+                        head: [
+                            "Example search",
+                            "What they are doing",
+                            "Page that fits",
+                        ],
+                        rows: [
+                            [
+                                "how to measure an alcove",
+                                "Looking for instructions",
+                                "A guide",
+                            ],
+                            [
+                                "fitted vs freestanding wardrobes",
+                                "Comparing options",
+                                "A comparison article",
+                            ],
+                            [
+                                "how much do fitted wardrobes cost",
+                                "Checking affordability",
+                                "A pricing guide",
+                            ],
+                            [
+                                "fitted wardrobes Aberdeen",
+                                "Looking for a supplier",
+                                "A service page",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "A specific phrase with few searches can be worth more than a broad one with thousands, because the person already knows what they need. A new business is also more likely to compete for it.",
+                    },
+                    {
+                        type: "p",
+                        text: "Search the phrase yourself before building anything. If the results are all service pages, a blog post is unlikely to be the right format. If they are all guides, a sales page may struggle.",
                     },
                 ],
             },
             {
-                heading: "3. Improve existing pages first",
+                heading: "3. Give each important offer its own page",
                 blocks: [
                     {
                         type: "p",
-                        text: "Look for pages receiving impressions but few clicks. Improve titles, descriptions and content where they do not match search intent. Avoid creating several pages targeting the same question.",
+                        text: "One page listing kitchens, bathrooms, extensions and loft conversions in a paragraph each answers none of them well. Create a page for each offer that you sell and can describe in detail. A useful service page covers:",
+                    },
+                    {
+                        type: "list",
+                        items: [
+                            "What the service is and who it suits",
+                            "Where you work",
+                            "What is included and what costs extra",
+                            "A price guide, or what affects the price",
+                            "Photos and a short account of a real job",
+                            "What happens after someone gets in touch",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "For a shop, the same applies to category pages. Explain what is in the range, how products differ and how to choose, then link to the products.",
+                    },
+                    {
+                        type: "p",
+                        text: "Don’t create several pages for the same intent, such as one per slight rewording or per town you barely serve. They compete with each other and give visitors nothing new.",
                     },
                 ],
             },
             {
-                heading: "4. Publish useful articles and connect them",
+                heading: "4. Make the search result worth clicking",
                 blocks: [
                     {
                         type: "p",
-                        text: "Answer real customer questions, provide examples and link naturally to related services and guides. Avoid publishing repetitive articles simply to increase page count.",
+                        text: "The page title is often the first thing a customer reads. “Home | ABC Studio” says nothing. “Fitted Kitchens in Edinburgh | ABC Studio” names the service and the place.",
+                    },
+                    {
+                        type: "p",
+                        text: "Write a short description that says what the visitor will find. It is not a direct ranking factor, but it can affect whether someone clicks. Google may rewrite both, so the heading and first lines of the page should say the same thing clearly. Keep promises accurate: a title offering free quotes on a page that charges for them wins a click and loses a customer.",
                     },
                 ],
             },
             {
-                heading: "5. Build reputation and fix technical issues",
+                heading: "5. Add something competitors do not",
                 blocks: [
                     {
                         type: "p",
-                        text: "Earn relevant mentions and links, maintain accurate business information and check mobile usability, indexing and broken links. Local businesses can also improve their Google Business Profile.",
+                        text: "Look at the pages ranking above you. Note which questions they answer and which they skip. The aim is not to copy them or to write more words. It is to be more useful.",
+                    },
+                    {
+                        type: "p",
+                        text: "Your own experience is the part nobody else has: a photo of a finished job with the problem you solved, the measurements customers usually get wrong, the real reason lead times vary. If competitors never mention price or process, explaining yours honestly is a good place to start.",
+                    },
+                    {
+                        type: "p",
+                        text: "Write articles for questions people ask before buying: costs, comparisons, how to choose and common problems. One article that settles a real question is worth more than several that repeat what is already online.",
                     },
                 ],
             },
             {
-                heading: "6. Follow a 90-day plan",
+                heading: "6. Link related pages to each other",
                 blocks: [
                     {
                         type: "p",
-                        text: "In month one, audit indexing and priority pages. In month two, improve content and internal links. In month three, review Search Console and enquiry data, then refine your priorities. Rankings are not guaranteed.",
+                        text: "Links help visitors move on and help Google find pages and understand how they relate. Link a guide to the service it leads to, a case study to the matching service and a category to its main products.",
+                    },
+                    {
+                        type: "p",
+                        text: "Use link text that says where it goes. “See our fitted wardrobe projects” is clearer than “click here”. Check that every important page can be reached from at least one other relevant page, not only from the sitemap.",
                     },
                 ],
             },
             {
-                heading: "7. Next steps",
+                heading: "7. Fix the basics that block progress",
                 blocks: [
                     {
                         type: "p",
-                        text: "At Dashly Studio, we design and develop custom websites and online shops for UK businesses. If you are unsure what needs improving, request a free website review.",
+                        text: "Content cannot compensate for a page that Google cannot use or people give up on. Check that:",
+                    },
+                    {
+                        type: "list",
+                        items: [
+                            "Important pages are indexed and not blocked by mistake",
+                            "The mobile version shows the same important content as the desktop version",
+                            "Forms, menus and checkout work on a phone",
+                            "The main content appears without a long wait",
+                            "Old addresses redirect to the right new pages",
+                        ],
+                    },
+                ],
+            },
+            {
+                heading: "8. Build a reputation you can stand behind",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Links and mentions from relevant sites help people discover you. Look for ones that make sense without SEO: suppliers who list their stockists, trade associations, local press, partners you work with. A wedding photographer might be featured by the venues they work at.",
+                    },
+                    {
+                        type: "p",
+                        text: "Don’t buy links. Artificial link schemes break Google’s spam policies.",
+                    },
+                    {
+                        type: "p",
+                        text: "If you serve customers locally and are eligible, keep your Google Business Profile accurate: category, opening hours, service area and photos. Ask real customers for reviews and reply to them. Local results depend on relevance, distance and how well known the business is, so you cannot control all of it.",
+                    },
+                ],
+            },
+            {
+                heading: "9. Rebuild one page, step by step",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Suppose a joinery firm has a page called “Our services” with three short paragraphs. It appears for wardrobe searches and gets few clicks. Here is a sensible order of work.",
+                    },
+                    {
+                        type: "list",
+                        ordered: true,
+                        items: [
+                            "Decide what the page is for: fitted wardrobes, not every service.",
+                            "Change the title and main heading to name the service and area.",
+                            "Open with who it is for, such as rooms with sloping ceilings or uneven walls.",
+                            "Explain what is included: survey, design, making and fitting.",
+                            "Say what affects the price: size, materials, doors and internal fittings.",
+                            "Show two finished jobs with the problem each one solved.",
+                            "Answer the questions from real enquiries about timing, disruption and what to send.",
+                            "End with one action: send a photo and rough measurements.",
+                            "Link to the page from the homepage and related projects.",
+                            "Note the date and compare again after a few weeks.",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Kitchens then get their own page, written from kitchen enquiries rather than copied with the words swapped.",
+                    },
+                ],
+            },
+            {
+                heading: "10. Review existing content before adding more",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "List your pages with their clicks, impressions and purpose. Then decide for each one:",
+                    },
+                    {
+                        type: "table",
+                        head: [
+                            "What you find",
+                            "What to do",
+                        ],
+                        rows: [
+                            [
+                                "Useful and bringing relevant visits",
+                                "Keep it and keep it accurate.",
+                            ],
+                            [
+                                "Relevant but thin or out of date",
+                                "Improve it.",
+                            ],
+                            [
+                                "Two pages answering the same question",
+                                "Merge them and redirect the weaker address.",
+                            ],
+                            [
+                                "Visits that never lead anywhere relevant",
+                                "Check the link to the next step before removing it.",
+                            ],
+                            [
+                                "No purpose for any customer",
+                                "Remove it, with a redirect only if there is a true equivalent.",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Don’t change dates to make old pages look new. Update the content when something has actually changed.",
+                    },
+                ],
+            },
+            {
+                heading: "11. Measure the right things",
+                blocks: [
+                    {
+                        type: "table",
+                        head: [
+                            "Measure",
+                            "What it tells you",
+                            "What it doesn’t",
+                        ],
+                        rows: [
+                            [
+                                "Impressions",
+                                "The page appears for searches",
+                                "That anyone noticed it",
+                            ],
+                            [
+                                "Clicks",
+                                "The result persuaded people to visit",
+                                "That they were the right people",
+                            ],
+                            [
+                                "Click-through rate",
+                                "How often a view becomes a visit",
+                                "Why, since position and query mix affect it",
+                            ],
+                            [
+                                "Qualified enquiries or sales",
+                                "The page brings useful business",
+                                "Which single change caused it",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Write down how you will count an enquiry as qualified before you start, so the definition doesn’t shift to suit the result.",
+                    },
+                ],
+            },
+            {
+                heading: "12. What not to spend time on",
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            "Repeating a phrase until the text reads badly",
+                            "Publishing pages for towns you don’t serve",
+                            "Chasing a perfect tool score when pages already load and work well",
+                            "Paying for guaranteed rankings",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "If your website will not let you add pages, edit titles or set redirects, fix that limitation first. It may need a small change or a rebuild, but price the small change before assuming the larger one.",
+                    },
+                ],
+            },
+            {
+                heading: "13. A 90-day plan",
+                blocks: [
+                    {
+                        type: "table",
+                        head: [
+                            "Period",
+                            "Focus",
+                            "What to do",
+                        ],
+                        rows: [
+                            [
+                                "Days 1–30",
+                                "Find the priorities",
+                                "Set up Search Console, check indexing and choose three pages that matter commercially.",
+                            ],
+                            [
+                                "Days 31–60",
+                                "Improve those pages",
+                                "Fix titles, answer missing questions, add evidence, add internal links and repair technical faults.",
+                            ],
+                            [
+                                "Days 61–90",
+                                "Extend and review",
+                                "Publish an article or two on real customer questions, approach relevant partners and compare results.",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "This is a work schedule, not a ranking deadline. Some changes show within weeks, others take months and some do nothing.",
+                    },
+                ],
+            },
+            {
+                heading: "14. Keep a change log",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "For every change, note the date, the page and what you did. Say a furniture page appears for “bespoke wardrobes Aberdeen” under the title “Our services”. Change the title, add a finished wardrobe with a short explanation and link to the page from a related case study.",
+                    },
+                    {
+                        type: "p",
+                        text: "Later, compare relevant queries, clicks and qualified enquiries for that page. If you changed several things together, don’t credit the improvement to one of them. If traffic rose but enquiries didn’t, look at what the page asks the visitor to do next.",
+                    },
+                    {
+                        type: "links",
+                        label: "Further reading",
+                        items: [
+                            {
+                                label: "Google: getting started with Search Console",
+                                href: "https://developers.google.com/search/docs/monitor-debug/search-console-start/",
+                            },
+                        ],
                     },
                 ],
             },
@@ -601,15 +1699,15 @@ const ALL_JOURNAL_ARTICLES = [
         slug: "why-is-my-website-not-showing-up-on-google",
         title: "Why is my website not showing up on Google?",
         excerpt:
-            "Eleven common reasons a live website does not appear in search, how to check indexing, and what to fix first.",
+            "Check the exact page with URL Inspection, then act on what it reports.",
         listingExcerpt:
-            "Eleven common reasons a live website does not appear in Google, how to check whether it is indexed, and what to fix first, from technical issues to content and competition.",
+            "Check the exact page you want people to find with URL Inspection, then follow the next step for the status it reports.",
         seoDescription:
-            "Why is my website not showing up on Google? Eleven common reasons, how to check indexing with Search Console, and practical steps to improve your visibility in search.",
+            "Why is my website not showing up on Google? Check the page with URL Inspection and see what to do for noindex, robots.txt, canonical and other statuses.",
         category: "seo",
         publishedAt: "2026-08-13",
-        updatedAt: "2026-08-13",
-        readingMinutes: 2,
+        updatedAt: "2026-12-07",
+        readingMinutes: 8,
         cover: {
             tone: "accent",
             src: "/images/blog/website-not-showing-on-google.webp",
@@ -617,73 +1715,350 @@ const ALL_JOURNAL_ARTICLES = [
             width: 1600,
             height: 1068,
         },
-        intro: "If your website is not showing up on Google, first establish whether Google has indexed it or whether it is indexed but ranking poorly. These problems require different solutions.",
+        intro: "“My website isn’t on Google” can mean three things: Google has not found the page, Google has not added it to its index, or the page is indexed but too far down for anyone to see. Each needs a different fix, so work out which one you have before changing anything.",
         takeaways: [
-            "Indexing and ranking are different: a page can be in Google’s index and still sit too low for customers to find.",
-            "The usual culprits are a new site, blocked crawling, vague keywords, thin content, slow or non-mobile pages and weak authority.",
-            "Start with Google Search Console, then fix technical issues before investing in more content or links.",
+            "First find out whether the page is missing from Google or just ranking too low.",
+            "Check the exact page in URL Inspection and act on the status it reports.",
+            "Request indexing after a real fix: there is no guaranteed date.",
         ],
         sections: [
             {
-                heading: "1. Check indexing",
+                heading: "1. Find out which problem you have",
                 blocks: [
                     {
                         type: "p",
-                        text: "Use Google Search Console’s URL Inspection tool for your homepage and important pages. A site: search can provide a quick indication but is not a complete indexing report.",
+                        text: "Google crawls pages to discover them, indexes the ones it decides to keep and then ranks indexed pages for each search. A page can pass one stage and stop at the next.",
+                    },
+                    {
+                        type: "p",
+                        text: "Check the exact page you want people to find, not just the business name. In Google Search Console, open URL Inspection and paste the full HTTPS address. Read the indexed result first. A successful live test shows that Google can access the current version; it doesn’t prove that version has been indexed.",
+                    },
+                    {
+                        type: "p",
+                        text: "Typing site: followed by your domain into Google gives a quick impression, but it does not list everything and is no substitute for URL Inspection.",
                     },
                 ],
             },
             {
-                heading: "2. Check crawling and technical settings",
+                heading: "2. What URL Inspection tells you",
                 blocks: [
                     {
-                        type: "p",
-                        text: "Look for unintended noindex tags, blocked resources, incorrect canonical URLs, server errors and missing internal links. Submit an XML sitemap and request indexing after fixing issues. New websites may take time to be discovered.",
+                        type: "table",
+                        head: [
+                            "What you see",
+                            "What to do next",
+                        ],
+                        rows: [
+                            [
+                                "URL is on Google",
+                                "Open the Performance report and filter by the page. Missing results for a broad search are a ranking question, not an indexing fault.",
+                            ],
+                            [
+                                "URL is unknown to Google",
+                                "Link to the page from a relevant live page, check that it is in the sitemap and request indexing.",
+                            ],
+                            [
+                                "Excluded by a noindex rule",
+                                "If the page should be public, find where the CMS or server sets the rule, remove it and test again.",
+                            ],
+                            [
+                                "Blocked by robots.txt",
+                                "Check whether an accidental rule blocks an important page.",
+                            ],
+                            [
+                                "Google selected another canonical",
+                                "Compare the duplicate addresses and link consistently to the one you want indexed.",
+                            ],
+                            [
+                                "Not found, redirected or server error",
+                                "Follow the address. Fix an accidental error or link to the final live page.",
+                            ],
+                            [
+                                "Discovered or crawled but not indexed",
+                                "Check that the page is useful, distinct and linked from a relevant page.",
+                            ],
+                        ],
                     },
                 ],
             },
             {
-                heading: "3. Review keywords and content",
+                heading: "3. If the website is new",
                 blocks: [
                     {
                         type: "p",
-                        text: "An indexed page may not rank if it does not answer relevant searches. Create useful service or product pages and avoid thin or duplicated content. Check whether important text is accessible to search engines.",
+                        text: "Google may take days or weeks to discover new pages, and it does not promise to index them. A new site usually has few links pointing to it, so give Google clear routes in:",
+                    },
+                    {
+                        type: "list",
+                        ordered: true,
+                        items: [
+                            "Set up Search Console and verify the domain.",
+                            "Submit an XML sitemap that lists the pages you want indexed.",
+                            "Link every important page from your navigation or from related pages.",
+                            "Request indexing for the few pages that matter most.",
+                            "Link to the site from profiles and partners where it makes sense.",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Requesting the same page again and again does not move it up a queue.",
                     },
                 ],
             },
             {
-                heading: "4. Improve mobile experience and speed",
+                heading: "4. If something is blocking Google",
                 blocks: [
                     {
                         type: "p",
-                        text: "Test important pages on mobile and identify loading delays. These issues can harm user experience and search performance, but slow speed alone does not normally explain complete absence from Google.",
+                        text: "These often survive from development, a redesign or a move to new hosting.",
+                    },
+                    {
+                        type: "h3",
+                        text: "A leftover noindex rule",
+                    },
+                    {
+                        type: "p",
+                        text: "Developers often hide a site while building it. Look for a “discourage search engines” setting in the CMS, or a noindex tag in the page or server headers. Remove it only from pages that should be public.",
+                    },
+                    {
+                        type: "h3",
+                        text: "A robots.txt rule",
+                    },
+                    {
+                        type: "p",
+                        text: "Robots.txt controls crawling. A single broad rule can block a whole folder. It is also not a way to hide confidential pages: a blocked address can still appear in results, and Google cannot read a noindex tag on a page it may not crawl. Protect private content with a login.",
+                    },
+                    {
+                        type: "h3",
+                        text: "The wrong canonical address",
+                    },
+                    {
+                        type: "p",
+                        text: "A canonical tag suggests which version of similar pages to index. If product or service pages all point to the homepage, Google may leave them out. Each distinct page should normally point to itself.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Errors and redirect chains",
+                    },
+                    {
+                        type: "p",
+                        text: "Server errors, missing pages and long chains of redirects waste visits. After changing addresses, redirect each old one to its closest equivalent and update internal links and the sitemap.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Content that only appears after an action",
+                    },
+                    {
+                        type: "p",
+                        text: "Google can process JavaScript, but content that loads only after a click, a search or a scroll may be missed. Use real links with their own addresses for products and categories. In the live test, view the rendered page and check that your main text is there.",
                     },
                 ],
             },
             {
-                heading: "5. Check reputation and local visibility",
+                heading: "5. If the page is indexed but you cannot find it",
                 blocks: [
                     {
                         type: "p",
-                        text: "Relevant links, genuine reviews and accurate business details can help build visibility. For local businesses, maintain a Google Business Profile and target relevant locations where appropriate.",
+                        text: "Now the question is why other pages answer the search better.",
+                    },
+                    {
+                        type: "h3",
+                        text: "The page does not say what you offer",
+                    },
+                    {
+                        type: "p",
+                        text: "“Helping your business move forward” gives Google and visitors little to work with. “Accounting for small businesses in Aberdeen” names the service, the customer and the place. Use the words customers use in the title, main heading and opening lines. Repeating them over and over does not help.",
+                    },
+                    {
+                        type: "h3",
+                        text: "There is not enough to read",
+                    },
+                    {
+                        type: "p",
+                        text: "A few lines and a stock photo rarely compete with a page that explains what is included, shows examples and answers common questions. Add information a buyer needs, not text for its own sake. Copying a manufacturer’s description onto hundreds of products leaves them looking like everyone else’s.",
+                    },
+                    {
+                        type: "h3",
+                        text: "The search is too competitive",
+                    },
+                    {
+                        type: "p",
+                        text: "A new studio is unlikely to appear quickly for “web design UK”. “Web design for furniture makers in Scotland” is a narrower search with fewer, closer competitors. Start where you can offer the best answer.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Few people know about the site",
+                    },
+                    {
+                        type: "p",
+                        text: "Relevant links, mentions and reviews build up over time. Suppliers, trade bodies, local press and partners are sensible places to start. Avoid bought links, which break Google’s spam policies.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Local details are missing or inconsistent",
+                    },
+                    {
+                        type: "p",
+                        text: "For searches such as “electrician near me”, check that your location and service area are clear on the site. If you are eligible, complete a Google Business Profile with the right category, hours and contact details. Distance from the searcher also counts, so you will not appear for everyone.",
                     },
                 ],
             },
             {
-                heading: "6. Monitor after fixing issues",
+                heading: "6. Speed and mobile problems",
                 blocks: [
                     {
                         type: "p",
-                        text: "Use Search Console to track indexing, impressions and clicks. Start with technical blockers, then improve content and reputation. There is no fixed timeframe or guarantee of ranking.",
+                        text: "Google mainly uses the mobile version of a site for indexing. Check that important text, links and images are present on a phone, and that menus and forms work.",
+                    },
+                    {
+                        type: "p",
+                        text: "Slow pages frustrate visitors and can affect performance in search, but speed alone does not normally explain a page being completely absent. Fix blocks and content first.",
                     },
                 ],
             },
             {
-                heading: "7. Next steps",
+                heading: "7. When it used to appear and has stopped",
                 blocks: [
                     {
                         type: "p",
-                        text: "At Dashly Studio, we design and develop custom websites and online shops for UK businesses. If you are unsure what needs improving, request a free website review.",
+                        text: "A sudden disappearance is a different problem from never having appeared. Work back from the date it changed.",
+                    },
+                    {
+                        type: "table",
+                        head: [
+                            "What happened around then",
+                            "Check",
+                        ],
+                        rows: [
+                            [
+                                "Redesign or new addresses",
+                                "Old addresses redirect, and no noindex rule came across from the test site.",
+                            ],
+                            [
+                                "New host, domain or HTTPS change",
+                                "The site loads without errors and the correct property is verified in Search Console.",
+                            ],
+                            [
+                                "Pages or text removed",
+                                "The content that used to earn visits still exists somewhere sensible.",
+                            ],
+                            [
+                                "Warning in Search Console",
+                                "The Manual actions and Security issues reports.",
+                            ],
+                            [
+                                "Nothing changed on your side",
+                                "Which pages and queries lost clicks, and whether demand fell or results changed.",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "A hacked site can show pages or redirects you did not create. If Search Console reports a security issue, fix the compromise before asking Google to review it.",
+                    },
+                ],
+            },
+            {
+                heading: "8. Don’t mistake your own search for the whole picture",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "What you see depends on your location, device and search history. A customer in another town may see something else. Use Search Console’s Performance report for the queries, countries and devices where you actually appeared, rather than repeating one search on your own computer.",
+                    },
+                    {
+                        type: "p",
+                        text: "Also check the name itself. A business with a common name may be indexed but sit behind larger companies. Adding the town or what you do to your title and homepage heading helps people and Google tell you apart.",
+                    },
+                ],
+            },
+            {
+                heading: "9. Example: a new service page that will not appear",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "A cleaning company adds a page for end-of-tenancy cleaning. Two weeks later it cannot be found.",
+                    },
+                    {
+                        type: "p",
+                        text: "URL Inspection says the address is unknown to Google. The page was published but never linked from the menu or the services page, and the sitemap was not updated. The company adds both links, includes the page in the sitemap and requests indexing once.",
+                    },
+                    {
+                        type: "p",
+                        text: "Later the page is indexed but rarely shown. Now it is a ranking question: the page has four lines of text. The company adds what is included, the areas covered, how pricing works and what a landlord’s check usually looks at. Two different problems, two different fixes, found in the right order.",
+                    },
+                ],
+            },
+            {
+                heading: "10. What will not help",
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            "Paying for Google Ads, which does not change unpaid indexing or ranking",
+                            "Submitting the same address every day",
+                            "Adding long lists of keywords or hidden text",
+                            "Buying links or “submission to hundreds of search engines”",
+                            "Rebuilding the whole site before reading the reason Search Console gives",
+                        ],
+                    },
+                ],
+            },
+            {
+                heading: "11. When to ask for help",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Get a developer or SEO specialist involved if important pages stay excluded and you cannot find the rule, if many addresses report server errors, if a move lost a large share of clicks or if the site has been compromised. Give them access to Search Console, the date the problem started and the list of changes made around it. That shortens the search considerably.",
+                    },
+                ],
+            },
+            {
+                heading: "12. A twenty-minute check",
+                blocks: [
+                    {
+                        type: "list",
+                        ordered: true,
+                        items: [
+                            "Inspect your most important page in Search Console.",
+                            "If it is not indexed, read the reason and open the page indexing report to see how many others share it.",
+                            "If it is indexed, filter the Performance report by that page and read the queries.",
+                            "Open the page on a phone and confirm the main information is there.",
+                            "Check that at least one relevant page links to it.",
+                            "Write down what you found and the one change you will make first.",
+                        ],
+                    },
+                ],
+            },
+            {
+                heading: "13. After the fix",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Request indexing once for each priority page. For a problem that affects many pages, use the validation option in the page indexing report. Keep a list of affected addresses and recheck them over the following weeks.",
+                    },
+                    {
+                        type: "p",
+                        text: "If you have no manual action or security warning, nothing is blocked and the pages are indexed, there is no switch left to flip. The work from here is making the pages more useful and better known than they are today.",
+                    },
+                    {
+                        type: "links",
+                        label: "Further reading",
+                        items: [
+                            {
+                                label: "Google: URL Inspection tool",
+                                href: "https://support.google.com/webmasters/answer/9012289",
+                            },
+                        ],
+                    },
+                    {
+                        type: "links",
+                        label: "Related guide",
+                        items: [
+                            {
+                                label: "How to get your business website to rank higher on Google",
+                                href: "/blog/how-to-get-your-business-website-to-rank-higher-on-google/",
+                            },
+                        ],
                     },
                 ],
             },
@@ -691,17 +2066,17 @@ const ALL_JOURNAL_ARTICLES = [
     },
     {
         slug: "shopify-vs-custom-e-commerce-websites-which-is-right-for-your-business",
-        title: "Shopify vs custom e-commerce websites: which is right for your business?",
-        excerpt:
-            "Where Shopify fits, where a custom store pulls ahead on promotions, checkout, automation and SEO, and how the costs compare over time.",
+        title:
+            "Shopify vs custom e-commerce websites: which is right for your business?",
+        excerpt: "Price the missing feature before pricing a migration.",
         listingExcerpt:
-            "Where Shopify fits, where a custom store pulls ahead on promotions, checkout, admin tools, automation and SEO, and how the long-term costs compare.",
+            "Improve the existing shop, build a custom storefront or build a custom store: what to test with a real order before you choose.",
         seoDescription:
-            "Shopify vs custom e-commerce websites: differences in design, functionality, checkout, promotions, SEO and long-term cost, and when each option is right for your online store.",
+            "Shopify vs custom e-commerce: when to improve your shop, build a custom storefront or replace it, and how to compare suppliers with a real order.",
         category: "ecommerce",
         publishedAt: "2026-07-30",
-        updatedAt: "2026-07-30",
-        readingMinutes: 2,
+        updatedAt: "2026-12-07",
+        readingMinutes: 4,
         cover: {
             tone: "accent",
             src: "/images/blog/shopify-vs-custom-ecommerce-illustration.webp",
@@ -709,73 +2084,269 @@ const ALL_JOURNAL_ARTICLES = [
             width: 1600,
             height: 800,
         },
-        intro: "Shopify provides a hosted e-commerce platform with established tools for selling online. A custom store can be a better fit when your products, pricing or operations require functionality that is difficult to achieve within a standard platform.",
+        intro: "If your Shopify shop works and one feature is missing, price that feature before pricing a migration. A better product finder or trade enquiry form is not the same as replacing your catalogue, checkout and order management. Start with the exact task that fails today.",
         takeaways: [
-            "Shopify suits a first or standard store: faster to launch, lower upfront cost, hosting included.",
-            "Custom development pulls ahead on promotion rules, checkout, admin tools, automation and technical control.",
-            "Compare the total cost of ownership, including apps, subscriptions and future changes, not only the build price.",
+            "If one feature is missing, price that feature before pricing a migration.",
+            "You can improve the shop, build a custom storefront or replace the whole store.",
+            "Give every supplier the same real order to test, including fulfilment and refunds.",
         ],
         sections: [
             {
-                heading: "1. Design and catalogue",
+                heading: "1. What each side gives you",
                 blocks: [
                     {
                         type: "p",
-                        text: "Shopify offers themes and customisation options. Custom development can provide more control over product layouts, technical specifications, filters and complex product configurations.",
+                        text: "Shopify is a hosted platform with products, payments, orders, themes and apps ready to use. Hosting and platform security are handled for you, which makes it a sensible choice for a first shop or a standard way of selling.",
+                    },
+                    {
+                        type: "p",
+                        text: "A custom store is built around your own rules. It can give you checkout steps, pricing and admin screens that match how you work. You also take on hosting, security updates, maintenance and future changes.",
                     },
                 ],
             },
             {
-                heading: "2. Promotions and checkout",
+                heading: "2. There are three routes, not two",
                 blocks: [
                     {
-                        type: "p",
-                        text: "Shopify supports common discounts and checkout features, with capabilities varying by plan and integration. Custom development may suit specialist pricing, bundles or purchasing rules, but payment security and reliability still need careful planning.",
+                        type: "table",
+                        head: [
+                            "Route",
+                            "When to choose it",
+                            "What you need to test",
+                        ],
+                        rows: [
+                            [
+                                "Improve the existing shop",
+                                "One part of the journey is awkward and the rest works.",
+                                "Build a small preview: can shoppers finish the task and can staff update it?",
+                            ],
+                            [
+                                "Keep Shopify and build a custom storefront",
+                                "The shopping experience needs flexibility, but the team wants to keep products, orders and checkout.",
+                                "Do apps, tracking and customer journeys still work with a separate front end?",
+                            ],
+                            [
+                                "Build a custom store",
+                                "A must-have process can’t be supported reliably by the platform or a separate tool.",
+                                "Data migration, payments, stock, shipping, redirects, testing and maintenance.",
+                            ],
+                        ],
                     },
                 ],
             },
             {
-                heading: "3. Admin tools and integrations",
+                heading: "3. Where the differences usually show",
                 blocks: [
                     {
+                        type: "table",
+                        head: [
+                            "Area",
+                            "Ask this",
+                        ],
+                        rows: [
+                            [
+                                "Product options",
+                                "Can a customer build a valid combination without errors?",
+                            ],
+                            [
+                                "Promotions",
+                                "Which offers combine, and what happens to them on a refund?",
+                            ],
+                            [
+                                "Checkout",
+                                "Does your plan allow the extra step or rule you need?",
+                            ],
+                            [
+                                "Trade sales",
+                                "Can the right customers see the right prices and quantities?",
+                            ],
+                            [
+                                "Admin work",
+                                "How many steps does staff need for a routine task?",
+                            ],
+                            [
+                                "Integrations",
+                                "What happens when stock or accounting data fails to sync?",
+                            ],
+                        ],
+                    },
+                    {
                         type: "p",
-                        text: "Both approaches can connect with inventory, accounting and fulfilment systems. A custom admin panel may simplify unusual workflows or reduce repeated manual tasks.",
+                        text: "Shopify’s options depend on your plan and apps, so check the current features before deciding that something is impossible.",
                     },
                 ],
             },
             {
-                heading: "4. Performance and SEO",
+                heading: "4. Compare a real order",
                 blocks: [
                     {
                         type: "p",
-                        text: "Both can support search-friendly websites. Custom development offers architectural control, while Shopify manages platform infrastructure. Actual results depend on implementation, content and maintenance.",
+                        text: "For a drinks shop, test this: “A customer chooses any 12 cans, adds enough to qualify for free delivery and uses a promotion.” Then ask your team to fulfil and partially refund the order. Include one edge case, such as a flavour going out of stock.",
+                    },
+                    {
+                        type: "p",
+                        text: "A feature isn’t finished when it works in the basket. It has to make sense in the packing room too. Give every supplier the same order and ask what is built in, what needs an app and who fixes it when a step stops working.",
                     },
                 ],
             },
             {
-                heading: "5. Compare total costs",
+                heading: "5. Count what the workaround costs",
                 blocks: [
                     {
                         type: "p",
-                        text: "Consider Shopify subscriptions, apps, development and applicable fees alongside custom build costs, hosting, maintenance and integrations. Compare the cost of supporting your actual requirements over several years.",
+                        text: "Before choosing a route, put a number on the problem. Note how often the failing task happens, how long staff spend on it, which errors it causes and whether customers give up. Add any app you pay for only to get round the limit.",
+                    },
+                    {
+                        type: "p",
+                        text: "A packing rule that causes one correction a month may not be worth building. One that needs a manual check on every order probably is.",
                     },
                 ],
             },
             {
-                heading: "6. Choose or migrate",
+                heading: "6. Check what you would take on",
                 blocks: [
                     {
+                        type: "table",
+                        head: [
+                            "Responsibility",
+                            "On Shopify",
+                            "With a custom store",
+                        ],
+                        rows: [
+                            [
+                                "Hosting and platform security",
+                                "Handled by Shopify",
+                                "Yours or your developer’s",
+                            ],
+                            [
+                                "Payment checkout",
+                                "Provided, with plan-based options",
+                                "Built around a payment provider",
+                            ],
+                            [
+                                "New features",
+                                "Apps or development",
+                                "Development",
+                            ],
+                            [
+                                "Faults after an update",
+                                "Shopify, the app maker or your developer",
+                                "Your developer",
+                            ],
+                            [
+                                "Out-of-hours problems",
+                                "Depends on who supports each part",
+                                "Depends on your support agreement",
+                            ],
+                        ],
+                    },
+                    {
                         type: "p",
-                        text: "Keep Shopify if it meets your needs reliably. Consider a hybrid or custom approach if limitations create measurable costs. Plan product and customer data migration, URL redirects and checkout testing before switching.",
+                        text: "Write a name next to each row before you choose. An unnamed responsibility usually becomes yours at the worst moment.",
                     },
                 ],
             },
             {
-                heading: "7. Next steps",
+                heading: "7. Two examples",
                 blocks: [
                     {
                         type: "p",
-                        text: "At Dashly Studio, we build custom websites around your business requirements. Get in touch to discuss your project and explore the options.",
+                        text: "A shop selling a small range of candles with ordinary discount codes has little reason to leave Shopify. Better photography, clearer delivery information and a tidier theme are likely to matter more than new software.",
+                    },
+                    {
+                        type: "p",
+                        text: "A supplier whose price depends on customer group, order size and a made-to-measure option may find that several apps each solve part of the problem and conflict with one another. That is a case for testing a custom storefront or store against real orders.",
+                    },
+                ],
+            },
+            {
+                heading: "8. Speed and search",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Don’t assume either one is faster or better for search. A Shopify theme can be slowed by apps, large images and tracking scripts. A custom store can be slow if it is built or hosted badly. Custom development gives more control over addresses, filters and page structure; Shopify provides a lot of the groundwork. Test the real pages.",
+                    },
+                ],
+            },
+            {
+                heading: "9. Compare total cost",
+                blocks: [
+                    {
+                        type: "table",
+                        head: [
+                            "Cost",
+                            "Shopify",
+                            "Custom store",
+                        ],
+                        rows: [
+                            [
+                                "Setup",
+                                "Usually lower for standard needs",
+                                "Usually higher",
+                            ],
+                            [
+                                "Monthly",
+                                "Plan, paid apps and services",
+                                "Hosting, maintenance and services",
+                            ],
+                            [
+                                "Payments",
+                                "Depends on plan and provider",
+                                "Depends on provider",
+                            ],
+                            [
+                                "Changes",
+                                "Apps, theme or app development",
+                                "Development time",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Add the staff time spent on manual fixes, then compare over the same two or three years. A custom store makes financial sense when the problem it removes costs more than building and looking after it.",
+                    },
+                ],
+            },
+            {
+                heading: "10. If you migrate",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Plan these before agreeing a date:",
+                    },
+                    {
+                        type: "list",
+                        items: [
+                            "Which products, customers and order history can and should move",
+                            "How customers will sign in, since passwords may not transfer",
+                            "A redirect for every address that changes",
+                            "Test orders, refunds, emails, tax and delivery rules",
+                            "Who watches orders on launch day and how you would roll back",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "If Shopify meets your needs reliably, stay. Changing platform is a cost, not an achievement.",
+                    },
+                    {
+                        type: "links",
+                        label: "Further reading",
+                        items: [
+                            {
+                                label: "Shopify: B2B features by plan",
+                                href: "https://help.shopify.com/en/manual/b2b/getting-started/plan-features",
+                            },
+                        ],
+                    },
+                    {
+                        type: "links",
+                        label: "Related guide",
+                        items: [
+                            {
+                                label: "How much does a custom e-commerce website cost in the UK?",
+                                href: "/blog/how-much-does-a-custom-e-commerce-website-cost-in-the-uk/",
+                            },
+                        ],
                     },
                 ],
             },
@@ -783,16 +2354,17 @@ const ALL_JOURNAL_ARTICLES = [
     },
     {
         slug: "why-your-business-needs-a-professional-website-not-just-a-template",
-        title: "Why your business needs a professional website, not just a template",
+        title:
+            "Why your business needs a professional website, not just a template",
         excerpt:
-            "A website is more than pages and contact details. How a professional site builds trust, supports sales and saves time as you grow.",
+            "A template can look professional, but it can’t supply what customers need to decide.",
         listingExcerpt:
-            "A website is more than pages and contact details. How a professional site builds trust, supports sales and marketing, and saves time as your business grows.",
+            "A template can look professional, but it can’t supply the information your customer needs to decide. See what to put on one page first.",
         seoDescription:
-            "Why your business needs a professional website, not just a template: build trust, generate sales, support marketing and SEO, save time and grow without rebuilding.",
+            "A template can look professional, but it can’t answer your customer’s questions. What to show on a service page before buying a new theme.",
         category: "web-design",
         publishedAt: "2026-07-01",
-        updatedAt: "2026-07-01",
+        updatedAt: "2026-12-07",
         readingMinutes: 2,
         cover: {
             tone: "accent",
@@ -801,64 +2373,97 @@ const ALL_JOURNAL_ARTICLES = [
             width: 1600,
             height: 800,
         },
-        intro: "A professional website should do more than display your logo and contact details. It should help customers understand your offer, trust your business and buy or enquire with confidence. A template can be useful, but it is not a substitute for planning.",
+        intro: "A template can look professional. It just can’t supply the information your customer needs to decide. Imagine someone comparing two local cabinetmakers. Both homepages show beautiful kitchens. One also explains what can be customised, shows a finished project in a similar home and says how to start. That site answers the customer’s questions.",
         takeaways: [
-            "A professional site works as your digital shopfront: it builds trust and guides visitors towards enquiries or sales.",
-            "Custom features can support how your business actually operates, save manual work and grow with you.",
-            "Judge a template by its total cost over time, including add-ons, subscriptions and a possible rebuild.",
+            "A template can look professional, but it can’t supply the information customers need to decide.",
+            "Show a relevant example and explain what you need to quote, next to where people decide.",
+            "Change the template only if it stops you presenting that information.",
         ],
         sections: [
             {
-                heading: "1. Build trust",
+                heading: "1. What I’d put on that cabinetmaker’s page",
                 blocks: [
                     {
                         type: "p",
-                        text: "Use accurate business information, genuine reviews, relevant photographs and clear product or service descriptions. Consistent branding helps customers recognise your business.",
+                        text: "Instead of “Bespoke quality you can trust”, explain how you fitted storage into an alcove with uneven walls. Show the finished work and name one decision the client made, such as leaving space for sockets. Then tell the next customer what to send: a photo, rough dimensions and their postcode. If lead times vary, explain when you confirm them rather than promising a date you can’t keep.",
+                    },
+                    {
+                        type: "p",
+                        text: "If you sell gifts, put the last order date for delivery beside the product or basket, not only in a policy. It answers the question at the moment it affects the decision.",
                     },
                 ],
             },
             {
-                heading: "2. Support sales and marketing",
+                heading: "2. Four things a template cannot decide for you",
                 blocks: [
                     {
+                        type: "table",
+                        head: [
+                            "Decision",
+                            "What to work out",
+                        ],
+                        rows: [
+                            [
+                                "The message",
+                                "What you sell, who for and why someone should choose you",
+                            ],
+                            [
+                                "The evidence",
+                                "Which project, review or detail removes the customer’s doubt",
+                            ],
+                            [
+                                "The next step",
+                                "What to ask for, and what happens after it is sent",
+                            ],
+                            [
+                                "The upkeep",
+                                "Who changes prices, photos and availability",
+                            ],
+                        ],
+                    },
+                    {
                         type: "p",
-                        text: "Create pages that answer purchasing questions and guide visitors towards an enquiry or checkout. Dedicated landing pages can support advertising and search campaigns.",
+                        text: "These are the parts that make a website work. They are needed on a template and on a custom build alike.",
                     },
                 ],
             },
             {
-                heading: "3. Reflect your business operations",
+                heading: "3. Take one page apart before buying a new theme",
                 blocks: [
                     {
+                        type: "list",
+                        ordered: true,
+                        items: [
+                            "Choose a service you sell often.",
+                            "Write down the questions customers ask about it.",
+                            "Put a relevant example where they decide whether to enquire.",
+                            "Explain what is included and what you need in order to quote.",
+                            "Name the button after the next action, such as “Send a photo for a quote”.",
+                            "Send a test enquiry from a phone.",
+                        ],
+                    },
+                    {
                         type: "p",
-                        text: "Consider whether features such as quotation calculators, booking tools or product recommendations would help customers and reduce manual work.",
+                        text: "If your current site lets you make these changes, make them first. Then look at which enquiries arrive and which questions still come up.",
                     },
                 ],
             },
             {
-                heading: "4. Plan for search and growth",
+                heading: "4. When the template is the problem",
                 blocks: [
                     {
                         type: "p",
-                        text: "Build a clear page structure, mobile-friendly layouts and accessible content. Consider how you will add services, products or integrations later without unnecessary redevelopment.",
+                        text: "Revisit it if it stops you presenting what customers need: you can’t show a comparison, the form can’t collect the right details, or your team can’t update the information. A custom design is worth pricing when the same limit affects several important pages. If it affects one, price a change to that page first.",
                     },
-                ],
-            },
-            {
-                heading: "5. Compare value, not just price",
-                blocks: [
                     {
-                        type: "p",
-                        text: "A professionally configured template may be sufficient for simple needs. Custom development becomes valuable when your brand, functionality or operational requirements need more flexibility. Compare initial and ongoing costs before deciding.",
-                    },
-                ],
-            },
-            {
-                heading: "6. Next steps",
-                blocks: [
-                    {
-                        type: "p",
-                        text: "At Dashly Studio, we build custom websites around your business requirements. Get in touch to discuss your project and explore the options.",
+                        type: "links",
+                        label: "Related guide",
+                        items: [
+                            {
+                                label: "Custom web design vs website templates: which is better for your business?",
+                                href: "/blog/custom-web-design-vs-website-templates-which-is-better-for-your-business/",
+                            },
+                        ],
                     },
                 ],
             },
@@ -866,16 +2471,17 @@ const ALL_JOURNAL_ARTICLES = [
     },
     {
         slug: "custom-web-design-vs-website-templates-which-is-better-for-your-business",
-        title: "Custom web design vs website templates: which is better for your business?",
+        title:
+            "Custom web design vs website templates: which is better for your business?",
         excerpt:
-            "What templates do well, where custom design and development pull ahead, and how to choose for your budget and plans.",
+            "Sketch one page with your real content and see where the template gets in the way.",
         listingExcerpt:
-            "What templates do well, where custom design and development pull ahead on functionality, performance and SEO, and how to choose for your budget and growth plans.",
+            "Sketch one page with your real content, see where the template gets in the way and run the same handover test on either option.",
         seoDescription:
-            "Custom web design vs website templates: key differences in cost, flexibility, functionality, performance and SEO, and when each option is the better choice for your business.",
+            "Custom web design vs website templates: prototype one page with real content, decide what needs to be custom and test the handover.",
         category: "web-development",
         publishedAt: "2026-06-10",
-        updatedAt: "2026-06-10",
+        updatedAt: "2026-12-07",
         readingMinutes: 2,
         cover: {
             tone: "paper",
@@ -884,64 +2490,121 @@ const ALL_JOURNAL_ARTICLES = [
             width: 1600,
             height: 800,
         },
-        intro: "Website templates offer a ready-made starting point, while custom web design creates layouts and functionality around a specific business. The best choice depends on budget, requirements and future plans.",
+        intro: "The easiest way to decide is to sketch one page using your real content. For a bakery it might show a cake, serving sizes, allergy information, collection times and an enquiry button. Now place it in the template you’re considering. Where do you have to remove useful information or make the customer work harder?",
         takeaways: [
-            "Templates are a sensible start for a simple site, a tight budget or a new idea; custom build pays off as needs grow.",
-            "Custom work helps most with unique design, tailored features, fewer plugins, performance control and a stronger technical SEO base.",
-            "Compare the long-term cost, not just the upfront price: subscriptions, plugins and rebuilds add up on a template.",
+            "Sketch one page with your real content and try it in the template.",
+            "If only one page needs something unusual, price that part before replacing the theme.",
+            "Test either option the same way: can your team change a photo, add a product and update a message?",
         ],
         sections: [
             {
-                heading: "1. Design flexibility",
+                heading: "1. The difference in practice",
                 blocks: [
                     {
                         type: "p",
-                        text: "Templates can be quick to configure and can look professional. Custom design offers more freedom to organise content and create a distinctive brand experience.",
+                        text: "A template is a ready-made layout that you fill with your text, images and colours. Custom design starts from your content and customers, and custom development builds the features behind it. There are steps between the two: a template with one custom section is often enough.",
+                    },
+                    {
+                        type: "table",
+                        head: [
+                            "Question",
+                            "Template",
+                            "Custom",
+                        ],
+                        rows: [
+                            [
+                                "Cost to start",
+                                "Usually lower",
+                                "Usually higher",
+                            ],
+                            [
+                                "Time to launch",
+                                "Usually shorter",
+                                "Depends on scope",
+                            ],
+                            [
+                                "Layout",
+                                "Limited by the theme",
+                                "Built around your content",
+                            ],
+                            [
+                                "Special features",
+                                "Depends on platform and plugins",
+                                "Built to your rules",
+                            ],
+                            [
+                                "Upkeep",
+                                "Theme, plugin and subscription changes",
+                                "Maintenance and development",
+                            ],
+                        ],
                     },
                 ],
             },
             {
-                heading: "2. Functionality and growth",
+                heading: "2. What the prototype tells you",
                 blocks: [
                     {
-                        type: "p",
-                        text: "Templates and platforms often support common features through built-in tools or plugins. Custom development can accommodate specialist workflows, product configurators and integrations when standard tools are insufficient.",
+                        type: "table",
+                        head: [
+                            "What you see",
+                            "What to choose",
+                        ],
+                        rows: [
+                            [
+                                "The content fits and you can update it.",
+                                "Keep the template. Spend the time on photography and product information.",
+                            ],
+                            [
+                                "One page needs a comparison, calculator or unusual layout.",
+                                "Price one custom section before replacing the theme.",
+                            ],
+                            [
+                                "The same compromise appears on several important pages.",
+                                "Ask for a custom design with reusable layouts.",
+                            ],
+                            [
+                                "The page looks right but the rules behind it can’t be managed.",
+                                "Scope the editing process. New visuals alone won’t solve it.",
+                            ],
+                        ],
                     },
                 ],
             },
             {
-                heading: "3. Performance and SEO",
+                heading: "3. Don’t assume speed or search results",
                 blocks: [
                     {
                         type: "p",
-                        text: "Custom code can provide greater control over loading behaviour, page structure and metadata. However, a well-configured template can also perform well. Neither approach guarantees search rankings.",
+                        text: "A well chosen template can be fast and easy to find. A custom site can be slow if it is built badly. Custom work gives more control over what loads and how pages are structured, and can reduce reliance on plugins, but it does not guarantee rankings. Ask to see real pages tested on a phone.",
                     },
                 ],
             },
             {
-                heading: "4. Cost and maintenance",
+                heading: "4. Ask for the same handover test either way",
                 blocks: [
                     {
                         type: "p",
-                        text: "Templates usually reduce initial design and development work. Custom projects typically require more upfront investment and ongoing technical maintenance. Compare subscriptions, plugins, hosting and future changes.",
+                        text: "Give the person who will run the site three tasks: change a photo, add a new product and update a repeated message in one place. Check what they can do without help and what breaks if they make a mistake. A good template can pass all three. A custom project should show why the extra work is worth it.",
                     },
                 ],
             },
             {
-                heading: "5. Which should you choose?",
+                heading: "5. Compare cost over time",
                 blocks: [
                     {
                         type: "p",
-                        text: "Choose a template for straightforward requirements, a limited budget or a quick launch. Consider custom development when existing layouts or functionality restrict your business or create expensive workarounds.",
+                        text: "For a template, add the theme, platform, plugins and the time spent on workarounds. For a custom site, add design, development, hosting and maintenance. Use the same period and the same tasks. Also ask what you could take with you if you changed platform or supplier.",
                     },
-                ],
-            },
-            {
-                heading: "6. Next steps",
-                blocks: [
                     {
-                        type: "p",
-                        text: "At Dashly Studio, we build custom websites around your business requirements. Get in touch to discuss your project and explore the options.",
+                        type: "links",
+                        label: "Related guide",
+                        items: [
+                            {
+                                label: "Wix vs custom websites: which is better for your business?",
+                                href: "/blog/wix-vs-custom-websites-which-is-better-for-your-business/",
+                            },
+                        ],
                     },
                 ],
             },
@@ -951,15 +2614,15 @@ const ALL_JOURNAL_ARTICLES = [
         slug: "7-signs-your-business-needs-a-website-redesign",
         title: "7 signs your business needs a website redesign",
         excerpt:
-            "Outdated design, slow pages, few enquiries: seven signs your website is holding your business back, and what to do about each.",
+            "How to check each sign, and the first move before you rebuild.",
         listingExcerpt:
-            "Outdated design, slow pages, few enquiries: seven signs your website is holding your business back, and how to tell a full redesign from a few updates.",
+            "Seven signs worth checking, how to test each one and the first move to make before you decide on a full redesign.",
         seoDescription:
-            "7 signs your business needs a website redesign: outdated design, poor mobile experience, slow loading, few enquiries and more. Plus when a few updates are enough.",
+            "7 signs your business needs a website redesign, how to check each one, what to fix first and when a full redesign is worth scoping.",
         category: "web-design",
         publishedAt: "2026-05-19",
-        updatedAt: "2026-05-19",
-        readingMinutes: 2,
+        updatedAt: "2026-12-07",
+        readingMinutes: 5,
         cover: {
             tone: "ink",
             src: "/images/blog/website-redesign-seven-signs.webp",
@@ -967,91 +2630,262 @@ const ALL_JOURNAL_ARTICLES = [
             width: 1600,
             height: 800,
         },
-        intro: "A website redesign is worth considering when your current site no longer supports your customers or business goals. These seven signs can help you decide whether to update or rebuild it.",
+        intro: "Your website doesn’t need replacing just because it looks old. A redesign is worth discussing when the same problem appears across several important pages and small fixes won’t solve it. Check the seven signs below before spending money.",
         takeaways: [
-            "A redesign is worth considering when the site looks dated, is hard to use on a phone, loads slowly or turns visitors into few enquiries.",
-            "Not every problem needs a full rebuild: content, speed and navigation fixes are often enough.",
-            "Plan SEO from the start of a redesign, with redirects and preserved content, so you do not lose existing rankings.",
+            "An old-looking website doesn’t necessarily need replacing.",
+            "Check each sign and fix a single failing page or process first.",
+            "Scope a redesign when several problems share one constraint, and plan redirects for replaced URLs.",
         ],
         sections: [
             {
-                heading: "1. Outdated design",
+                heading: "1. The seven signs at a glance",
                 blocks: [
                     {
-                        type: "p",
-                        text: "If your branding, imagery or layouts no longer represent your business, update the visual identity and check that important information remains easy to find.",
+                        type: "table",
+                        head: [
+                            "Sign",
+                            "How to check",
+                            "First move",
+                        ],
+                        rows: [
+                            [
+                                "Buyers misunderstand what you offer",
+                                "Ask someone new to describe the business after the first screen.",
+                                "Rewrite the opening.",
+                            ],
+                            [
+                                "Mobile visitors struggle to finish",
+                                "Try the menu, form or basket on a real phone.",
+                                "Fix the step that fails.",
+                            ],
+                            [
+                                "Key pages feel slow",
+                                "Test those addresses, not just the homepage.",
+                                "Find the cause of the delay.",
+                            ],
+                            [
+                                "Enquiries vanish or are poor quality",
+                                "Send a test and compare submissions with analytics.",
+                                "Fix delivery or clarify who the offer is for.",
+                            ],
+                            [
+                                "Your offer has changed",
+                                "Check that your main current service has a useful page.",
+                                "Update structure and copy.",
+                            ],
+                            [
+                                "Routine edits need a developer",
+                                "Ask whoever runs the site to change a price.",
+                                "Improve editing controls.",
+                            ],
+                            [
+                                "Navigation no longer fits",
+                                "Ask a buyer to find a product without hints.",
+                                "Test a clearer menu.",
+                            ],
+                        ],
                     },
                 ],
             },
             {
-                heading: "2. Poor mobile experience",
+                heading: "2. Each sign in detail",
                 blocks: [
                     {
+                        type: "h3",
+                        text: "Sign 1: Buyers misunderstand what you offer",
+                    },
+                    {
                         type: "p",
-                        text: "Test navigation, forms and checkout on a phone. Small text, overlapping elements and difficult buttons are signs that responsive layouts need attention.",
+                        text: "If new visitors describe your business wrongly, or enquiries ask for things you don’t do, the opening is not doing its job. Name what you sell, who it is for and where you work. Test the new wording before changing the design around it.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Sign 2: Mobile visitors struggle to finish",
+                    },
+                    {
+                        type: "p",
+                        text: "Small text, buttons that are hard to tap, content wider than the screen and forms that fight the keyboard are signs of a layout built for desktop first. Try the whole journey on your own phone, including payment or form confirmation. One broken step is a fix. Broken layouts throughout point to a redesign.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Sign 3: Key pages feel slow",
+                    },
+                    {
+                        type: "p",
+                        text: "Large images, many third-party scripts and heavy plugins are common causes. Run PageSpeed Insights on your busiest product or service pages and see what appears late. Compressing images may be enough. If the delay comes from the platform or theme itself, include that in the redesign case.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Sign 4: Enquiries vanish or are poor quality",
+                    },
+                    {
+                        type: "p",
+                        text: "First make sure messages arrive: send a test, check spam folders and check the confirmation. Then look at the page. Are price guidance, coverage and the next step clear? Few enquiries can also mean too little traffic or the wrong visitors, which a new design will not solve.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Sign 5: Your offer has changed",
+                    },
+                    {
+                        type: "p",
+                        text: "You may have added services, dropped others or moved from households to trade customers. If the site still describes the old business, buyers will judge you on it. Sometimes new pages and updated copy are enough. If the whole structure was built around what you no longer sell, rethink the structure.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Sign 6: Routine edits need a developer",
+                    },
+                    {
+                        type: "p",
+                        text: "Ask the person who runs the site to change a price, replace a banner and add a project. If simple tasks take hours or break the layout, better editing tools may solve it without a new front end.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Sign 7: Navigation no longer fits",
+                    },
+                    {
+                        type: "p",
+                        text: "Sites often grow one menu item at a time. Watch someone look for a particular product or service. If they use the wrong sections or give up, test clearer labels, grouping and links between related pages.",
                     },
                 ],
             },
             {
-                heading: "3. Slow loading",
+                heading: "3. Gather evidence in an afternoon",
                 blocks: [
                     {
                         type: "p",
-                        text: "Measure important pages with PageSpeed Insights. Investigate large images, unnecessary scripts and other loading bottlenecks before assuming a full rebuild is needed.",
+                        text: "You can learn a lot before talking to a supplier.",
+                    },
+                    {
+                        type: "list",
+                        ordered: true,
+                        items: [
+                            "Ask two people who don’t know the business to complete one task each on their phones, and watch without helping.",
+                            "Send an enquiry through every form and time how long it takes to arrive.",
+                            "Run PageSpeed Insights on your three most visited pages.",
+                            "In Search Console, note which pages get clicks and which have indexing problems.",
+                            "Ask whoever updates the site which jobs they avoid.",
+                            "Collect the questions customers still ask that the site should answer.",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Put each finding next to the page where it happens. Patterns appear quickly: five complaints about one form are a repair, while the same problem on every product page is a template.",
                     },
                 ],
             },
             {
-                heading: "4. Few enquiries or sales",
+                heading: "4. Appearance still counts",
                 blocks: [
                     {
                         type: "p",
-                        text: "If relevant visitors rarely convert, check messaging, pricing information, calls to action and form or checkout friction. Use analytics to identify where customers leave.",
+                        text: "An old design is not a problem by itself, but it can become one. Blurry photos, inconsistent branding and crowded pages may make an established business look less careful than it is. Ask whether customers can see the quality of your work. If not, start with better photography and clearer layouts, which often change the impression more than new effects.",
                     },
                 ],
             },
             {
-                heading: "5. Your business has changed",
+                heading: "5. What to include in a redesign brief",
                 blocks: [
                     {
+                        type: "list",
+                        items: [
+                            "The problems you found and the evidence for each",
+                            "What visitors should be able to do more easily",
+                            "Content and features that must be kept",
+                            "Who will edit the site and what they need to change",
+                            "Pages and addresses that already bring business",
+                            "Budget range and any fixed dates",
+                        ],
+                    },
+                    {
                         type: "p",
-                        text: "Update service pages, product categories and content when your offer or target audience changes. Your website should reflect what you sell today.",
+                        text: "A supplier can then price solutions to named problems. It also gives you a fair way to judge the result: repeat the same tasks after launch and compare.",
                     },
                 ],
             },
             {
-                heading: "6. Difficult management",
+                heading: "6. Redesign or redevelopment?",
                 blocks: [
                     {
                         type: "p",
-                        text: "If routine updates require manual work or developer assistance, review your content management system and integrations.",
+                        text: "A redesign changes layout, content and the way people move through the site. Redevelopment replaces the code or platform underneath. You may need one without the other. A good brand on a platform that blocks a new payment process needs development, while a sound platform with confusing pages needs design. Ask which one each quote is really offering.",
                     },
                 ],
             },
             {
-                heading: "7. Poor Google visibility",
+                heading: "7. Update or redesign?",
                 blocks: [
                     {
+                        type: "table",
+                        head: [
+                            "Situation",
+                            "Sensible response",
+                        ],
+                        rows: [
+                            [
+                                "One page or process fails",
+                                "Fix that page or process.",
+                            ],
+                            [
+                                "Branding or copy is out of date",
+                                "Refresh the content and visual details.",
+                            ],
+                            [
+                                "Several problems share one layout",
+                                "Redesign the affected templates.",
+                            ],
+                            [
+                                "The platform blocks what you need",
+                                "Plan a rebuild, and price it against workarounds.",
+                            ],
+                        ],
+                    },
+                    {
                         type: "p",
-                        text: "Check indexing, content relevance and technical SEO. Preserve valuable URLs and implement redirects if you rebuild.",
+                        text: "Write down each problem, the evidence and what would show it is fixed. That list becomes your brief and stops the project turning into a change of colours.",
                     },
                 ],
             },
             {
-                heading: "8. Redesign or update?",
+                heading: "8. Protect what already works",
                 blocks: [
                     {
                         type: "p",
-                        text: "Fix isolated problems first. A full redesign may be justified when several issues stem from the underlying structure or technology.",
+                        text: "A redesign can lose enquiries as well as gain them. Before work starts:",
                     },
-                ],
-            },
-            {
-                heading: "9. Next steps",
-                blocks: [
+                    {
+                        type: "list",
+                        ordered: true,
+                        items: [
+                            "List the pages that get clicks, links or enquiries.",
+                            "Record current traffic, enquiries and sales so you can compare later.",
+                            "Keep useful content and addresses where you can.",
+                            "Plan a relevant redirect for each address you replace.",
+                            "Test forms, analytics and indexing settings on launch day.",
+                        ],
+                    },
                     {
                         type: "p",
-                        text: "At Dashly Studio, we design and develop custom websites and online shops for UK businesses. If you are unsure what needs improving, request a free website review.",
+                        text: "Check that no setting hiding the test site from Google is carried over. Expect some movement in search after a significant change, and keep watching for a few weeks. A redesign alone does not guarantee better rankings.",
+                    },
+                    {
+                        type: "links",
+                        label: "Further reading",
+                        items: [
+                            {
+                                label: "Google: moving a website with URL changes",
+                                href: "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
+                            },
+                        ],
+                    },
+                    {
+                        type: "links",
+                        label: "Related guide",
+                        items: [
+                            {
+                                label: "How much does a website cost in the UK in 2027?",
+                                href: "/blog/how-much-does-a-website-cost-in-the-uk-in-2027/",
+                            },
+                        ],
                     },
                 ],
             },
@@ -1061,15 +2895,15 @@ const ALL_JOURNAL_ARTICLES = [
         slug: "how-much-does-a-website-cost-in-the-uk-in-2027",
         title: "How much does a website cost in the UK in 2027?",
         excerpt:
-            "Landing pages, business sites and online shops: realistic UK price ranges, what changes the cost, and what to budget for after launch.",
+            "Indicative planning ranges, what a quote should specify and first-year cost.",
         listingExcerpt:
-            "Landing pages, business sites and online shops: realistic UK price ranges, what changes the cost, and what to budget for after launch.",
+            "Dashly’s indicative planning ranges, what each quote should specify and how to work out the first-year cost.",
         seoDescription:
-            "How much does a website cost in the UK in 2027? Estimated prices for landing pages, business sites and e-commerce, what affects the cost and what to budget for after launch.",
+            "How much does a website cost in the UK in 2027? Indicative planning ranges, what a quote should cover and how to compare first-year costs.",
         category: "tips-insights",
         publishedAt: "2026-05-05",
-        updatedAt: "2026-05-05",
-        readingMinutes: 2,
+        updatedAt: "2026-12-07",
+        readingMinutes: 7,
         cover: {
             tone: "accent",
             src: "/images/blog/website-cost-uk-pound-sign.webp",
@@ -1077,64 +2911,432 @@ const ALL_JOURNAL_ARTICLES = [
             width: 1600,
             height: 800,
         },
-        intro: "Planning a website in the UK for 2027? The figures below are indicative budgeting estimates, not confirmed market averages or fixed quotes. Your actual price depends on the project scope.",
+        intro: "A quote is only useful if you know what it covers. A six-page business site with final copy and no integrations can be simpler than a one-page site with online booking, payments and automated reminders. This guide gives planning ranges, explains what moves them and shows how to compare quotes fairly.",
         takeaways: [
-            "A UK website typically costs from £500 for a landing page to £20,000+ for a complex custom build.",
-            "Scope, design, functionality, SEO and integrations move the price far more than page count alone.",
-            "Budget for running costs too: domain, hosting and maintenance continue after launch.",
+            "Compare what quotes cover before comparing prices.",
+            "The ranges here are indicative budgeting examples, not market averages or fixed quotes.",
+            "Work out the first-year cost: build, 12 months of recurring costs and one-off extras.",
         ],
         sections: [
             {
-                heading: "1. Estimated website development costs",
+                heading: "1. Planning ranges",
                 blocks: [
                     {
                         type: "p",
-                        text: "Landing page: £500–£1,500. Small business website: £1,000–£3,000. Corporate website: £2,000–£6,000. E-commerce website: £2,500–£10,000+. Complex custom website: £5,000–£20,000+.",
+                        text: "These are Dashly’s indicative budgeting examples, not verified UK market averages, 2027 forecasts or fixed quotes. Use them as a starting point, then ask for a scoped quote.",
+                    },
+                    {
+                        type: "table",
+                        head: [
+                            "What you’re buying",
+                            "Planning range",
+                            "Ask the quote to specify",
+                        ],
+                        rows: [
+                            [
+                                "Landing page",
+                                "£500–£1,500",
+                                "One offer, who supplies the copy, form behaviour and tracking.",
+                            ],
+                            [
+                                "Small business website",
+                                "£1,000–£3,000",
+                                "Which pages and layouts are included, who adds content and how your team edits it.",
+                            ],
+                            [
+                                "Catalogue",
+                                "Quote by scope",
+                                "How products are imported, which filters buyers need and how enquiries identify an item.",
+                            ],
+                            [
+                                "Online shop",
+                                "£2,500–£10,000+",
+                                "Products and variants, delivery rules, payment setup, test orders and handover.",
+                            ],
+                            [
+                                "Complex custom website",
+                                "£5,000–£20,000+",
+                                "The workflow, exceptions, integrations and how you will decide it is ready.",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "The ranges are wide because the label says little. Two “small business websites” can differ by weeks of work.",
                     },
                 ],
             },
             {
-                heading: "2. What affects the price?",
+                heading: "2. What moves the price",
                 blocks: [
                     {
+                        type: "h3",
+                        text: "Layouts, not just page count",
+                    },
+                    {
                         type: "p",
-                        text: "Custom design, unique page layouts, content preparation, booking systems, payment processing, admin tools and integrations all affect development time. Technical SEO setup and ongoing SEO services should be distinguished in the quote.",
+                        text: "Twenty pages that share one layout can be less work than six that are each designed differently. Ask how many unique layouts the quote includes.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Design",
+                    },
+                    {
+                        type: "p",
+                        text: "Adapting a template costs less than designing from your brand and content. A custom design earns its cost when your content or buying process does not fit ready-made layouts.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Content",
+                    },
+                    {
+                        type: "p",
+                        text: "Writing, photography and product data often take longer than expected. Decide who provides them and in what format. A quote that assumes you will supply final copy is not comparable with one that includes writing it.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Features and rules",
+                    },
+                    {
+                        type: "p",
+                        text: "A contact form is simple. A booking system with staff availability, deposits and cancellations is not. Every exception needs building and testing, so describe real cases: “A customer moves a group booking the day before” is more useful than “online booking”.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Integrations",
+                    },
+                    {
+                        type: "p",
+                        text: "Connecting payments, accounting, stock or a CRM depends on what those systems allow. Name the exact tools. Ask what happens if the connection fails and who is told.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Editing tools",
+                    },
+                    {
+                        type: "p",
+                        text: "Changing text and photos is one level. Managing products, orders, promotions and staff permissions is another. List what your team must do without a developer.",
+                    },
+                    {
+                        type: "h3",
+                        text: "SEO",
+                    },
+                    {
+                        type: "p",
+                        text: "Technical basics such as page titles, clear addresses, a sitemap, redirects and mobile layouts should be named in the build. Ongoing content and SEO work is usually a separate service, so check which one you are being offered.",
                     },
                 ],
             },
             {
-                heading: "3. Template or custom development?",
+                heading: "3. Costs that continue after launch",
                 blocks: [
                     {
+                        type: "table",
+                        head: [
+                            "Ongoing cost",
+                            "Indicative range",
+                            "Check",
+                        ],
+                        rows: [
+                            [
+                                "Domain name",
+                                "£10–£30 per year",
+                                "The account should be in your name.",
+                            ],
+                            [
+                                "Hosting",
+                                "£10–£100+ per month",
+                                "What is included, such as backups and monitoring.",
+                            ],
+                            [
+                                "Maintenance and support",
+                                "£30–£200+ per month",
+                                "Response times, included hours and what is charged extra.",
+                            ],
+                            [
+                                "Software and services",
+                                "Depends on the tools",
+                                "Which subscriptions are required and which are optional.",
+                            ],
+                            [
+                                "Payment processing",
+                                "Set by the provider",
+                                "The fee per transaction at your typical order value.",
+                            ],
+                            [
+                                "SEO and content",
+                                "Depends on scope",
+                                "What is delivered each month and how it is reported.",
+                            ],
+                        ],
+                    },
+                    {
                         type: "p",
-                        text: "A website builder can be economical for simple requirements. Custom development may offer better flexibility for specialist functionality, but typically requires a higher initial investment.",
+                        text: "These are indicative figures too. A small brochure site may sit at the low end, and some platforms bundle hosting into a subscription.",
                     },
                 ],
             },
             {
-                heading: "4. Ongoing website costs",
+                heading: "4. Work out the first-year cost",
                 blocks: [
                     {
                         type: "p",
-                        text: "Indicative costs include domains at £10–£30 per year, hosting at £10–£100+ per month and maintenance at £30–£200+ per month. Third-party services and ongoing SEO depend on scope.",
+                        text: "Add the build price, 12 months of recurring costs and any one-off extras.",
+                    },
+                    {
+                        type: "table",
+                        head: [
+                            "Worked example",
+                            "Quote A",
+                            "Quote B",
+                        ],
+                        rows: [
+                            [
+                                "Build",
+                                "£1,500",
+                                "£1,850",
+                            ],
+                            [
+                                "Tools, per month",
+                                "£40",
+                                "£20",
+                            ],
+                            [
+                                "Copywriting",
+                                "£250 extra",
+                                "Included",
+                            ],
+                            [
+                                "First-year total",
+                                "£2,230",
+                                "£2,090",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Quote A looks cheaper and costs more in the first year. These numbers are an illustration, not averages or Dashly quotes. Check whether each figure includes VAT, and compare the same scope on both sides. Then look at years two and three, when only the recurring costs remain.",
                     },
                 ],
             },
             {
-                heading: "5. How to get an accurate quote",
+                heading: "5. Template, website builder or custom?",
                 blocks: [
                     {
                         type: "p",
-                        text: "Describe your business goals, required pages, essential features, integrations and launch timeframe. Ask what is included, whether VAT applies, who owns the website and what ongoing support costs.",
+                        text: "A website builder can be economical when your needs are standard and you are happy to work inside the platform. Custom development usually costs more at the start and gives more room for specialist features, integrations and editing screens.",
+                    },
+                    {
+                        type: "p",
+                        text: "Neither is cheaper by default. A builder with several paid add-ons and manual workarounds can cost more over time. A custom build can be wasted money if a standard tool already does the job. Price the tasks you need, then choose.",
                     },
                 ],
             },
             {
-                heading: "6. Next steps",
+                heading: "6. Three example scopes",
                 blocks: [
                     {
                         type: "p",
-                        text: "At Dashly Studio, we build custom websites around your business requirements. Get in touch to discuss your project and explore the options.",
+                        text: "These show how the same budget words can describe different work. They are illustrations, not Dashly quotes.",
+                    },
+                    {
+                        type: "h3",
+                        text: "A tradesperson who needs enquiries",
+                    },
+                    {
+                        type: "p",
+                        text: "One service area, a handful of pages, photos of past jobs and a form that accepts pictures. The effort is mostly in clear copy and good examples. Online payment and customer accounts would add cost without helping the enquiry.",
+                    },
+                    {
+                        type: "h3",
+                        text: "A salon that takes bookings",
+                    },
+                    {
+                        type: "p",
+                        text: "Service pages, staff, prices and a connection to an established booking tool. The questions that change the quote are deposits, cancellations, which staff offer which treatments and whether appointments sync with existing calendars.",
+                    },
+                    {
+                        type: "h3",
+                        text: "A small shop",
+                    },
+                    {
+                        type: "p",
+                        text: "A modest range with variants, card payment, two delivery options and order emails. Cost rises with the number of product types, messy source data, promotion rules and anything that must stay in step with stock elsewhere.",
+                    },
+                    {
+                        type: "p",
+                        text: "In each case, writing down the awkward rules early does more for the accuracy of a quote than counting pages.",
+                    },
+                ],
+            },
+            {
+                heading: "7. What happens during a build",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Knowing the stages helps you see what you are paying for.",
+                    },
+                    {
+                        type: "table",
+                        head: [
+                            "Stage",
+                            "You should receive",
+                            "Your part",
+                        ],
+                        rows: [
+                            [
+                                "Scope",
+                                "A written list of pages, features and exclusions",
+                                "Describe real tasks and approve the list.",
+                            ],
+                            [
+                                "Design",
+                                "Layouts for the main page types",
+                                "Give feedback using your actual content.",
+                            ],
+                            [
+                                "Build",
+                                "A private preview that you can try",
+                                "Supply copy, photos, data and access.",
+                            ],
+                            [
+                                "Testing",
+                                "Checks on phones, forms, payments and emails",
+                                "Try your own awkward cases.",
+                            ],
+                            [
+                                "Launch",
+                                "Live site, redirects and analytics",
+                                "Confirm that enquiries and orders arrive.",
+                            ],
+                            [
+                                "Handover",
+                                "Accounts, editing guidance and support terms",
+                                "Check you can sign in and make changes.",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Timelines depend heavily on how quickly content and decisions arrive. Ask for the dates by which the supplier needs things from you.",
+                    },
+                ],
+            },
+            {
+                heading: "8. Redesigning an existing site",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "A redesign is not automatically cheaper than a new site. Existing content, addresses and integrations need checking and moving. Ask whether the quote includes an inventory of current pages, redirects, data transfer and a comparison of traffic after launch.",
+                    },
+                ],
+            },
+            {
+                heading: "9. Questions about payment and change",
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            "How much is due at the start, and what triggers later payments?",
+                            "How long is the quote valid?",
+                            "What counts as a change, and how is it priced and approved?",
+                            "What happens if content from your side is late?",
+                            "How are faults found after launch handled, and for how long?",
+                            "What do you receive if the project stops halfway?",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Clear answers protect both sides, whatever the price.",
+                    },
+                ],
+            },
+            {
+                heading: "10. Is the price worth it?",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Compare the cost with what the website is meant to change. If it should bring enquiries, estimate what one good customer is worth and how many extra you would need to recover the cost. If it should save time, count the hours spent today on calls, quoting or re-entering orders.",
+                    },
+                    {
+                        type: "p",
+                        text: "Treat the answer as a test, not a forecast: a website cannot promise sales. But if you cannot name any result that would justify the price, reduce the scope until you can.",
+                    },
+                ],
+            },
+            {
+                heading: "11. Where to save, and where not to",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Reasonable ways to reduce the price:",
+                    },
+                    {
+                        type: "list",
+                        items: [
+                            "Launch with the pages that bring enquiries or sales, and add the rest later",
+                            "Reuse one layout for similar pages",
+                            "Use an established booking or payment tool instead of building one",
+                            "Prepare copy, photos and product data yourself, if you will finish them on time",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Be careful about cutting testing, mobile layouts, redirects from old addresses or a proper handover. Problems there tend to cost more to repair than they saved.",
+                    },
+                ],
+            },
+            {
+                heading: "12. How to get a quote you can compare",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Send every supplier the same information:",
+                    },
+                    {
+                        type: "list",
+                        ordered: true,
+                        items: [
+                            "The main thing visitors need to do.",
+                            "The pages or products you expect at launch.",
+                            "Two reference sites, with what you like about them.",
+                            "The tools you already use.",
+                            "Who supplies copy, photos and data.",
+                            "Your budget range and any fixed date.",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Ask for an essentials price with optional features listed separately, plus recurring costs. Ask what is excluded, how changes are priced, how many rounds of feedback are included, when payments are due, and who owns the domain, content, code and accounts if you stop working together.",
+                    },
+                ],
+            },
+            {
+                heading: "13. Warning signs in a quote",
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            "One total with no list of what is delivered",
+                            "No mention of testing, handover or what happens after launch",
+                            "Guaranteed Google rankings",
+                            "Hosting or domain held in the supplier’s name with no explanation",
+                            "A price that changes with no written process for agreeing it",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "A vague quote is not automatically a bad one. Ask the questions and see whether the answers are specific.",
+                    },
+                    {
+                        type: "links",
+                        label: "Related guide",
+                        items: [
+                            {
+                                label: "How much does a custom e-commerce website cost in the UK?",
+                                href: "/blog/how-much-does-a-custom-e-commerce-website-cost-in-the-uk/",
+                            },
+                        ],
                     },
                 ],
             },
@@ -1142,17 +3344,18 @@ const ALL_JOURNAL_ARTICLES = [
     },
     {
         slug: "template-or-custom-when-a-uk-wholesaler-outgrows-shopify-themes",
-        title: "Template or custom: when a UK wholesaler outgrows Shopify themes",
+        title:
+            "Template or custom: when a UK wholesaler outgrows Shopify themes",
         excerpt:
-            "Trade pricing, thousands of SKUs and account-only catalogues rarely fit a theme.",
+            "If staff re-enter wholesale orders, find out why before replacing the theme.",
         listingExcerpt:
-            "Trade pricing, thousands of SKUs and account-only catalogues rarely fit a theme. Here is how to tell when you are bending the template instead of running your business.",
+            "If staff re-enter wholesale orders, the theme may not be the cause. Where to look for each problem and how to prove a fix works.",
         seoDescription:
-            "Trade pricing, thousands of SKUs and account-only catalogues rarely fit a theme. How a UK wholesaler can tell when it is time to move from a template to custom code.",
+            "Template or custom for UK wholesalers: trace trade pricing, pack size, order and search problems before pricing replacement software.",
         category: "ecommerce",
         publishedAt: "2026-04-09",
-        updatedAt: "2026-04-09",
-        readingMinutes: 1,
+        updatedAt: "2026-12-07",
+        readingMinutes: 3,
         cover: {
             tone: "accent",
             src: "/images/blog/wholesaler-online-order-card-laptop.webp",
@@ -1160,55 +3363,184 @@ const ALL_JOURNAL_ARTICLES = [
             width: 1600,
             height: 800,
         },
-        intro: "A Shopify theme can work well for wholesale businesses until catalogue, pricing or ordering requirements become difficult to manage. Before replacing it, identify which problems come from the theme and which come from the wider platform or integrations.",
+        intro: "If staff re-enter every wholesale order, find out why before replacing anything. The theme controls what buyers see. It may not be why their price is wrong or why the warehouse receives the order late. Ask staff to walk you through the last three trade orders, including one that needed a correction.",
         takeaways: [
-            "A template is the right call until your catalogue, pricing rules or ordering flow need exceptions in every other row.",
-            "The hidden cost is rarely the theme: it is the apps, spreadsheets and staff time that hold it together.",
-            "Moving to custom does not have to mean a rebuild from zero. Start with the pages that earn the money.",
+            "The theme may not be why prices are wrong or orders arrive late.",
+            "Trace each problem to its source and define what proves it is fixed.",
+            "Record how often it happens and what it costs before pricing replacement software.",
         ],
         sections: [
             {
-                heading: "1. Recognise the limitations",
+                heading: "1. Theme, platform, data or process?",
                 blocks: [
                     {
                         type: "p",
-                        text: "Look for manual trade pricing, slow catalogue filters, account-specific product visibility and repeat orders handled outside the website.",
+                        text: "These get blamed on each other, and each has a different fix.",
+                    },
+                    {
+                        type: "table",
+                        head: [
+                            "Layer",
+                            "What it controls",
+                            "Typical symptom",
+                        ],
+                        rows: [
+                            [
+                                "Theme",
+                                "Layout, navigation and how information is shown",
+                                "Buyers can’t see pack sizes or reorder easily.",
+                            ],
+                            [
+                                "Platform and plan",
+                                "Accounts, catalogues, pricing and checkout rules",
+                                "A rule you need isn’t available.",
+                            ],
+                            [
+                                "Product data",
+                                "SKUs, units, attributes and stock",
+                                "Search misses items or case sizes are wrong.",
+                            ],
+                            [
+                                "Integrations and process",
+                                "What happens after an order",
+                                "Staff copy orders into another system.",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "A new theme fixes only the first row.",
                     },
                 ],
             },
             {
-                heading: "2. Calculate the cost of workarounds",
+                heading: "2. Where to look for each problem",
                 blocks: [
                     {
+                        type: "table",
+                        head: [
+                            "Problem",
+                            "First place to look",
+                            "Proof that a fix works",
+                        ],
+                        rows: [
+                            [
+                                "Trade buyers see retail prices",
+                                "Customer accounts, catalogue assignment and sign-in",
+                                "Two test buyers see only their intended products and prices.",
+                            ],
+                            [
+                                "Buyers order the wrong pack size",
+                                "Product data, quantity increments and minimums",
+                                "Valid case multiples work and invalid ones are explained.",
+                            ],
+                            [
+                                "Staff copy orders elsewhere",
+                                "The export or integration",
+                                "An order reaches the right queue with SKU, units and customer details intact.",
+                            ],
+                            [
+                                "Buyers can’t find a product",
+                                "Attributes, search settings and navigation",
+                                "A buyer finds it by SKU or specification without calling.",
+                            ],
+                            [
+                                "Reorders arrive by email",
+                                "Account history and reorder options",
+                                "A returning buyer repeats an order and sees current price and stock.",
+                            ],
+                        ],
+                    },
+                    {
                         type: "p",
-                        text: "Add app subscriptions, staff time, manual corrections and duplicated data entry. Compare these costs with the cost of improving the existing system.",
+                        text: "Shopify documents B2B catalogues and quantity rules, but what is available depends on the plan and setup. Test the rules in a test environment before pricing replacement software.",
                     },
                 ],
             },
             {
-                heading: "3. Compare three approaches",
+                heading: "3. Work out what the workaround costs",
                 blocks: [
                     {
                         type: "p",
-                        text: "Optimise the current theme and remove unnecessary apps; consider a hybrid catalogue with an existing checkout; or scope a custom build if pricing, ordering and catalogue rules need deeper changes.",
+                        text: "Count what you can see and what you can’t:",
+                    },
+                    {
+                        type: "list",
+                        items: [
+                            "App subscriptions used only to get round a limit",
+                            "Time spent re-entering or correcting orders",
+                            "Credits, returns and deliveries caused by errors",
+                            "Delays in quoting or confirming stock",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "If staff spend 15 minutes fixing each of 20 orders a week, that is five hours of work. Multiply by what those hours cost you. Record frequency too: a rare awkward case may be cheaper to handle by hand than to build.",
                     },
                 ],
             },
             {
-                heading: "4. Make the decision",
+                heading: "4. Three ways forward",
                 blocks: [
                     {
+                        type: "h3",
+                        text: "Tidy the current shop",
+                    },
+                    {
                         type: "p",
-                        text: "List the five most important tasks customers or staff cannot complete efficiently. Prioritise the changes with the clearest operational or sales benefit.",
+                        text: "Remove unused apps, clean product data, use the platform’s own trade features and adjust the theme. This is the cheapest test and may solve most of the problem.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Keep checkout, rebuild the catalogue experience",
+                    },
+                    {
+                        type: "p",
+                        text: "If buyers struggle to browse, compare or reorder but orders process well, a custom storefront or custom trade pages can change what they see while keeping the order system. Check that accounts, prices and tracking still behave.",
+                    },
+                    {
+                        type: "h3",
+                        text: "Build custom",
+                    },
+                    {
+                        type: "p",
+                        text: "Consider this when pricing, approvals or ordering rules are central to how you win business and cannot be supported reliably. Include migration, integrations, security, support and the cost of future changes.",
                     },
                 ],
             },
             {
-                heading: "5. Next steps",
+                heading: "5. Test with real orders before deciding",
                 blocks: [
                     {
                         type: "p",
-                        text: "At Dashly Studio, we build custom websites around your business requirements. Get in touch to discuss your project and explore the options.",
+                        text: "Choose three buyers with different needs: for example a new account, a regular with agreed prices and one who orders in mixed cases. For each, try signing in, finding products, ordering, changing the order and receiving an invoice. Include an item that is out of stock.",
+                    },
+                    {
+                        type: "p",
+                        text: "Run the same scripts against any proposed solution. Ask who maintains each rule: if only a developer can change a price list, you have moved the bottleneck rather than removed it.",
+                    },
+                ],
+            },
+            {
+                heading: "6. Roll out in stages",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Start with the problem that costs most. Pilot it with a few willing trade customers, keep the old ordering route available and compare errors and staff time before and after. Widen it once the numbers and the people using it agree.",
+                    },
+                    {
+                        type: "links",
+                        label: "Further reading",
+                        items: [
+                            {
+                                label: "Shopify: B2B features by plan",
+                                href: "https://help.shopify.com/en/manual/b2b/getting-started/plan-features",
+                            },
+                            {
+                                label: "Shopify: quantity rules and volume pricing",
+                                href: "https://help.shopify.com/en/manual/b2b/catalogs/quantity-pricing",
+                            },
+                        ],
                     },
                 ],
             },
@@ -1220,83 +3552,92 @@ const ALL_JOURNAL_ARTICLES = [
         hidden: true,
         title: "5 signs your product catalogue has outgrown its template",
         excerpt:
-            "Slow filters, workarounds for trade pricing and a spreadsheet behind every update.",
+            "Five checks to run with real products before ordering a rebuild.",
         listingExcerpt:
-            "Slow filters, workarounds for trade pricing and a spreadsheet behind every update: the warning signs, and what each one costs you.",
+            "Five checks to run with real products, and the smallest fix to try for each before ordering a rebuild.",
         seoDescription:
-            "Slow filters, workarounds for trade pricing and a spreadsheet behind every update: five warning signs that a product catalogue has outgrown its template.",
+            "5 signs your product catalogue has outgrown its template: test SKU search, filters, variants, updates and enquiries before a rebuild.",
         category: "ecommerce",
         publishedAt: "2026-03-17",
-        updatedAt: "2026-03-17",
-        readingMinutes: 1,
+        updatedAt: "2026-12-07",
+        readingMinutes: 2,
         cover: { tone: "ink" },
-        intro: "A product catalogue may become difficult to manage as products, variants and customer groups increase. These five signs help identify whether the underlying structure needs improvement.",
+        intro: "A catalogue with 500 products can be easier to use than one with 50. The difference is whether people can find the right item and whether staff can maintain the data behind it. Run these five checks with real products before ordering a rebuild.",
         takeaways: [
-            "Slow filtering and search are the first symptom, and the one customers notice.",
-            "Any rule that lives in a spreadsheet rather than in the site is a sign of a missing feature.",
-            "Counting staff hours, not just subscriptions, shows the real cost.",
+            "Product count matters less than whether buyers can find items and staff can maintain the data.",
+            "If most problems come from inconsistent data, fix the data first.",
+            "Test a new structure on one category before changing the whole catalogue.",
         ],
         sections: [
             {
-                heading: "1. Slow filters",
+                heading: "1. Five checks",
                 blocks: [
                     {
-                        type: "p",
-                        text: "Test category filters on mobile and desktop. Delays can make it harder for buyers to narrow down products.",
+                        type: "table",
+                        head: [
+                            "Sign",
+                            "Test it with real products",
+                            "Smallest fix to try",
+                        ],
+                        rows: [
+                            [
+                                "Buyers search for a SKU and get nothing",
+                                "Search five known codes, including one with a hyphen.",
+                                "Index SKU fields and check how search handles punctuation.",
+                            ],
+                            [
+                                "Filters miss relevant items",
+                                "Compare one attribute, such as “warm white”, across five products.",
+                                "Standardise field values.",
+                            ],
+                            [
+                                "Variants are hard to understand",
+                                "Ask someone to choose a valid colour and size on a phone.",
+                                "Name options clearly and show what is unavailable.",
+                            ],
+                            [
+                                "Updates take several passes",
+                                "Change one specification used on a listing, product page and download.",
+                                "Keep that data in one place.",
+                            ],
+                            [
+                                "Staff keep correcting enquiries",
+                                "Check whether requests include SKU and variant.",
+                                "Prefill the item on the form and show it in the email.",
+                            ],
+                        ],
                     },
                 ],
             },
             {
-                heading: "2. Manual trade pricing",
+                heading: "2. Keep a one-week log",
                 blocks: [
                     {
                         type: "p",
-                        text: "If staff repeatedly correct customer-specific prices, review whether pricing rules can be managed centrally.",
+                        text: "Note failed searches, catalogue edits and enquiries that needed correcting, with the time each took. A week of real cases shows which problem happens often and which only feels annoying.",
                     },
                 ],
             },
             {
-                heading: "3. Repeated spreadsheet imports",
+                heading: "3. Decide what to change",
                 blocks: [
                     {
                         type: "p",
-                        text: "Spreadsheets can be useful, but frequent manual imports may indicate that product management tools need improvement.",
+                        text: "If most issues trace to inconsistent data, clean the data first: a new design would only display the same errors. If the site still cannot represent valid combinations, or staff cannot edit product information once, test a new structure on one category before touching the whole catalogue.",
                     },
-                ],
-            },
-            {
-                heading: "4. Complicated variants and bundles",
-                blocks: [
                     {
                         type: "p",
-                        text: "Multiple disconnected plugins can make product options difficult to maintain. Review whether the existing platform can support them more simply.",
+                        text: "Compare the result with your log. Expand only if searches, edits and enquiries actually improve.",
                     },
-                ],
-            },
-            {
-                heading: "5. Unhelpful product search",
-                blocks: [
                     {
-                        type: "p",
-                        text: "Check whether customers can find products by name, SKU and relevant specifications. Improve product data and search configuration where needed.",
-                    },
-                ],
-            },
-            {
-                heading: "6. What to do next",
-                blocks: [
-                    {
-                        type: "p",
-                        text: "Estimate the staff time and customer friction associated with each issue. Fix isolated problems first and consider a rebuild only if the underlying structure prevents effective improvements.",
-                    },
-                ],
-            },
-            {
-                heading: "7. Next steps",
-                blocks: [
-                    {
-                        type: "p",
-                        text: "At Dashly Studio, we design and develop custom websites and online shops for UK businesses. If you are unsure what needs improving, request a free website review.",
+                        type: "links",
+                        label: "Related guide",
+                        items: [
+                            {
+                                label: "Behind the build: structuring a large product catalogue for search",
+                                href: "/blog/behind-the-build-structuring-a-large-product-catalogue-for-search/",
+                            },
+                        ],
                     },
                 ],
             },
@@ -1306,15 +3647,15 @@ const ALL_JOURNAL_ARTICLES = [
         slug: "how-much-does-a-custom-e-commerce-website-cost-in-the-uk",
         title: "How much does a custom e-commerce website cost in the UK?",
         excerpt:
-            "What drives the price of a custom build, where agencies pad quotes, and how to budget for one.",
+            "Ask what orders the shop must handle, then compare quotes line by line.",
         listingExcerpt:
-            "What drives the price of a custom build, where agencies pad quotes, and how to scope one you can budget for.",
+            "What drives the cost of an online shop, what to put in a request for a quote and how to compare two quotes fairly.",
         seoDescription:
-            "What drives the price of a custom e-commerce website in the UK, where agencies pad quotes, and how to scope a build you can budget for.",
+            "How much does a custom e-commerce website cost in the UK? The main cost drivers, what to put in a quote request and how to compare quotes.",
         category: "ecommerce",
         publishedAt: "2026-02-26",
-        updatedAt: "2026-02-26",
-        readingMinutes: 1,
+        updatedAt: "2026-12-07",
+        readingMinutes: 3,
         cover: {
             tone: "paper",
             src: "/images/blog/custom-ecommerce-website-cost-uk.webp",
@@ -1322,55 +3663,180 @@ const ALL_JOURNAL_ARTICLES = [
             width: 1600,
             height: 800,
         },
-        intro: "Custom e-commerce development costs depend on the complexity of the store, not just its page count. As an indicative planning range, the wider website pricing guide estimates e-commerce projects at £2,500–£10,000+, with complex builds potentially costing more.",
+        intro: "Rather than asking what an online shop costs, ask what orders it must handle. A store with 60 simple products and one delivery rule is not the same project as one with custom bundles, stock in several places and trade customers on different prices. Both may look similar on the homepage.",
         takeaways: [
-            "Scope, not page count, is the biggest driver of cost.",
-            "Custom pricing, integrations and migrations add the most work.",
-            "A phased build lets you launch the parts that earn money first.",
+            "Ask what orders the shop must handle, not only what it should look like.",
+            "If two quotes differ, check what is missing from the cheaper one.",
+            "Separate launch essentials, optional features and recurring costs.",
         ],
         sections: [
             {
-                heading: "1. Catalogue and pricing requirements",
+                heading: "1. A starting range",
                 blocks: [
                     {
                         type: "p",
-                        text: "Product types, variants, filters, trade accounts, personalised pricing and ordering rules influence the amount of development needed.",
+                        text: "Our wider guide uses £2,500–£10,000+ as an indicative planning range for online shops. It is not a market average or a fixed quote. Bespoke integrations, migration or a complex promotion engine can take a build well beyond it.",
                     },
                 ],
             },
             {
-                heading: "2. Integrations and migration",
+                heading: "2. Where the work tends to sit",
                 blocks: [
                     {
-                        type: "p",
-                        text: "Stock, accounting, shipping and payment integrations can increase scope. Moving existing products, customers and URLs also requires planning and testing.",
+                        type: "table",
+                        head: [
+                            "Cost driver",
+                            "What to put in the request for a quote",
+                        ],
+                        rows: [
+                            [
+                                "Product data",
+                                "Number of products and variants, the most complex examples and whether data needs cleaning or importing",
+                            ],
+                            [
+                                "Promotions and pricing",
+                                "Two or three real rules: what combines, which products qualify, rounding and refunds",
+                            ],
+                            [
+                                "Checkout and delivery",
+                                "Payment methods, delivery zones, collection, tax and any extra information you collect",
+                            ],
+                            [
+                                "Stock and fulfilment",
+                                "Where stock is updated, how often it changes and what happens when it runs out",
+                            ],
+                            [
+                                "Integrations",
+                                "Names of accounting, courier, warehouse or CRM tools and what should pass between them",
+                            ],
+                            [
+                                "Admin",
+                                "Routine tasks, who does them and what each person may change",
+                            ],
+                            [
+                                "Migration",
+                                "Data and addresses to keep, a test import and who signs off",
+                            ],
+                            [
+                                "After launch",
+                                "Hosting, monitoring, support hours, maintenance and separate charges",
+                            ],
+                        ],
                     },
                 ],
             },
             {
-                heading: "3. Compare quotes fairly",
+                heading: "3. Describe rules, not feature names",
                 blocks: [
                     {
                         type: "p",
-                        text: "Ask for written deliverables, exclusions, testing, ownership and ongoing support costs. Clarify how changes to scope will be priced rather than comparing headline figures alone.",
+                        text: "“Discounts” could mean one code or a dozen rules that interact. Write them as cases:",
+                    },
+                    {
+                        type: "list",
+                        items: [
+                            "A customer buys three, one is free, and then returns one",
+                            "A voucher is used on an order that already has a bundle price",
+                            "A trade customer orders below the minimum quantity",
+                            "An item sells out while it is in someone’s basket",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "A supplier can price a case. They can only guess at a heading. For SoWhite, for example, a product finder quiz and custom promotion rules were separate pieces of work from the catalogue and checkout.",
                     },
                 ],
             },
             {
-                heading: "4. Build in phases",
+                heading: "4. Compare quotes line by line",
                 blocks: [
                     {
                         type: "p",
-                        text: "Prioritise product discovery, accurate pricing and reliable checkout. Add advanced features later if they are not essential to launch. Plan the architecture so future improvements remain possible.",
+                        text: "If two quotes differ by £1,200, find out what is missing before calling one cheaper. One may cover importing products but not mapping redirects or testing order emails.",
+                    },
+                    {
+                        type: "table",
+                        head: [
+                            "Question",
+                            "Why it matters",
+                        ],
+                        rows: [
+                            [
+                                "What is included and excluded?",
+                                "Gaps become extra charges.",
+                            ],
+                            [
+                                "How is testing done?",
+                                "Payment and order errors cost money and trust.",
+                            ],
+                            [
+                                "How are changes priced?",
+                                "Scope usually changes once people see it working.",
+                            ],
+                            [
+                                "Who owns code, accounts and data?",
+                                "It affects whether you can change supplier.",
+                            ],
+                            [
+                                "What happens after launch?",
+                                "Faults need a named person and a response time.",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Ask each quote to separate essentials for launch, optional features and recurring costs.",
                     },
                 ],
             },
             {
-                heading: "5. Next steps",
+                heading: "5. Don’t forget running costs",
                 blocks: [
                     {
                         type: "p",
-                        text: "At Dashly Studio, we build custom websites around your business requirements. Get in touch to discuss your project and explore the options.",
+                        text: "Budget for hosting, domain, payment fees, email and other services, security updates, support and improvements. Add the time your own team will spend on product data and orders. A lower build price with expensive monthly tools can cost more over three years.",
+                    },
+                ],
+            },
+            {
+                heading: "6. Build in phases",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Launch what is needed to find a product, see the right price, pay and fulfil the order. Postpone features that do not affect those steps, such as a quiz or loyalty scheme, unless your launch depends on them.",
+                    },
+                    {
+                        type: "p",
+                        text: "Tell the developer what may come later, so the data does not have to be rebuilt to support it.",
+                    },
+                ],
+            },
+            {
+                heading: "7. Before you sign off",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Ask for a demonstration of your trickiest order from product page to refund, including the emails and what staff see. Check it on a phone. Agree who is responsible if a payment succeeds but the order does not arrive.",
+                    },
+                    {
+                        type: "links",
+                        label: "Further reading",
+                        items: [
+                            {
+                                label: "See the SoWhite shop",
+                                href: "https://sowhite.com.ua/",
+                            },
+                        ],
+                    },
+                    {
+                        type: "links",
+                        label: "Related guide",
+                        items: [
+                            {
+                                label: "Shopify vs custom e-commerce websites: which is right for your business?",
+                                href: "/blog/shopify-vs-custom-e-commerce-websites-which-is-right-for-your-business/",
+                            },
+                        ],
                     },
                 ],
             },
@@ -1379,15 +3845,16 @@ const ALL_JOURNAL_ARTICLES = [
     {
         slug: "why-site-speed-is-a-sales-feature-for-product-businesses",
         title: "Why site speed is a sales feature for product businesses",
-        excerpt: "Buyers who know what they want leave when a page hesitates.",
+        excerpt:
+            "Test the page where buyers decide, not just the homepage.",
         listingExcerpt:
-            "Buyers who know what they want leave when a page hesitates. How much speed matters, and where it is usually lost.",
+            "Start with the page where someone makes a purchase decision, reproduce the slow step on a phone and retest it properly.",
         seoDescription:
-            "Buyers who know what they want leave when a page hesitates. Why site speed is a sales feature for product businesses, and where it is usually lost.",
+            "Why site speed matters for product businesses: what shoppers notice, where to look and how to retest the pages where buyers decide.",
         category: "web-development",
         publishedAt: "2026-02-04",
-        updatedAt: "2026-02-04",
-        readingMinutes: 1,
+        updatedAt: "2026-12-07",
+        readingMinutes: 2,
         cover: {
             tone: "accent",
             src: "/images/blog/site-speed-analytics-laptop.webp",
@@ -1395,55 +3862,90 @@ const ALL_JOURNAL_ARTICLES = [
             width: 1600,
             height: 800,
         },
-        intro: "Website speed matters for product businesses because customers repeatedly use category pages, search, product details and checkout. Delays can create friction even when the products and prices are right.",
+        intro: "A homepage speed score says little about what happens when a customer filters 300 products or adds a bundle to their basket. Buyers who already know what they want use those steps repeatedly. Start with the page where someone makes a purchase decision, then reproduce the slow step on a phone.",
         takeaways: [
-            "Speed matters most on the pages buyers use repeatedly: categories, search and basket.",
-            "Most lost time comes from images, apps and scripts, not from hosting.",
-            "Fast pages also help search visibility.",
+            "Test the page where someone decides to buy, not just the homepage.",
+            "Reproduce the slow step on a phone and change one thing at a time.",
+            "A better speed score alone is not proof of more sales.",
         ],
         sections: [
             {
-                heading: "1. Where speed affects sales",
+                heading: "1. What shoppers notice",
                 blocks: [
                     {
+                        type: "table",
+                        head: [
+                            "What they notice",
+                            "Where to look",
+                            "A useful retest",
+                        ],
+                        rows: [
+                            [
+                                "The main image or heading appears late",
+                                "Largest Contentful Paint (LCP) and the element the test identifies",
+                                "Several comparable mobile tests of the same address",
+                            ],
+                            [
+                                "A filter or basket button feels unresponsive",
+                                "Interaction to Next Paint (INP) and a browser trace of the action",
+                                "The same action with the same category or basket",
+                            ],
+                            [
+                                "Buttons move while the page loads",
+                                "Cumulative Layout Shift (CLS): images or banners without reserved space",
+                                "Reload and watch whether the button stays put",
+                            ],
+                        ],
+                    },
+                    {
                         type: "p",
-                        text: "Test the journeys customers use most often, especially on mobile. Slow filters, search results or basket updates can interrupt purchasing decisions.",
+                        text: "Google treats LCP of 2.5 seconds or less, INP of 200 milliseconds or less and CLS of 0.1 or less as good. These are targets for real visits, not a promise about sales.",
                     },
                 ],
             },
             {
-                heading: "2. Common performance problems",
+                heading: "2. Common causes",
                 blocks: [
                     {
+                        type: "list",
+                        items: [
+                            "Product images far larger than they are shown",
+                            "Apps and tracking scripts loading on every page",
+                            "Filters that rebuild the whole catalogue after each click",
+                            "Slow server responses for search or stock",
+                        ],
+                    },
+                    {
                         type: "p",
-                        text: "Large images, unnecessary third-party scripts and inefficient catalogue rendering can cause delays. Hosting and server response times may also contribute.",
+                        text: "Remove or delay what a page does not need before considering a rebuild.",
                     },
                 ],
             },
             {
-                heading: "3. Measure before making changes",
+                heading: "3. Read the test correctly",
                 blocks: [
                     {
                         type: "p",
-                        text: "Use PageSpeed Insights and available real-user data to identify loading and interaction problems on representative pages. Prioritise the largest measured bottleneck.",
+                        text: "PageSpeed Insights can show both a simulated test and data from real users. Use the simulated run to reproduce and diagnose a problem. Use real-user data, where available, to see how visitors experience the page over time. It reflects a rolling period, so a fix will not show at once. If there is no data for the page, don’t treat a single run as typical.",
                     },
                 ],
             },
             {
-                heading: "4. Retest and track outcomes",
+                heading: "4. Fix, retest, record",
                 blocks: [
                     {
                         type: "p",
-                        text: "Compare performance before and after changes and monitor checkout completion or enquiries. Better speed can support usability and SEO, but it does not guarantee more sales or higher rankings.",
+                        text: "Change one thing at a time and note the date, page and result. For a shop with enough traffic, check whether more buyers complete the affected step afterwards. A better score alone is not proof of more sales.",
                     },
-                ],
-            },
-            {
-                heading: "5. Next steps",
-                blocks: [
                     {
-                        type: "p",
-                        text: "At Dashly Studio, we design and develop custom websites and online shops for UK businesses. If you are unsure what needs improving, request a free website review.",
+                        type: "links",
+                        label: "Further reading",
+                        items: [
+                            {
+                                label: "Google: how PageSpeed Insights works",
+                                href: "https://developers.google.com/speed/docs/insights/v5/about",
+                            },
+                        ],
                     },
                 ],
             },
@@ -1453,117 +3955,258 @@ const ALL_JOURNAL_ARTICLES = [
         slug: "case-study-a-custom-e-commerce-site-for-a-uk-lighting-retailer",
         // Hidden from the blog, the sitemap and the build until `hidden` is removed.
         hidden: true,
-        title: "Case study: a custom e-commerce site for a UK lighting retailer",
+        title:
+            "Case study: a custom e-commerce site for a UK lighting retailer",
         excerpt:
-            "Why a lighting and safety supplier left its template, what we built instead, and how the work was scoped.",
+            "How a product catalogue helps buyers identify the right fitting and send a useful enquiry.",
         listingExcerpt:
-            "Why a lighting and safety supplier left its template, what we built instead, and how the work was scoped.",
+            "How a product catalogue helps buyers identify the right fitting and gives the retailer enough information to handle the enquiry.",
         seoDescription:
-            "Why a UK lighting and safety supplier left its template, what we built instead, and how the work was scoped. A placeholder case study.",
+            "A case study outline for a UK lighting retailer: how buyers find the right fitting and what the retailer receives.",
         category: "web-design",
         publishedAt: "2026-01-14",
-        updatedAt: "2026-01-14",
+        updatedAt: "2026-12-07",
         readingMinutes: 1,
         cover: { tone: "ink" },
-        intro: "This case study requires verified project information before publication. The supplied draft does not establish the client’s original problems, delivered functionality or measured results.",
+        intro: "A product catalogue has two jobs: help customers identify the right fitting and give the retailer enough information to handle the enquiry. A photo gallery can do the first only partly; a generic contact form often leaves the second to an email back-and-forth.",
         takeaways: [
-            "Each case study follows the same shape: the problem, the build and the result.",
-            "Results are reported as the client measured them, not as estimates.",
-            "The scope and constraints are explained so that the work can be compared fairly.",
+            "A catalogue should help customers identify the right fitting.",
+            "It should also give the retailer enough information to handle the enquiry.",
+            "Following one fitting shows this better than a tour of the whole site.",
         ],
-        sections: [
+        // Internal editorial note (not page copy): keep hidden until permission
+        // to use the client name, the launch status, the implemented purchase or
+        // enquiry flow and the evidence listed in the table are all confirmed.
+        lead: [
             {
-                heading: "1. The starting point",
-                blocks: [
-                    {
-                        type: "p",
-                        text: "Confirm the client’s approved name, previous website setup and specific business requirements.",
-                    },
-                ],
+                type: "p",
+                text: "For this project, the most useful walkthrough would follow one fitting rather than give a tour of the whole site. Start with the question a buyer asks, show how they find the right product and finish on what information the retailer receives. The table below sets out what to demonstrate once the build and launch details are signed off.",
             },
             {
-                heading: "2. The development",
-                blocks: [
-                    {
-                        type: "p",
-                        text: "Confirm the catalogue structure, pricing rules, ordering flow and other features actually delivered. Explain why each decision was made.",
-                    },
+                type: "table",
+                head: [
+                    "Part of the walkthrough",
+                    "Evidence to add before publication",
                 ],
-            },
-            {
-                heading: "3. The outcome",
-                blocks: [
-                    {
-                        type: "p",
-                        text: "Include only verified results or approved client feedback. If measurements are unavailable, describe confirmed deliverables without claiming improvements in sales or performance.",
-                    },
+                rows: [
+                    [
+                        "What the buyer needed",
+                        "A client-approved example of a product question or enquiry that the old setup didn’t handle well.",
+                    ],
+                    [
+                        "How the site handles it",
+                        "A screenshot of an actual product, its relevant specification and the next step.",
+                    ],
+                    [
+                        "What the team receives",
+                        "A redacted example showing which details carry over, only if implemented and tested.",
+                    ],
+                    [
+                        "What changed",
+                        "A verified deliverable, an approved client quote or a measured before-and-after result. Don’t use estimated sales uplift.",
+                    ],
                 ],
             },
         ],
+        sections: [],
     },
     {
         slug: "behind-the-build-structuring-a-large-product-catalogue-for-search",
-        title: "Behind the build: structuring a large product catalogue for search",
+        title:
+            "Behind the build: structuring a large product catalogue for search",
         excerpt:
-            "How we model categories, attributes and URLs so that every product and filter page can be found.",
+            "Which parts of a catalogue deserve their own page, and which should stay filters.",
         listingExcerpt:
-            "How we model categories, attributes and URLs so that every product and filter page can be found in search.",
+            "Categories, product attributes, selected landing pages and temporary filters: which deserve a search page and how to plan one category.",
         seoDescription:
-            "How we model categories, attributes and URLs so that every product and filter page in a large catalogue can be found in search.",
+            "How to structure a large product catalogue for search: categories, attributes, selected landing pages and filters, planned one category at a time.",
         category: "seo",
         publishedAt: "2025-12-10",
-        updatedAt: "2025-12-10",
-        readingMinutes: 1,
-        cover: { tone: "paper" },
-        intro: "A large product catalogue needs a clear data structure so customers can find products and search engines can discover useful pages. Plan categories, attributes and URLs together rather than treating them as separate design tasks.",
+        updatedAt: "2026-12-07",
+        readingMinutes: 3,
+        cover: {
+            tone: "accent",
+            src: "/images/blog/how-to-rank-higher-on-google-illustration.webp",
+            alt: "Illustration of a magnifying glass revealing a growing chart",
+            width: 1600,
+            height: 800,
+        },
+        intro: "Imagine you sell hundreds of light fittings. “Wall lights” makes sense as a category. Finish, size and suitability for different environments work best as product fields unless there is a clear reason for a dedicated page. If every combination gets its own search page, you create more addresses without creating more useful answers.",
         takeaways: [
-            "Categories describe where a product lives; attributes describe what it is.",
-            "Filter pages worth indexing need stable, readable URLs.",
-            "Good structure makes the site faster to build and easier to change.",
+            "Keep details such as finish and size as product fields unless a dedicated page is justified.",
+            "Not every filter combination should become a search landing page.",
+            "Plan one category end to end, with standard fields, before expanding.",
         ],
         sections: [
             {
-                heading: "1. Categories and attributes",
+                heading: "1. Four layers of a catalogue",
                 blocks: [
                     {
-                        type: "p",
-                        text: "Categories organise product groups; attributes describe characteristics such as size, material or compatibility. Use consistent attributes to support filtering without creating unnecessary categories.",
+                        type: "table",
+                        head: [
+                            "Layer",
+                            "Lighting example",
+                            "What to do with it",
+                        ],
+                        rows: [
+                            [
+                                "Main category",
+                                "Wall lights",
+                                "Make it navigable, explain who it is for and link to its products.",
+                            ],
+                            [
+                                "Product attribute",
+                                "Finish, dimensions or SKU",
+                                "Use one field and value format so search and filters stay reliable.",
+                            ],
+                            [
+                                "Selected landing page",
+                                "Brass wall lights",
+                                "Create it only if the range and buyer intent justify it.",
+                            ],
+                            [
+                                "Temporary filter",
+                                "Brass + price range + sorting",
+                                "Help the shopper, without treating it as a Google landing page.",
+                            ],
+                        ],
                     },
                 ],
             },
             {
-                heading: "2. Choose useful filter pages",
+                heading: "2. Fix the data model first",
                 blocks: [
                     {
                         type: "p",
-                        text: "Give selected filter combinations stable URLs when they serve genuine search demand and provide useful content. Avoid indexing every possible combination, which can create duplicate or low-value pages.",
+                        text: "Decide which fields every product has and which belong to particular categories. For each, set the allowed values and units.",
+                    },
+                    {
+                        type: "table",
+                        head: [
+                            "Field",
+                            "Inconsistent",
+                            "Consistent",
+                        ],
+                        rows: [
+                            [
+                                "Finish",
+                                "Brass, brass effect, BRS",
+                                "A fixed list that separates brass from brass effect",
+                            ],
+                            [
+                                "Width",
+                                "20cm, 200 mm, 0.2m",
+                                "One unit, stored as a number",
+                            ],
+                            [
+                                "Colour temperature",
+                                "Warm, warm white, 3000K",
+                                "A number in kelvin plus one display label",
+                            ],
+                            [
+                                "Product code",
+                                "Typed into the description",
+                                "Its own searchable field",
+                            ],
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "Free text feels quick when adding one product and breaks filters across hundreds. Name one place where each value is edited, so a correction reaches the listing, product page and downloads together.",
                     },
                 ],
             },
             {
-                heading: "3. Manage crawling and indexing",
+                heading: "3. Keep categories shallow and meaningful",
                 blocks: [
                     {
                         type: "p",
-                        text: "Use internal links, appropriate canonical tags and indexing controls according to the purpose of each page. Include important indexable pages in the sitemap and check them in Search Console.",
+                        text: "A category should match how buyers think about the range. If two branches differ only by colour or size, that difference is probably an attribute. Decide where a product lives when it could fit two categories, and give it one main address while listing it in both if useful.",
                     },
                 ],
             },
             {
-                heading: "4. Keep the catalogue maintainable",
+                heading: "4. Decide which filtered pages deserve to rank",
                 blocks: [
                     {
                         type: "p",
-                        text: "Define product fields and category rules centrally so staff can add products without editing templates. Test search, filters and product pages as the catalogue grows.",
+                        text: "A dedicated page is worth considering when all of these are true:",
+                    },
+                    {
+                        type: "list",
+                        items: [
+                            "People search for that combination",
+                            "You stock enough relevant products",
+                            "The page can say something useful about choosing within that range",
+                            "It will still make sense in six months",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "“Brass wall lights” may pass. “Brass wall lights under £40 sorted by newest” will not. Give selected pages readable, stable addresses, their own title and introduction and links from the parent category.",
                     },
                 ],
             },
             {
-                heading: "5. Next steps",
+                heading: "5. Control crawling and indexing",
                 blocks: [
                     {
                         type: "p",
-                        text: "At Dashly Studio, we design and develop custom websites and online shops for UK businesses. If you are unsure what needs improving, request a free website review.",
+                        text: "Filters can produce an enormous number of addresses. Decide the rules before launch:",
+                    },
+                    {
+                        type: "list",
+                        ordered: true,
+                        items: [
+                            "Which addresses should be indexed.",
+                            "Which filter addresses should not be crawled at all.",
+                            "Which near-duplicates should point to a main version with a canonical tag.",
+                            "What an empty filter result returns.",
+                        ],
+                    },
+                    {
+                        type: "p",
+                        text: "These tools do different jobs. Robots.txt controls crawling, noindex keeps a crawled page out of results and a canonical tag is a hint about the preferred version. Customers can still use a filter whose result is not a search page.",
+                    },
+                ],
+            },
+            {
+                heading: "6. Links, sitemap and discontinued products",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Important categories and products should be reachable through ordinary links, not only through the search box. List the pages you want indexed in the sitemap.",
+                    },
+                    {
+                        type: "p",
+                        text: "Plan what happens when products change. Keep a temporarily unavailable product online and say so. For a discontinued one, redirect to a close replacement if there is a real one. Otherwise let the page return “not found” rather than sending everyone to the homepage.",
+                    },
+                ],
+            },
+            {
+                heading: "7. Plan one category end to end",
+                blocks: [
+                    {
+                        type: "p",
+                        text: "Take ten varied products and enter them in a sample spreadsheet with standard fields. Ask a colleague to add an eleventh without inventing a new spelling or value. Then check that search finds each one by code and name, that filters return the right items and that the addresses you intend to index are consistent.",
+                    },
+                    {
+                        type: "p",
+                        text: "Only then apply the structure to the rest. Afterwards, review failed searches and Search Console from time to time: they show which names buyers use and which pages are earning visits.",
+                    },
+                    {
+                        type: "links",
+                        label: "Further reading",
+                        items: [
+                            {
+                                label: "Google: managing filter URLs",
+                                href: "https://developers.google.com/crawling/docs/faceted-navigation",
+                            },
+                            {
+                                label: "Google: crawlable internal links",
+                                href: "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+                            },
+                        ],
                     },
                 ],
             },

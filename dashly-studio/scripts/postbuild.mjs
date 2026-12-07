@@ -284,6 +284,10 @@ function renderJournalBlock(block) {
             return `<blockquote><p>${escapeHtml(block.text)}</p></blockquote>`;
         case "image":
             return `<p>${escapeHtml(block.caption)}</p>`;
+        case "links":
+            return `<p>${escapeHtml(block.label)}: ${block.items
+                .map((item) => renderLink(item.href, item.label))
+                .join("; ")}</p>`;
         case "table": {
             const head = block.head
                 .map((cell) => `<th scope="col">${escapeHtml(cell)}</th>`)
@@ -331,9 +335,10 @@ function renderArticleFallback(page) {
                 `<section id="${escapeHtml(getSectionId(section.heading))}"><h2>${escapeHtml(section.heading)}</h2>${section.blocks.map(renderJournalBlock).join("")}</section>`,
         )
         .join("\n");
-    const takeaways = article.takeaways
-        .map((item) => `<li>${escapeHtml(item)}</li>`)
-        .join("");
+    const takeaways = article.takeaways.length
+        ? `<aside aria-label="Key takeaways"><p>Key takeaways</p><ul>${article.takeaways.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></aside>`
+        : "";
+    const lead = (article.lead ?? []).map(renderJournalBlock).join("");
 
     return `<main id="main-content" tabindex="-1">
     <nav aria-label="Breadcrumb">${renderLink("/", "Home")} / ${renderLink(JOURNAL_PATH, "Blog")} / ${escapeHtml(category)}</nav>
@@ -343,8 +348,9 @@ function renderArticleFallback(page) {
             <h1>${escapeHtml(article.title)}</h1>
             <p>By ${escapeHtml(JOURNAL_AUTHOR.name)}, ${escapeHtml(JOURNAL_AUTHOR.role)}. Published <time datetime="${article.publishedAt}">${escapeHtml(formatArticleDate(article.publishedAt))}</time> · ${article.readingMinutes} min read</p>
         </header>
-        <aside aria-label="Key takeaways"><p>Key takeaways</p><ul>${takeaways}</ul></aside>
+        ${takeaways}
         <p>${escapeHtml(article.intro)}</p>
+        ${lead}
         ${sections}
         <footer><p>${escapeHtml(JOURNAL_AUTHOR.name)}. ${escapeHtml(JOURNAL_AUTHOR.bio)}</p></footer>
     </article>

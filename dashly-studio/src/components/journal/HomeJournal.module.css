@@ -1,0 +1,91 @@
+.root {
+    padding-block: var(--space-section-padding);
+    background: linear-gradient(var(--color-surface-accent-subtle), var(--color-surface-page));
+    color: var(--color-text-primary);
+    font-family: var(--font-family-sans);
+    overflow: clip;
+}
+
+.container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: calc(var(--container-wide) + var(--container-gutter) + var(--container-gutter));
+    margin-inline: auto;
+    padding-inline: var(--container-gutter);
+}
+
+.header {
+    display: grid;
+    gap: var(--space-lg);
+    margin-block-end: var(--space-xl);
+}
+
+.intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+.track {
+    display: flex;
+    gap: var(--space-md);
+    list-style: none;
+    margin: var(--space-0) calc(var(--container-gutter) * -1);
+    padding: var(--space-3xs) var(--container-gutter) var(--space-md);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--container-gutter);
+    scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+    display: none;
+}
+
+.slide {
+    min-width: 0;
+    flex: 0 0 var(--home-journal-slide-width);
+    scroll-snap-align: start;
+}
+
+.controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+    margin-block-start: var(--space-md);
+}
+
+@media (max-width: 47.999rem) {
+    .root {
+        padding-block: var(--space-lg);
+    }
+
+    .header {
+        gap: var(--space-sm);
+        margin-block-end: var(--space-md);
+    }
+
+    .intro {
+        gap: var(--space-sm);
+    }
+
+    .controls {
+        margin-block-start: var(--space-2xs);
+    }
+}
+
+@media (min-width: 48rem) {
+    .root {
+        --home-journal-visible-cards: 2;
+        --home-journal-slide-width: calc((100% - var(--space-md)) / var(--home-journal-visible-cards));
+    }
+}
+
+@media (min-width: 64rem) {
+    .root {
+        --home-journal-visible-cards: 3;
+        --home-journal-slide-width: calc((100% - var(--space-md) - var(--space-md)) / var(--home-journal-visible-cards));
+    }
+}

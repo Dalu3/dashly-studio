@@ -52,7 +52,7 @@
 .inlineText {
     margin: var(--space-0);
     max-width: var(--measure-default);
-    font-size: var(--type-small);
+    font-size: var(--type-article-body);
     font-weight: var(--font-weight-regular);
     line-height: var(--line-height-relaxed);
 }
@@ -148,7 +148,7 @@
 
 .eyebrow {
     margin: var(--space-0);
-    font-size: var(--type-metadata);
+    font-size: var(--type-article-body);
     font-weight: var(--font-weight-semibold);
     letter-spacing: var(--letter-spacing-wider);
     line-height: var(--line-height-label);
@@ -203,7 +203,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-2xs);
-    font-size: var(--type-small);
+    font-size: var(--type-article-body);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-body-compact);
 }
@@ -296,7 +296,7 @@
 .note {
     margin: var(--space-0);
     color: var(--color-text-secondary);
-    font-size: 0.8125rem; /* 13px: clearly smaller than the 14px steps */
+    font-size: var(--type-article-body);
     line-height: var(--line-height-body-compact);
     text-align: center;
 }
@@ -312,12 +312,13 @@
 }
 
 .band:not(.bandAccent) .secondaryButton {
-    border-color: rgb(var(--c-white-rgb) / 0.6);
-    color: var(--color-text-inverse);
+    border-color: var(--color-surface-raised);
+    background: var(--color-surface-raised);
+    color: var(--color-text-primary);
 }
 
 .band:not(.bandAccent) .secondaryButton:hover {
-    background: rgb(var(--c-white-rgb) / 0.12);
+    background: rgb(var(--c-white-rgb) / 0.88);
 }
 
 .band:not(.bandAccent) .note {

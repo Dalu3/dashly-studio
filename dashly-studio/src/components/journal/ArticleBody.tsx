@@ -1,6 +1,9 @@
+import { Fragment } from "react";
+
 import { getSectionId } from "@/data/journal.js";
 
 import { ArticleCover } from "./ArticleCover";
+import { JournalLink } from "./JournalLink";
 import styles from "./ArticleBody.module.css";
 import type { ArticleBlock, ArticleSection } from "./types";
 
@@ -42,6 +45,24 @@ function Block({ block }: { block: ArticleBlock }) {
             );
         case "note":
             return <p className={styles.note}>{block.text}</p>;
+        case "links":
+            return (
+                <p className={styles.links}>
+                    {block.label}:{" "}
+                    {block.items.map((item, itemIndex) => (
+                        <Fragment key={item.href}>
+                            {itemIndex > 0 ? "; " : null}
+                            {item.href.startsWith("/") ? (
+                                <JournalLink href={item.href}>{item.label}</JournalLink>
+                            ) : (
+                                <a href={item.href} target="_blank" rel="noopener noreferrer">
+                                    {item.label}
+                                </a>
+                            )}
+                        </Fragment>
+                    ))}
+                </p>
+            );
         case "table":
             return (
                 <div className={styles.tableWrap}>
@@ -83,16 +104,24 @@ function Block({ block }: { block: ArticleBlock }) {
 
 interface ArticleBodyProps {
     intro: string;
+    lead?: ArticleBlock[];
     sections: ArticleSection[];
 }
 
 /**
  * Renders an article's intro and sections; the CTA belongs after the article.
  */
-export function ArticleBody({ intro, sections }: ArticleBodyProps) {
+export function ArticleBody({ intro, lead = [], sections }: ArticleBodyProps) {
     return (
         <div className={styles.body}>
             <p className={styles.intro}>{intro}</p>
+            {lead.length > 0 ? (
+                <div className={styles.lead}>
+                    {lead.map((block, blockIndex) => (
+                        <Block key={blockIndex} block={block} />
+                    ))}
+                </div>
+            ) : null}
             {sections.map((section) => {
                 const id = getSectionId(section.heading);
 

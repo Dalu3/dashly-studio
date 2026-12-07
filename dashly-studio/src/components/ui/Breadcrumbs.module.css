@@ -11,7 +11,7 @@
     padding-inline: var(--container-gutter);
     /* Clears the floating header. */
     padding-block-start: calc(var(--space-2xl) + var(--space-sm));
-    font-size: var(--type-small);
+    font-size: var(--type-article-body);
     line-height: var(--line-height-body-compact);
 }
 
@@ -77,5 +77,16 @@
 @media (min-width: 64rem) {
     .root {
         padding-block-start: calc(var(--space-3xl) + var(--space-md));
+    }
+
+    .current {
+        max-width: 100%;
+    }
+
+    .text {
+        overflow: visible;
+        text-overflow: clip;
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
 }

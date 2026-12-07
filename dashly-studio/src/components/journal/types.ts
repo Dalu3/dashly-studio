@@ -10,7 +10,8 @@ export type ArticleBlock =
     | { type: "image"; tone: CoverTone; caption: string }
     | { type: "code"; language: string; code: string }
     | { type: "note"; text: string }
-    | { type: "table"; head: string[]; rows: string[][]; columnLayout?: "balanced" };
+    | { type: "table"; head: string[]; rows: string[][]; columnLayout?: "balanced" }
+    | { type: "links"; label: string; items: { label: string; href: string }[] };
 
 export interface ArticleSection {
     heading: string;
@@ -43,7 +44,10 @@ export interface JournalArticle {
     readingMinutes: number;
     cover: ArticleCoverData;
     intro: string;
+    /** The key takeaways box is hidden when this is empty. */
     takeaways: string[];
+    /** Blocks between the intro and the first heading. */
+    lead?: ArticleBlock[];
     sections: ArticleSection[];
     /** Optional per-article override of the shared inline CTA. */
     cta?: InlineCta;

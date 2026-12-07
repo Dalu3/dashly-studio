@@ -5,7 +5,7 @@
     gap: var(--space-2xs) var(--space-xs);
     margin: var(--space-0);
     color: var(--color-text-primary);
-    font-size: var(--type-small);
+    font-size: var(--type-article-body);
     line-height: var(--line-height-small);
 }
 

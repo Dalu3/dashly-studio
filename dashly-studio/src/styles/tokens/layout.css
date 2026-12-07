@@ -40,6 +40,8 @@
     --journal-review-card-wide-width: 44rem;
     --journal-cta-content-width: 78rem;
     --journal-cta-gutter: clamp(var(--space-md), 6vw, var(--space-3xl));
+    --home-journal-slide-width: 85%;
+    --home-journal-visible-cards: 1;
 
     /* ---- Content max-width in use ------------------------------------------- */
     --content-max-width: var(--container-default);

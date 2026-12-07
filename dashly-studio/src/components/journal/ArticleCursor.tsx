@@ -17,7 +17,7 @@ export function ArticleCursor() {
         const mover = moverRef.current;
         if (
             !mover ||
-            !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+            !window.matchMedia("(min-width: 48rem) and (hover: hover) and (pointer: fine)").matches
         ) {
             return undefined;
         }

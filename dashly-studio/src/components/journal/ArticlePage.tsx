@@ -136,7 +136,7 @@ export default function ArticlePage({ slug }: { slug: string }) {
             <article className={styles.article}>
                 <div className={styles.layout}>
                     <aside className={styles.rail}>
-                        <ArticleToc items={tocItems} />
+                        {tocItems.length > 0 ? <ArticleToc items={tocItems} /> : null}
                     </aside>
 
                     <div className={styles.content}>
@@ -147,21 +147,26 @@ export default function ArticlePage({ slug }: { slug: string }) {
                             priority
                         />
 
-                        <aside className={styles.takeaways} aria-label="Key takeaways">
-                            <p className={styles.takeawaysLabel}>Key takeaways</p>
-                            <ul role="list">
-                                {article.takeaways.map((item) => (
-                                    <li key={item}>{item}</li>
-                                ))}
-                            </ul>
-                        </aside>
+                        {article.takeaways.length > 0 ? (
+                            <aside className={styles.takeaways} aria-label="Key takeaways">
+                                <p className={styles.takeawaysLabel}>Key takeaways</p>
+                                <ul role="list">
+                                    {article.takeaways.map((item) => (
+                                        <li key={item}>{item}</li>
+                                    ))}
+                                </ul>
+                            </aside>
+                        ) : null}
 
-                        <div className={styles.mobileToc}>
-                            <ArticleToc items={tocItems} inline />
-                        </div>
+                        {tocItems.length > 0 ? (
+                            <div className={styles.mobileToc}>
+                                <ArticleToc items={tocItems} inline />
+                            </div>
+                        ) : null}
 
                         <ArticleBody
                             intro={article.intro}
+                            lead={article.lead}
                             sections={article.sections}
                         />
 

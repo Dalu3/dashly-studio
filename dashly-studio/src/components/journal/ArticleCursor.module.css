@@ -1,6 +1,7 @@
 /* Round arrow that replaces the mouse pointer over the article rows. */
 
 .mover {
+    display: none;
     position: fixed;
     z-index: 60;
     inset: 0 auto auto 0;
@@ -28,7 +29,11 @@
 }
 
 /* The system pointer is hidden over the whole row, gaps included. */
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+    .mover {
+        display: block;
+    }
+
     :global([data-cursor-area]),
     :global([data-cursor-area]) * {
         cursor: none;
