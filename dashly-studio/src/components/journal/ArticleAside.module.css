@@ -1,0 +1,115 @@
+/* Share + about. Stacked under the text by default; a sticky right rail once
+   there is room for a third column. */
+
+.aside {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-lg);
+}
+
+.share {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: var(--space-xs);
+}
+
+.shareLabel {
+    margin: var(--space-0);
+    font-size: var(--type-metadata);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-wider);
+    line-height: var(--line-height-label);
+    text-transform: uppercase;
+}
+
+.shareList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin: var(--space-0);
+    padding: var(--space-0);
+    list-style: none;
+}
+
+.shareButton {
+    display: inline-flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-0);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-circle);
+    background: var(--color-surface-raised);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition: var(--transition-colors);
+}
+
+.shareButton:hover {
+    border-color: var(--color-action-accent-bg);
+    background: var(--color-action-accent-bg);
+}
+
+.shareButton:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus-ring);
+}
+
+.copied {
+    position: absolute;
+    inset-block-start: calc(100% + var(--space-xs));
+    inset-inline-start: var(--space-0);
+    min-height: 1em;
+    margin: var(--space-0);
+    color: var(--color-text-secondary);
+    font-size: var(--type-small);
+    line-height: var(--line-height-small);
+}
+
+/* ---- About card: plain white card, project image, one line, one link ---- */
+
+.about {
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-raised);
+}
+
+.aboutImage {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--journal-about-image-aspect-ratio);
+    object-fit: cover;
+}
+
+.aboutBody {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+}
+
+.aboutTitle {
+    margin: var(--space-0);
+    font-size: 1rem; /* 16px, a notch above the 14px text beneath */
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-type-h3);
+}
+
+.aboutText {
+    margin: var(--space-0);
+    color: var(--color-text-secondary);
+    font-size: var(--type-small);
+    line-height: var(--line-height-relaxed);
+}
+
+/* The site's own text + arrow action (TextArrowAction), as in the header. */
+.aboutAction {
+    margin-block-start: var(--space-3xs);
+    font-size: var(--type-small);
+}

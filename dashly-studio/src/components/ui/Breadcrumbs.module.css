@@ -1,0 +1,81 @@
+/* One fixed place for the trail: same frame as the header (Header.css) and the
+   same offset as the Blog page's first row (JournalPage toolbar). */
+.root {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    max-width: calc(
+        var(--container-wide) + var(--container-gutter) + var(--container-gutter)
+    );
+    margin-inline: auto;
+    padding-inline: var(--container-gutter);
+    /* Clears the floating header. */
+    padding-block-start: calc(var(--space-2xl) + var(--space-sm));
+    font-size: var(--type-small);
+    line-height: var(--line-height-body-compact);
+}
+
+.list {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-2xs);
+    margin: var(--space-0);
+    padding: var(--space-0);
+    list-style: none;
+}
+
+.list li {
+    display: inline-flex;
+    min-width: 0;
+    color: var(--color-text-secondary);
+}
+
+.list li + li::before {
+    content: "/";
+    margin-inline-end: var(--space-2xs);
+}
+
+.list a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition-colors);
+}
+
+.list a:hover {
+    color: var(--color-text-primary);
+    text-decoration: underline;
+}
+
+.list a:focus-visible {
+    outline: 1px solid var(--color-focus-ring);
+    outline-offset: var(--space-3xs);
+}
+
+/* The title is already the page heading directly below on a phone. */
+.current {
+    display: none !important;
+}
+
+@media (min-width: 48rem) {
+    .current {
+        display: inline-flex !important;
+        max-width: 28rem;
+    }
+
+    /* Ellipsis only works on the text itself, not on its flex parent. */
+    .text {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+@media (min-width: 64rem) {
+    .root {
+        padding-block-start: calc(var(--space-3xl) + var(--space-md));
+    }
+}

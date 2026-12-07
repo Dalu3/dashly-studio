@@ -1,0 +1,219 @@
+/**
+ * Long-form article typography. Sizes use the approved --type-* roles only
+ * (body, h2, h3, small); rhythm uses the spacing scale.
+ */
+
+.body {
+    /* A grid item: without this a wide table would stretch the whole column. */
+    min-width: 0;
+    color: var(--color-text-primary);
+    font-size: var(--type-article-body);
+    line-height: var(--line-height-relaxed);
+}
+
+.body > * + * {
+    margin-block-start: var(--space-lg);
+}
+
+.body p,
+.body ul,
+.body ol,
+.body blockquote,
+.body figure,
+.body pre {
+    margin: var(--space-0);
+}
+
+.body section > * + * {
+    margin-block-start: var(--space-sm);
+}
+
+.intro {
+    color: var(--color-text-primary);
+}
+
+.body h2 {
+    margin: var(--space-0);
+    font-size: var(--type-h3);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-tight);
+    line-height: var(--line-height-type-h3);
+    overflow-wrap: break-word;
+}
+
+.body section > h2 + * {
+    margin-block-start: var(--space-sm);
+}
+
+.body section {
+    padding-block-start: var(--space-md);
+}
+
+/* --bp-md: avoid adding section padding to the mobile block spacing. */
+@media (max-width: 48rem) {
+    .body > * + * {
+        margin-block-start: var(--space-md);
+    }
+
+    .body section {
+        padding-block-start: var(--space-0);
+    }
+}
+
+.body h3 {
+    margin: var(--space-0);
+    font-size: 1em;
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-type-h3);
+}
+
+.body section > h3 {
+    margin-block-start: var(--space-md);
+}
+
+.body section > h3 + * {
+    margin-block-start: var(--space-3xs);
+}
+
+.body ul,
+.body ol {
+    display: grid;
+    gap: var(--space-2xs);
+    padding-inline-start: var(--space-md);
+}
+
+.body blockquote {
+    padding-inline-start: var(--space-md);
+    border-inline-start: 2px solid var(--color-border-strong);
+    font-weight: var(--font-weight-semibold);
+}
+
+.figure {
+    display: grid;
+    gap: var(--space-2xs);
+}
+
+.image {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-lg);
+}
+
+.figure figcaption {
+    color: var(--color-text-secondary);
+    font-size: var(--type-article-body);
+    line-height: var(--line-height-body-compact);
+}
+
+.code {
+    box-sizing: border-box;
+    overflow-x: auto;
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-inverse);
+    color: var(--color-text-inverse);
+    font-family: var(--font-family-mono);
+    font-size: var(--type-article-body);
+    line-height: var(--line-height-relaxed);
+    tab-size: 2;
+}
+
+.code:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus-ring);
+}
+
+.note {
+    color: var(--color-text-secondary);
+    font-style: italic;
+}
+
+/* Respond to the reading column, including when both sidebars are visible. */
+.tableWrap {
+    container-type: inline-size;
+    max-width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+}
+
+.tableWrap:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus-ring);
+}
+
+.table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: var(--type-article-body);
+    line-height: var(--line-height-body-compact);
+    text-align: start;
+}
+
+.table th,
+.table td {
+    padding: var(--space-2xs) var(--space-xs);
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.table thead th {
+    background: var(--color-surface-sunken);
+    font-weight: var(--font-weight-bold);
+}
+
+.table tbody th {
+    font-weight: var(--font-weight-semibold);
+}
+
+.table[data-columns="2"] thead th:first-child {
+    width: var(--journal-table-label-column-width);
+}
+
+.table[data-column-layout="balanced"] thead th:first-child {
+    width: var(--journal-table-balanced-label-column-width);
+}
+
+.table tbody tr + tr > * {
+    border-block-start: 1px solid var(--color-border-default);
+}
+
+.cellLabel {
+    display: none;
+}
+
+/* --bp-sm: stack comparisons when the column is narrower than a large phone. */
+@container (max-width: 30rem) {
+    .table,
+    .table tbody,
+    .table tr,
+    .table th,
+    .table td {
+        display: block;
+    }
+
+    .table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .table tbody th {
+        background: var(--color-surface-sunken);
+    }
+
+    .table tbody tr + tr > td {
+        border-block-start: 0;
+    }
+
+    .cellLabel {
+        display: block;
+        margin-block-end: var(--space-3xs);
+        font-weight: var(--font-weight-semibold);
+    }
+}
+

@@ -1,0 +1,42 @@
+/* Round arrow that replaces the mouse pointer over the article rows. */
+
+.mover {
+    position: fixed;
+    z-index: 60;
+    inset: 0 auto auto 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.arrow {
+    width: calc(var(--space-lg) + var(--space-3xs));
+    height: calc(var(--space-lg) + var(--space-3xs));
+    margin: calc((var(--space-lg) + var(--space-3xs)) / -2) 0 0
+        calc((var(--space-lg) + var(--space-3xs)) / -2);
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+        opacity var(--duration-fast),
+        transform var(--duration-fast);
+}
+
+.mover[data-visible="true"] .arrow {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* The system pointer is hidden over the whole row, gaps included. */
+@media (hover: hover) and (pointer: fine) {
+    :global([data-cursor-area]),
+    :global([data-cursor-area]) * {
+        cursor: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .arrow {
+        transition: none;
+    }
+}

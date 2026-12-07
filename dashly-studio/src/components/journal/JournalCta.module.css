@@ -1,0 +1,409 @@
+/** Calls to action used by the journal: one inline card, one closing band. */
+
+.button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    padding: var(--space-2xs) var(--space-md);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-raised);
+    color: var(--color-text-primary);
+    font-size: var(--type-control);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-body-compact);
+    text-decoration: none;
+    transition: var(--transition-colors), var(--transition-shadow);
+}
+
+.button:hover {
+    background: var(--color-action-accent-bg);
+    color: var(--color-action-accent-text);
+}
+
+.button:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus-ring);
+}
+
+/* ---- Inline card (inside an article) ------------------------------------ */
+
+.inline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    box-sizing: border-box;
+    padding: var(--space-sm);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-inverse);
+    color: var(--color-text-inverse);
+}
+
+.inlineTitle {
+    margin: var(--space-0);
+    font-size: var(--type-body);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-tight);
+    line-height: var(--line-height-type-body);
+}
+
+.inlineText {
+    margin: var(--space-0);
+    max-width: var(--measure-default);
+    font-size: var(--type-small);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-relaxed);
+}
+
+.inline .inlineAction {
+    align-self: flex-start;
+    max-width: 100%;
+    margin-block-start: var(--space-0);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-inverse);
+    white-space: normal;
+}
+
+.inline .inlineAction:hover {
+    color: var(--color-text-accent);
+}
+
+/* ---- Closing band -------------------------------------------------------- */
+
+.band {
+    padding-block: var(--space-section-padding);
+    background: var(--color-surface-inverse);
+    color: var(--color-text-inverse);
+}
+
+.band:not(.bandAccent) {
+    background-image: radial-gradient(
+        circle,
+        var(--color-action-accent-bg-subtle) 1px,
+        transparent 1px
+    );
+    background-size: var(--space-xl) var(--space-xl);
+}
+
+.bandAccent {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(
+        180deg,
+        var(--color-surface-page),
+        rgb(var(--c-accent-400-rgb) / 0.28) 45%,
+        rgb(var(--c-accent-400-rgb) / 0.5)
+    );
+    color: var(--color-text-primary);
+}
+
+/* The dark band's dot grid, fading out towards the top with the gradient. */
+.bandAccent::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(
+        circle,
+        rgb(var(--c-accent-400-rgb) / 0.7) 1px,
+        transparent 1px
+    );
+    background-size: var(--space-xl) var(--space-xl);
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 75%);
+    mask-image: linear-gradient(180deg, transparent, #000 75%);
+    pointer-events: none;
+}
+
+.bandAccent .button {
+    background: var(--color-action-primary-bg);
+    color: var(--color-action-primary-text);
+}
+
+.bandAccent .button:hover {
+    background: var(--color-action-accent-bg);
+    color: var(--color-action-accent-text);
+}
+
+.bandInner {
+    display: grid;
+    box-sizing: border-box;
+    width: 100%;
+    /* Keep both CTA columns within the standard content width. */
+    max-width: calc(
+        var(--journal-cta-content-width) + var(--journal-cta-gutter) + var(--journal-cta-gutter)
+    );
+    margin-inline: auto;
+    padding-inline: var(--journal-cta-gutter);
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.bandCopy {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-md);
+}
+
+.eyebrow {
+    margin: var(--space-0);
+    font-size: var(--type-metadata);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--letter-spacing-wider);
+    line-height: var(--line-height-label);
+    text-transform: uppercase;
+    color: var(--color-text-process-muted);
+}
+
+.bandAccent .eyebrow {
+    color: var(--color-text-secondary);
+}
+
+.bandTitle {
+    margin: var(--space-0);
+    font-size: var(--type-h2);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-tighter);
+    line-height: var(--line-height-type-display);
+    text-wrap: balance;
+}
+
+.bandAccentWord {
+    color: var(--color-text-accent);
+}
+
+.bandText {
+    margin: var(--space-0);
+    max-width: var(--measure-default);
+    font-size: 1rem; /* 16px: readable, a clear step below the 35px title */
+    line-height: var(--line-height-relaxed);
+}
+
+.bandCopy .bandTitle + .bandText {
+    margin-block-start: var(--space-0);
+}
+
+.bandAccent .bandCopy {
+    align-content: center;
+}
+
+/* ---- Ticked list, actions and small print ------------------------------- */
+
+.checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-md);
+    margin: var(--space-2xs) var(--space-0) var(--space-0);
+    padding: var(--space-0);
+    list-style: none;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-size: var(--type-small);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-body-compact);
+}
+
+/* Plain tick, no filled circle. */
+.checkMark {
+    display: inline-flex;
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-accent);
+}
+
+.checkMark svg {
+    width: 100%;
+    height: 100%;
+    stroke-width: 3.5;
+}
+
+.actions {
+    display: grid;
+    width: max-content;
+    max-width: 100%;
+    justify-items: stretch;
+    gap: var(--space-xs);
+}
+
+.cardButton {
+    display: inline-flex;
+    min-height: 3.25rem;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: var(--space-3xs) var(--space-2xs) var(--space-3xs) var(--space-lg);
+    border-radius: var(--radius-pill);
+    background: var(--color-action-primary-bg);
+    color: var(--color-action-primary-text);
+    font-size: var(--type-control);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-body-compact);
+    text-decoration: none;
+    transition: var(--transition-colors), var(--transition-shadow);
+}
+
+/* The arrow artwork is portrait: pin it to a square box so the circle sits
+   dead centre and the same distance from the top, bottom and right edges. */
+.cardButton > span {
+    width: 2.5rem;
+    height: 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+}
+
+/* Hover only turns the button greyer; the arrow stays put. */
+.cardButton:hover {
+    background: rgb(var(--c-ink-800-rgb) / 0.82);
+}
+
+.secondaryButton {
+    display: inline-flex;
+    min-height: 3.25rem;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3xs) var(--space-lg);
+    border: 1px solid var(--color-action-primary-bg);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-primary);
+    font-size: var(--type-control);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-body-compact);
+    text-decoration: none;
+    transition: var(--transition-colors), var(--transition-shadow);
+}
+
+/* A light tint, so it never competes with the solid main button. */
+.secondaryButton:hover {
+    background: rgb(var(--c-ink-800-rgb) / 0.08);
+}
+
+.cardButton:focus-visible,
+.secondaryButton:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus-ring);
+}
+
+.note {
+    margin: var(--space-0);
+    color: var(--color-text-secondary);
+    font-size: 0.8125rem; /* 13px: clearly smaller than the 14px steps */
+    line-height: var(--line-height-body-compact);
+    text-align: center;
+}
+
+/* On the dark band the buttons turn light. */
+.band:not(.bandAccent) .cardButton {
+    background: var(--color-surface-raised);
+    color: var(--color-text-primary);
+}
+
+.band:not(.bandAccent) .cardButton:hover {
+    background: rgb(var(--c-white-rgb) / 0.88);
+}
+
+.band:not(.bandAccent) .secondaryButton {
+    border-color: rgb(var(--c-white-rgb) / 0.6);
+    color: var(--color-text-inverse);
+}
+
+.band:not(.bandAccent) .secondaryButton:hover {
+    background: rgb(var(--c-white-rgb) / 0.12);
+}
+
+.band:not(.bandAccent) .note {
+    color: rgb(var(--c-white-rgb) / 0.7);
+}
+
+/* Wide screens: copy and ticks on the left, actions on the right. */
+@media (min-width: 64rem) {
+    .bandInner {
+        width: fit-content;
+        max-width: 100%;
+        grid-template-columns: minmax(0, max-content) max-content;
+        gap: calc(var(--space-xl) + var(--space-md));
+    }
+}
+
+@media (min-width: 80rem) {
+    .bandTitle {
+        white-space: nowrap;
+    }
+}
+
+/* Phones: two columns sized to their text, so no label breaks. */
+@media (max-width: 39.99rem) {
+    .checks {
+        display: grid;
+        grid-template-columns: repeat(2, max-content);
+        /* Fill down each column first: SEO sits under Design. */
+        grid-template-rows: repeat(2, auto);
+        grid-auto-flow: column;
+        justify-content: start;
+        /* 8px between the columns on small phones, opening up to 32px as the
+           screen widens. */
+        gap: var(--space-xs)
+            clamp(var(--space-2xs), 12vw - 2.75rem, var(--space-lg));
+        /* Pull the list up: 12px under the description, not the column gap. */
+        margin-block-start: calc(var(--space-xs) - var(--space-md));
+    }
+
+    .check {
+        gap: var(--space-3xs);
+        white-space: nowrap;
+    }
+
+    /* Full-width buttons, level with the copy on both sides. */
+    .actions {
+        width: 100%;
+    }
+}
+
+/* Too narrow for two whole labels side by side. */
+@media (max-width: 23.4rem) {
+    .checks {
+        grid-template-columns: max-content;
+        grid-template-rows: none;
+        grid-auto-flow: row;
+    }
+}
+
+/* Below the two-column layout the buttons share a row as soon as both fit,
+   and wrap to a stack when they do not. */
+@media (max-width: 63.99rem) {
+    /* The column never grows past the screen, so the buttons wrap instead. */
+    .bandInner {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    /* One shared basis, so buttons on the same row are the same width. */
+    .actions > a {
+        flex: 1 1 15rem;
+        white-space: nowrap;
+    }
+
+    .note {
+        flex-basis: 100%;
+    }
+
+    /* Label and arrow sit together as one centred group. */
+    .cardButton {
+        justify-content: center;
+        gap: var(--space-2xs);
+        padding-inline: var(--space-sm);
+    }
+}
