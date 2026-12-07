@@ -1,0 +1,49 @@
+/* Services hero and page tokens. Text uses approved typography roles. */
+.pendulum-page {
+    --pendulum-bg: var(--color-action-accent-bg);
+    --pendulum-ink: var(--color-text-primary);
+    --pendulum-paper: var(--color-surface-raised);
+    --pendulum-tile: var(--color-surface-inverse);
+    --pendulum-bg2: var(--pendulum-bg);
+    --pendulum-nav-text: var(--color-text-primary);
+    --pendulum-content-bg: var(--color-surface-page);
+    --pendulum-card-bg: var(--color-surface-raised);
+    --pendulum-card-border: var(--color-border-subtle);
+    --pendulum-accent: var(--color-action-accent-bg);
+    --pendulum-content-width: var(--container-wide);
+    --pendulum-min-height: 36rem;
+    --pendulum-word-width: 11ch;
+    --pendulum-text-gutter: 6%;
+    --pendulum-text-lift: 12svh;
+    --pendulum-shadow-color: rgb(40 10 0 / 0.36);
+    --pendulum-shadow-blur: 1.375rem;
+    --pendulum-grab-radius: 30%;
+    --pendulum-hit-inset: 22% 8% 34%;
+    --pendulum-grain-opacity: 0.08;
+    --pendulum-glow: radial-gradient(120% 80% at 50% 50%, rgb(255 255 255 / 0.14), transparent 55%, rgb(0 0 0 / 0.1) 100%);
+    --pendulum-nav-z: 20;
+    --pendulum-hero-action-width: 23rem;
+    --pendulum-hero-action-bottom: var(--space-xl);
+    --pendulum-hero-action-z: 7;
+}
+
+/* Services index and detail page design system. */
+.services-page {
+    --services-content-width: 76rem;
+    --services-row-index-width: var(--space-lg);
+    --services-row-min-height: 7rem;
+    --services-row-padding: var(--space-md) var(--space-sm);
+    --services-row-border: var(--color-border-default);
+    --services-row-hover-bg: var(--color-surface-accent-subtle);
+    --services-arrow-size: var(--space-xl);
+    --services-arrow-bg: var(--color-action-accent-bg);
+    --services-reveal-distance: var(--space-sm);
+}
+
+.service-detail-page {
+    --services-content-width: 76rem;
+    --services-detail-header-offset: calc(var(--space-4xl) + var(--space-lg));
+    --services-detail-copy-width: var(--container-narrow);
+    --services-detail-hero-bg: var(--color-surface-accent-subtle);
+    --services-row-border: var(--color-border-default);
+}

@@ -8,7 +8,9 @@
 export const SERVICE_OFFERINGS = [
     {
         id: "landing",
+        slug: "landing-page",
         label: "Landing Page",
+        teaser: "One focused page for one clear offer.",
         description:
             "A one-page website designed to turn visitors into customers with a clear message and strong call to action.",
         projectType: "Landing Page",
@@ -16,7 +18,9 @@ export const SERVICE_OFFERINGS = [
     },
     {
         id: "multi-page",
+        slug: "multi-page-website",
         label: "Multi-Page Website",
+        teaser: "A complete home for your whole business.",
         description:
             "A complete business website with dedicated pages for your services, company, portfolio, contact information and more.",
         projectType: "Multi-Page Web",
@@ -24,7 +28,9 @@ export const SERVICE_OFFERINGS = [
     },
     {
         id: "catalogue",
+        slug: "catalogue-website",
         label: "Catalogue Website",
+        teaser: "Let people explore your range and get in touch.",
         description:
             "Display your products or services in a structured online catalogue without online payments. Perfect for browsing and enquiries.",
         projectType: "Catalogue Web",
@@ -32,7 +38,9 @@ export const SERVICE_OFFERINGS = [
     },
     {
         id: "ecommerce",
+        slug: "e-commerce",
         label: "E-Commerce",
+        teaser: "A store designed to make buying feel easy.",
         description:
             "Sell products online with a secure store, product management and shopping cart.",
         projectType: "E-commerce",
@@ -40,7 +48,9 @@ export const SERVICE_OFFERINGS = [
     },
     {
         id: "web-application",
+        slug: "web-application",
         label: "Web Application",
+        teaser: "A custom tool built around how you work.",
         description:
             "A tailored digital product that brings your workflow, customers and business tools together in one place.",
         projectType: "Web Application",
