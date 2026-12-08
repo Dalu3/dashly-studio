@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en-GB">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>How to choose the right website for your business | Dashly Studio</title>
+        <meta name="description" content="How to choose the right website for your business: what to build first for each customer task, what can wait and a brief you can send to any developer." />
+        <meta name="robots" content="noindex,follow" />
+        <meta name="application-name" content="Dashly Studio" />
+        <meta name="author" content="Dashly Studio" />
+        <meta name="theme-color" content="#f6f6f6" />
+        <meta name="format-detection" content="telephone=no" />
+        <link rel="canonical" href="https://dashly.studio/blog/how-to-choose-the-right-website-for-your-business/" />
+        <link rel="alternate" hreflang="en-gb" href="https://dashly.studio/blog/how-to-choose-the-right-website-for-your-business/" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="preload" href="/videos/hero-background-poster.webp" as="image" type="image/webp" fetchpriority="high" />
+        <!-- Only Hero/header weights are critical for the first viewport. The
+             regular and medium weights remain available through @font-face and
+             load on demand when below-the-fold UI needs them. -->
+        <link rel="preload" href="/fonts/sora-600.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/sora-700.woff2" as="font" type="font/woff2" crossorigin />
+        <meta property="og:locale" content="en_GB" />
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="Dashly Studio" />
+        <meta property="og:title" content="How to choose the right website for your business | Dashly Studio" />
+        <meta property="og:description" content="How to choose the right website for your business: what to build first for each customer task, what can wait and a brief you can send to any developer." />
+        <meta property="og:url" content="https://dashly.studio/blog/how-to-choose-the-right-website-for-your-business/" />
+        <meta property="og:image" content="https://dashly.studio/images/blog/og/how-to-choose-website-team-at-laptop.jpg" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:alt" content="Two people discussing a website on a laptop at a wooden table" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="628" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="How to choose the right website for your business | Dashly Studio" />
+        <meta name="twitter:description" content="How to choose the right website for your business: what to build first for each customer task, what can wait and a brief you can send to any developer." />
+        <meta name="twitter:image" content="https://dashly.studio/images/blog/og/how-to-choose-website-team-at-laptop.jpg" />
+        <meta name="twitter:image:alt" content="Two people discussing a website on a laptop at a wooden table" />
+        <script type="application/ld+json" data-route-schema="true">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://dashly.studio/blog/how-to-choose-the-right-website-for-your-business/#article","url":"https://dashly.studio/blog/how-to-choose-the-right-website-for-your-business/","mainEntityOfPage":"https://dashly.studio/blog/how-to-choose-the-right-website-for-your-business/","headline":"How to choose the right website for your business","description":"How to choose the right website for your business: what to build first for each customer task, what can wait and a brief you can send to any developer.","inLanguage":"en-GB","articleSection":"Tips & Insights","image":["https://dashly.studio/images/blog/og/how-to-choose-website-team-at-laptop.jpg"],"datePublished":"2026-10-14","dateModified":"2026-12-07","author":{"@type":"Person","name":"Daria Lysunets"},"publisher":{"@id":"https://dashly.studio/#organization"},"isPartOf":{"@id":"https://dashly.studio/blog/#blog"}},{"@type":"BreadcrumbList","@id":"https://dashly.studio/blog/how-to-choose-the-right-website-for-your-business/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dashly.studio/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dashly.studio/blog/"},{"@type":"ListItem","position":3,"name":"How to choose the right website for your business","item":"https://dashly.studio/blog/how-to-choose-the-right-website-for-your-business/"}]}]}</script>
+        <style>
+            html,
+            body {
+                background-color: #f6f6f6;
+                margin: 0;
+                padding: 0;
+            }
+        </style>
+        <script>
+            document.documentElement.setAttribute("data-js-loading", "");
+            const isPageReload = performance.getEntriesByType("navigation")
+                .some((entry) => entry.type === "reload");
+            window.__dashlyInitialLoader = {
+                startedAt: performance.now(),
+                minimumDuration: isPageReload ? 500 : 0,
+            };
+            // Reloads show the loader on every route, including the home page.
+            if (isPageReload) {
+                document.documentElement.setAttribute("data-loader", "");
+            } else if (/^\/(index\.html)?$/.test(window.location.pathname)) {
+                document.documentElement.setAttribute("data-home-poster", "");
+            }
+        </script>
+        <style>
+            /*
+             * Pre-mount hero backdrop — the only shell that may run before the
+             * bundled stylesheet and React code, so it deliberately lives in
+             * the HTML document. It shows the hero's own poster, which means
+             * the first paint is already the final hero background: no
+             * spinner, no artificial wait, and no frame in which the
+             * prerendered no-JS fallback is exposed. App.jsx removes it once
+             * React has committed its first tree, and the Hero's own
+             * video/poster takes over in the same place.
+             */
+            #initial-hero-poster {
+                display: none;
+            }
+
+            html[data-js-loading][data-home-poster] #initial-hero-poster {
+                position: fixed;
+                inset: 0;
+                z-index: var(--z-max, 100);
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                background-color: var(--color-surface-page, #f6f6f6);
+            }
+
+            html[data-js-loading][data-loader] #initial-hero-poster,
+            #initial-loader {
+                display: none;
+            }
+
+            html[data-js-loading][data-loader] #initial-loader {
+                display: grid;
+            }
+
+            /*
+             * Page loader, shared with src/components/ui/PageLoader.jsx. It
+             * lives here so it can paint before any bundled stylesheet.
+             */
+            .dl-loader {
+                position: fixed;
+                inset: 0;
+                z-index: 2147483000;
+                display: grid;
+                place-items: center;
+                background-color: var(--color-surface-page, #f6f6f6);
+            }
+
+            .dl-loader__spinner {
+                width: 48px;
+                height: 48px;
+                box-sizing: border-box;
+                border: 6px solid rgb(99 213 255 / 0.2);
+                border-top-color: #63d5ff;
+                border-radius: 50%;
+                animation: dl-spin 0.25s linear infinite;
+            }
+
+            .dl-loader__label {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+
+            @keyframes dl-spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            /* Reduced motion: keep it turning, slowly, so it still reads as loading. */
+            @media (prefers-reduced-motion: reduce) {
+                .dl-loader__spinner {
+                    animation-duration: 2.4s;
+                }
+            }
+        </style>
+      <script type="module" crossorigin src="/assets/index-r4eV5Eyu.js"></script>
+      <link rel="stylesheet" crossorigin href="/assets/index-2FrMx-VU.css">
+        <meta property="article:published_time" content="2026-10-14" />
+        <meta property="article:modified_time" content="2026-12-07" />
+    </head>
+
+    <body>
+        <img
+            id="initial-hero-poster"
+            src="/videos/hero-background-poster.webp"
+            alt=""
+            aria-hidden="true"
+            fetchpriority="high"
+            decoding="sync"
+            width="1920"
+            height="1080"
+        />
+        <div id="initial-loader" class="dl-loader" aria-hidden="true">
+            <span class="dl-loader__spinner"></span>
+        </div>
+        <div id="static-page-content"><a class="skip-to-main-content" href="#main-content">Skip to main content</a><header>
+    <a href="/" aria-label="Dashly Studio home">Dashly Studio</a>
+    <nav aria-label="Primary">
+        <a href="/#work">Work</a>
+        <a href="/services/">Services</a>
+        <a href="/#stages">Process</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+    </nav>
+</header><main id="main-content" tabindex="-1">
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Tips &amp; Insights</nav>
+    <article>
+        <header>
+            <p>Tips &amp; Insights</p>
+            <h1>How to choose the right website for your business</h1>
+            <p>By Daria Lysunets, Founder, Dashly Studio. Published <time datetime="2026-10-14">14 Oct 2026</time> · 8 min read</p>
+        </header>
+        <aside aria-label="Key takeaways"><p>Key takeaways</p><ul><li>Start with the task a visitor should be able to complete without extra help.</li><li>Choose the type of website from that task and your business model, not from your industry.</li><li>Separate launch essentials from later features, and decide who will run the site.</li></ul></aside>
+        <p>Write this sentence before you ask anyone for a quote: “A visitor should be able to ___ without having to ___.” For example: “A buyer should be able to find a compatible fitting without emailing us a photo.” That tells a developer more than “We need a modern site with five pages”, and it gives you a way to judge every idea that follows.</p>
+        
+        <section id="1-match-the-website-to-the-customer-s-main-task"><h2>1. Match the website to the customer’s main task</h2><table><thead><tr><th scope="col">Customer’s main task</th><th scope="col">What to build first</th><th scope="col">What can wait</th></tr></thead><tbody><tr><th scope="row">Respond to one campaign</th><td>A landing page with one offer and one form.</td><td>A large navigation menu or blog.</td></tr><tr><th scope="row">Compare services and request a quote</th><td>A small site with separate pages for the services buyers compare.</td><td>An instant quote calculator until pricing rules are clear.</td></tr><tr><th scope="row">Buy a product online</th><td>A shop with a catalogue, delivery information, payments and order confirmations.</td><td>A loyalty programme or product quiz unless the launch depends on it.</td></tr><tr><th scope="row">Reserve a time</th><td>A service page tied to a booking tool and clear cancellation information.</td><td>A bespoke calendar if your existing tool works.</td></tr><tr><th scope="row">Request pricing for technical products</th><td>A searchable trade catalogue and a form that includes the selected product or SKU.</td><td>Online payment if you still need to review each order.</td></tr><tr><th scope="row">See documents or manage repeat purchases</th><td>A customer portal, if customers need a secure place to do this repeatedly.</td><td>Building the portal before testing demand or access needs.</td></tr></tbody></table><p>These types combine. A business website can have a booking tool, and a shop can have a portfolio. Choose the one that carries the main task and add the others only when they have a job to do.</p></section>
+<section id="2-what-each-type-has-to-get-right"><h2>2. What each type has to get right</h2><h3>Landing page</h3><p>A landing page suits one offer: a campaign, a launch, an event or a new idea you want to test. It needs a heading that names the offer, who it is for, the price or how pricing works, one piece of evidence and one action. If you find yourself adding a second and third offer, you probably need separate pages.</p><h3>Business website</h3><p>Choose this if you sell several services or buyers need detail before they get in touch. Give each service that people compare its own page, with what is included, an example of the work and a way to ask about that service. A builder offering kitchens, bathrooms and extensions should not make a kitchen customer read through loft conversions to find the form.</p><h3>Portfolio</h3><p>If people hire you on the strength of past work, the projects are the product. A gallery alone leaves questions open. For each project, say what the client asked for, what made it difficult and what you did. Three well explained jobs help more than thirty unlabelled photographs.</p><h3>Booking website</h3><p>Write down your booking rules before choosing a tool: services and their length, which staff can do what, deposits, cancellations, reminders and calendar syncing. A salon where only two people offer a particular treatment needs a tool that knows that. Test rescheduling as well as booking.</p><h3>Online shop</h3><p>Ten handmade items and several thousand parts from different suppliers are different projects. Before choosing a platform, list your product options, delivery rules, promotions, trade prices and how stock is updated. These decide the cost far more than the look of the homepage.</p><h3>Customer portal or web application</h3><p>A portal gives signed-in customers their own documents, prices or order history. A web application performs a task, such as calculating a quote from dimensions, materials and quantity. Both need decisions about who can see what, where the data lives and what happens when something fails.</p></section>
+<section id="3-your-business-model-matters-more-than-your-industry"><h2>3. Your business model matters more than your industry</h2><p>Consider three furniture businesses.</p><table><thead><tr><th scope="col">Business</th><th scope="col">What the website mainly has to do</th></tr></thead><tbody><tr><th scope="row">Sells standard furniture to households</th><td>Show products, take payment and arrange delivery.</td></tr><tr><th scope="row">Makes furniture to order</th><td>Collect dimensions and finishes, then support a quote rather than a checkout.</td></tr><tr><th scope="row">Supplies hotels and offices</th><td>Handle trade accounts, agreed prices, bulk orders and invoices.</td></tr></tbody></table><p>All three sell furniture. Copying the website of the first would leave the other two working around it every day. When you look for reference sites, choose businesses that sell the way you do.</p></section>
+<section id="4-follow-one-customer-from-search-to-sale"><h2>4. Follow one customer from search to sale</h2><p>Write down the steps a typical customer takes, from first hearing about you to paying. Next to each step, note what they need to know and what they might worry about. Three recent enquiries are a good source: the questions in them are the content your site is missing.</p><p>For someone buying expensive furniture, the steps might be: check the style, compare materials, confirm the dimensions fit, understand delivery, then order. Each one points to something the site needs. A step with no question and no action attached to it does not need a page.</p></section>
+<section id="5-sort-features-before-you-price-them"><h2>5. Sort features before you price them</h2><table><thead><tr><th scope="col">Priority</th><th scope="col">Meaning</th><th scope="col">Examples</th></tr></thead><tbody><tr><th scope="row">Essential</th><td>The main task fails without it.</td><td>Product catalogue, checkout, enquiry form</td></tr><tr><th scope="row">Useful</th><td>It saves time or removes friction.</td><td>Better filters, automatic emails, a calculator</td></tr><tr><th scope="row">Later</th><td>Worth doing once demand is proven.</td><td>Loyalty scheme, extra languages, customer dashboard</td></tr></tbody></table><p>Be strict with the first row. A new retailer may need a catalogue, checkout and order management at launch, and nothing from the third row. Tell your developer about the later items anyway, because some of them affect how data should be structured from the start.</p></section>
+<section id="6-decide-who-will-run-it"><h2>6. Decide who will run it</h2><p>Someone has to change prices, add products, update opening hours and answer enquiries. Name that person now and list the changes they will make in a normal month. Ask each supplier to show how they would make three of them.</p><p>A service business may only need to edit text, photos and case studies. A shop may need stock, orders, discounts and different access levels for different staff. A site that looks right but needs a developer for every price change will fall out of date.</p></section>
+<section id="7-budget-for-the-whole-job"><h2>7. Budget for the whole job</h2><p>A quote for design and development is only part of the cost. Ask about:</p><ul><li>Copy, photography and product data, and who prepares them</li><li>Payment, booking, accounting or delivery integrations</li><li>Domain, hosting and software subscriptions</li><li>Maintenance, support and who fixes faults</li><li>Who owns the domain, content, code and accounts</li></ul><p>Building in phases can help: launch the essential task, watch how people use it, then add the next piece. It only works if the first version was planned with the next one in mind.</p></section>
+<section id="8-builder-shop-platform-or-custom-build"><h2>8. Builder, shop platform or custom build</h2><p>The type of website and the way it is built are separate decisions. Settle the first, then look at these three routes.</p><table><thead><tr><th scope="col">Route</th><th scope="col">Fits when</th><th scope="col">Check before committing</th></tr></thead><tbody><tr><th scope="row">Website builder</th><td>Your needs are standard and you want to edit the site yourself.</td><td>Can it do your hardest task, and what can you take with you if you leave?</td></tr><tr><th scope="row">Shop platform</th><td>Selling online is the main job and your selling rules are common ones.</td><td>Which features need a paid plan or app?</td></tr><tr><th scope="row">Custom build</th><td>An important process does not fit existing tools.</td><td>Who maintains it, who owns the code and what does a small change cost?</td></tr></tbody></table><p>You can also mix them. A custom calculator can sit inside a standard site, and an established booking or payment service can sit inside a custom one. Build only the part that is genuinely yours.</p></section>
+<section id="9-work-through-an-example"><h2>9. Work through an example</h2><p>A florist wants a new website. “We need an online shop” sounds complete, but look at what customers actually do.</p><p>Most orders are bouquets for a particular day within a local area. So the main task is: “A customer should be able to order flowers for a chosen date without phoning to ask whether you deliver there.”</p><p>That sentence sets the priorities. At launch the site needs a small range, a delivery postcode check, available dates with a cut-off time, a gift message and payment. A loyalty scheme, a blog and a bouquet builder can wait. Weddings are a different journey with a different decision, so they get their own page with past work and an enquiry form, not a checkout.</p><p>The same exercise works for any business. Name the common order, the rule that makes it awkward and the journey that is different enough to need its own route.</p></section>
+<section id="10-test-before-you-commit"><h2>10. Test before you commit</h2><p>Ask each supplier, or try yourself in a trial account:</p><ol><li>Complete the main task on a phone, from first page to confirmation.</li><li>Enter one awkward case, such as a sold-out date or an address you don’t serve.</li><li>Make one routine change as the person who will run the site.</li><li>Export the data you would need if you moved.</li></ol><p>A demonstration using your own products tells you far more than a gallery of other people’s sites.</p></section>
+<section id="11-mistakes-that-make-websites-expensive"><h2>11. Mistakes that make websites expensive</h2><ul><li>Choosing a design before agreeing what visitors need to do</li><li>Asking for every feature at launch, then testing none of them properly</li><li>Leaving copy and photographs until the design is finished</li><li>Building a customer login because competitors have one</li><li>Replacing a booking or stock system that already works</li><li>Not asking who holds the domain and account passwords</li></ul><p>Each of these is easier to avoid in a one-page brief than to correct after launch.</p></section>
+<section id="12-after-launch-check-the-choice-was-right"><h2>12. After launch, check the choice was right</h2><p>Pick two or three measures that match the main task before the site goes live: completed bookings, quote requests with enough detail, orders without a follow-up call. Note where you are today.</p><p>After a month or two, compare. Look at where people give up and what they still phone to ask. That list should decide what you build next, rather than the feature list you wrote before anyone had used the site.</p></section>
+<section id="13-a-brief-you-can-send-to-any-developer"><h2>13. A brief you can send to any developer</h2><p>Keep it to one page:</p><ol><li>The main customer task and the one action that means success.</li><li>The systems your team uses today.</li><li>Three non-negotiables, such as “Stock is managed in one place”.</li><li>Three things that can wait.</li><li>The person who will change prices and answer enquiries after launch.</li><li>Your budget range and any date that cannot move.</li></ol><p>Send the same brief to each supplier. You do not need technical answers. A good supplier will ask about the process behind each line and tell you which items they would not build yet.</p><p>Related guide: <a href="/blog/how-much-does-a-website-cost-in-the-uk-in-2027/">How much does a website cost in the UK in 2027?</a></p></section>
+        <footer><p>Daria Lysunets. Daria runs Dashly Studio in Aberdeen, building custom-coded e-commerce and catalogue websites for UK product businesses.</p></footer>
+    </article>
+    <p><a href="/blog/">Back to the blog</a></p>
+</main><footer>
+    <p>Dashly Studio — web design and development studio based in Aberdeen, Scotland, serving businesses worldwide.</p>
+    <nav aria-label="Footer navigation">
+        <a href="/#work">Work</a>
+        <a href="/services/">Services</a>
+        <a href="/#stages">Process</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+        <a href="/terms/">Terms and Conditions</a>
+        <a href="/privacy/">Privacy Policy</a>
+    </nav>
+    <nav aria-label="Social links">
+        <a href="https://www.instagram.com/dashly__studio?igsh=bDhteTk3cTNwbHZs&amp;utm_source=qr">Instagram</a>
+        <a href="https://www.facebook.com/share/1CJ437vchm/?mibextid=wwXIfr">Facebook</a>
+        <a href="https://www.linkedin.com/company/dashly-studio/">LinkedIn</a>
+    </nav>
+</footer></div>
+        <div id="root"></div>
+        <!-- Website chat. Code and styles are served by the bot itself (a
+             separate Cloudflare Worker), so it changes without a site build. -->
+        <script type="module" src="https://dashly-bot.dashly-studio.workers.dev/widget.js"></script>
+    </body>
+</html>

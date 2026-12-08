@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en-GB">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Why is my website not showing up on Google? | Dashly Studio</title>
+        <meta name="description" content="Why is my website not showing up on Google? Check the page with URL Inspection and see what to do for noindex, robots.txt, canonical and other statuses." />
+        <meta name="robots" content="noindex,follow" />
+        <meta name="application-name" content="Dashly Studio" />
+        <meta name="author" content="Dashly Studio" />
+        <meta name="theme-color" content="#f6f6f6" />
+        <meta name="format-detection" content="telephone=no" />
+        <link rel="canonical" href="https://dashly.studio/blog/why-is-my-website-not-showing-up-on-google/" />
+        <link rel="alternate" hreflang="en-gb" href="https://dashly.studio/blog/why-is-my-website-not-showing-up-on-google/" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="preload" href="/videos/hero-background-poster.webp" as="image" type="image/webp" fetchpriority="high" />
+        <!-- Only Hero/header weights are critical for the first viewport. The
+             regular and medium weights remain available through @font-face and
+             load on demand when below-the-fold UI needs them. -->
+        <link rel="preload" href="/fonts/sora-600.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/sora-700.woff2" as="font" type="font/woff2" crossorigin />
+        <meta property="og:locale" content="en_GB" />
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="Dashly Studio" />
+        <meta property="og:title" content="Why is my website not showing up on Google? | Dashly Studio" />
+        <meta property="og:description" content="Why is my website not showing up on Google? Check the page with URL Inspection and see what to do for noindex, robots.txt, canonical and other statuses." />
+        <meta property="og:url" content="https://dashly.studio/blog/why-is-my-website-not-showing-up-on-google/" />
+        <meta property="og:image" content="https://dashly.studio/images/blog/og/website-not-showing-on-google.jpg" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:alt" content="Tablet showing the Google search page on a wooden desk" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="628" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Why is my website not showing up on Google? | Dashly Studio" />
+        <meta name="twitter:description" content="Why is my website not showing up on Google? Check the page with URL Inspection and see what to do for noindex, robots.txt, canonical and other statuses." />
+        <meta name="twitter:image" content="https://dashly.studio/images/blog/og/website-not-showing-on-google.jpg" />
+        <meta name="twitter:image:alt" content="Tablet showing the Google search page on a wooden desk" />
+        <script type="application/ld+json" data-route-schema="true">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://dashly.studio/blog/why-is-my-website-not-showing-up-on-google/#article","url":"https://dashly.studio/blog/why-is-my-website-not-showing-up-on-google/","mainEntityOfPage":"https://dashly.studio/blog/why-is-my-website-not-showing-up-on-google/","headline":"Why is my website not showing up on Google?","description":"Why is my website not showing up on Google? Check the page with URL Inspection and see what to do for noindex, robots.txt, canonical and other statuses.","inLanguage":"en-GB","articleSection":"SEO","image":["https://dashly.studio/images/blog/og/website-not-showing-on-google.jpg"],"datePublished":"2026-08-13","dateModified":"2026-12-07","author":{"@type":"Person","name":"Daria Lysunets"},"publisher":{"@id":"https://dashly.studio/#organization"},"isPartOf":{"@id":"https://dashly.studio/blog/#blog"}},{"@type":"BreadcrumbList","@id":"https://dashly.studio/blog/why-is-my-website-not-showing-up-on-google/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dashly.studio/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dashly.studio/blog/"},{"@type":"ListItem","position":3,"name":"Why is my website not showing up on Google?","item":"https://dashly.studio/blog/why-is-my-website-not-showing-up-on-google/"}]}]}</script>
+        <style>
+            html,
+            body {
+                background-color: #f6f6f6;
+                margin: 0;
+                padding: 0;
+            }
+        </style>
+        <script>
+            document.documentElement.setAttribute("data-js-loading", "");
+            const isPageReload = performance.getEntriesByType("navigation")
+                .some((entry) => entry.type === "reload");
+            window.__dashlyInitialLoader = {
+                startedAt: performance.now(),
+                minimumDuration: isPageReload ? 500 : 0,
+            };
+            // Reloads show the loader on every route, including the home page.
+            if (isPageReload) {
+                document.documentElement.setAttribute("data-loader", "");
+            } else if (/^\/(index\.html)?$/.test(window.location.pathname)) {
+                document.documentElement.setAttribute("data-home-poster", "");
+            }
+        </script>
+        <style>
+            /*
+             * Pre-mount hero backdrop — the only shell that may run before the
+             * bundled stylesheet and React code, so it deliberately lives in
+             * the HTML document. It shows the hero's own poster, which means
+             * the first paint is already the final hero background: no
+             * spinner, no artificial wait, and no frame in which the
+             * prerendered no-JS fallback is exposed. App.jsx removes it once
+             * React has committed its first tree, and the Hero's own
+             * video/poster takes over in the same place.
+             */
+            #initial-hero-poster {
+                display: none;
+            }
+
+            html[data-js-loading][data-home-poster] #initial-hero-poster {
+                position: fixed;
+                inset: 0;
+                z-index: var(--z-max, 100);
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                background-color: var(--color-surface-page, #f6f6f6);
+            }
+
+            html[data-js-loading][data-loader] #initial-hero-poster,
+            #initial-loader {
+                display: none;
+            }
+
+            html[data-js-loading][data-loader] #initial-loader {
+                display: grid;
+            }
+
+            /*
+             * Page loader, shared with src/components/ui/PageLoader.jsx. It
+             * lives here so it can paint before any bundled stylesheet.
+             */
+            .dl-loader {
+                position: fixed;
+                inset: 0;
+                z-index: 2147483000;
+                display: grid;
+                place-items: center;
+                background-color: var(--color-surface-page, #f6f6f6);
+            }
+
+            .dl-loader__spinner {
+                width: 48px;
+                height: 48px;
+                box-sizing: border-box;
+                border: 6px solid rgb(99 213 255 / 0.2);
+                border-top-color: #63d5ff;
+                border-radius: 50%;
+                animation: dl-spin 0.25s linear infinite;
+            }
+
+            .dl-loader__label {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+
+            @keyframes dl-spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            /* Reduced motion: keep it turning, slowly, so it still reads as loading. */
+            @media (prefers-reduced-motion: reduce) {
+                .dl-loader__spinner {
+                    animation-duration: 2.4s;
+                }
+            }
+        </style>
+      <script type="module" crossorigin src="/assets/index-r4eV5Eyu.js"></script>
+      <link rel="stylesheet" crossorigin href="/assets/index-2FrMx-VU.css">
+        <meta property="article:published_time" content="2026-08-13" />
+        <meta property="article:modified_time" content="2026-12-07" />
+    </head>
+
+    <body>
+        <img
+            id="initial-hero-poster"
+            src="/videos/hero-background-poster.webp"
+            alt=""
+            aria-hidden="true"
+            fetchpriority="high"
+            decoding="sync"
+            width="1920"
+            height="1080"
+        />
+        <div id="initial-loader" class="dl-loader" aria-hidden="true">
+            <span class="dl-loader__spinner"></span>
+        </div>
+        <div id="static-page-content"><a class="skip-to-main-content" href="#main-content">Skip to main content</a><header>
+    <a href="/" aria-label="Dashly Studio home">Dashly Studio</a>
+    <nav aria-label="Primary">
+        <a href="/#work">Work</a>
+        <a href="/services/">Services</a>
+        <a href="/#stages">Process</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+    </nav>
+</header><main id="main-content" tabindex="-1">
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / SEO</nav>
+    <article>
+        <header>
+            <p>SEO</p>
+            <h1>Why is my website not showing up on Google?</h1>
+            <p>By Daria Lysunets, Founder, Dashly Studio. Published <time datetime="2026-08-13">13 Aug 2026</time> · 8 min read</p>
+        </header>
+        <aside aria-label="Key takeaways"><p>Key takeaways</p><ul><li>First find out whether the page is missing from Google or just ranking too low.</li><li>Check the exact page in URL Inspection and act on the status it reports.</li><li>Request indexing after a real fix: there is no guaranteed date.</li></ul></aside>
+        <p>“My website isn’t on Google” can mean three things: Google has not found the page, Google has not added it to its index, or the page is indexed but too far down for anyone to see. Each needs a different fix, so work out which one you have before changing anything.</p>
+        
+        <section id="1-find-out-which-problem-you-have"><h2>1. Find out which problem you have</h2><p>Google crawls pages to discover them, indexes the ones it decides to keep and then ranks indexed pages for each search. A page can pass one stage and stop at the next.</p><p>Check the exact page you want people to find, not just the business name. In Google Search Console, open URL Inspection and paste the full HTTPS address. Read the indexed result first. A successful live test shows that Google can access the current version; it doesn’t prove that version has been indexed.</p><p>Typing site: followed by your domain into Google gives a quick impression, but it does not list everything and is no substitute for URL Inspection.</p></section>
+<section id="2-what-url-inspection-tells-you"><h2>2. What URL Inspection tells you</h2><table><thead><tr><th scope="col">What you see</th><th scope="col">What to do next</th></tr></thead><tbody><tr><th scope="row">URL is on Google</th><td>Open the Performance report and filter by the page. Missing results for a broad search are a ranking question, not an indexing fault.</td></tr><tr><th scope="row">URL is unknown to Google</th><td>Link to the page from a relevant live page, check that it is in the sitemap and request indexing.</td></tr><tr><th scope="row">Excluded by a noindex rule</th><td>If the page should be public, find where the CMS or server sets the rule, remove it and test again.</td></tr><tr><th scope="row">Blocked by robots.txt</th><td>Check whether an accidental rule blocks an important page.</td></tr><tr><th scope="row">Google selected another canonical</th><td>Compare the duplicate addresses and link consistently to the one you want indexed.</td></tr><tr><th scope="row">Not found, redirected or server error</th><td>Follow the address. Fix an accidental error or link to the final live page.</td></tr><tr><th scope="row">Discovered or crawled but not indexed</th><td>Check that the page is useful, distinct and linked from a relevant page.</td></tr></tbody></table></section>
+<section id="3-if-the-website-is-new"><h2>3. If the website is new</h2><p>Google may take days or weeks to discover new pages, and it does not promise to index them. A new site usually has few links pointing to it, so give Google clear routes in:</p><ol><li>Set up Search Console and verify the domain.</li><li>Submit an XML sitemap that lists the pages you want indexed.</li><li>Link every important page from your navigation or from related pages.</li><li>Request indexing for the few pages that matter most.</li><li>Link to the site from profiles and partners where it makes sense.</li></ol><p>Requesting the same page again and again does not move it up a queue.</p></section>
+<section id="4-if-something-is-blocking-google"><h2>4. If something is blocking Google</h2><p>These often survive from development, a redesign or a move to new hosting.</p><h3>A leftover noindex rule</h3><p>Developers often hide a site while building it. Look for a “discourage search engines” setting in the CMS, or a noindex tag in the page or server headers. Remove it only from pages that should be public.</p><h3>A robots.txt rule</h3><p>Robots.txt controls crawling. A single broad rule can block a whole folder. It is also not a way to hide confidential pages: a blocked address can still appear in results, and Google cannot read a noindex tag on a page it may not crawl. Protect private content with a login.</p><h3>The wrong canonical address</h3><p>A canonical tag suggests which version of similar pages to index. If product or service pages all point to the homepage, Google may leave them out. Each distinct page should normally point to itself.</p><h3>Errors and redirect chains</h3><p>Server errors, missing pages and long chains of redirects waste visits. After changing addresses, redirect each old one to its closest equivalent and update internal links and the sitemap.</p><h3>Content that only appears after an action</h3><p>Google can process JavaScript, but content that loads only after a click, a search or a scroll may be missed. Use real links with their own addresses for products and categories. In the live test, view the rendered page and check that your main text is there.</p></section>
+<section id="5-if-the-page-is-indexed-but-you-cannot-find-it"><h2>5. If the page is indexed but you cannot find it</h2><p>Now the question is why other pages answer the search better.</p><h3>The page does not say what you offer</h3><p>“Helping your business move forward” gives Google and visitors little to work with. “Accounting for small businesses in Aberdeen” names the service, the customer and the place. Use the words customers use in the title, main heading and opening lines. Repeating them over and over does not help.</p><h3>There is not enough to read</h3><p>A few lines and a stock photo rarely compete with a page that explains what is included, shows examples and answers common questions. Add information a buyer needs, not text for its own sake. Copying a manufacturer’s description onto hundreds of products leaves them looking like everyone else’s.</p><h3>The search is too competitive</h3><p>A new studio is unlikely to appear quickly for “web design UK”. “Web design for furniture makers in Scotland” is a narrower search with fewer, closer competitors. Start where you can offer the best answer.</p><h3>Few people know about the site</h3><p>Relevant links, mentions and reviews build up over time. Suppliers, trade bodies, local press and partners are sensible places to start. Avoid bought links, which break Google’s spam policies.</p><h3>Local details are missing or inconsistent</h3><p>For searches such as “electrician near me”, check that your location and service area are clear on the site. If you are eligible, complete a Google Business Profile with the right category, hours and contact details. Distance from the searcher also counts, so you will not appear for everyone.</p></section>
+<section id="6-speed-and-mobile-problems"><h2>6. Speed and mobile problems</h2><p>Google mainly uses the mobile version of a site for indexing. Check that important text, links and images are present on a phone, and that menus and forms work.</p><p>Slow pages frustrate visitors and can affect performance in search, but speed alone does not normally explain a page being completely absent. Fix blocks and content first.</p></section>
+<section id="7-when-it-used-to-appear-and-has-stopped"><h2>7. When it used to appear and has stopped</h2><p>A sudden disappearance is a different problem from never having appeared. Work back from the date it changed.</p><table><thead><tr><th scope="col">What happened around then</th><th scope="col">Check</th></tr></thead><tbody><tr><th scope="row">Redesign or new addresses</th><td>Old addresses redirect, and no noindex rule came across from the test site.</td></tr><tr><th scope="row">New host, domain or HTTPS change</th><td>The site loads without errors and the correct property is verified in Search Console.</td></tr><tr><th scope="row">Pages or text removed</th><td>The content that used to earn visits still exists somewhere sensible.</td></tr><tr><th scope="row">Warning in Search Console</th><td>The Manual actions and Security issues reports.</td></tr><tr><th scope="row">Nothing changed on your side</th><td>Which pages and queries lost clicks, and whether demand fell or results changed.</td></tr></tbody></table><p>A hacked site can show pages or redirects you did not create. If Search Console reports a security issue, fix the compromise before asking Google to review it.</p></section>
+<section id="8-don-t-mistake-your-own-search-for-the-whole-picture"><h2>8. Don’t mistake your own search for the whole picture</h2><p>What you see depends on your location, device and search history. A customer in another town may see something else. Use Search Console’s Performance report for the queries, countries and devices where you actually appeared, rather than repeating one search on your own computer.</p><p>Also check the name itself. A business with a common name may be indexed but sit behind larger companies. Adding the town or what you do to your title and homepage heading helps people and Google tell you apart.</p></section>
+<section id="9-example-a-new-service-page-that-will-not-appear"><h2>9. Example: a new service page that will not appear</h2><p>A cleaning company adds a page for end-of-tenancy cleaning. Two weeks later it cannot be found.</p><p>URL Inspection says the address is unknown to Google. The page was published but never linked from the menu or the services page, and the sitemap was not updated. The company adds both links, includes the page in the sitemap and requests indexing once.</p><p>Later the page is indexed but rarely shown. Now it is a ranking question: the page has four lines of text. The company adds what is included, the areas covered, how pricing works and what a landlord’s check usually looks at. Two different problems, two different fixes, found in the right order.</p></section>
+<section id="10-what-will-not-help"><h2>10. What will not help</h2><ul><li>Paying for Google Ads, which does not change unpaid indexing or ranking</li><li>Submitting the same address every day</li><li>Adding long lists of keywords or hidden text</li><li>Buying links or “submission to hundreds of search engines”</li><li>Rebuilding the whole site before reading the reason Search Console gives</li></ul></section>
+<section id="11-when-to-ask-for-help"><h2>11. When to ask for help</h2><p>Get a developer or SEO specialist involved if important pages stay excluded and you cannot find the rule, if many addresses report server errors, if a move lost a large share of clicks or if the site has been compromised. Give them access to Search Console, the date the problem started and the list of changes made around it. That shortens the search considerably.</p></section>
+<section id="12-a-twenty-minute-check"><h2>12. A twenty-minute check</h2><ol><li>Inspect your most important page in Search Console.</li><li>If it is not indexed, read the reason and open the page indexing report to see how many others share it.</li><li>If it is indexed, filter the Performance report by that page and read the queries.</li><li>Open the page on a phone and confirm the main information is there.</li><li>Check that at least one relevant page links to it.</li><li>Write down what you found and the one change you will make first.</li></ol></section>
+<section id="13-after-the-fix"><h2>13. After the fix</h2><p>Request indexing once for each priority page. For a problem that affects many pages, use the validation option in the page indexing report. Keep a list of affected addresses and recheck them over the following weeks.</p><p>If you have no manual action or security warning, nothing is blocked and the pages are indexed, there is no switch left to flip. The work from here is making the pages more useful and better known than they are today.</p><p>Further reading: <a href="https://support.google.com/webmasters/answer/9012289">Google: URL Inspection tool</a></p><p>Related guide: <a href="/blog/how-to-get-your-business-website-to-rank-higher-on-google/">How to get your business website to rank higher on Google</a></p></section>
+        <footer><p>Daria Lysunets. Daria runs Dashly Studio in Aberdeen, building custom-coded e-commerce and catalogue websites for UK product businesses.</p></footer>
+    </article>
+    <p><a href="/blog/">Back to the blog</a></p>
+</main><footer>
+    <p>Dashly Studio — web design and development studio based in Aberdeen, Scotland, serving businesses worldwide.</p>
+    <nav aria-label="Footer navigation">
+        <a href="/#work">Work</a>
+        <a href="/services/">Services</a>
+        <a href="/#stages">Process</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+        <a href="/terms/">Terms and Conditions</a>
+        <a href="/privacy/">Privacy Policy</a>
+    </nav>
+    <nav aria-label="Social links">
+        <a href="https://www.instagram.com/dashly__studio?igsh=bDhteTk3cTNwbHZs&amp;utm_source=qr">Instagram</a>
+        <a href="https://www.facebook.com/share/1CJ437vchm/?mibextid=wwXIfr">Facebook</a>
+        <a href="https://www.linkedin.com/company/dashly-studio/">LinkedIn</a>
+    </nav>
+</footer></div>
+        <div id="root"></div>
+        <!-- Website chat. Code and styles are served by the bot itself (a
+             separate Cloudflare Worker), so it changes without a site build. -->
+        <script type="module" src="https://dashly-bot.dashly-studio.workers.dev/widget.js"></script>
+    </body>
+</html>

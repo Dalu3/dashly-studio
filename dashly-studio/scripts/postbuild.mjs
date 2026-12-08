@@ -261,7 +261,7 @@ function renderLegalFallback(page) {
 
     return `<main id="main-content" tabindex="-1">
     <h1>${escapeHtml(isPrivacy ? "Privacy Policy" : "Terms and Conditions")}</h1>
-    <p>Last updated: ${isPrivacy ? "29 November 2026" : "14 August 2026"}</p>
+    <p>Last updated: ${isPrivacy ? "8 December 2026" : "14 August 2026"}</p>
     ${sections}
     <p>${renderLink("/", "Return to the Dashly Studio homepage")}</p>
 </main>`;

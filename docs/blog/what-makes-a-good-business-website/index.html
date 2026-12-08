@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-GB">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>What makes a good business website? A 15-minute test | Dashly Studio</title>
+        <meta name="description" content="Test your business website in 15 minutes: the tasks to give a new visitor, what to watch for, what to fix first and how to tell a design issue from a broken process." />
+        <meta name="robots" content="noindex,follow" />
+        <meta name="application-name" content="Dashly Studio" />
+        <meta name="author" content="Dashly Studio" />
+        <meta name="theme-color" content="#f6f6f6" />
+        <meta name="format-detection" content="telephone=no" />
+        <link rel="canonical" href="https://dashly.studio/blog/what-makes-a-good-business-website/" />
+        <link rel="alternate" hreflang="en-gb" href="https://dashly.studio/blog/what-makes-a-good-business-website/" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="preload" href="/videos/hero-background-poster.webp" as="image" type="image/webp" fetchpriority="high" />
+        <!-- Only Hero/header weights are critical for the first viewport. The
+             regular and medium weights remain available through @font-face and
+             load on demand when below-the-fold UI needs them. -->
+        <link rel="preload" href="/fonts/sora-600.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/sora-700.woff2" as="font" type="font/woff2" crossorigin />
+        <meta property="og:locale" content="en_GB" />
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="Dashly Studio" />
+        <meta property="og:title" content="What makes a good business website? A 15-minute test | Dashly Studio" />
+        <meta property="og:description" content="Test your business website in 15 minutes: the tasks to give a new visitor, what to watch for, what to fix first and how to tell a design issue from a broken process." />
+        <meta property="og:url" content="https://dashly.studio/blog/what-makes-a-good-business-website/" />
+        <meta property="og:image" content="https://dashly.studio/images/blog/og/what-makes-good-business-website-illustration.jpg" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:alt" content="Illustration of a browser window with an image, text lines and a call-to-action button being clicked" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="628" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="What makes a good business website? A 15-minute test | Dashly Studio" />
+        <meta name="twitter:description" content="Test your business website in 15 minutes: the tasks to give a new visitor, what to watch for, what to fix first and how to tell a design issue from a broken process." />
+        <meta name="twitter:image" content="https://dashly.studio/images/blog/og/what-makes-good-business-website-illustration.jpg" />
+        <meta name="twitter:image:alt" content="Illustration of a browser window with an image, text lines and a call-to-action button being clicked" />
+        <script type="application/ld+json" data-route-schema="true">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://dashly.studio/blog/what-makes-a-good-business-website/#article","url":"https://dashly.studio/blog/what-makes-a-good-business-website/","mainEntityOfPage":"https://dashly.studio/blog/what-makes-a-good-business-website/","headline":"What makes a good business website? A 15-minute test","description":"Test your business website in 15 minutes: the tasks to give a new visitor, what to watch for, what to fix first and how to tell a design issue from a broken process.","inLanguage":"en-GB","articleSection":"Web Design","image":["https://dashly.studio/images/blog/og/what-makes-good-business-website-illustration.jpg"],"datePublished":"2026-11-26","dateModified":"2026-12-07","author":{"@type":"Person","name":"Daria Lysunets"},"publisher":{"@id":"https://dashly.studio/#organization"},"isPartOf":{"@id":"https://dashly.studio/blog/#blog"}},{"@type":"BreadcrumbList","@id":"https://dashly.studio/blog/what-makes-a-good-business-website/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dashly.studio/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dashly.studio/blog/"},{"@type":"ListItem","position":3,"name":"What makes a good business website? A 15-minute test","item":"https://dashly.studio/blog/what-makes-a-good-business-website/"}]}]}</script>
+        <style>
+            html,
+            body {
+                background-color: #f6f6f6;
+                margin: 0;
+                padding: 0;
+            }
+        </style>
+        <script>
+            document.documentElement.setAttribute("data-js-loading", "");
+            const isPageReload = performance.getEntriesByType("navigation")
+                .some((entry) => entry.type === "reload");
+            window.__dashlyInitialLoader = {
+                startedAt: performance.now(),
+                minimumDuration: isPageReload ? 500 : 0,
+            };
+            // Reloads show the loader on every route, including the home page.
+            if (isPageReload) {
+                document.documentElement.setAttribute("data-loader", "");
+            } else if (/^\/(index\.html)?$/.test(window.location.pathname)) {
+                document.documentElement.setAttribute("data-home-poster", "");
+            }
+        </script>
+        <style>
+            /*
+             * Pre-mount hero backdrop — the only shell that may run before the
+             * bundled stylesheet and React code, so it deliberately lives in
+             * the HTML document. It shows the hero's own poster, which means
+             * the first paint is already the final hero background: no
+             * spinner, no artificial wait, and no frame in which the
+             * prerendered no-JS fallback is exposed. App.jsx removes it once
+             * React has committed its first tree, and the Hero's own
+             * video/poster takes over in the same place.
+             */
+            #initial-hero-poster {
+                display: none;
+            }
+
+            html[data-js-loading][data-home-poster] #initial-hero-poster {
+                position: fixed;
+                inset: 0;
+                z-index: var(--z-max, 100);
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                background-color: var(--color-surface-page, #f6f6f6);
+            }
+
+            html[data-js-loading][data-loader] #initial-hero-poster,
+            #initial-loader {
+                display: none;
+            }
+
+            html[data-js-loading][data-loader] #initial-loader {
+                display: grid;
+            }
+
+            /*
+             * Page loader, shared with src/components/ui/PageLoader.jsx. It
+             * lives here so it can paint before any bundled stylesheet.
+             */
+            .dl-loader {
+                position: fixed;
+                inset: 0;
+                z-index: 2147483000;
+                display: grid;
+                place-items: center;
+                background-color: var(--color-surface-page, #f6f6f6);
+            }
+
+            .dl-loader__spinner {
+                width: 48px;
+                height: 48px;
+                box-sizing: border-box;
+                border: 6px solid rgb(99 213 255 / 0.2);
+                border-top-color: #63d5ff;
+                border-radius: 50%;
+                animation: dl-spin 0.25s linear infinite;
+            }
+
+            .dl-loader__label {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+
+            @keyframes dl-spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            /* Reduced motion: keep it turning, slowly, so it still reads as loading. */
+            @media (prefers-reduced-motion: reduce) {
+                .dl-loader__spinner {
+                    animation-duration: 2.4s;
+                }
+            }
+        </style>
+      <script type="module" crossorigin src="/assets/index-r4eV5Eyu.js"></script>
+      <link rel="stylesheet" crossorigin href="/assets/index-2FrMx-VU.css">
+        <meta property="article:published_time" content="2026-11-26" />
+        <meta property="article:modified_time" content="2026-12-07" />
+    </head>
+
+    <body>
+        <img
+            id="initial-hero-poster"
+            src="/videos/hero-background-poster.webp"
+            alt=""
+            aria-hidden="true"
+            fetchpriority="high"
+            decoding="sync"
+            width="1920"
+            height="1080"
+        />
+        <div id="initial-loader" class="dl-loader" aria-hidden="true">
+            <span class="dl-loader__spinner"></span>
+        </div>
+        <div id="static-page-content"><a class="skip-to-main-content" href="#main-content">Skip to main content</a><header>
+    <a href="/" aria-label="Dashly Studio home">Dashly Studio</a>
+    <nav aria-label="Primary">
+        <a href="/#work">Work</a>
+        <a href="/services/">Services</a>
+        <a href="/#stages">Process</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+    </nav>
+</header><main id="main-content" tabindex="-1">
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Web Design</nav>
+    <article>
+        <header>
+            <p>Web Design</p>
+            <h1>What makes a good business website? A 15-minute test</h1>
+            <p>By Daria Lysunets, Founder, Dashly Studio. Published <time datetime="2026-11-26">26 Nov 2026</time> · 5 min read</p>
+        </header>
+        <aside aria-label="Key takeaways"><p>Key takeaways</p><ul><li>Test the site on a phone with someone who doesn’t know the business, and give them one real task.</li><li>A good site says what you offer, shows evidence and makes the next step obvious.</li><li>Fix a broken process, such as enquiries that never arrive, before redesigning the page.</li></ul></aside>
+        <p>Open your website on a phone using mobile data. Pretend you’ve never heard of the business. Can you work out what it sells, decide whether it’s for you and take the next step without calling for missing information? A good business website passes that test. An attractive one may not.</p>
+        
+        <section id="1-it-says-what-you-do-straight-away"><h2>1. It says what you do straight away</h2><p>A visitor should not have to scroll through several sections to learn what you offer. Compare “Bringing your vision to life” with “Bespoke furniture designed and made in Scotland”. The first could belong to almost any business. The second names the product and the place.</p><p>Put the offer, the customer and, where it matters, the location near the top. Creative wording can follow once the visitor knows they are in the right place.</p></section>
+<section id="2-it-answers-questions-before-they-are-asked"><h2>2. It answers questions before they are asked</h2><p>List the questions your team hears most often. A kitchen company might explain how the first visit works, what affects the price, whether installation is included, how long a project usually takes and what the customer should prepare. Clear answers help people decide and tend to bring better enquiries.</p><p>Make the information easy to find. Use familiar menu labels, and put delivery, returns and price details beside the decision they affect, not only in a policy page.</p></section>
+<section id="3-it-gives-people-a-reason-to-believe-you"><h2>3. It gives people a reason to believe you</h2><p>Saying you do excellent work is not evidence. Choose proof your customer values.</p><table><thead><tr><th scope="col">Business</th><th scope="col">Useful evidence</th></tr></thead><tbody><tr><th scope="row">Builder or fitter</th><td>Finished jobs, with the problem and what was done</td></tr><tr><th scope="row">Consultant</th><td>Case studies and relevant qualifications</td></tr><tr><th scope="row">Online shop</th><td>Genuine reviews, detailed photos and clear specifications</td></tr><tr><th scope="row">Manufacturer</th><td>Materials, capabilities and quality standards</td></tr></tbody></table><p>Be open about who you are: contact details, how you work and your terms. UK companies must also show certain details on their website, such as the registered name, number and office address.</p></section>
+<section id="4-it-makes-the-next-step-obvious"><h2>4. It makes the next step obvious</h2><p>Offer the action where the visitor is ready for it. Someone reading about a service should not have to return to the homepage to ask for a quote. Name the button after what happens: “Send a photo for a quote” is clearer than “Submit”. After sending, show a confirmation and say what comes next.</p></section>
+<section id="5-it-works-for-more-people"><h2>5. It works for more people</h2><p>Use readable text with strong contrast, label every form field, make the site usable with a keyboard and describe meaningful images. Don’t rely on colour alone to show an error. These choices also help someone reading on a small screen in bright sunlight.</p></section>
+<section id="6-your-team-can-keep-it-accurate"><h2>6. Your team can keep it accurate</h2><p>Wrong prices and old opening hours undo good design. Check that the right person can change them without a developer, and test forms, links and checkout regularly.</p></section>
+<section id="7-the-pages-that-carry-the-decision"><h2>7. The pages that carry the decision</h2><p>The homepage introduces you and points people onward. It does not need every detail. Many visitors arrive straight on a service or product page from a search or an advert, so those pages must make sense on their own.</p><table><thead><tr><th scope="col">Page</th><th scope="col">It should answer</th></tr></thead><tbody><tr><th scope="row">Homepage</th><td>What you offer, who it is for and where to go next</td></tr><tr><th scope="row">Service page</th><td>What is included, how it works, what affects the price and how to start</td></tr><tr><th scope="row">Product page</th><td>Photos, specification, price, options, availability and delivery</td></tr><tr><th scope="row">About page</th><td>Who is behind the business and why that matters to the buyer</td></tr><tr><th scope="row">Contact page</th><td>How to reach you, where you work and when to expect a reply</td></tr></tbody></table><p>You may not need all of these as separate pages. You do need the answers.</p></section>
+<section id="8-design-and-extras-should-earn-their-place"><h2>8. Design and extras should earn their place</h2><p>Consistent colours, type and real photography help people recognise you. The right style depends on the audience: a children’s activity centre and a furniture maker should not feel the same. Animation is useful when it explains something or confirms an action, and a distraction when it delays the content.</p><p>The same applies to features. A flooring supplier may benefit from a calculator that estimates how much material a room needs. A product quiz helps if shoppers struggle to choose. If a feature does not solve a question or save a step, it adds upkeep and little else.</p></section>
+<section id="9-it-keeps-working-after-launch"><h2>9. It keeps working after launch</h2><p>Once a month, send a test enquiry, place or simulate an order, open the main pages on a phone and check prices, hours and links. When something fails, the site should say what happened and what to do. A visitor who cannot tell whether a message was sent may not try again.</p></section>
+<section id="10-test-it-with-one-task-not-a-tour"><h2>10. Test it with one task, not a tour</h2><p>Ask someone who does not know the business to complete a task. Don’t tell them which menu to use.</p><table><thead><tr><th scope="col">Task</th><th scope="col">Watch for</th><th scope="col">First fix to try</th></tr></thead><tbody><tr><th scope="row">Find what you sell</th><td>They scroll twice and still can’t describe the offer.</td><td>Put the service, customer and location in the first heading.</td></tr><tr><th scope="row">Compare two options</th><td>They open three tabs to find the difference.</td><td>Show price, size, delivery or inclusions side by side.</td></tr><tr><th scope="row">Decide whether to trust you</th><td>They see logos but no examples.</td><td>Put a relevant project or review beside the decision.</td></tr><tr><th scope="row">Enquire or buy</th><td>They tap Submit and can’t tell what happened.</td><td>Add a confirmation and check you receive the enquiry.</td></tr></tbody></table><p>For a furniture maker, ask: “Find out whether they make wardrobes for awkward spaces and send a test quote request.” For a shop: “Find a gift under £30 and tell me when it could arrive.”</p></section>
+<section id="11-separate-a-design-issue-from-a-broken-process"><h2>11. Separate a design issue from a broken process</h2><p>If people can’t find delivery information, move it before redesigning the page. If the test request never reaches you, fix that first. Then ask a different person to repeat the task and record whether they finished unaided.</p><p>Judge the site by outcomes such as relevant enquiries, bookings and sales. Twenty good enquiries from 500 visitors can be worth more than 5,000 visitors who do nothing.</p><p>Related guide: <a href="/blog/7-signs-your-business-needs-a-website-redesign/">7 signs your business needs a website redesign</a></p></section>
+        <footer><p>Daria Lysunets. Daria runs Dashly Studio in Aberdeen, building custom-coded e-commerce and catalogue websites for UK product businesses.</p></footer>
+    </article>
+    <p><a href="/blog/">Back to the blog</a></p>
+</main><footer>
+    <p>Dashly Studio — web design and development studio based in Aberdeen, Scotland, serving businesses worldwide.</p>
+    <nav aria-label="Footer navigation">
+        <a href="/#work">Work</a>
+        <a href="/services/">Services</a>
+        <a href="/#stages">Process</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+        <a href="/terms/">Terms and Conditions</a>
+        <a href="/privacy/">Privacy Policy</a>
+    </nav>
+    <nav aria-label="Social links">
+        <a href="https://www.instagram.com/dashly__studio?igsh=bDhteTk3cTNwbHZs&amp;utm_source=qr">Instagram</a>
+        <a href="https://www.facebook.com/share/1CJ437vchm/?mibextid=wwXIfr">Facebook</a>
+        <a href="https://www.linkedin.com/company/dashly-studio/">LinkedIn</a>
+    </nav>
+</footer></div>
+        <div id="root"></div>
+        <!-- Website chat. Code and styles are served by the bot itself (a
+             separate Cloudflare Worker), so it changes without a site build. -->
+        <script type="module" src="https://dashly-bot.dashly-studio.workers.dev/widget.js"></script>
+    </body>
+</html>

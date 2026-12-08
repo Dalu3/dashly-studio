@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en-GB">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Multi-Page Website | Dashly Studio</title>
+        <meta name="description" content="A complete business website with dedicated pages for your services, company, portfolio, contact information and more." />
+        <meta name="robots" content="noindex,follow" />
+        <meta name="application-name" content="Dashly Studio" />
+        <meta name="author" content="Dashly Studio" />
+        <meta name="theme-color" content="#f6f6f6" />
+        <meta name="format-detection" content="telephone=no" />
+        <link rel="canonical" href="https://dashly.studio/services/multi-page-website/" />
+        <link rel="alternate" hreflang="en-gb" href="https://dashly.studio/services/multi-page-website/" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="preload" href="/videos/hero-background-poster.webp" as="image" type="image/webp" fetchpriority="high" />
+        <!-- Only Hero/header weights are critical for the first viewport. The
+             regular and medium weights remain available through @font-face and
+             load on demand when below-the-fold UI needs them. -->
+        <link rel="preload" href="/fonts/sora-600.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/sora-700.woff2" as="font" type="font/woff2" crossorigin />
+        <meta property="og:locale" content="en_GB" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Dashly Studio" />
+        <meta property="og:title" content="Multi-Page Website | Dashly Studio" />
+        <meta property="og:description" content="A complete business website with dedicated pages for your services, company, portfolio, contact information and more." />
+        <meta property="og:url" content="https://dashly.studio/services/multi-page-website/" />
+        <meta property="og:image" content="https://dashly.studio/og-image.jpg" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:alt" content="Dashly Studio website design preview, based in Aberdeen, Scotland and serving businesses worldwide" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Multi-Page Website | Dashly Studio" />
+        <meta name="twitter:description" content="A complete business website with dedicated pages for your services, company, portfolio, contact information and more." />
+        <meta name="twitter:image" content="https://dashly.studio/og-image.jpg" />
+        <meta name="twitter:image:alt" content="Dashly Studio website design preview, based in Aberdeen, Scotland and serving businesses worldwide" />
+        <script type="application/ld+json" data-route-schema="true">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://dashly.studio/services/multi-page-website/#webpage","url":"https://dashly.studio/services/multi-page-website/","name":"Multi-Page Website | Dashly Studio","inLanguage":"en-GB","description":"A complete business website with dedicated pages for your services, company, portfolio, contact information and more.","isPartOf":{"@id":"https://dashly.studio/#website"}}]}</script>
+        <style>
+            html,
+            body {
+                background-color: #f6f6f6;
+                margin: 0;
+                padding: 0;
+            }
+        </style>
+        <script>
+            document.documentElement.setAttribute("data-js-loading", "");
+            const isPageReload = performance.getEntriesByType("navigation")
+                .some((entry) => entry.type === "reload");
+            window.__dashlyInitialLoader = {
+                startedAt: performance.now(),
+                minimumDuration: isPageReload ? 500 : 0,
+            };
+            // Reloads show the loader on every route, including the home page.
+            if (isPageReload) {
+                document.documentElement.setAttribute("data-loader", "");
+            } else if (/^\/(index\.html)?$/.test(window.location.pathname)) {
+                document.documentElement.setAttribute("data-home-poster", "");
+            }
+        </script>
+        <style>
+            /*
+             * Pre-mount hero backdrop — the only shell that may run before the
+             * bundled stylesheet and React code, so it deliberately lives in
+             * the HTML document. It shows the hero's own poster, which means
+             * the first paint is already the final hero background: no
+             * spinner, no artificial wait, and no frame in which the
+             * prerendered no-JS fallback is exposed. App.jsx removes it once
+             * React has committed its first tree, and the Hero's own
+             * video/poster takes over in the same place.
+             */
+            #initial-hero-poster {
+                display: none;
+            }
+
+            html[data-js-loading][data-home-poster] #initial-hero-poster {
+                position: fixed;
+                inset: 0;
+                z-index: var(--z-max, 100);
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                background-color: var(--color-surface-page, #f6f6f6);
+            }
+
+            html[data-js-loading][data-loader] #initial-hero-poster,
+            #initial-loader {
+                display: none;
+            }
+
+            html[data-js-loading][data-loader] #initial-loader {
+                display: grid;
+            }
+
+            /*
+             * Page loader, shared with src/components/ui/PageLoader.jsx. It
+             * lives here so it can paint before any bundled stylesheet.
+             */
+            .dl-loader {
+                position: fixed;
+                inset: 0;
+                z-index: 2147483000;
+                display: grid;
+                place-items: center;
+                background-color: var(--color-surface-page, #f6f6f6);
+            }
+
+            .dl-loader__spinner {
+                width: 48px;
+                height: 48px;
+                box-sizing: border-box;
+                border: 6px solid rgb(99 213 255 / 0.2);
+                border-top-color: #63d5ff;
+                border-radius: 50%;
+                animation: dl-spin 0.25s linear infinite;
+            }
+
+            .dl-loader__label {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+
+            @keyframes dl-spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            /* Reduced motion: keep it turning, slowly, so it still reads as loading. */
+            @media (prefers-reduced-motion: reduce) {
+                .dl-loader__spinner {
+                    animation-duration: 2.4s;
+                }
+            }
+        </style>
+      <script type="module" crossorigin src="/assets/index-r4eV5Eyu.js"></script>
+      <link rel="stylesheet" crossorigin href="/assets/index-2FrMx-VU.css">
+    </head>
+
+    <body>
+        <img
+            id="initial-hero-poster"
+            src="/videos/hero-background-poster.webp"
+            alt=""
+            aria-hidden="true"
+            fetchpriority="high"
+            decoding="sync"
+            width="1920"
+            height="1080"
+        />
+        <div id="initial-loader" class="dl-loader" aria-hidden="true">
+            <span class="dl-loader__spinner"></span>
+        </div>
+        <div id="static-page-content"><a class="skip-to-main-content" href="#main-content">Skip to main content</a><header>
+    <a href="/" aria-label="Dashly Studio home">Dashly Studio</a>
+    <nav aria-label="Primary">
+        <a href="/#work">Work</a>
+        <a href="/services/">Services</a>
+        <a href="/#stages">Process</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+    </nav>
+</header><main id="main-content" tabindex="-1">
+    <p><a href="/services/">All services</a></p>
+    <h1>Multi-Page Website</h1>
+    <p>Your whole business, clearly connected.</p>
+    <p>A complete website gives each part of your business its own place. Visitors can understand what you offer, see your work and find the right way to reach you.</p>
+    <h2>What’s included</h2>
+    <ul><li>Site map and navigation</li><li>Distinct service pages</li><li>Reusable page system</li></ul>
+    <p>Best for established businesses with several services or audiences.</p>
+    <p><a href="/#contact">Discuss your project</a></p>
+</main><footer>
+    <p>Dashly Studio — web design and development studio based in Aberdeen, Scotland, serving businesses worldwide.</p>
+    <nav aria-label="Footer navigation">
+        <a href="/#work">Work</a>
+        <a href="/services/">Services</a>
+        <a href="/#stages">Process</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+        <a href="/terms/">Terms and Conditions</a>
+        <a href="/privacy/">Privacy Policy</a>
+    </nav>
+    <nav aria-label="Social links">
+        <a href="https://www.instagram.com/dashly__studio?igsh=bDhteTk3cTNwbHZs&amp;utm_source=qr">Instagram</a>
+        <a href="https://www.facebook.com/share/1CJ437vchm/?mibextid=wwXIfr">Facebook</a>
+        <a href="https://www.linkedin.com/company/dashly-studio/">LinkedIn</a>
+    </nav>
+</footer></div>
+        <div id="root"></div>
+        <!-- Website chat. Code and styles are served by the bot itself (a
+             separate Cloudflare Worker), so it changes without a site build. -->
+        <script type="module" src="https://dashly-bot.dashly-studio.workers.dev/widget.js"></script>
+    </body>
+</html>

@@ -10,20 +10,25 @@ const CLARITY_PROJECT_ID = "znc93wiy53";
 const CLARITY_SCRIPT_ID = "dashly-microsoft-clarity";
 const CLARITY_SCRIPT_SRC = `https://www.clarity.ms/tag/${CLARITY_PROJECT_ID}`;
 const ANALYTICS_COOKIE_PREFIXES = ["_ga", "_gid", "_gat", "_clck", "_clsk"];
-// Google's click/conversion identifiers, cleared when advertising
-// consent is absent or withdrawn, mirroring the analytics cleanup.
-const ADVERTISING_COOKIE_PREFIXES = ["_gcl", "_gac"];
+// Google's click/conversion identifiers and Meta's browser/click IDs,
+// cleared when advertising consent is absent or withdrawn, mirroring the
+// analytics cleanup.
+const ADVERTISING_COOKIE_PREFIXES = ["_gcl", "_gac", "_fbp", "_fbc"];
+const META_PIXEL_ID = "1185426607766186";
+const META_PIXEL_SCRIPT_ID = "dashly-meta-pixel";
+const META_PIXEL_SCRIPT_SRC = "https://connect.facebook.net/en_US/fbevents.js";
 
 let analyticsScriptPromise = null;
 let analyticsConfigured = false;
 let analyticsConsentGranted = false;
 let hasInitializedConsentMode = false;
 let lastConsentModeSignature = null;
+let advertisingConsentGranted = false;
 
 export const COOKIE_INTEGRATIONS = {
     necessary: [],
     analytics: ["Google Analytics 4", "Microsoft Clarity"],
-    advertising: ["Google Ads"],
+    advertising: ["Google Ads", "Meta Pixel"],
 };
 
 function ensureGtag() {
@@ -294,9 +299,76 @@ function disableAnalytics() {
     clearCookiesByPrefixes(ANALYTICS_COOKIE_PREFIXES);
 }
 
+// Mirrors Meta's install snippet, but only ever runs after advertising
+// consent. fbq queues calls until fbevents.js arrives. There is no <noscript>
+// image fallback: it would fire before any consent decision. The Conversions
+// API is not used; every event is sent from the browser only.
+function loadMetaPixel() {
+    if (typeof window === "undefined") {
+        return;
+    }
+
+    if (typeof window.fbq !== "function") {
+        const fbq = function fbq() {
+            if (fbq.callMethod) {
+                fbq.callMethod.apply(fbq, arguments);
+            } else {
+                fbq.queue.push(arguments);
+            }
+        };
+
+        if (!window._fbq) {
+            window._fbq = fbq;
+        }
+
+        fbq.push = fbq;
+        fbq.loaded = true;
+        fbq.version = "2.0";
+        fbq.queue = [];
+        // Page views are sent by trackMetaPageView on each route change.
+        // Without this, fbevents.js also counts every history.pushState as a
+        // PageView and every SPA navigation would be recorded twice.
+        fbq.disablePushState = true;
+        // fbevents.js otherwise drops every PageView after the first in a
+        // document, so SPA route changes would never be recorded. The route
+        // tracker already sends exactly one per route.
+        fbq.allowDuplicatePageViews = true;
+        window.fbq = fbq;
+
+        // Automatic events (button clicks, page metadata) are not part of
+        // what visitors consented to; only PageView and Lead are sent.
+        fbq("set", "autoConfig", false, META_PIXEL_ID);
+        fbq("init", META_PIXEL_ID);
+    }
+
+    // Re-granted after a withdrawal in the same session, the already-loaded
+    // pixel resumes sending.
+    window.fbq("consent", "grant");
+
+    if (document.getElementById(META_PIXEL_SCRIPT_ID)) {
+        return;
+    }
+
+    const script = document.createElement("script");
+    script.id = META_PIXEL_SCRIPT_ID;
+    script.async = true;
+    script.src = META_PIXEL_SCRIPT_SRC;
+    script.onerror = () => script.remove();
+    document.head.appendChild(script);
+}
+
 function disableAdvertising() {
     if (typeof window === "undefined") {
         return;
+    }
+
+    advertisingConsentGranted = false;
+
+    // A loaded pixel cannot be unloaded; revoking stops it sending anything
+    // further. Does nothing when it was never loaded, so Reject All and
+    // analytics-only consent never create window.fbq.
+    if (typeof window.fbq === "function") {
+        window.fbq("consent", "revoke");
     }
 
     clearCookiesByPrefixes(ADVERTISING_COOKIE_PREFIXES);
@@ -320,9 +392,34 @@ export function syncConsentScripts(consent) {
         disableAnalytics();
     }
 
-    if (!advertisingEnabled) {
+    if (advertisingEnabled) {
+        advertisingConsentGranted = true;
+        loadMetaPixel();
+    } else {
         disableAdvertising();
     }
+}
+
+function trackMetaEvent(eventName) {
+    if (
+        typeof window === "undefined" ||
+        !advertisingConsentGranted ||
+        typeof window.fbq !== "function"
+    ) {
+        return;
+    }
+
+    try {
+        window.fbq("track", eventName);
+    } catch {
+        // Advertising measurement is best effort and never changes the UI.
+    }
+}
+
+// Called on load and on every SPA route change while advertising consent
+// is granted.
+export function trackMetaPageView() {
+    trackMetaEvent("PageView");
 }
 
 // Must wait for the tag like trackConsentedEvent does. gtag.js drains the
@@ -399,8 +496,11 @@ function trackConsentedEvent(eventName, parameters) {
 }
 
 // Call only after EmailJS accepts the enquiry. Never include form contents.
+// Each consent category is checked on its own: the Meta Lead needs only
+// advertising consent, generate_lead only analytics consent.
 export function trackSuccessfulEnquiry() {
     trackConsentedEvent("generate_lead", { form_name: "project_enquiry" });
+    trackMetaEvent("Lead");
 }
 
 export function trackEmailClick() {

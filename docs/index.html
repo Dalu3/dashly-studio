@@ -49,6 +49,18 @@
         </style>
         <script>
             document.documentElement.setAttribute("data-js-loading", "");
+            const isPageReload = performance.getEntriesByType("navigation")
+                .some((entry) => entry.type === "reload");
+            window.__dashlyInitialLoader = {
+                startedAt: performance.now(),
+                minimumDuration: isPageReload ? 500 : 0,
+            };
+            // Reloads show the loader on every route, including the home page.
+            if (isPageReload) {
+                document.documentElement.setAttribute("data-loader", "");
+            } else if (/^\/(index\.html)?$/.test(window.location.pathname)) {
+                document.documentElement.setAttribute("data-home-poster", "");
+            }
         </script>
         <style>
             /*
@@ -65,7 +77,7 @@
                 display: none;
             }
 
-            html[data-js-loading] #initial-hero-poster {
+            html[data-js-loading][data-home-poster] #initial-hero-poster {
                 position: fixed;
                 inset: 0;
                 z-index: var(--z-max, 100);
@@ -75,9 +87,63 @@
                 object-fit: cover;
                 background-color: var(--color-surface-page, #f6f6f6);
             }
+
+            html[data-js-loading][data-loader] #initial-hero-poster,
+            #initial-loader {
+                display: none;
+            }
+
+            html[data-js-loading][data-loader] #initial-loader {
+                display: grid;
+            }
+
+            /*
+             * Page loader, shared with src/components/ui/PageLoader.jsx. It
+             * lives here so it can paint before any bundled stylesheet.
+             */
+            .dl-loader {
+                position: fixed;
+                inset: 0;
+                z-index: 2147483000;
+                display: grid;
+                place-items: center;
+                background-color: var(--color-surface-page, #f6f6f6);
+            }
+
+            .dl-loader__spinner {
+                width: 48px;
+                height: 48px;
+                box-sizing: border-box;
+                border: 6px solid rgb(99 213 255 / 0.2);
+                border-top-color: #63d5ff;
+                border-radius: 50%;
+                animation: dl-spin 0.25s linear infinite;
+            }
+
+            .dl-loader__label {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+
+            @keyframes dl-spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            /* Reduced motion: keep it turning, slowly, so it still reads as loading. */
+            @media (prefers-reduced-motion: reduce) {
+                .dl-loader__spinner {
+                    animation-duration: 2.4s;
+                }
+            }
         </style>
-      <script type="module" crossorigin src="/assets/index-Dp_QY_Eh.js"></script>
-      <link rel="stylesheet" crossorigin href="/assets/index-B_mjdEdE.css">
+      <script type="module" crossorigin src="/assets/index-r4eV5Eyu.js"></script>
+      <link rel="stylesheet" crossorigin href="/assets/index-2FrMx-VU.css">
     </head>
 
     <body>
@@ -91,11 +157,14 @@
             width="1920"
             height="1080"
         />
+        <div id="initial-loader" class="dl-loader" aria-hidden="true">
+            <span class="dl-loader__spinner"></span>
+        </div>
         <div id="static-page-content"><a class="skip-to-main-content" href="#main-content">Skip to main content</a><header>
     <a href="/" aria-label="Dashly Studio home">Dashly Studio</a>
     <nav aria-label="Primary">
         <a href="/#work">Work</a>
-        <a href="/#packages">Services</a>
+        <a href="/services/">Services</a>
         <a href="/#stages">Process</a>
         <a href="/#faq">FAQ</a>
         <a href="/#contact">Contact</a>
@@ -112,7 +181,7 @@
         <h2 id="work-title">Selected work</h2>
         <p>Examples of custom websites and digital experiences created by Dashly Studio.</p>
         <div><article><img src="/assets/sowhite-work-z_BvVvd7.webp" alt="SoWhite oral-care online store on desktop, tablet and phone screens" width="1260" height="735" loading="lazy" decoding="async" /><h3>E-commerce Store</h3><p>Online store for SoWhite, an oral-care brand.</p><p><a href="https://new.sowhite.com.ua/">View E-commerce Store</a></p></article>
-<article><img src="/assets/private-doc-work-DtDB1n06.webp" alt="Private Practice responsive website for a Ukrainian doctor" width="630" height="380" loading="lazy" decoding="async" /><h3>Private Practice</h3><p>Responsive website for a Ukrainian doctor.</p><p><a href="https://anastasiiaponomarenko.com/en/">View Private Practice</a></p></article>
+<article><img src="/assets/private-doc-work-DBsRf7O2.webp" alt="Custom responsive website for a private healthcare professional displayed on a tablet" width="1260" height="760" loading="lazy" decoding="async" /><h3>Private Practice</h3><p>Personal website for a private doctor.</p><p><a href="https://anastasiiaponomarenko.com/en/">View Private Practice</a></p></article>
 <article><img src="/assets/forpeople-work-CVka5lkU.webp" alt="Healthcare Platform custom website with a tailored CMS" width="630" height="380" loading="lazy" decoding="async" /><h3>Healthcare Platform</h3><p>Custom healthcare website with a tailored CMS.</p><p><a href="https://forpeople.com.ua/">View Healthcare Platform</a></p></article>
 <article><img src="/assets/cv-web-work-Cdob68Kh.webp" alt="Digital CV interactive personal portfolio website" width="630" height="380" loading="lazy" decoding="async" /><h3>Digital CV</h3><p>Interactive personal portfolio website.</p><p><a href="https://darialysunets.com/">View Digital CV</a></p></article></div>
     </section>
@@ -152,8 +221,9 @@
     <p>Dashly Studio — web design and development studio based in Aberdeen, Scotland, serving businesses worldwide.</p>
     <nav aria-label="Footer navigation">
         <a href="/#work">Work</a>
-        <a href="/#packages">Services</a>
+        <a href="/services/">Services</a>
         <a href="/#stages">Process</a>
+        <a href="/blog/">Blog</a>
         <a href="/#faq">FAQ</a>
         <a href="/#contact">Contact</a>
         <a href="/terms/">Terms and Conditions</a>

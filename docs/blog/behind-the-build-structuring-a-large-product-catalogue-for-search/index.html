@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-GB">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Behind the build: structuring a large product catalogue for search | Dashly Studio</title>
+        <meta name="description" content="How to structure a large product catalogue for search: categories, attributes, selected landing pages and filters, planned one category at a time." />
+        <meta name="robots" content="noindex,follow" />
+        <meta name="application-name" content="Dashly Studio" />
+        <meta name="author" content="Dashly Studio" />
+        <meta name="theme-color" content="#f6f6f6" />
+        <meta name="format-detection" content="telephone=no" />
+        <link rel="canonical" href="https://dashly.studio/blog/behind-the-build-structuring-a-large-product-catalogue-for-search/" />
+        <link rel="alternate" hreflang="en-gb" href="https://dashly.studio/blog/behind-the-build-structuring-a-large-product-catalogue-for-search/" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="preload" href="/videos/hero-background-poster.webp" as="image" type="image/webp" fetchpriority="high" />
+        <!-- Only Hero/header weights are critical for the first viewport. The
+             regular and medium weights remain available through @font-face and
+             load on demand when below-the-fold UI needs them. -->
+        <link rel="preload" href="/fonts/sora-600.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/sora-700.woff2" as="font" type="font/woff2" crossorigin />
+        <meta property="og:locale" content="en_GB" />
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="Dashly Studio" />
+        <meta property="og:title" content="Behind the build: structuring a large product catalogue for search | Dashly Studio" />
+        <meta property="og:description" content="How to structure a large product catalogue for search: categories, attributes, selected landing pages and filters, planned one category at a time." />
+        <meta property="og:url" content="https://dashly.studio/blog/behind-the-build-structuring-a-large-product-catalogue-for-search/" />
+        <meta property="og:image" content="https://dashly.studio/images/blog/og/how-to-rank-higher-on-google-illustration.jpg" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:alt" content="Illustration of a magnifying glass revealing a growing chart" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="628" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Behind the build: structuring a large product catalogue for search | Dashly Studio" />
+        <meta name="twitter:description" content="How to structure a large product catalogue for search: categories, attributes, selected landing pages and filters, planned one category at a time." />
+        <meta name="twitter:image" content="https://dashly.studio/images/blog/og/how-to-rank-higher-on-google-illustration.jpg" />
+        <meta name="twitter:image:alt" content="Illustration of a magnifying glass revealing a growing chart" />
+        <script type="application/ld+json" data-route-schema="true">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://dashly.studio/blog/behind-the-build-structuring-a-large-product-catalogue-for-search/#article","url":"https://dashly.studio/blog/behind-the-build-structuring-a-large-product-catalogue-for-search/","mainEntityOfPage":"https://dashly.studio/blog/behind-the-build-structuring-a-large-product-catalogue-for-search/","headline":"Behind the build: structuring a large product catalogue for search","description":"How to structure a large product catalogue for search: categories, attributes, selected landing pages and filters, planned one category at a time.","inLanguage":"en-GB","articleSection":"SEO","image":["https://dashly.studio/images/blog/og/how-to-rank-higher-on-google-illustration.jpg"],"datePublished":"2025-12-10","dateModified":"2026-12-07","author":{"@type":"Person","name":"Daria Lysunets"},"publisher":{"@id":"https://dashly.studio/#organization"},"isPartOf":{"@id":"https://dashly.studio/blog/#blog"}},{"@type":"BreadcrumbList","@id":"https://dashly.studio/blog/behind-the-build-structuring-a-large-product-catalogue-for-search/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dashly.studio/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dashly.studio/blog/"},{"@type":"ListItem","position":3,"name":"Behind the build: structuring a large product catalogue for search","item":"https://dashly.studio/blog/behind-the-build-structuring-a-large-product-catalogue-for-search/"}]}]}</script>
+        <style>
+            html,
+            body {
+                background-color: #f6f6f6;
+                margin: 0;
+                padding: 0;
+            }
+        </style>
+        <script>
+            document.documentElement.setAttribute("data-js-loading", "");
+            const isPageReload = performance.getEntriesByType("navigation")
+                .some((entry) => entry.type === "reload");
+            window.__dashlyInitialLoader = {
+                startedAt: performance.now(),
+                minimumDuration: isPageReload ? 500 : 0,
+            };
+            // Reloads show the loader on every route, including the home page.
+            if (isPageReload) {
+                document.documentElement.setAttribute("data-loader", "");
+            } else if (/^\/(index\.html)?$/.test(window.location.pathname)) {
+                document.documentElement.setAttribute("data-home-poster", "");
+            }
+        </script>
+        <style>
+            /*
+             * Pre-mount hero backdrop — the only shell that may run before the
+             * bundled stylesheet and React code, so it deliberately lives in
+             * the HTML document. It shows the hero's own poster, which means
+             * the first paint is already the final hero background: no
+             * spinner, no artificial wait, and no frame in which the
+             * prerendered no-JS fallback is exposed. App.jsx removes it once
+             * React has committed its first tree, and the Hero's own
+             * video/poster takes over in the same place.
+             */
+            #initial-hero-poster {
+                display: none;
+            }
+
+            html[data-js-loading][data-home-poster] #initial-hero-poster {
+                position: fixed;
+                inset: 0;
+                z-index: var(--z-max, 100);
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                background-color: var(--color-surface-page, #f6f6f6);
+            }
+
+            html[data-js-loading][data-loader] #initial-hero-poster,
+            #initial-loader {
+                display: none;
+            }
+
+            html[data-js-loading][data-loader] #initial-loader {
+                display: grid;
+            }
+
+            /*
+             * Page loader, shared with src/components/ui/PageLoader.jsx. It
+             * lives here so it can paint before any bundled stylesheet.
+             */
+            .dl-loader {
+                position: fixed;
+                inset: 0;
+                z-index: 2147483000;
+                display: grid;
+                place-items: center;
+                background-color: var(--color-surface-page, #f6f6f6);
+            }
+
+            .dl-loader__spinner {
+                width: 48px;
+                height: 48px;
+                box-sizing: border-box;
+                border: 6px solid rgb(99 213 255 / 0.2);
+                border-top-color: #63d5ff;
+                border-radius: 50%;
+                animation: dl-spin 0.25s linear infinite;
+            }
+
+            .dl-loader__label {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+
+            @keyframes dl-spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            /* Reduced motion: keep it turning, slowly, so it still reads as loading. */
+            @media (prefers-reduced-motion: reduce) {
+                .dl-loader__spinner {
+                    animation-duration: 2.4s;
+                }
+            }
+        </style>
+      <script type="module" crossorigin src="/assets/index-r4eV5Eyu.js"></script>
+      <link rel="stylesheet" crossorigin href="/assets/index-2FrMx-VU.css">
+        <meta property="article:published_time" content="2025-12-10" />
+        <meta property="article:modified_time" content="2026-12-07" />
+    </head>
+
+    <body>
+        <img
+            id="initial-hero-poster"
+            src="/videos/hero-background-poster.webp"
+            alt=""
+            aria-hidden="true"
+            fetchpriority="high"
+            decoding="sync"
+            width="1920"
+            height="1080"
+        />
+        <div id="initial-loader" class="dl-loader" aria-hidden="true">
+            <span class="dl-loader__spinner"></span>
+        </div>
+        <div id="static-page-content"><a class="skip-to-main-content" href="#main-content">Skip to main content</a><header>
+    <a href="/" aria-label="Dashly Studio home">Dashly Studio</a>
+    <nav aria-label="Primary">
+        <a href="/#work">Work</a>
+        <a href="/services/">Services</a>
+        <a href="/#stages">Process</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+    </nav>
+</header><main id="main-content" tabindex="-1">
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / SEO</nav>
+    <article>
+        <header>
+            <p>SEO</p>
+            <h1>Behind the build: structuring a large product catalogue for search</h1>
+            <p>By Daria Lysunets, Founder, Dashly Studio. Published <time datetime="2025-12-10">10 Dec 2025</time> · 3 min read</p>
+        </header>
+        <aside aria-label="Key takeaways"><p>Key takeaways</p><ul><li>Keep details such as finish and size as product fields unless a dedicated page is justified.</li><li>Not every filter combination should become a search landing page.</li><li>Plan one category end to end, with standard fields, before expanding.</li></ul></aside>
+        <p>Imagine you sell hundreds of light fittings. “Wall lights” makes sense as a category. Finish, size and suitability for different environments work best as product fields unless there is a clear reason for a dedicated page. If every combination gets its own search page, you create more addresses without creating more useful answers.</p>
+        
+        <section id="1-four-layers-of-a-catalogue"><h2>1. Four layers of a catalogue</h2><table><thead><tr><th scope="col">Layer</th><th scope="col">Lighting example</th><th scope="col">What to do with it</th></tr></thead><tbody><tr><th scope="row">Main category</th><td>Wall lights</td><td>Make it navigable, explain who it is for and link to its products.</td></tr><tr><th scope="row">Product attribute</th><td>Finish, dimensions or SKU</td><td>Use one field and value format so search and filters stay reliable.</td></tr><tr><th scope="row">Selected landing page</th><td>Brass wall lights</td><td>Create it only if the range and buyer intent justify it.</td></tr><tr><th scope="row">Temporary filter</th><td>Brass + price range + sorting</td><td>Help the shopper, without treating it as a Google landing page.</td></tr></tbody></table></section>
+<section id="2-fix-the-data-model-first"><h2>2. Fix the data model first</h2><p>Decide which fields every product has and which belong to particular categories. For each, set the allowed values and units.</p><table><thead><tr><th scope="col">Field</th><th scope="col">Inconsistent</th><th scope="col">Consistent</th></tr></thead><tbody><tr><th scope="row">Finish</th><td>Brass, brass effect, BRS</td><td>A fixed list that separates brass from brass effect</td></tr><tr><th scope="row">Width</th><td>20cm, 200 mm, 0.2m</td><td>One unit, stored as a number</td></tr><tr><th scope="row">Colour temperature</th><td>Warm, warm white, 3000K</td><td>A number in kelvin plus one display label</td></tr><tr><th scope="row">Product code</th><td>Typed into the description</td><td>Its own searchable field</td></tr></tbody></table><p>Free text feels quick when adding one product and breaks filters across hundreds. Name one place where each value is edited, so a correction reaches the listing, product page and downloads together.</p></section>
+<section id="3-keep-categories-shallow-and-meaningful"><h2>3. Keep categories shallow and meaningful</h2><p>A category should match how buyers think about the range. If two branches differ only by colour or size, that difference is probably an attribute. Decide where a product lives when it could fit two categories, and give it one main address while listing it in both if useful.</p></section>
+<section id="4-decide-which-filtered-pages-deserve-to-rank"><h2>4. Decide which filtered pages deserve to rank</h2><p>A dedicated page is worth considering when all of these are true:</p><ul><li>People search for that combination</li><li>You stock enough relevant products</li><li>The page can say something useful about choosing within that range</li><li>It will still make sense in six months</li></ul><p>“Brass wall lights” may pass. “Brass wall lights under £40 sorted by newest” will not. Give selected pages readable, stable addresses, their own title and introduction and links from the parent category.</p></section>
+<section id="5-control-crawling-and-indexing"><h2>5. Control crawling and indexing</h2><p>Filters can produce an enormous number of addresses. Decide the rules before launch:</p><ol><li>Which addresses should be indexed.</li><li>Which filter addresses should not be crawled at all.</li><li>Which near-duplicates should point to a main version with a canonical tag.</li><li>What an empty filter result returns.</li></ol><p>These tools do different jobs. Robots.txt controls crawling, noindex keeps a crawled page out of results and a canonical tag is a hint about the preferred version. Customers can still use a filter whose result is not a search page.</p></section>
+<section id="6-links-sitemap-and-discontinued-products"><h2>6. Links, sitemap and discontinued products</h2><p>Important categories and products should be reachable through ordinary links, not only through the search box. List the pages you want indexed in the sitemap.</p><p>Plan what happens when products change. Keep a temporarily unavailable product online and say so. For a discontinued one, redirect to a close replacement if there is a real one. Otherwise let the page return “not found” rather than sending everyone to the homepage.</p></section>
+<section id="7-plan-one-category-end-to-end"><h2>7. Plan one category end to end</h2><p>Take ten varied products and enter them in a sample spreadsheet with standard fields. Ask a colleague to add an eleventh without inventing a new spelling or value. Then check that search finds each one by code and name, that filters return the right items and that the addresses you intend to index are consistent.</p><p>Only then apply the structure to the rest. Afterwards, review failed searches and Search Console from time to time: they show which names buyers use and which pages are earning visits.</p><p>Further reading: <a href="https://developers.google.com/crawling/docs/faceted-navigation">Google: managing filter URLs</a>; <a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable">Google: crawlable internal links</a></p></section>
+        <footer><p>Daria Lysunets. Daria runs Dashly Studio in Aberdeen, building custom-coded e-commerce and catalogue websites for UK product businesses.</p></footer>
+    </article>
+    <p><a href="/blog/">Back to the blog</a></p>
+</main><footer>
+    <p>Dashly Studio — web design and development studio based in Aberdeen, Scotland, serving businesses worldwide.</p>
+    <nav aria-label="Footer navigation">
+        <a href="/#work">Work</a>
+        <a href="/services/">Services</a>
+        <a href="/#stages">Process</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+        <a href="/terms/">Terms and Conditions</a>
+        <a href="/privacy/">Privacy Policy</a>
+    </nav>
+    <nav aria-label="Social links">
+        <a href="https://www.instagram.com/dashly__studio?igsh=bDhteTk3cTNwbHZs&amp;utm_source=qr">Instagram</a>
+        <a href="https://www.facebook.com/share/1CJ437vchm/?mibextid=wwXIfr">Facebook</a>
+        <a href="https://www.linkedin.com/company/dashly-studio/">LinkedIn</a>
+    </nav>
+</footer></div>
+        <div id="root"></div>
+        <!-- Website chat. Code and styles are served by the bot itself (a
+             separate Cloudflare Worker), so it changes without a site build. -->
+        <script type="module" src="https://dashly-bot.dashly-studio.workers.dev/widget.js"></script>
+    </body>
+</html>

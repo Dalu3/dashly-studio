@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en-GB">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Custom web design vs website templates: which is better for your business? | Dashly Studio</title>
+        <meta name="description" content="Custom web design vs website templates: prototype one page with real content, decide what needs to be custom and test the handover." />
+        <meta name="robots" content="noindex,follow" />
+        <meta name="application-name" content="Dashly Studio" />
+        <meta name="author" content="Dashly Studio" />
+        <meta name="theme-color" content="#f6f6f6" />
+        <meta name="format-detection" content="telephone=no" />
+        <link rel="canonical" href="https://dashly.studio/blog/custom-web-design-vs-website-templates-which-is-better-for-your-business/" />
+        <link rel="alternate" hreflang="en-gb" href="https://dashly.studio/blog/custom-web-design-vs-website-templates-which-is-better-for-your-business/" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="preload" href="/videos/hero-background-poster.webp" as="image" type="image/webp" fetchpriority="high" />
+        <!-- Only Hero/header weights are critical for the first viewport. The
+             regular and medium weights remain available through @font-face and
+             load on demand when below-the-fold UI needs them. -->
+        <link rel="preload" href="/fonts/sora-600.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/sora-700.woff2" as="font" type="font/woff2" crossorigin />
+        <meta property="og:locale" content="en_GB" />
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="Dashly Studio" />
+        <meta property="og:title" content="Custom web design vs website templates: which is better for your business? | Dashly Studio" />
+        <meta property="og:description" content="Custom web design vs website templates: prototype one page with real content, decide what needs to be custom and test the handover." />
+        <meta property="og:url" content="https://dashly.studio/blog/custom-web-design-vs-website-templates-which-is-better-for-your-business/" />
+        <meta property="og:image" content="https://dashly.studio/images/blog/og/custom-vs-template-website-design-illustration.jpg" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:alt" content="Illustration comparing a template-based website with a custom-designed one" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="628" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Custom web design vs website templates: which is better for your business? | Dashly Studio" />
+        <meta name="twitter:description" content="Custom web design vs website templates: prototype one page with real content, decide what needs to be custom and test the handover." />
+        <meta name="twitter:image" content="https://dashly.studio/images/blog/og/custom-vs-template-website-design-illustration.jpg" />
+        <meta name="twitter:image:alt" content="Illustration comparing a template-based website with a custom-designed one" />
+        <script type="application/ld+json" data-route-schema="true">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://dashly.studio/blog/custom-web-design-vs-website-templates-which-is-better-for-your-business/#article","url":"https://dashly.studio/blog/custom-web-design-vs-website-templates-which-is-better-for-your-business/","mainEntityOfPage":"https://dashly.studio/blog/custom-web-design-vs-website-templates-which-is-better-for-your-business/","headline":"Custom web design vs website templates: which is better for your business?","description":"Custom web design vs website templates: prototype one page with real content, decide what needs to be custom and test the handover.","inLanguage":"en-GB","articleSection":"Web Development","image":["https://dashly.studio/images/blog/og/custom-vs-template-website-design-illustration.jpg"],"datePublished":"2026-06-10","dateModified":"2026-12-07","author":{"@type":"Person","name":"Daria Lysunets"},"publisher":{"@id":"https://dashly.studio/#organization"},"isPartOf":{"@id":"https://dashly.studio/blog/#blog"}},{"@type":"BreadcrumbList","@id":"https://dashly.studio/blog/custom-web-design-vs-website-templates-which-is-better-for-your-business/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dashly.studio/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dashly.studio/blog/"},{"@type":"ListItem","position":3,"name":"Custom web design vs website templates: which is better for your business?","item":"https://dashly.studio/blog/custom-web-design-vs-website-templates-which-is-better-for-your-business/"}]}]}</script>
+        <style>
+            html,
+            body {
+                background-color: #f6f6f6;
+                margin: 0;
+                padding: 0;
+            }
+        </style>
+        <script>
+            document.documentElement.setAttribute("data-js-loading", "");
+            const isPageReload = performance.getEntriesByType("navigation")
+                .some((entry) => entry.type === "reload");
+            window.__dashlyInitialLoader = {
+                startedAt: performance.now(),
+                minimumDuration: isPageReload ? 500 : 0,
+            };
+            // Reloads show the loader on every route, including the home page.
+            if (isPageReload) {
+                document.documentElement.setAttribute("data-loader", "");
+            } else if (/^\/(index\.html)?$/.test(window.location.pathname)) {
+                document.documentElement.setAttribute("data-home-poster", "");
+            }
+        </script>
+        <style>
+            /*
+             * Pre-mount hero backdrop — the only shell that may run before the
+             * bundled stylesheet and React code, so it deliberately lives in
+             * the HTML document. It shows the hero's own poster, which means
+             * the first paint is already the final hero background: no
+             * spinner, no artificial wait, and no frame in which the
+             * prerendered no-JS fallback is exposed. App.jsx removes it once
+             * React has committed its first tree, and the Hero's own
+             * video/poster takes over in the same place.
+             */
+            #initial-hero-poster {
+                display: none;
+            }
+
+            html[data-js-loading][data-home-poster] #initial-hero-poster {
+                position: fixed;
+                inset: 0;
+                z-index: var(--z-max, 100);
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                background-color: var(--color-surface-page, #f6f6f6);
+            }
+
+            html[data-js-loading][data-loader] #initial-hero-poster,
+            #initial-loader {
+                display: none;
+            }
+
+            html[data-js-loading][data-loader] #initial-loader {
+                display: grid;
+            }
+
+            /*
+             * Page loader, shared with src/components/ui/PageLoader.jsx. It
+             * lives here so it can paint before any bundled stylesheet.
+             */
+            .dl-loader {
+                position: fixed;
+                inset: 0;
+                z-index: 2147483000;
+                display: grid;
+                place-items: center;
+                background-color: var(--color-surface-page, #f6f6f6);
+            }
+
+            .dl-loader__spinner {
+                width: 48px;
+                height: 48px;
+                box-sizing: border-box;
+                border: 6px solid rgb(99 213 255 / 0.2);
+                border-top-color: #63d5ff;
+                border-radius: 50%;
+                animation: dl-spin 0.25s linear infinite;
+            }
+
+            .dl-loader__label {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+
+            @keyframes dl-spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            /* Reduced motion: keep it turning, slowly, so it still reads as loading. */
+            @media (prefers-reduced-motion: reduce) {
+                .dl-loader__spinner {
+                    animation-duration: 2.4s;
+                }
+            }
+        </style>
+      <script type="module" crossorigin src="/assets/index-r4eV5Eyu.js"></script>
+      <link rel="stylesheet" crossorigin href="/assets/index-2FrMx-VU.css">
+        <meta property="article:published_time" content="2026-06-10" />
+        <meta property="article:modified_time" content="2026-12-07" />
+    </head>
+
+    <body>
+        <img
+            id="initial-hero-poster"
+            src="/videos/hero-background-poster.webp"
+            alt=""
+            aria-hidden="true"
+            fetchpriority="high"
+            decoding="sync"
+            width="1920"
+            height="1080"
+        />
+        <div id="initial-loader" class="dl-loader" aria-hidden="true">
+            <span class="dl-loader__spinner"></span>
+        </div>
+        <div id="static-page-content"><a class="skip-to-main-content" href="#main-content">Skip to main content</a><header>
+    <a href="/" aria-label="Dashly Studio home">Dashly Studio</a>
+    <nav aria-label="Primary">
+        <a href="/#work">Work</a>
+        <a href="/services/">Services</a>
+        <a href="/#stages">Process</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+    </nav>
+</header><main id="main-content" tabindex="-1">
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Web Development</nav>
+    <article>
+        <header>
+            <p>Web Development</p>
+            <h1>Custom web design vs website templates: which is better for your business?</h1>
+            <p>By Daria Lysunets, Founder, Dashly Studio. Published <time datetime="2026-06-10">10 Jun 2026</time> · 2 min read</p>
+        </header>
+        <aside aria-label="Key takeaways"><p>Key takeaways</p><ul><li>Sketch one page with your real content and try it in the template.</li><li>If only one page needs something unusual, price that part before replacing the theme.</li><li>Test either option the same way: can your team change a photo, add a product and update a message?</li></ul></aside>
+        <p>The easiest way to decide is to sketch one page using your real content. For a bakery it might show a cake, serving sizes, allergy information, collection times and an enquiry button. Now place it in the template you’re considering. Where do you have to remove useful information or make the customer work harder?</p>
+        
+        <section id="1-the-difference-in-practice"><h2>1. The difference in practice</h2><p>A template is a ready-made layout that you fill with your text, images and colours. Custom design starts from your content and customers, and custom development builds the features behind it. There are steps between the two: a template with one custom section is often enough.</p><table><thead><tr><th scope="col">Question</th><th scope="col">Template</th><th scope="col">Custom</th></tr></thead><tbody><tr><th scope="row">Cost to start</th><td>Usually lower</td><td>Usually higher</td></tr><tr><th scope="row">Time to launch</th><td>Usually shorter</td><td>Depends on scope</td></tr><tr><th scope="row">Layout</th><td>Limited by the theme</td><td>Built around your content</td></tr><tr><th scope="row">Special features</th><td>Depends on platform and plugins</td><td>Built to your rules</td></tr><tr><th scope="row">Upkeep</th><td>Theme, plugin and subscription changes</td><td>Maintenance and development</td></tr></tbody></table></section>
+<section id="2-what-the-prototype-tells-you"><h2>2. What the prototype tells you</h2><table><thead><tr><th scope="col">What you see</th><th scope="col">What to choose</th></tr></thead><tbody><tr><th scope="row">The content fits and you can update it.</th><td>Keep the template. Spend the time on photography and product information.</td></tr><tr><th scope="row">One page needs a comparison, calculator or unusual layout.</th><td>Price one custom section before replacing the theme.</td></tr><tr><th scope="row">The same compromise appears on several important pages.</th><td>Ask for a custom design with reusable layouts.</td></tr><tr><th scope="row">The page looks right but the rules behind it can’t be managed.</th><td>Scope the editing process. New visuals alone won’t solve it.</td></tr></tbody></table></section>
+<section id="3-don-t-assume-speed-or-search-results"><h2>3. Don’t assume speed or search results</h2><p>A well chosen template can be fast and easy to find. A custom site can be slow if it is built badly. Custom work gives more control over what loads and how pages are structured, and can reduce reliance on plugins, but it does not guarantee rankings. Ask to see real pages tested on a phone.</p></section>
+<section id="4-ask-for-the-same-handover-test-either-way"><h2>4. Ask for the same handover test either way</h2><p>Give the person who will run the site three tasks: change a photo, add a new product and update a repeated message in one place. Check what they can do without help and what breaks if they make a mistake. A good template can pass all three. A custom project should show why the extra work is worth it.</p></section>
+<section id="5-compare-cost-over-time"><h2>5. Compare cost over time</h2><p>For a template, add the theme, platform, plugins and the time spent on workarounds. For a custom site, add design, development, hosting and maintenance. Use the same period and the same tasks. Also ask what you could take with you if you changed platform or supplier.</p><p>Related guide: <a href="/blog/wix-vs-custom-websites-which-is-better-for-your-business/">Wix vs custom websites: which is better for your business?</a></p></section>
+        <footer><p>Daria Lysunets. Daria runs Dashly Studio in Aberdeen, building custom-coded e-commerce and catalogue websites for UK product businesses.</p></footer>
+    </article>
+    <p><a href="/blog/">Back to the blog</a></p>
+</main><footer>
+    <p>Dashly Studio — web design and development studio based in Aberdeen, Scotland, serving businesses worldwide.</p>
+    <nav aria-label="Footer navigation">
+        <a href="/#work">Work</a>
+        <a href="/services/">Services</a>
+        <a href="/#stages">Process</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+        <a href="/terms/">Terms and Conditions</a>
+        <a href="/privacy/">Privacy Policy</a>
+    </nav>
+    <nav aria-label="Social links">
+        <a href="https://www.instagram.com/dashly__studio?igsh=bDhteTk3cTNwbHZs&amp;utm_source=qr">Instagram</a>
+        <a href="https://www.facebook.com/share/1CJ437vchm/?mibextid=wwXIfr">Facebook</a>
+        <a href="https://www.linkedin.com/company/dashly-studio/">LinkedIn</a>
+    </nav>
+</footer></div>
+        <div id="root"></div>
+        <!-- Website chat. Code and styles are served by the bot itself (a
+             separate Cloudflare Worker), so it changes without a site build. -->
+        <script type="module" src="https://dashly-bot.dashly-studio.workers.dev/widget.js"></script>
+    </body>
+</html>

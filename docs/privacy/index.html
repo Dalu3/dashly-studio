@@ -49,6 +49,18 @@
         </style>
         <script>
             document.documentElement.setAttribute("data-js-loading", "");
+            const isPageReload = performance.getEntriesByType("navigation")
+                .some((entry) => entry.type === "reload");
+            window.__dashlyInitialLoader = {
+                startedAt: performance.now(),
+                minimumDuration: isPageReload ? 500 : 0,
+            };
+            // Reloads show the loader on every route, including the home page.
+            if (isPageReload) {
+                document.documentElement.setAttribute("data-loader", "");
+            } else if (/^\/(index\.html)?$/.test(window.location.pathname)) {
+                document.documentElement.setAttribute("data-home-poster", "");
+            }
         </script>
         <style>
             /*
@@ -65,7 +77,7 @@
                 display: none;
             }
 
-            html[data-js-loading] #initial-hero-poster {
+            html[data-js-loading][data-home-poster] #initial-hero-poster {
                 position: fixed;
                 inset: 0;
                 z-index: var(--z-max, 100);
@@ -75,9 +87,63 @@
                 object-fit: cover;
                 background-color: var(--color-surface-page, #f6f6f6);
             }
+
+            html[data-js-loading][data-loader] #initial-hero-poster,
+            #initial-loader {
+                display: none;
+            }
+
+            html[data-js-loading][data-loader] #initial-loader {
+                display: grid;
+            }
+
+            /*
+             * Page loader, shared with src/components/ui/PageLoader.jsx. It
+             * lives here so it can paint before any bundled stylesheet.
+             */
+            .dl-loader {
+                position: fixed;
+                inset: 0;
+                z-index: 2147483000;
+                display: grid;
+                place-items: center;
+                background-color: var(--color-surface-page, #f6f6f6);
+            }
+
+            .dl-loader__spinner {
+                width: 48px;
+                height: 48px;
+                box-sizing: border-box;
+                border: 6px solid rgb(99 213 255 / 0.2);
+                border-top-color: #63d5ff;
+                border-radius: 50%;
+                animation: dl-spin 0.25s linear infinite;
+            }
+
+            .dl-loader__label {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+
+            @keyframes dl-spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            /* Reduced motion: keep it turning, slowly, so it still reads as loading. */
+            @media (prefers-reduced-motion: reduce) {
+                .dl-loader__spinner {
+                    animation-duration: 2.4s;
+                }
+            }
         </style>
-      <script type="module" crossorigin src="/assets/index-Dp_QY_Eh.js"></script>
-      <link rel="stylesheet" crossorigin href="/assets/index-B_mjdEdE.css">
+      <script type="module" crossorigin src="/assets/index-r4eV5Eyu.js"></script>
+      <link rel="stylesheet" crossorigin href="/assets/index-2FrMx-VU.css">
     </head>
 
     <body>
@@ -91,26 +157,30 @@
             width="1920"
             height="1080"
         />
+        <div id="initial-loader" class="dl-loader" aria-hidden="true">
+            <span class="dl-loader__spinner"></span>
+        </div>
         <div id="static-page-content"><a class="skip-to-main-content" href="#main-content">Skip to main content</a><header>
     <a href="/" aria-label="Dashly Studio home">Dashly Studio</a>
     <nav aria-label="Primary">
         <a href="/#work">Work</a>
-        <a href="/#packages">Services</a>
+        <a href="/services/">Services</a>
         <a href="/#stages">Process</a>
         <a href="/#faq">FAQ</a>
         <a href="/#contact">Contact</a>
     </nav>
 </header><main id="main-content" tabindex="-1">
     <h1>Privacy Policy</h1>
-    <p>Last updated: 29 November 2026</p>
+    <p>Last updated: 8 December 2026</p>
     <section><h2>Privacy at Dashly Studio</h2><p>We collect the details you provide in an enquiry, such as your name, email address, project requirements, budget and timeline, to respond to you and prepare an estimate.</p><p>GitHub Pages hosts this website, the Sora web font is self-hosted by Dashly Studio, Google Analytics 4 is loaded only with analytics consent, and EmailJS processes contact-form enquiries.</p><p>We store your cookie consent choice in your browser&apos;s local storage so the website can remember it. Video and WebGL visual assets run in your browser and do not add a separate tracking provider.</p><p>Dashly Studio is the data controller for personal information processed through this website. You can contact us to ask about your information, request corrections or discuss how it is used.</p></section>
     <p><a href="/">Return to the Dashly Studio homepage</a></p>
 </main><footer>
     <p>Dashly Studio — web design and development studio based in Aberdeen, Scotland, serving businesses worldwide.</p>
     <nav aria-label="Footer navigation">
         <a href="/#work">Work</a>
-        <a href="/#packages">Services</a>
+        <a href="/services/">Services</a>
         <a href="/#stages">Process</a>
+        <a href="/blog/">Blog</a>
         <a href="/#faq">FAQ</a>
         <a href="/#contact">Contact</a>
         <a href="/terms/">Terms and Conditions</a>
