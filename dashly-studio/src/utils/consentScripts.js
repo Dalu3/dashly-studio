@@ -278,16 +278,18 @@ function loadMetaPixel() {
         // Without this, fbevents.js also counts every history.pushState as a
         // PageView and every SPA navigation would be recorded twice.
         fbq.disablePushState = true;
-        // fbevents.js otherwise drops every PageView after the first in a
-        // document, so SPA route changes would never be recorded. The route
-        // tracker already sends exactly one per route.
-        fbq.allowDuplicatePageViews = true;
         window.fbq = fbq;
 
         // Automatic events (button clicks, page metadata) are not part of
         // what visitors consented to; only PageView and Lead are sent.
         fbq("set", "autoConfig", false, META_PIXEL_ID);
         fbq("init", META_PIXEL_ID);
+        // fbevents.js still sends its own PageView, as trackCustom, when a
+        // page is restored from the back/forward cache; disablePushState does
+        // not cover that. trackSingleOnly makes the pixel ignore every
+        // broadcast call, that one included, so it receives only the
+        // trackSingle events below. Must follow init.
+        fbq("set", "trackSingleOnly", true, META_PIXEL_ID);
     }
 
     // Re-granted after a withdrawal in the same session, the already-loaded
@@ -359,7 +361,11 @@ function trackMetaEvent(eventName) {
     }
 
     try {
-        window.fbq("track", eventName);
+        // trackSingle sends a standard event to this pixel only, once per
+        // call. Unlike broadcast track, it is not subject to fbevents'
+        // one-PageView-per-document rule, so SPA route changes need no
+        // workaround.
+        window.fbq("trackSingle", META_PIXEL_ID, eventName);
     } catch {
         // Advertising measurement is best effort and never changes the UI.
     }
