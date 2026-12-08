@@ -9,7 +9,7 @@ export default function Privacy() {
     return (
         <main className="privacy-container" id="main-content" tabIndex={-1}>
             <h1>Privacy Policy</h1>
-            <p>Last updated: 3 December 2026</p>
+            <p>Last updated: 8 December 2026</p>
 
             <section>
                 <h2>1. Who We Are</h2>
@@ -504,6 +504,12 @@ export default function Privacy() {
                     it is off, all three remain denied.
                 </p>
                 <p>
+                    The advertising technologies we use are Google Ads
+                    measurement and the Meta Pixel. Neither is loaded, and
+                    neither sets cookies, unless you allow the advertising
+                    category. Allowing only analytics does not load them.
+                </p>
+                <p>
                     <strong>8.4 Cookie Preferences</strong>
                 </p>
                 <p>
@@ -597,6 +603,23 @@ export default function Privacy() {
                     advertising category is off, advertising storage, advertising
                     user data and advertising personalisation are all denied and
                     any advertising identifiers we can clear are removed.
+                </p>
+                <p>
+                    <strong>Meta Pixel</strong>, provided by Meta Platforms
+                    Ireland Limited, is loaded only when you allow advertising
+                    cookies. It records which pages you view on this website and
+                    when an enquiry is successfully sent, so we can measure and
+                    improve our adverts on Facebook and Instagram and show
+                    relevant adverts there. It may set the cookies{" "}
+                    <code>_fbp</code> and <code>_fbc</code>, and Meta may
+                    combine this information with your Meta account. The
+                    contents of the enquiry form are never sent to Meta. It is
+                    not loaded, and sets no cookies, before you allow the
+                    advertising category, and it stays off if you choose
+                    &ldquo;Reject All&rdquo; or allow analytics only. If you
+                    withdraw consent, it stops sending data and those cookies
+                    are removed. See Meta&apos;s Privacy Policy for how Meta
+                    processes this information.
                 </p>
                 <p>
                     <strong>EmailJS</strong> processes and delivers contact form

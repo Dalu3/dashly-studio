@@ -9,7 +9,10 @@ import ThankYou from "./components/ThankYou.jsx";
 import { TextArrowAction } from "./components/ui/TextArrowAction.jsx";
 import { scrollToHash } from "./utils/scrollToHash";
 import { CookieConsentProvider } from "./context/CookieConsentContext.jsx";
-import { trackAnalyticsPageView } from "./utils/consentScripts";
+import {
+    trackAnalyticsPageView,
+    trackMetaPageView,
+} from "./utils/consentScripts";
 import { useCookieConsent } from "./context/useCookieConsent.js";
 import { openEstimator } from "./components/estimator/estimatorEvents.js";
 import {
@@ -60,6 +63,34 @@ function AnalyticsPageTracker({ pathname, routeKey }) {
 
         return () => window.clearTimeout(timer);
     }, [consent?.preferences.analytics, pathname, routeKey]);
+
+    return null;
+}
+
+// Same pattern as AnalyticsPageTracker, gated on advertising consent alone:
+// one Meta PageView per route, including the first page once consent lands.
+function MetaPixelPageTracker({ routeKey }) {
+    const { consent } = useCookieConsent();
+    const advertisingAllowed = Boolean(consent?.preferences.advertising);
+    const lastTrackedRouteKey = useRef(null);
+
+    useEffect(() => {
+        if (!advertisingAllowed) {
+            lastTrackedRouteKey.current = null;
+            return;
+        }
+
+        if (lastTrackedRouteKey.current === routeKey) return;
+
+        const timer = window.setTimeout(() => {
+            if (lastTrackedRouteKey.current === routeKey) return;
+
+            lastTrackedRouteKey.current = routeKey;
+            trackMetaPageView();
+        }, 0);
+
+        return () => window.clearTimeout(timer);
+    }, [advertisingAllowed, routeKey]);
 
     return null;
 }
@@ -248,6 +279,7 @@ function App() {
                 Skip to main content
             </a>
             <AnalyticsPageTracker pathname={pathname} routeKey={`${pathname}${search}`} />
+            <MetaPixelPageTracker routeKey={`${pathname}${search}`} />
             <AppFrame pathname={pathname} />
             <CookieConsent />
         </CookieConsentProvider>
