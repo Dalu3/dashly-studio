@@ -4,7 +4,7 @@
     --pendulum-ink: var(--color-text-primary);
     --pendulum-paper: var(--color-surface-raised);
     --pendulum-tile: var(--color-surface-inverse);
-    --pendulum-bg2: var(--pendulum-bg);
+    --pendulum-bg2: var(--color-surface-accent-subtle);
     --pendulum-nav-text: var(--color-text-primary);
     --pendulum-content-bg: var(--color-surface-page);
     --pendulum-card-bg: var(--color-surface-raised);
@@ -22,21 +22,33 @@
     --pendulum-grain-opacity: 0.08;
     --pendulum-glow: radial-gradient(120% 80% at 50% 50%, rgb(255 255 255 / 0.14), transparent 55%, rgb(0 0 0 / 0.1) 100%);
     --pendulum-nav-z: 20;
-    --pendulum-hero-action-width: 23rem;
+    --pendulum-hero-action-width: 27em;
     --pendulum-hero-action-bottom: var(--space-xl);
     --pendulum-hero-action-z: 7;
+    --pendulum-badge-size: 6.5rem;
+    --pendulum-chips-width: 28rem;
+    /* Shared home-page atmosphere, with a quiet outlined brand orbit. */
+    --pendulum-brand-backdrop: url("/videos/hero-background-poster.webp");
+    --pendulum-brand-backdrop-opacity: 0.62;
+    --pendulum-brand-orbit-width: min(84vw, 76rem);
+    --pendulum-brand-orbit-height: 42%;
+    --pendulum-brand-orbit-rotation: -18deg;
+    --pendulum-brand-orbit-top: 42%;
+    --pendulum-brand-orbit-border: var(--color-border-glass);
+    --pendulum-brand-label-top: calc(var(--space-4xl) + var(--space-lg));
+    --pendulum-brand-glass-blur: var(--space-xs);
 }
 
 /* Services index and detail page design system. */
 .services-page {
     --services-content-width: 76rem;
-    --services-row-index-width: var(--space-lg);
-    --services-row-min-height: 7rem;
-    --services-row-padding: var(--space-md) var(--space-sm);
     --services-row-border: var(--color-border-default);
-    --services-row-hover-bg: var(--color-surface-accent-subtle);
-    --services-arrow-size: var(--space-xl);
     --services-arrow-bg: var(--color-action-accent-bg);
+    --services-heading-width: 10.5em;
+    --services-note-width: 22rem;
+    --services-visual-height: 12rem;
+    --services-visual-width: 26rem;
+    --services-finder-heading-width: 7em;
     --services-reveal-distance: var(--space-sm);
 }
 

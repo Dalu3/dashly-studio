@@ -1,11 +1,27 @@
-import { useEffect, useRef } from "react";
+// @refresh reset
+// The pendulum owns inline transforms and its canvas. Remount on Fast Refresh
+// so React cannot reuse an animated DOM node for a different decorative layer.
+import { Fragment, useEffect, useRef } from "react";
 import { createPendulum } from "./engine";
 import { SERVICE_OFFERINGS } from "../../data/services";
 import { SERVICE_DETAILS } from "../../data/serviceDetails";
-import { TextArrowAction } from "../ui/TextArrowAction.jsx";
+import { PROJECTS } from "../selected-work/projects";
+import { ServiceFinder } from "./ServiceFinder.jsx";
 import { ArrowControl } from "../ui/ArrowControl.jsx";
 import { EstimatorHost } from "../estimator/EstimatorHost.jsx";
 import { openEstimator } from "../estimator/estimatorEvents.js";
+import { navigateToHash } from "../../utils/scrollToHash";
+
+// Which of our own projects illustrates each service. A service without one
+// shows a simple drawing instead.
+const SERVICE_PROJECTS = {
+    landing: "digital-cv",
+    "multi-page": "private-practice",
+    ecommerce: "sowhite",
+    "web-application": "for-people",
+};
+
+const SHORT_LABELS = { "multi-page": "Multi-Page", catalogue: "Catalogue", "web-application": "Web App" };
 
 function openChatbot() {
     const launcher = document.querySelector(".dsb-launcher");
@@ -27,10 +43,10 @@ export default function PendulumPage() {
             questions: [{ text: "Need a website?", link: "/#contact" }],
             answer: "We got you.",
             answerLink: "/#contact",
+            logo: `${import.meta.env.BASE_URL}images/dashly-pendulum-mark.svg`,
             colors: { bg: color("bg"), ink: color("ink"), paper: color("paper"), tile: color("tile"), bg2: color("bg2") },
-            logo: "/images/dashly-pendulum-mark.svg",
             speed: 1.8,
-            wipe: false,
+            wipe: true,
         });
         return () => { instance.destroy(); };
     }, []);
@@ -60,62 +76,91 @@ export default function PendulumPage() {
     return (
         <main className="services-page" id="main-content" tabIndex={-1}>
           <section className="pendulum-page pd pd-upper" ref={root} aria-label="Website services animation">
-            <div className="pd-wipe" aria-hidden="true" />
-            <div className="pd-glow" aria-hidden="true" />
-            <h1 className="pd-sr" data-sr>Need a website? We got you.</h1>
-            <div className="pd-lines" aria-hidden="true">
+            <div key="wipe" className="pd-wipe" aria-hidden="true" />
+            <div key="glow" className="pd-glow" aria-hidden="true" />
+            <div key="brand-orbit" className="pendulum-brand-orbit" aria-hidden="true" />
+            <p key="brand-label" className="pendulum-brand-label"><span aria-hidden="true" /> The Dashly way <span aria-hidden="true">↗</span></p>
+            <h1 key="accessible-title" className="pd-sr" data-sr>Need a website? We got you.</h1>
+            <div key="headlines" className="pd-lines" aria-hidden="true">
                 <p className="pd-line pd-q"><span data-q>Need a website?</span></p>
-                <p className="pd-line pd-a"><span data-a>We got you.</span></p>
+                <p className="pd-line pd-a"><span data-a>We got <span className="pd-accent">you.</span></span></p>
             </div>
-            <a className="pd-hit" href="/#contact" aria-label="Let’s talk about your project" />
-            <div className="pd-shadow" aria-hidden="true" />
-            <svg className="pd-cord" aria-hidden="true">
+            <a key="headline-link" className="pd-hit" href="/#contact" aria-label="Let’s talk about your project" />
+            <div key="tile-shadow" className="pd-shadow" aria-hidden="true" />
+            <svg key="cord" className="pd-cord" aria-hidden="true">
               <line /><circle r="3.4" />
             </svg>
-            <canvas className="pd-gl" aria-hidden="true" />
-            <button className="pd-grab" aria-label="Drag and throw the tile, or swing it with the left and right arrow keys" />
-            <div className="pendulum-hero-action">
-              <p>Distinctive websites, designed and built around your business.</p>
-              <TextArrowAction href="/#contact">Let’s make yours</TextArrowAction>
+            <canvas key="tile-canvas" className="pd-gl" aria-hidden="true" />
+            <button key="tile-control" className="pd-grab" aria-label="Drag and throw the tile, or swing it with the left and right arrow keys" />
+            <div key="hero-actions" className="pendulum-hero-action">
+              <p><span>Custom websites built around your business,</span> <span>from a single page to a full online shop.</span></p>
+              <div className="pendulum-hero-end">
+              <ul className="pendulum-chips" aria-label="Our services">
+                {SERVICE_OFFERINGS.map((service, position) => (
+                  <Fragment key={service.id}>
+                    {/* Starts the second row, so the chips always read 3 + 2. */}
+                    {position === 3 && <li className="pendulum-chips-break" aria-hidden="true" />}
+                    <li><a href={`/services/${service.slug}/`}>{SHORT_LABELS[service.id] ?? service.label}</a></li>
+                  </Fragment>
+                ))}
+              </ul>
+              <a className="pendulum-badge" href="#services-overview" aria-label="See what we do" onClick={(event) => navigateToHash(event, "#services-overview", "/services")}>
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle className="pendulum-badge-disc" cx="50" cy="50" r="50" />
+                  <g className="pendulum-badge-ring">
+                    <path id="pendulum-badge-path" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" fill="none" />
+                    <text><textPath href="#pendulum-badge-path" textLength="224" lengthAdjust="spacing">SCROLL <tspan className="pendulum-badge-dot">·</tspan> FIVE SERVICES <tspan className="pendulum-badge-dot">·</tspan> PICK YOURS <tspan className="pendulum-badge-dot">·</tspan> </textPath></text>
+                  </g>
+                  <circle className="pendulum-badge-core" cx="50" cy="50" r="17" />
+                  <path className="pendulum-badge-arrow" d="M50 43v14M44.5 51.5L50 57l5.5-5.5" />
+                </svg>
+              </a>
+              </div>
             </div>
           </section>
           <section className="services-directory" id="services-overview" aria-labelledby="services-heading">
             <div className="services-shell">
               <div className="services-directory-intro" data-services-reveal>
-                <h2 id="services-heading">Websites we build</h2>
-                <p>Choose a service to see more.</p>
+                <div>
+                  <p className="services-directory-eyebrow">What we build</p>
+                  <h2 id="services-heading">Pick your kind of website</h2>
+                </div>
+                <p className="services-directory-note">All custom-coded around your business. Open one to see the detail.</p>
               </div>
-              <ol className="services-directory-list">
+              <ol className="services-grid">
                 {SERVICE_OFFERINGS.map((service) => {
-                  const detail = SERVICE_DETAILS[service.id];
+                  const project = PROJECTS.find((item) => item.id === SERVICE_PROJECTS[service.id]);
                   return (
-                    <li key={service.id} data-services-reveal>
-                      <a className="services-directory-link" href={`/services/${service.slug}/`} aria-label={`View ${service.label} service`}>
-                        <span className="services-directory-number">{detail.index}</span>
-                        <span className="services-directory-copy">
-                          <span className="services-directory-title">{service.label}</span>
-                          <span className="services-directory-teaser">{service.teaser}</span>
+                    <li key={service.id} className={`services-card services-card--${service.id}`} data-services-reveal>
+                      <a className="services-card-link" href={`/services/${service.slug}/`}>
+                        <span className="services-card-top">
+                          <span>{SERVICE_DETAILS[service.id].index}</span>
+                          <ArrowControl className="services-card-arrow" />
                         </span>
-                        <span className="services-directory-action" aria-hidden="true">
-                          <span>View service</span>
-                          <ArrowControl className="services-directory-arrow" variant="accent" />
+                        <span className="services-card-visual">
+                          {project ? (
+                            <img src={project.image} alt={project.imageAlt} width={project.width} height={project.height} loading="lazy" decoding="async" />
+                          ) : (
+                            <span className="services-card-tiles" aria-hidden="true">
+                              <i /><i /><i /><i /><i /><i />
+                            </span>
+                          )}
                         </span>
+                        <span className="services-card-title">{service.label}</span>
+                        <span className="services-card-teaser">{service.teaser}</span>
+                        {project && (
+                          <span className="services-card-project">Our project: {project.description}</span>
+                        )}
                       </a>
                     </li>
                   );
                 })}
               </ol>
-              <div className="services-assist" data-services-reveal>
-                <p>Not sure which one fits?</p>
-                <div className="services-assist-actions">
-                  <button type="button" onClick={(event) => openEstimator(event.currentTarget)}>
-                    Take the price quiz <ArrowControl className="services-assist-arrow" variant="accent" />
-                  </button>
-                  <button type="button" onClick={openChatbot}>
-                    Ask our chatbot <ArrowControl className="services-assist-arrow" variant="accent" />
-                  </button>
-                </div>
-              </div>
+              <ServiceFinder
+                projects={Object.fromEntries(Object.entries(SERVICE_PROJECTS).map(([service, id]) => [service, PROJECTS.find((item) => item.id === id)]))}
+                onQuiz={openEstimator}
+                onChat={openChatbot}
+              />
             </div>
           </section>
           <EstimatorHost />

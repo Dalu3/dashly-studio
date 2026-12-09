@@ -70,19 +70,25 @@ export function createPendulum(el, options = {}) {
   const fc = document.createElement("canvas"); fc.width = fc.height = 512;
   const faceTex = new THREE.CanvasTexture(fc); faceTex.colorSpace = THREE.SRGBColorSpace; faceTex.anisotropy = 8;
   const faceMat = new THREE.MeshPhysicalMaterial({ map: faceTex, transparent: true, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.1, emissive: 0xffffff, emissiveMap: faceTex, emissiveIntensity: 0.25 });
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.86), faceMat); face.position.z = 0.155;
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), faceMat); face.position.z = 0.155;
   const loopMat = new THREE.MeshPhysicalMaterial({ roughness: 0.3, metalness: 0.6 });
   const loop = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.022, 12, 32), loopMat); loop.position.set(0, 0.6, 0);
   const tile = new THREE.Group(); tile.add(new THREE.Mesh(geo, body), face, loop); scene.add(tile);
   const loopTop = new THREE.Vector3(0, 0.67, 0); // the top of the loop, in the tile's own units: the cord is tied here
 
+  // the last word of the answer gets its own span so it can be highlighted
+  const setAnswer = (text) => {
+    const cut = text.lastIndexOf(" ") + 1, accent = document.createElement("span");
+    accent.className = "pd-accent"; accent.textContent = text.slice(cut);
+    aText.replaceChildren(text.slice(0, cut), accent);
+  };
   const shade = (hex, k) => { const c = new THREE.Color(hex); c.offsetHSL(0, 0, k); return `#${c.getHexString()}`; };
   const lum = (hex) => { const c = new THREE.Color(hex); return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b; };
 
   let logoImg = null, logoSrc = "";
   const font = () => getComputedStyle(el).getPropertyValue("--pd-font").trim() || "sans-serif";
   function drawFace() {
-    const x = fc.getContext("2d"), { bg, paper } = cfg.colors, letters = (cfg.letters || "").trim().slice(0, 3);
+    const x = fc.getContext("2d"), { bg } = cfg.colors, letters = (cfg.letters || "").trim().slice(0, 3);
     x.clearRect(0, 0, 512, 512);
     if (logoImg) { // your logo, fitted inside the face
       const k = Math.min(360 / logoImg.width, 360 / logoImg.height);
@@ -90,11 +96,13 @@ export function createPendulum(el, options = {}) {
     } else if (letters) { // letters, in the headline font
       x.fillStyle = bg; x.textAlign = "center"; x.textBaseline = "middle";
       x.font = `900 ${letters.length > 2 ? 170 : letters.length > 1 ? 220 : 290}px ${font()}`; x.fillText(letters, 256, 270);
-    } else { // a simple default mark: an orbit and a dot, in the page's colours
-      x.strokeStyle = bg; x.lineWidth = 34; x.lineCap = "round";
-      x.save(); x.translate(256, 256); x.rotate(-0.5); x.beginPath(); x.ellipse(0, 0, 150, 78, 0, 0.35, Math.PI * 2 - 0.35); x.stroke(); x.restore();
-      x.fillStyle = paper; x.beginPath(); x.arc(256, 256, 54, 0, Math.PI * 2); x.fill();
-      x.fillStyle = bg; x.beginPath(); x.arc(370, 168, 26, 0, Math.PI * 2); x.fill();
+    } else { // barely-there staggered dots over the whole front face
+      x.save(); x.beginPath(); x.roundRect(0, 0, 512, 512, 123); x.clip();
+      x.fillStyle = bg; x.globalAlpha = 0.05;
+      for (let row = 0, y = 32; y < 512; row += 1, y += 45) {
+        for (let cx = 32 + (row % 2) * 32; cx < 512; cx += 64) { x.beginPath(); x.arc(cx, y, 7, 0, Math.PI * 2); x.fill(); }
+      }
+      x.restore();
     }
     faceTex.needsUpdate = true;
   }
@@ -119,7 +127,7 @@ export function createPendulum(el, options = {}) {
     el.classList.toggle("pd-upper", cfg.uppercase !== false);
     questions = norm(cfg.questions); if (!questions.length) questions = [{ text: "Need a hand?", link: "" }];
     q %= questions.length;
-    qText.textContent = questions[q].text; aText.textContent = cfg.answer;
+    qText.textContent = questions[q].text; setAnswer(cfg.answer);
     if (sr) sr.textContent = `${questions.map((x) => x.text).join(" ")} ${cfg.answer}`;
     body.color.set(tileCol); loopMat.color.set(shade(tileCol, -0.2));
     room.material.color.set(bg).multiplyScalar(0.35); bounce.material.color.set(bg).multiplyScalar(1.1);

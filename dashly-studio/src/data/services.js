@@ -5,6 +5,14 @@
  * estimator's eligible website types. Pricing remains in the estimator's
  * pricing configuration because it is not public service-copy content.
  */
+/**
+ * The standalone /services/ overview and /services/<slug>/ pages are built but
+ * not published yet. While false they have no route, nav or footer link,
+ * prerendered file or sitemap entry. The service data above stays in use by
+ * the homepage Packages section and the Price Estimator.
+ */
+export const SERVICES_PAGES_ENABLED = false;
+
 export const SERVICE_OFFERINGS = [
     {
         id: "landing",
