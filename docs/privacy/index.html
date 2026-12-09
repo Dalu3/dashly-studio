@@ -16,7 +16,6 @@
         <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
-        <link rel="preload" href="/videos/hero-background-poster.webp" as="image" type="image/webp" fetchpriority="high" />
         <!-- Only Hero/header weights are critical for the first viewport. The
              regular and medium weights remain available through @font-face and
              load on demand when below-the-fold UI needs them. -->
@@ -40,6 +39,11 @@
         <meta name="twitter:image:alt" content="Dashly Studio website design preview, based in Aberdeen, Scotland and serving businesses worldwide" />
         <script type="application/ld+json" data-route-schema="true">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://dashly.studio/privacy/#webpage","url":"https://dashly.studio/privacy/","name":"Privacy Policy | Dashly Studio","inLanguage":"en-GB","description":"Privacy policy for Dashly Studio, a web design and website development studio based in Aberdeen, Scotland and serving businesses worldwide.","isPartOf":{"@id":"https://dashly.studio/#website"}}]}</script>
         <style>
+            /* Keep crawlable/no-JS HTML available without flashing an unstyled
+               duplicate while the interactive page and fonts initialise. */
+            html[data-js-loading] #static-page-content {
+                display: none;
+            }
             html,
             body {
                 background-color: #f6f6f6;
@@ -142,21 +146,11 @@
                 }
             }
         </style>
-      <script type="module" crossorigin src="/assets/index-r4eV5Eyu.js"></script>
-      <link rel="stylesheet" crossorigin href="/assets/index-2FrMx-VU.css">
+      <script type="module" crossorigin src="/assets/index-DIwpGdY2.js"></script>
+      <link rel="stylesheet" crossorigin href="/assets/index-Bx0LgpUu.css">
     </head>
 
     <body>
-        <img
-            id="initial-hero-poster"
-            src="/videos/hero-background-poster.webp"
-            alt=""
-            aria-hidden="true"
-            fetchpriority="high"
-            decoding="sync"
-            width="1920"
-            height="1080"
-        />
         <div id="initial-loader" class="dl-loader" aria-hidden="true">
             <span class="dl-loader__spinner"></span>
         </div>
@@ -164,7 +158,7 @@
     <a href="/" aria-label="Dashly Studio home">Dashly Studio</a>
     <nav aria-label="Primary">
         <a href="/#work">Work</a>
-        <a href="/services/">Services</a>
+        
         <a href="/#stages">Process</a>
         <a href="/#faq">FAQ</a>
         <a href="/#contact">Contact</a>
@@ -178,7 +172,7 @@
     <p>Dashly Studio — web design and development studio based in Aberdeen, Scotland, serving businesses worldwide.</p>
     <nav aria-label="Footer navigation">
         <a href="/#work">Work</a>
-        <a href="/services/">Services</a>
+        
         <a href="/#stages">Process</a>
         <a href="/blog/">Blog</a>
         <a href="/#faq">FAQ</a>
