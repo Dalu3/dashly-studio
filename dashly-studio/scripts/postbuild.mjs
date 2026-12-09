@@ -2,6 +2,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
+import { checkBlogSeo } from "./check-blog-seo.mjs";
+import { getJournalImageSrcSet, JOURNAL_ARTICLE_IMAGE_SIZES } from "../src/data/journalImages.js";
 import {
     SITE_IMAGE,
     SITE_IMAGE_ALT,
@@ -17,7 +19,7 @@ import {
     notFoundPage,
     staticPages,
 } from "../src/seo/siteMetadata.js";
-import { SERVICE_OFFERINGS } from "../src/data/services.js";
+import { SERVICE_OFFERINGS, SERVICES_PAGES_ENABLED } from "../src/data/services.js";
 import { SERVICE_DETAILS } from "../src/data/serviceDetails.js";
 import { PROJECT_METADATA } from "../src/data/projects.js";
 import { PROCESS_STAGES } from "../src/data/stages.js";
@@ -31,6 +33,7 @@ import {
     getArticlePath,
     getCategory,
     getSectionId,
+    getRelatedArticles,
 } from "../src/data/journal.js";
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -137,7 +140,7 @@ function renderSiteNavigation() {
     <a href="/" aria-label="Dashly Studio home">Dashly Studio</a>
     <nav aria-label="Primary">
         ${renderLink("/#work", "Work")}
-        ${renderLink("/services/", "Services")}
+        ${SERVICES_PAGES_ENABLED ? renderLink("/services/", "Services") : ""}
         ${renderLink("/#stages", "Process")}
         ${renderLink("/#faq", "FAQ")}
         ${renderLink("/#contact", "Contact")}
@@ -150,7 +153,7 @@ function renderSiteFooter() {
     <p>Dashly Studio — web design and development studio based in Aberdeen, Scotland, serving businesses worldwide.</p>
     <nav aria-label="Footer navigation">
         ${renderLink("/#work", "Work")}
-        ${renderLink("/services/", "Services")}
+        ${SERVICES_PAGES_ENABLED ? renderLink("/services/", "Services") : ""}
         ${renderLink("/#stages", "Process")}
         ${renderLink(JOURNAL_PATH, "Blog")}
         ${renderLink("/#faq", "FAQ")}
@@ -276,7 +279,13 @@ function renderJournalBlock(block) {
         case "list": {
             const tag = block.ordered ? "ol" : "ul";
             const items = block.items
-                .map((item) => `<li>${escapeHtml(item)}</li>`)
+                .map((item, index) => {
+                    const children = block.children?.[index];
+                    const nested = children?.length
+                        ? `<ul>${children.map((child) => `<li>${escapeHtml(child)}</li>`).join("")}</ul>`
+                        : "";
+                    return `<li>${escapeHtml(item)}${nested}</li>`;
+                })
                 .join("");
             return `<${tag}>${items}</${tag}>`;
         }
@@ -339,6 +348,12 @@ function renderArticleFallback(page) {
         ? `<aside aria-label="Key takeaways"><p>Key takeaways</p><ul>${article.takeaways.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></aside>`
         : "";
     const lead = (article.lead ?? []).map(renderJournalBlock).join("");
+    const cover = article.cover?.src
+        ? `<img src="${escapeHtml(article.cover.src)}" srcset="${escapeHtml(getJournalImageSrcSet(article.cover))}" sizes="${escapeHtml(JOURNAL_ARTICLE_IMAGE_SIZES)}" alt="${escapeHtml(article.cover.alt ?? "")}" width="${article.cover.width}" height="${article.cover.height}" loading="eager" fetchpriority="high" decoding="async" />`
+        : "";
+    const related = getRelatedArticles(article)
+        .map((item) => `<li>${renderLink(getArticlePath(item.slug), item.title)}</li>`)
+        .join("");
 
     return `<main id="main-content" tabindex="-1">
     <nav aria-label="Breadcrumb">${renderLink("/", "Home")} / ${renderLink(JOURNAL_PATH, "Blog")} / ${escapeHtml(category)}</nav>
@@ -346,14 +361,17 @@ function renderArticleFallback(page) {
         <header>
             <p>${escapeHtml(category)}</p>
             <h1>${escapeHtml(article.title)}</h1>
-            <p>By ${escapeHtml(JOURNAL_AUTHOR.name)}, ${escapeHtml(JOURNAL_AUTHOR.role)}. Published <time datetime="${article.publishedAt}">${escapeHtml(formatArticleDate(article.publishedAt))}</time> · ${article.readingMinutes} min read</p>
+            <p>By ${escapeHtml(JOURNAL_AUTHOR.name)}, ${escapeHtml(JOURNAL_AUTHOR.role)}. Published <time datetime="${article.publishedAt}">${escapeHtml(formatArticleDate(article.publishedAt))}</time> · Updated <time datetime="${article.updatedAt}">${escapeHtml(formatArticleDate(article.updatedAt))}</time> · ${article.readingMinutes} min read</p>
         </header>
+        ${cover}
         ${takeaways}
         <p>${escapeHtml(article.intro)}</p>
         ${lead}
         ${sections}
         <footer><p>${escapeHtml(JOURNAL_AUTHOR.name)}. ${escapeHtml(JOURNAL_AUTHOR.bio)}</p></footer>
     </article>
+    <section aria-label="Related articles"><h2>Related articles</h2><ul>${related}</ul></section>
+    <nav aria-label="Website services and next steps">${SERVICES_PAGES_ENABLED ? '<a href="/services/">Website design and development services</a> · ' : ""}<a href="/#work">Explore our work</a> · <a href="/#estimator">Price Estimator</a> · <a href="/#contact">Get a free website review</a></nav>
     <p>${renderLink(JOURNAL_PATH, "Back to the blog")}</p>
 </main>`;
 }
@@ -421,6 +439,12 @@ function renderHtml(baseHtml, page) {
     html = replaceTitle(html, page.title);
     html = upsertMetaByName(html, "description", page.description);
     html = upsertMetaByName(html, "robots", page.robots);
+    html = upsertMetaByName(html, "author", isArticle ? JOURNAL_AUTHOR.name : SITE_NAME);
+    // Landing-page media is not needed on article, legal or utility pages.
+    if (page.kind !== "home") {
+        html = html.replace(/<link\b[^>]*rel=["']preload["'][^>]*href=["']\/videos\/hero-background-poster\.webp["'][^>]*>\s*/gi, "");
+        html = html.replace(/<img\b(?=[^>]*\bid=["']initial-hero-poster["'])[^>]*>\s*/gi, "");
+    }
     if (isNotFoundPage) {
         html = removeTag(
             html,
@@ -708,6 +732,7 @@ async function main() {
     await writeStaticPages(baseHtml);
     await writeRobotsAndSitemap();
     await ensureCnameAndNoJekyll();
+    await checkBlogSeo(distDir);
     await syncDocsFolder();
 }
 

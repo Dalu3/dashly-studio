@@ -145,7 +145,7 @@
 }
 
 .tableFrame {
-    overflow: hidden;
+    overflow-x: auto;
     border: 1px solid var(--color-border-default);
     border-radius: var(--radius-md);
 }
@@ -157,7 +157,7 @@
 
 .table {
     width: 100%;
-    table-layout: fixed;
+    table-layout: auto;
     border-collapse: collapse;
     font-size: var(--type-article-body);
     line-height: var(--line-height-body-compact);
@@ -170,7 +170,9 @@
     text-align: start;
     vertical-align: top;
     line-height: 1.45;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
     white-space: normal;
 }
 
@@ -189,8 +191,16 @@
     width: var(--journal-table-label-column-width);
 }
 
+.table[data-column-layout="description"] {
+    table-layout: fixed;
+}
+
 .table[data-column-layout="balanced"] thead th:first-child {
     width: var(--journal-table-balanced-label-column-width);
+}
+
+.table[data-column-layout="label-wide"] thead th:first-child {
+    width: var(--journal-table-wide-label-column-width);
 }
 
 .table tbody tr + tr > * {
@@ -205,15 +215,75 @@
     display: none;
 }
 
-/* --bp-sm: on a narrow column keep real tables, but give the text columns
-   more room than the label column and tighten the cell padding. */
+/* Stack only tables whose natural width exceeds the reading column. */
+.table[data-overflow="true"],
+.table[data-overflow="true"] tbody,
+.table[data-overflow="true"] tbody tr,
+.table[data-overflow="true"] tbody th,
+.table[data-overflow="true"] tbody td {
+    display: block;
+}
+
+/* Preserve column headers for assistive technology. */
+.table[data-overflow="true"] thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.table[data-overflow="true"] th,
+.table[data-overflow="true"] td {
+    padding: var(--space-xs);
+}
+
+.table[data-overflow="true"] tbody th {
+    background: var(--color-surface-accent-subtle);
+}
+
+.table[data-overflow="true"] tr > * + * {
+    border-inline-start: 0;
+}
+
+.table[data-overflow="true"] tbody tr + tr > td {
+    border-block-start: 0;
+}
+
+.table[data-overflow="true"] .cellLabel {
+    display: block;
+    margin-block-end: var(--space-3xs);
+    font-weight: var(--font-weight-semibold);
+}
+
+.table[data-overflow="true"][data-columns="3"] tbody tr {
+    display: grid;
+    grid-template-columns: var(--journal-table-comparison-columns);
+}
+
+.table[data-overflow="true"][data-columns="3"] tbody th {
+    grid-column: 1 / -1;
+}
+
+.table[data-overflow="true"][data-columns="3"] tbody td {
+    min-width: 0;
+}
+
+.table[data-overflow="true"][data-columns="3"] tbody td + td {
+    border-inline-start: 1px solid var(--color-border-default);
+}
+
 @container (max-width: 30rem) {
-    .table th,
-    .table td {
+    .table[data-column-layout="description"] th,
+    .table[data-column-layout="description"] td {
         padding-inline: var(--space-2xs);
     }
 
-    .table[data-columns="2"]:not([data-column-layout="balanced"]) thead th:first-child {
+    .table[data-column-layout="description"] thead th:first-child {
+        width: 30%;
+    }
+
+    .table[data-columns="2"]:not([data-column-layout]) thead th:first-child {
         width: 30%;
     }
 

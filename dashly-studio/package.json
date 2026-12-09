@@ -10,6 +10,7 @@
     "optimize:og": "node scripts/optimize-og-image.mjs",
     "build:preview": "DASHLY_SKIP_DOCS_SYNC=1 npm run build",
     "typecheck": "tsc --noEmit",
+    "seo:check": "node scripts/check-blog-seo.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "deploy": "npm run build"

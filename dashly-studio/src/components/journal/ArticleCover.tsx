@@ -1,4 +1,5 @@
 import { cn } from "@/utils/cn";
+import { getJournalImageSrcSet, JOURNAL_ARTICLE_IMAGE_SIZES, JOURNAL_CARD_IMAGE_SIZES } from "@/data/journalImages.js";
 
 import styles from "./ArticleCover.module.css";
 import type { ArticleCoverData, CoverTone } from "./types";
@@ -11,6 +12,7 @@ interface ArticleCoverProps {
     alt?: string;
     className?: string;
     priority?: boolean;
+    sizes?: string;
 }
 
 /**
@@ -24,6 +26,7 @@ export function ArticleCover({
     alt = "",
     className,
     priority = false,
+    sizes,
 }: ArticleCoverProps) {
     const resolvedTone = cover?.tone ?? tone ?? "accent";
     const hasImage = Boolean(cover?.src);
@@ -40,10 +43,13 @@ export function ArticleCover({
                 <img
                     className={styles.image}
                     src={cover.src}
+                    srcSet={getJournalImageSrcSet(cover)}
+                    sizes={sizes ?? (priority ? JOURNAL_ARTICLE_IMAGE_SIZES : JOURNAL_CARD_IMAGE_SIZES)}
                     alt={cover.alt ?? alt}
                     width={cover.width}
                     height={cover.height}
                     loading={priority ? "eager" : "lazy"}
+                    fetchPriority={priority ? "high" : "auto"}
                     decoding="async"
                 />
             ) : null}

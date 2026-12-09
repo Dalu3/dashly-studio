@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 
 import {
+    JOURNAL_AUTHOR,
     JOURNAL_CLOSING_CTA,
     JOURNAL_PATH,
     formatArticleDate,
@@ -11,6 +12,7 @@ import {
     getSectionId,
 } from "@/data/journal.js";
 import { SITE_URL } from "@/seo/siteMetadata.js";
+import { trackBlogCtaClick } from "@/utils/consentScripts";
 
 import { Breadcrumbs } from "../ui/Breadcrumbs";
 import { TextArrowAction } from "../ui/TextArrowAction.jsx";
@@ -58,6 +60,20 @@ const ClockIcon = () => (
  * from `src/data/journal.js`; layout, order and styling never vary per article.
  */
 export default function ArticlePage({ slug }: { slug: string }) {
+    useEffect(() => {
+        const onClick = (event: MouseEvent) => {
+            const element = event.target instanceof Element ? event.target.closest("a, button") : null;
+            if (!element || (event.button !== 0)) return;
+            const href = element.getAttribute("href") ?? "";
+            const label = element.textContent ?? "";
+            if (/^(\/)?#estimator$/.test(href) || /price estimator/i.test(label)) trackBlogCtaClick("price_estimator");
+            else if (/^(\/)?#contact$/.test(href) && /review/i.test(label)) trackBlogCtaClick("website_review");
+            else if (/^\/services(?:\/|$)/.test(href) || /^(\/)?#services$/.test(href)) trackBlogCtaClick("services");
+            else if (/^(\/)?#work$/.test(href)) trackBlogCtaClick("portfolio");
+        };
+        document.addEventListener("click", onClick, true);
+        return () => document.removeEventListener("click", onClick, true);
+    }, []);
     const article = getArticleBySlug(slug) as JournalArticle | null;
 
 
@@ -89,7 +105,6 @@ export default function ArticlePage({ slug }: { slug: string }) {
     const category = getCategory(article.category);
     const related = getRelatedArticles(article) as JournalArticle[];
     const url = `${SITE_URL}${getArticlePath(article.slug)}`;
-    const wasUpdated = article.updatedAt !== article.publishedAt;
 
     return (
         <main className={styles.root} id="main-content" tabIndex={-1}>
@@ -111,6 +126,7 @@ export default function ArticlePage({ slug }: { slug: string }) {
                     <h1 className={styles.title}>{article.title}</h1>
 
                     <p className={styles.meta}>
+                        <span className={styles.metaItem}>By {JOURNAL_AUTHOR.name}</span>
                         <span className={styles.metaItem}>
                             <CalendarIcon />
                             <time dateTime={article.publishedAt}>
@@ -121,14 +137,6 @@ export default function ArticlePage({ slug }: { slug: string }) {
                             <ClockIcon />
                             <span>{article.readingMinutes} min read</span>
                         </span>
-                        {wasUpdated ? (
-                            <span className={styles.metaItem}>
-                                Updated{" "}
-                                <time dateTime={article.updatedAt}>
-                                    {formatArticleDate(article.updatedAt)}
-                                </time>
-                            </span>
-                        ) : null}
                     </p>
                 </header>
             </div>

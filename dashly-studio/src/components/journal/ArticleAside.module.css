@@ -10,8 +10,9 @@
 .share {
     position: relative;
     display: grid;
-    justify-items: start;
+    justify-items: center;
     gap: var(--space-xs);
+    text-align: center;
 }
 
 .shareLabel {
@@ -26,6 +27,7 @@
 .shareList {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: var(--space-xs);
     margin: var(--space-0);
     padding: var(--space-0);
@@ -61,11 +63,11 @@
 .copied {
     position: absolute;
     inset-block-start: calc(100% + var(--space-xs));
-    inset-inline-start: var(--space-0);
+    inset-inline: var(--space-0);
     min-height: 1em;
     margin: var(--space-0);
     color: var(--color-text-secondary);
-    font-size: var(--type-article-body);
+    font-size: var(--type-small);
     line-height: var(--line-height-small);
 }
 
@@ -119,18 +121,24 @@
     font-size: var(--type-article-body);
 }
 
-@media (max-width: 63.99rem) {
-    .share {
-        justify-items: center;
-        text-align: center;
+/* Laptop: a quieter share row, centred in its column. */
+@media (min-width: 64rem) {
+    .shareLabel {
+        font-size: 0.8125rem;
     }
 
     .shareList {
-        justify-content: center;
+        gap: var(--space-2xs);
     }
 
-    .copied {
-        inset-inline: var(--space-0);
+    .shareButton {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+
+    .shareButton svg {
+        width: 1rem;
+        height: 1rem;
     }
 }
 

@@ -339,6 +339,7 @@ export default function Packages() {
                         <article
                             className={`package-row${activePackageIndex === index ? " package-row--active" : ""}`}
                             data-package-index={index}
+                            data-service={pkg.id}
                             key={pkg.id}
                             ref={(row) => {
                                 packageRowsRef.current[index] = row;
@@ -351,7 +352,14 @@ export default function Packages() {
                                     {getPriceLabel(pkg)}
                                 </span>
                             </h3>
-                            <p>{pkg.description}</p>
+                            <p>{pkg.id === "catalogue" ? pkg.description.split(" ").map((word, wordIndex) => (
+                                <span key={wordIndex}>
+                                    {wordIndex > 0 ? <span className="package-row__word-space"> </span> : null}
+                                    <span className="package-row__stable-word" data-word={word}>
+                                        <span>{word}</span>
+                                    </span>
+                                </span>
+                            )) : pkg.description}</p>
                             <button
                                 type="button"
                                 className="package-row__action"

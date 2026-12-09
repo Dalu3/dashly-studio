@@ -136,7 +136,12 @@ export function ArticleToc({ items, inline = false }: { items: TocItem[]; inline
                     aria-expanded={isOpen}
                     aria-controls={listId}
                     onClick={() => { if (!isLaptop) setExpanded((value) => !value); }}
-                >On this page</button>
+                >
+                    On this page
+                    <svg className={styles.chevron} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="m3 5.5 5 5 5-5" stroke="currentColor" strokeWidth="1.5" />
+                    </svg>
+                </button>
                 <div id={listId} className={styles.reveal} ref={(node) => { if (node) node.inert = !isOpen; }}>
                 <div className={styles.revealInner}>
                 <ol className={styles.list}>

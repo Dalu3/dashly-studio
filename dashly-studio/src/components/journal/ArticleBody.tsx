@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useLayoutEffect, useRef } from "react";
 
 import { getSectionId } from "@/data/journal.js";
 
@@ -17,8 +17,13 @@ function Block({ block }: { block: ArticleBlock }) {
             const List = block.ordered ? "ol" : "ul";
             return (
                 <List>
-                    {block.items.map((item) => (
-                        <li key={item}>{item}</li>
+                    {block.items.map((item, index) => (
+                        <li key={item}>
+                            {item}
+                            {block.children?.[index] && (
+                                <ul>{block.children[index].map((child) => <li key={child}>{child}</li>)}</ul>
+                            )}
+                        </li>
                     ))}
                 </List>
             );
@@ -64,44 +69,80 @@ function Block({ block }: { block: ArticleBlock }) {
                 </p>
             );
         case "table":
-            return (
-                <div className={styles.tableWrap}>
-                    <div className={styles.tableFrame}>
-                    <table className={styles.table} role="table" data-columns={block.head.length} data-column-layout={block.columnLayout}>
-                        <thead role="rowgroup">
-                            <tr role="row">
-                                {block.head.map((cell) => (
-                                    <th key={cell} scope="col" role="columnheader">
+            return <ArticleTable block={block} />;
+    }
+}
+
+function ArticleTable({ block }: { block: Extract<ArticleBlock, { type: "table" }> }) {
+    const wrapRef = useRef<HTMLDivElement>(null);
+
+    useLayoutEffect(() => {
+        const wrap = wrapRef.current;
+        const table = wrap?.querySelector("table");
+        const frame = table?.parentElement;
+        if (!wrap || !table || !frame) return;
+
+        let active = true;
+        const measure = () => {
+            if (!active) return;
+            // Measure the normal table before deciding whether rows need stacking.
+            // Both changes happen before paint, including when the viewport grows.
+            table.removeAttribute("data-overflow");
+            const cellOverflows = Array.from(table.querySelectorAll("th, td"))
+                .some((cell) => cell.scrollWidth > cell.clientWidth + 1);
+            if (cellOverflows || table.getBoundingClientRect().width > frame.clientWidth + 1 || table.scrollWidth > frame.clientWidth + 1) {
+                table.setAttribute("data-overflow", "true");
+            }
+        };
+        const observer = new ResizeObserver(measure);
+        observer.observe(wrap);
+        document.fonts.addEventListener("loadingdone", measure);
+        void document.fonts.ready.then(measure);
+        measure();
+        return () => {
+            active = false;
+            observer.disconnect();
+            document.fonts.removeEventListener("loadingdone", measure);
+        };
+    }, [block]);
+
+    return (
+        <div ref={wrapRef} className={styles.tableWrap}>
+            <div className={styles.tableFrame}>
+            <table className={styles.table} role="table" data-columns={block.head.length} data-column-layout={block.columnLayout}>
+                <thead role="rowgroup">
+                    <tr role="row">
+                        {block.head.map((cell) => (
+                            <th key={cell} scope="col" role="columnheader">
+                                {cell}
+                            </th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody role="rowgroup">
+                    {block.rows.map((row, rowIndex) => (
+                        <tr key={`${rowIndex}-${row[0]}`} role="row">
+                            {row.map((cell, cellIndex) =>
+                                cellIndex === 0 ? (
+                                    <th key={cellIndex} scope="row" role="rowheader">
                                         {cell}
                                     </th>
-                                ))}
-                            </tr>
-                        </thead>
-                        <tbody role="rowgroup">
-                            {block.rows.map((row, rowIndex) => (
-                                <tr key={`${rowIndex}-${row[0]}`} role="row">
-                                    {row.map((cell, cellIndex) =>
-                                        cellIndex === 0 ? (
-                                            <th key={cellIndex} scope="row" role="rowheader">
-                                                {cell}
-                                            </th>
-                                        ) : (
-                                            <td key={cellIndex} role="cell">
-                                                <span className={styles.cellLabel} aria-hidden="true">
-                                                    {block.head[cellIndex]}
-                                                </span>
-                                                {cell}
-                                            </td>
-                                        ),
-                                    )}
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                    </div>
-                </div>
-            );
-    }
+                                ) : (
+                                    <td key={cellIndex} role="cell">
+                                        <span className={styles.cellLabel} aria-hidden="true">
+                                            {block.head[cellIndex]}
+                                        </span>
+                                        {cell}
+                                    </td>
+                                ),
+                            )}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+            </div>
+        </div>
+    );
 }
 
 interface ArticleBodyProps {

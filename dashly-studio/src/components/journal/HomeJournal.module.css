@@ -54,16 +54,9 @@
     scroll-snap-align: start;
 }
 
-.controls {
-    display: flex;
-    justify-content: flex-end;
-    gap: var(--space-xs);
-    margin-block-start: var(--space-md);
-}
-
 @media (max-width: 47.999rem) {
     .root {
-        padding-block: var(--space-lg);
+        padding-block: var(--space-2xl) var(--space-lg);
     }
 
     .header {
@@ -73,10 +66,6 @@
 
     .intro {
         gap: var(--space-sm);
-    }
-
-    .controls {
-        margin-block-start: var(--space-2xs);
     }
 }
 

@@ -1,0 +1,16 @@
+/* Host-site typography for the externally loaded chat widget. */
+@media (max-width: 47.999rem) {
+    .dsb-panel .dsb-header > strong {
+        font-size: var(--type-h3);
+        line-height: var(--line-height-type-h3);
+    }
+}
+
+/* On every page except the homepage the chat button is there from the first
+   screen. The widget (a separate Worker) otherwise holds it back until the
+   visitor scrolls, which only suits the homepage hero. */
+:root[data-page="inner"] .dsb-launcher.dsb-away {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+}

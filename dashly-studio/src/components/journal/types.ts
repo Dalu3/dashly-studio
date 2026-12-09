@@ -5,12 +5,12 @@ export type CoverTone = "accent" | "ink" | "paper";
 export type ArticleBlock =
     | { type: "p"; text: string }
     | { type: "h3"; text: string }
-    | { type: "list"; ordered?: boolean; items: string[] }
+    | { type: "list"; ordered?: boolean; items: string[]; children?: Record<number, string[]> }
     | { type: "quote"; text: string }
     | { type: "image"; tone: CoverTone; caption: string }
     | { type: "code"; language: string; code: string }
     | { type: "note"; text: string }
-    | { type: "table"; head: string[]; rows: string[][]; columnLayout?: "balanced" }
+    | { type: "table"; head: string[]; rows: string[][]; columnLayout?: "balanced" | "label-wide" | "description" }
     | { type: "links"; label: string; items: { label: string; href: string }[] };
 
 export interface ArticleSection {
@@ -32,6 +32,8 @@ export interface JournalArticle {
     /** When true the article is kept in the data but not published anywhere. */
     hidden?: boolean;
     title: string;
+    /** Search title; the full editorial title remains the visible H1. */
+    seoTitle?: string;
     /** Short card copy. */
     excerpt: string;
     /** Longer copy for the featured card. */

@@ -5,15 +5,28 @@ import { navigateToHash, scrollToTop } from "../utils/scrollToHash";
 import { navigateToPath } from "../utils/navigateToPath";
 import { openEstimator } from "./estimator/estimatorEvents";
 import { TextArrowAction } from "./ui/TextArrowAction.jsx";
+import { SERVICES_PAGES_ENABLED } from "../data/services.js";
 
 // A link is either an in-page section (`hash`) or another page (`path`).
 const navLinks = [
     { label: "Work", hash: "#work" },
-    { label: "Services", path: "/services/" },
+    ...(SERVICES_PAGES_ENABLED ? [{ label: "Services", path: "/services/" }] : []),
     { label: "Stages", hash: "#stages" },
     { label: "FAQ", hash: "#faq" },
     { label: "Price Estimator", hash: "#estimator" },
 ];
+
+// The hamburger menu has room for two more entries than the desktop pill.
+const navLink = (label) => navLinks.find((link) => link.label === label);
+const mobileNavLinks = [
+    navLink("Work"),
+    navLink("Services"),
+    navLink("Stages"),
+    { label: "Testimonials", hash: "#testimonials" },
+    { label: "Blog", path: "/blog/" },
+    navLink("FAQ"),
+    navLink("Price Estimator"),
+].filter(Boolean);
 
 function isNavPathActive(pathname, path) {
     const basePath = path.replace(/\/$/, "");
@@ -400,7 +413,7 @@ function Header() {
                     </div>
 
                     <nav className="mobile-menu__links" aria-label="Mobile primary">
-                        {navLinks.map(renderNavLink)}
+                        {mobileNavLinks.map(renderNavLink)}
                         <TextArrowAction
                             href="/#contact"
                             className="mobile-menu__cta"

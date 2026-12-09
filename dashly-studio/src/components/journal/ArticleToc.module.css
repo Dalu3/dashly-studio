@@ -34,18 +34,15 @@
     display: none;
 }
 
-.summary::after {
-    content: "";
-    width: var(--space-2xs);
-    height: var(--space-2xs);
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: rotate(45deg);
+.chevron {
+    flex-shrink: 0;
+    width: var(--space-sm);
+    height: var(--space-sm);
     transition: var(--transition-transform);
 }
 
-.details[data-open="true"] > .summary::after {
-    transform: rotate(-135deg);
+.details[data-open="true"] > .summary .chevron {
+    transform: rotate(180deg);
 }
 
 .summary:focus-visible {
@@ -127,7 +124,7 @@
         cursor: default;
     }
 
-    .summary::after {
+    .chevron {
         display: none;
     }
 

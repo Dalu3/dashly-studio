@@ -294,6 +294,7 @@ function disableAnalytics() {
     }
 
     analyticsConsentGranted = false;
+    try { window.sessionStorage.removeItem("dashly:blog-attribution"); } catch { /* Storage may be blocked. */ }
     setGoogleAnalyticsDisabled(true);
     disableClarity();
     clearCookiesByPrefixes(ANALYTICS_COOKIE_PREFIXES);
@@ -499,8 +500,30 @@ function trackConsentedEvent(eventName, parameters) {
 // Each consent category is checked on its own: the Meta Lead needs only
 // advertising consent, generate_lead only analytics consent.
 export function trackSuccessfulEnquiry() {
-    trackConsentedEvent("generate_lead", { form_name: "project_enquiry" });
+    let attribution = {};
+    if (analyticsConsentGranted) {
+        try {
+            const stored = JSON.parse(window.sessionStorage.getItem("dashly:blog-attribution") || "null");
+            if (stored && Date.now() - stored.time < 30 * 60 * 1000) {
+                attribution = { lead_source: "blog", article_slug: stored.slug };
+            }
+            window.sessionStorage.removeItem("dashly:blog-attribution");
+        } catch { /* Analytics storage is optional. */ }
+    }
+    trackConsentedEvent("generate_lead", { form_name: "project_enquiry", ...attribution });
     trackMetaEvent("Lead");
+}
+
+/** One consented event per commercial action, without form data or query strings. */
+export function trackBlogCtaClick(destination) {
+    if (!analyticsConsentGranted || typeof window === "undefined") return;
+    if (!["services", "portfolio", "price_estimator", "website_review"].includes(destination)) return;
+    const slug = window.location.pathname.match(/^\/blog\/([^/]+)\/?$/)?.[1];
+    if (!slug) return;
+    try {
+        window.sessionStorage.setItem("dashly:blog-attribution", JSON.stringify({ slug, time: Date.now() }));
+    } catch { /* Navigation works without storage. */ }
+    trackConsentedEvent("blog_cta_click", { article_slug: slug, destination });
 }
 
 export function trackEmailClick() {

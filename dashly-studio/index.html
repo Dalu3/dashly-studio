@@ -72,6 +72,11 @@
             {}
         </script>
         <style>
+            /* Keep crawlable/no-JS HTML available without flashing an unstyled
+               duplicate while the interactive page and fonts initialise. */
+            html[data-js-loading] #static-page-content {
+                display: none;
+            }
             html,
             body {
                 background-color: #f6f6f6;

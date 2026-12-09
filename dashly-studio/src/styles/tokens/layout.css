@@ -36,6 +36,8 @@
     --journal-takeaway-marker-size: var(--space-2xs);
     --journal-table-label-column-width: 35%;
     --journal-table-balanced-label-column-width: 50%;
+    --journal-table-wide-label-column-width: 60%;
+    --journal-table-comparison-columns: repeat(2, minmax(0, 1fr));
     --journal-review-card-width: 32rem;
     --journal-review-card-wide-width: 44rem;
     --journal-cta-content-width: 78rem;

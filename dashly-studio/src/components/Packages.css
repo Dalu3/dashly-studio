@@ -178,6 +178,26 @@
     }
 }
 
+/* Reserve each word's emphasized width before hover to keep line wraps stable. */
+.package-row__stable-word {
+    display: inline-grid;
+}
+
+.package-row__word-space {
+    font-weight: var(--font-weight-regular);
+}
+
+.package-row__stable-word::before,
+.package-row__stable-word > span {
+    grid-area: 1 / 1;
+}
+
+.package-row__stable-word::before {
+    content: attr(data-word);
+    font-weight: var(--font-weight-semibold);
+    visibility: hidden;
+}
+
 .packages-estimate {
     display: flex;
     flex-direction: column;

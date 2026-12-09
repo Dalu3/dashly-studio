@@ -1,4 +1,5 @@
 import { getArticlePath, getCategory } from "@/data/journal.js";
+import { JOURNAL_CARD_IMAGE_SIZES } from "@/data/journalImages.js";
 import { cn } from "@/utils/cn";
 
 import styles from "./ArticleCard.module.css";
@@ -11,6 +12,7 @@ interface ArticleCardProps {
     /** Heading level, so the card nests correctly under its section heading. */
     headingLevel?: "h2" | "h3";
     className?: string;
+    priority?: boolean;
 }
 
 /**
@@ -23,6 +25,7 @@ export function ArticleCard({
     article,
     headingLevel = "h2",
     className,
+    priority = false,
 }: ArticleCardProps) {
     const Heading = headingLevel;
 
@@ -32,6 +35,8 @@ export function ArticleCard({
                 className={styles.cover}
                 cover={article.cover}
                 alt={article.title}
+                priority={priority}
+                sizes={JOURNAL_CARD_IMAGE_SIZES}
             />
             <div className={styles.body}>
                 <p className={styles.topic}>

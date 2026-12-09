@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { calculateEstimate, createEstimateSummary } from "./calculateEstimate";
-import { ESTIMATE_HANDOFF_EVENT } from "./estimatorEvents";
+import { handOffEstimate } from "./estimatorEvents";
 import { pricingConfig } from "./pricingConfig";
 import { navigateToHash } from "../../utils/scrollToHash";
 import { useBreakpointUp } from "../../hooks/useMediaQuery";
@@ -524,7 +524,7 @@ export default function PriceEstimator({ answers, setAnswers, currentStep, setCu
     const back = () => showResult ? setShowResult(false) : setCurrentStep((value) => Math.max(0, value - 1));
     const startAgain = () => { setShowResult(false); onReset(); };
     const talk = () => {
-        window.dispatchEvent(new CustomEvent(ESTIMATE_HANDOFF_EVENT, { detail: createEstimateSummary(answers, estimate, pricingConfig) }));
+        handOffEstimate(createEstimateSummary(answers, estimate, pricingConfig));
         requestClose(() => navigateToHash(null, "#contact"));
     };
     const progress = showResult ? 100 : ((currentStep + 1) / STEPS.length) * 100;

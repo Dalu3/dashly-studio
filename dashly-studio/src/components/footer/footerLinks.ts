@@ -1,3 +1,4 @@
+import { SERVICES_PAGES_ENABLED } from "@/data/services.js";
 import {
     SOCIAL_PROFILE_LINKS,
     type SocialProfileLink,
@@ -21,7 +22,7 @@ export type FooterSocialLink = SocialProfileLink;
  */
 export const FOOTER_NAV_LINKS: readonly FooterNavLink[] = [
     { label: "Work", href: "/#work" },
-    { label: "Services", href: "/services/" },
+    ...(SERVICES_PAGES_ENABLED ? [{ label: "Services", href: "/services/" }] : []),
     { label: "Process", href: "/#stages" },
     { label: "Blog", href: "/blog/" },
     { label: "FAQ", href: "/#faq" },

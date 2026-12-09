@@ -375,9 +375,9 @@
     }
 }
 
-/* Laptop: the offer replaces "Scroll to explore" in the middle of the bottom
-   row. */
-@media (min-width: 64rem) {
+/* Tablet and up: the offer replaces "Scroll to explore" in the middle of the
+   bottom row. Phones use the "Request a call" action instead. */
+@media (min-width: 30rem) {
     .hero-copy__meta-center {
         position: relative;
         display: flex;
@@ -398,7 +398,14 @@
     }
 }
 
-/* Laptop's review offer points down: it scrolls to the contact form below. */
-.hero-copy__review-link svg {
+/* The review offer points down: it scrolls to the contact form below. */
+.hero-copy__review-link > span[aria-hidden="true"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+}
+
+.hero-copy__review-link img {
+    display: block;
+    min-height: 0;
     transform: rotate(135deg);
 }

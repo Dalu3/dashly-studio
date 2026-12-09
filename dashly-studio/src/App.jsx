@@ -23,6 +23,7 @@ import {
     normalizePathname,
 } from "./seo/siteMetadata.js";
 import { syncRouteMetadata } from "./seo/routeMetadata.js";
+import { SERVICES_PAGES_ENABLED } from "./data/services.js";
 
 const Privacy = lazy(() => import("./components/Privacy.jsx"));
 const Terms = lazy(() => import("./components/Terms.jsx"));
@@ -103,7 +104,7 @@ function MetaPixelPageTracker({ routeKey }) {
 }
 
 function AppFrame({ pathname }) {
-    if (pathname === "/services") {
+    if (SERVICES_PAGES_ENABLED && pathname === "/services") {
         return (
             <>
                 <Header />
@@ -116,7 +117,7 @@ function AppFrame({ pathname }) {
     }
     const page = getPageMetadataByPath(pathname);
 
-    if (page?.kind === "service-detail") {
+    if (SERVICES_PAGES_ENABLED && page?.kind === "service-detail") {
         return (
             <>
                 <Header />
@@ -261,6 +262,11 @@ function App() {
 
     useEffect(() => {
         syncRouteMetadata(pathname);
+    }, [pathname]);
+
+    // Lets CSS tell the homepage from every other page (see chat-widget.css).
+    useEffect(() => {
+        document.documentElement.dataset.page = pathname === "/" ? "home" : "inner";
     }, [pathname]);
 
     useEffect(() => {

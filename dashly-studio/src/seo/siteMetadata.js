@@ -7,7 +7,7 @@ import {
     getArticlePath,
     getCategory,
 } from "../data/journal.js";
-import { SERVICE_OFFERINGS } from "../data/services.js";
+import { SERVICE_OFFERINGS, SERVICES_PAGES_ENABLED } from "../data/services.js";
 
 export const SITE_URL = "https://dashly.studio";
 export const SITE_NAME = "Dashly Studio";
@@ -108,6 +108,7 @@ export const journalPage = {
     key: "journal", kind: "journal", path: JOURNAL_PATH,
     title: JOURNAL_COPY.seoTitle,
     description: JOURNAL_COPY.seoDescription,
+    updatedAt: JOURNAL_ARTICLES.reduce((latest, article) => article.updatedAt > latest ? article.updatedAt : latest, ""),
     robots: JOURNAL_ROBOTS, indexable: !JOURNAL_IS_PLACEHOLDER,
 };
 
@@ -121,7 +122,7 @@ function getArticleSocialImage(article) {
 export const articlePages = JOURNAL_ARTICLES.map((article) => ({
     key: `article:${article.slug}`, kind: "article", path: getArticlePath(article.slug),
     slug: article.slug,
-    title: `${article.title} | Dashly Studio`,
+    title: `${article.seoTitle ?? article.title} | Dashly Studio`,
     description: article.seoDescription,
     robots: JOURNAL_ROBOTS, indexable: !JOURNAL_IS_PLACEHOLDER,
     image: getArticleSocialImage(article),
@@ -134,8 +135,12 @@ export const articlePages = JOURNAL_ARTICLES.map((article) => ({
 
 export const pageMetadata = {
     [homePage.key]: homePage,
-    [servicesPage.key]: servicesPage,
-    ...Object.fromEntries(serviceDetailPages.map((page) => [page.key, page])),
+    ...(SERVICES_PAGES_ENABLED
+        ? {
+              [servicesPage.key]: servicesPage,
+              ...Object.fromEntries(serviceDetailPages.map((page) => [page.key, page])),
+          }
+        : {}),
     [journalPage.key]: journalPage,
     ...Object.fromEntries(articlePages.map((page) => [page.key, page])),
     [legalPages.privacy.key]: legalPages.privacy,
@@ -164,14 +169,14 @@ export function getPageMetadataByPath(pathname = "/") {
 
 function getBusinessSchema() {
     return {
-        "@type": "ProfessionalService",
+        "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
         url: `${SITE_URL}/`,
         description: homeContent.heroSubtitle + ".",
         email: SITE_EMAIL,
         areaServed: serviceAreas,
-        serviceType: ["Web design", "Website development", "Landing page design"],
+        knowsAbout: ["Web design", "Website development", "Landing page design"],
         sameAs: SOCIAL_LINKS,
     };
 }
@@ -200,17 +205,21 @@ function getFaqSchema() {
     };
 }
 
+function getWebsiteSchema() {
+    return {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
+        name: SITE_NAME,
+        inLanguage: "en-GB",
+        description: homePage.description,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+    };
+}
+
 export function getHomeSchema() {
     return [
-        {
-            "@type": "WebSite",
-            "@id": `${SITE_URL}/#website`,
-            url: `${SITE_URL}/`,
-            name: SITE_NAME,
-            inLanguage: "en-GB",
-            description: homePage.description,
-            publisher: { "@id": `${SITE_URL}/#organization` },
-        },
+        getWebsiteSchema(),
         getBusinessSchema(),
         getFaqSchema(),
     ];
@@ -235,6 +244,8 @@ function getBreadcrumbSchema(page, items) {
 
 export function getJournalSchema(page) {
     return [
+        getWebsiteSchema(),
+        getBusinessSchema(),
         {
             "@type": "Blog",
             "@id": `${SITE_URL}${page.path}#blog`,
@@ -266,6 +277,8 @@ export function getArticleSchema(page) {
     const category = getCategory(article.category);
 
     return [
+        getWebsiteSchema(),
+        getBusinessSchema(),
         {
             "@type": "BlogPosting",
             "@id": `${url}#article`,
@@ -280,7 +293,12 @@ export function getArticleSchema(page) {
             dateModified: article.updatedAt,
             author: { "@type": "Person", name: JOURNAL_AUTHOR.name },
             publisher: { "@id": `${SITE_URL}/#organization` },
-            isPartOf: { "@id": `${SITE_URL}${JOURNAL_PATH}#blog` },
+            isPartOf: {
+                "@type": "Blog",
+                "@id": `${SITE_URL}${JOURNAL_PATH}#blog`,
+                name: "Dashly Studio Blog",
+                url: `${SITE_URL}${JOURNAL_PATH}`,
+            },
         },
         getBreadcrumbSchema(page, [
             { name: "Home", path: "/" },

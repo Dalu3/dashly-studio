@@ -6,6 +6,7 @@ import {
     SITE_IMAGE_ALT,
     SITE_URL,
 } from "./siteMetadata.js";
+import { JOURNAL_AUTHOR } from "../data/journal.js";
 
 const ROUTE_SCHEMA_SELECTOR =
     'script[type="application/ld+json"][data-route-schema="true"]';
@@ -103,6 +104,7 @@ export function syncRouteMetadata(pathname) {
     document.title = page.title;
     setMetaByName("description", page.description);
     setMetaByName("robots", page.robots);
+    setMetaByName("author", page.kind === "article" ? JOURNAL_AUTHOR.name : "Dashly Studio");
 
     syncLink("canonical", isNotFoundPage ? null : absoluteUrl);
     syncAlternateLink(isNotFoundPage ? null : absoluteUrl);
@@ -114,12 +116,22 @@ export function syncRouteMetadata(pathname) {
     setMetaByProperty("og:image:width", String(page.imageWidth ?? 1200));
     setMetaByProperty("og:image:height", String(page.imageHeight ?? 630));
     setMetaByProperty("og:type", page.kind === "article" ? "article" : "website");
+    setMetaByProperty("og:locale", "en_GB");
+    setMetaByProperty("og:site_name", "Dashly Studio");
+    setMetaByProperty("og:image:type", "image/jpeg");
+    if (page.kind === "article") {
+        setMetaByProperty("article:published_time", page.publishedAt);
+        setMetaByProperty("article:modified_time", page.updatedAt);
+    } else {
+        document.head.querySelectorAll('meta[property^="article:"]').forEach((element) => element.remove());
+    }
     if (isNotFoundPage) {
         document.head.querySelector('meta[property="og:url"]')?.remove();
     } else {
         setMetaByProperty("og:url", absoluteUrl);
     }
 
+    setMetaByName("twitter:card", "summary_large_image");
     setMetaByName("twitter:title", page.title);
     setMetaByName("twitter:description", page.description);
     setMetaByName("twitter:image", absoluteImage);

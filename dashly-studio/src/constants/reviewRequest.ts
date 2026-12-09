@@ -30,4 +30,4 @@ export const REVIEW_OFFER_LABEL = "Get a free website review";
 
 /** Shown at the top of the contact form once the visitor asks for a review. */
 export const REVIEW_FORM_NOTE =
-    "Send us your website link and we\u2019ll prepare detailed information on how to improve it.";
+    "Send us your website link. We\u2019ll review it, then contact you to arrange a call to discuss our findings, improvement ideas and recommended fixes.";

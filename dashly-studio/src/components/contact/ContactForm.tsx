@@ -22,7 +22,7 @@ import {
 import styles from "./Contact.module.css";
 import { FormField } from "./FormField";
 import { FormSelect } from "./FormSelect";
-import { ESTIMATE_HANDOFF_EVENT } from "../estimator/estimatorEvents";
+import { ESTIMATE_HANDOFF_EVENT, takePendingEstimateHandoff } from "../estimator/estimatorEvents";
 
 /** Mirrors the package names in `Packages.jsx` so a lead's "what do you need"
  *  answer lines up with the services actually offered. */
@@ -245,8 +245,7 @@ export function ContactForm() {
     const estimator = estimatorFields(estimateSummary);
 
     useEffect(() => {
-        const handleEstimateHandoff = (event: Event) => {
-            const summary = (event as CustomEvent<Record<string, unknown>>).detail;
+        const applyEstimateSummary = (summary: Record<string, unknown> | null) => {
             if (!summary) return;
             setEstimateSummary(summary);
             const estimatorType = String(summary.websiteType ?? "");
@@ -264,6 +263,12 @@ export function ContactForm() {
                 projectType,
                 timeline: String(summary.timeline ?? current.timeline),
             }));
+        };
+        // The estimator may have handed off before this form mounted
+        // (quiz finished on another page, then routed to /#contact).
+        applyEstimateSummary(takePendingEstimateHandoff());
+        const handleEstimateHandoff = () => {
+            applyEstimateSummary(takePendingEstimateHandoff());
         };
         window.addEventListener(ESTIMATE_HANDOFF_EVENT, handleEstimateHandoff);
         return () => window.removeEventListener(ESTIMATE_HANDOFF_EVENT, handleEstimateHandoff);

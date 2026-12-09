@@ -703,7 +703,7 @@ export default function JournalPage() {
                                     ref={trackRef}
                                     data-cursor-area
                                 >
-                                    {featured.map((article) => (
+                                    {featured.map((article, index) => (
                                         <li
                                             key={article.slug}
                                             className={styles.slide}
@@ -711,6 +711,7 @@ export default function JournalPage() {
                                             <ArticleCard
                                                 article={article}
                                                 headingLevel="h3"
+                                                priority={index === 0}
                                             />
                                         </li>
                                     ))}
