@@ -694,7 +694,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-sm);
-    row-gap: var(--space-sm); /* phone: stacked articles sit a little closer */
+    row-gap: 1.25rem; /* phone: 20px between stacked articles */
     margin: var(--space-0);
     padding: var(--space-0);
     list-style: none;
@@ -824,9 +824,14 @@ div.sections {
 /* Phones: 100px between blocks feels loose next to the 24px between a
    heading and its cards, so the blocks sit a little closer. */
 @media (max-width: 47.99rem) {
-    .root,
-    div.sections {
+    .root {
         gap: var(--space-2xl);
+    }
+
+    /* Between article blocks: 16px under the "View all articles" link, then
+       the hairline, then a full 64px before the next heading. */
+    div.sections {
+        gap: calc(var(--space-sm) + var(--space-2xl));
     }
 }
 
@@ -860,7 +865,7 @@ section.sections .block {
     transform: none;
 }
 
-/* Phones: the hairline is drawn inside the gap, 24px under the link above. */
+/* Phones: the hairline sits close under the link above. */
 @media (max-width: 47.99rem) {
     div.sections .block + .block {
         border-block-start: 0;
@@ -870,7 +875,8 @@ section.sections .block {
         content: "";
         position: absolute;
         inset-inline: 0;
-        inset-block-start: calc(var(--space-md) - var(--space-section-gap));
+        /* Line 16px under the link above; the 64px gap follows the line. */
+        inset-block-start: calc(var(--space-2xl) * -1);
         border-block-start: 1px solid var(--color-border-default);
     }
 }
