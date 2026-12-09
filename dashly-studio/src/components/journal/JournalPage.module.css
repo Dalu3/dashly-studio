@@ -821,17 +821,12 @@ div.sections {
     padding-block: var(--space-0);
 }
 
-/* Phones: 100px between blocks feels loose next to the 24px between a
-   heading and its cards, so the blocks sit a little closer. */
+/* Phones: every block starts 100px after what is above it (the section-gap
+   token). Between article blocks the hairline sits 16px under the "View all
+   articles" link and the full 100px follows the line. */
 @media (max-width: 47.99rem) {
-    .root {
-        gap: var(--space-2xl);
-    }
-
-    /* Between article blocks: 16px under the "View all articles" link, then
-       the hairline, then a full 64px before the next heading. */
     div.sections {
-        gap: calc(var(--space-sm) + var(--space-2xl));
+        gap: calc(var(--space-sm) + var(--space-section-gap));
     }
 }
 
@@ -875,8 +870,8 @@ section.sections .block {
         content: "";
         position: absolute;
         inset-inline: 0;
-        /* Line 16px under the link above; the 64px gap follows the line. */
-        inset-block-start: calc(var(--space-2xl) * -1);
+        /* Line 16px under the link above; the 100px gap follows the line. */
+        inset-block-start: calc(var(--space-section-gap) * -1);
         border-block-start: 1px solid var(--color-border-default);
     }
 }

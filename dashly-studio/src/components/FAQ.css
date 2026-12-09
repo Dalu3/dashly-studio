@@ -212,6 +212,6 @@
    intact and constrain this touch/press feedback to tablet and phone widths. */
 @media (max-width: 63.999rem) {
     .faq-question:active {
-        background: var(--color-surface-sunken);
+        background: transparent;
     }
 }

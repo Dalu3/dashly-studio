@@ -53,6 +53,20 @@
     white-space: nowrap;
 }
 
+/* A tap on the logo or a menu item must not select its text or flash a
+   highlight (iOS/Android), so the bar behaves like a control, not copy. */
+.logo,
+.nav-links a,
+.hamburger,
+.mobile-menu a,
+.mobile-menu button {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+}
+
 .logo {
     font-size: var(--font-size-lg);
 }

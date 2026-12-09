@@ -27,6 +27,19 @@ body::-webkit-scrollbar {
     margin: 0;
 }
 
+/* No grey flash on tap anywhere on the site (links, buttons, breadcrumbs).
+   Inherited, so one rule covers every element. */
+html {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+summary,
+[role="button"] {
+    -webkit-tap-highlight-color: transparent;
+}
+
 html,
 body,
 #root {
