@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 
-import { SOCIAL_PROFILE_LINKS } from "@/constants/socialLinks";
 import { cn } from "@/utils/cn";
 import { isPlainLeftClick } from "@/utils/navigateToPath";
 import { navigateToHash } from "@/utils/scrollToHash";
@@ -61,39 +60,102 @@ const MailIcon = () => (
  * studio. Sticky beside the text on wide screens, stacked under it otherwise.
  */
 export function ArticleAside({ title, url, className }: ArticleAsideProps) {
-    const [copied, setCopied] = useState(false);
+    const [notice, setNotice] = useState("");
+    const copied = notice === "Link copied";
     const timer = useRef<number | undefined>(undefined);
+    const asideRef = useRef<HTMLElement>(null);
 
     useEffect(() => () => window.clearTimeout(timer.current), []);
 
-    const copyLink = async () => {
+    // Keep the sticky offset tied to the real card height, so the block rests
+    // vertically centred in the viewport like the contents rail.
+    useEffect(() => {
+        const el = asideRef.current;
+        if (!el) return;
+        const measure = () => {
+            el.style.setProperty("--article-aside-height", `${el.getBoundingClientRect().height}px`);
+        };
+        const observer = new ResizeObserver(measure);
+        observer.observe(el);
+        measure();
+        return () => observer.disconnect();
+    }, []);
+
+    const showNotice = (message: string) => {
+        setNotice(message);
+        window.clearTimeout(timer.current);
+        timer.current = window.setTimeout(() => setNotice(""), 3500);
+    };
+
+    const copyLink = async (message = "Link copied") => {
         try {
             await navigator.clipboard.writeText(url);
-            setCopied(true);
-            window.clearTimeout(timer.current);
-            timer.current = window.setTimeout(() => setCopied(false), 2000);
+            showNotice(message);
+            return true;
         } catch {
             // Clipboard blocked: the other share links still work.
+            return false;
         }
+    };
+
+    // Phones: the system share sheet lists the installed apps (Instagram,
+    // LinkedIn...) and sends them the article link, which is what "share"
+    // should do. Returns false when the device has no share sheet.
+    const shareNatively = async () => {
+        if (typeof navigator.share !== "function") return false;
+        try {
+            await navigator.share({ title, url });
+        } catch {
+            // Dismissed by the reader: nothing to do.
+        }
+        return true;
+    };
+
+    // Instagram has no web share URL, so on a computer the link is copied
+    // ready to paste into a post or story.
+    const shareToInstagram = async () => {
+        if (await shareNatively()) return;
+        await copyLink("Link copied, paste it into Instagram");
+    };
+
+    const shareToLinkedIn = (event: MouseEvent<HTMLAnchorElement>) => {
+        if (!window.matchMedia("(pointer: coarse)").matches) return;
+        event.preventDefault();
+        void shareNatively().then((done) => {
+            if (!done) {
+                window.open(
+                    `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
+                    "_blank",
+                    "noopener,noreferrer",
+                );
+            }
+        });
     };
 
     const encodedUrl = encodeURIComponent(url);
     const encodedTitle = encodeURIComponent(title);
-    const links = [
+    const links: {
+        label: string;
+        href: string;
+        icon: ReactNode;
+        external: boolean;
+        onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
+        /** Buttons without a link (no href). */
+        onPress?: () => void;
+    }[] = [
         {
             label: "Share on LinkedIn",
             href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
             icon: <LinkedInIcon />,
             external: true,
+            onClick: shareToLinkedIn,
         },
         {
-            // Instagram has no share-URL, so this opens the studio's profile.
-            label: "Dashly Studio on Instagram",
-            href:
-                SOCIAL_PROFILE_LINKS.find((p) => p.platform === "instagram")
-                    ?.href ?? "https://www.instagram.com/",
+            label: "Share on Instagram",
+            href: "",
             icon: <InstagramIcon />,
-            external: true,
+            external: false,
+            onPress: () => void shareToInstagram(),
         },
         {
             label: "Share by email",
@@ -105,6 +167,7 @@ export function ArticleAside({ title, url, className }: ArticleAsideProps) {
 
     return (
         <aside
+            ref={asideRef}
             className={cn(styles.aside, className)}
             aria-label="Share and about"
         >
@@ -149,7 +212,7 @@ export function ArticleAside({ title, url, className }: ArticleAsideProps) {
                         <button
                             type="button"
                             className={styles.shareButton}
-                            onClick={copyLink}
+                            onClick={() => void copyLink()}
                             aria-label={copied ? "Link copied" : "Copy link"}
                         >
                             <LinkIcon />
@@ -157,10 +220,21 @@ export function ArticleAside({ title, url, className }: ArticleAsideProps) {
                     </li>
                     {links.map((link) => (
                         <li key={link.label}>
+                            {link.href === "" ? (
+                            <button
+                                type="button"
+                                className={styles.shareButton}
+                                aria-label={link.label}
+                                onClick={link.onPress}
+                            >
+                                {link.icon}
+                            </button>
+                            ) : (
                             <a
                                 className={styles.shareButton}
                                 href={link.href}
                                 aria-label={link.label}
+                                onClick={link.onClick}
                                 {...(link.external
                                     ? {
                                           target: "_blank",
@@ -170,11 +244,12 @@ export function ArticleAside({ title, url, className }: ArticleAsideProps) {
                             >
                                 {link.icon}
                             </a>
+                            )}
                         </li>
                     ))}
                 </ul>
                 <p className={styles.copied} role="status">
-                    {copied ? "Link copied" : ""}
+                    {notice}
                 </p>
             </div>
         </aside>

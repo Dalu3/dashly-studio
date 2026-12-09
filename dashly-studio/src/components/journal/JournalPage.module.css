@@ -11,6 +11,16 @@
     font-family: var(--font-family-sans);
 }
 
+/* No grey flash when a button or link is tapped on a phone. */
+.root button,
+.root a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.root button {
+    touch-action: manipulation;
+}
+
 /* The skip link focuses the main landmark. Keep its indicator at the heading
    instead of drawing a browser outline around the entire page. */
 .root:focus-visible {
@@ -89,6 +99,7 @@
     margin-inline: calc(var(--container-gutter) * -1);
     padding-inline: var(--container-gutter);
     overflow-x: auto;
+    overflow-y: hidden;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
 }
@@ -150,7 +161,7 @@
 }
 
 .topicChevron {
-    transition: transform var(--duration-fast);
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .topicChevronOpen {
@@ -170,22 +181,63 @@
         var(--container-gutter) var(--space-md);
     background: var(--color-surface-accent-subtle);
     list-style: none;
-    clip-path: inset(0 0 100% 0);
+    border-end-start-radius: var(--radius-xl);
+    border-end-end-radius: var(--radius-xl);
+    clip-path: inset(0 0 100% 0 round 0 0 var(--radius-xl) var(--radius-xl));
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+    /* Closing: quick and calm. */
     transition:
-        clip-path var(--duration-slow) var(--ease-standard),
-        opacity var(--duration-normal) var(--ease-standard),
-        visibility 0s linear var(--duration-slow);
+        clip-path 380ms cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 300ms ease,
+        visibility 0s linear 380ms;
 }
 
 .topicMenuOpen {
-    clip-path: inset(0);
+    clip-path: inset(0 0 0 0 round 0 0 var(--radius-xl) var(--radius-xl));
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transition-delay: 0s;
+    /* Opening: a longer, softly decelerating reveal. */
+    transition:
+        clip-path 550ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 250ms ease,
+        visibility 0s linear 0s;
+}
+
+/* Topics ease in one after another as the panel unrolls. */
+.topicMenu > li {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition:
+        opacity 200ms ease,
+        transform 200ms ease;
+}
+
+.topicMenuOpen > li {
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity 400ms ease calc(120ms + var(--topic-i, 0) * 45ms),
+        transform 500ms cubic-bezier(0.22, 1, 0.36, 1) calc(120ms + var(--topic-i, 0) * 45ms);
+}
+
+.topicMenu > li:nth-child(1) { --topic-i: 0; }
+.topicMenu > li:nth-child(2) { --topic-i: 1; }
+.topicMenu > li:nth-child(3) { --topic-i: 2; }
+.topicMenu > li:nth-child(4) { --topic-i: 3; }
+.topicMenu > li:nth-child(5) { --topic-i: 4; }
+.topicMenu > li:nth-child(6) { --topic-i: 5; }
+.topicMenu > li:nth-child(7) { --topic-i: 6; }
+
+@media (prefers-reduced-motion: reduce) {
+    .topicMenu,
+    .topicMenu > li,
+    .topicChevron {
+        transition-duration: 1ms;
+        transition-delay: 0s;
+    }
 }
 
 .topicOption {
@@ -395,6 +447,7 @@
     font-size: 0.875rem; /* 14px */
 }
 
+
 .resultTitle {
     font-size: var(--type-body);
     font-weight: var(--font-weight-semibold);
@@ -517,6 +570,7 @@
     padding: var(--space-3xs) var(--container-gutter) var(--space-xs);
     list-style: none;
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--container-gutter);
     scrollbar-width: none;
@@ -640,7 +694,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-sm);
-    row-gap: var(--space-md);
+    row-gap: var(--space-sm); /* phone: stacked articles sit a little closer */
     margin: var(--space-0);
     padding: var(--space-0);
     list-style: none;
@@ -767,6 +821,15 @@ div.sections {
     padding-block: var(--space-0);
 }
 
+/* Phones: 100px between blocks feels loose next to the 24px between a
+   heading and its cards, so the blocks sit a little closer. */
+@media (max-width: 47.99rem) {
+    .root,
+    div.sections {
+        gap: var(--space-2xl);
+    }
+}
+
 div.sections .block {
     position: relative;
     padding-block: var(--space-0);
@@ -816,6 +879,13 @@ section.sections .block {
 .hero .heroBlock,
 .hero .heroBlock .track {
     padding-block-end: var(--space-0);
+}
+
+/* Phone: tighten the gap between the intro text and the first card. */
+@media (max-width: 47.99rem) {
+    .hero .heroBlock {
+        padding-block-start: var(--space-0);
+    }
 }
 
 /* Below laptop width the search takes over the whole toolbar row. */

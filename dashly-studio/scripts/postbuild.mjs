@@ -361,14 +361,13 @@ function renderArticleFallback(page) {
         <header>
             <p>${escapeHtml(category)}</p>
             <h1>${escapeHtml(article.title)}</h1>
-            <p>By ${escapeHtml(JOURNAL_AUTHOR.name)}, ${escapeHtml(JOURNAL_AUTHOR.role)}. Published <time datetime="${article.publishedAt}">${escapeHtml(formatArticleDate(article.publishedAt))}</time> · Updated <time datetime="${article.updatedAt}">${escapeHtml(formatArticleDate(article.updatedAt))}</time> · ${article.readingMinutes} min read</p>
+            <p>Published <time datetime="${article.publishedAt}">${escapeHtml(formatArticleDate(article.publishedAt))}</time> · Updated <time datetime="${article.updatedAt}">${escapeHtml(formatArticleDate(article.updatedAt))}</time> · ${article.readingMinutes} min read</p>
         </header>
         ${cover}
         ${takeaways}
         <p>${escapeHtml(article.intro)}</p>
         ${lead}
         ${sections}
-        <footer><p>${escapeHtml(JOURNAL_AUTHOR.name)}. ${escapeHtml(JOURNAL_AUTHOR.bio)}</p></footer>
     </article>
     <section aria-label="Related articles"><h2>Related articles</h2><ul>${related}</ul></section>
     <nav aria-label="Website services and next steps">${SERVICES_PAGES_ENABLED ? '<a href="/services/">Website design and development services</a> · ' : ""}<a href="/#work">Explore our work</a> · <a href="/#estimator">Price Estimator</a> · <a href="/#contact">Get a free website review</a></nav>

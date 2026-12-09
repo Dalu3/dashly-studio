@@ -1,7 +1,6 @@
 import { useEffect, useMemo } from "react";
 
 import {
-    JOURNAL_AUTHOR,
     JOURNAL_CLOSING_CTA,
     JOURNAL_PATH,
     formatArticleDate,
@@ -126,7 +125,6 @@ export default function ArticlePage({ slug }: { slug: string }) {
                     <h1 className={styles.title}>{article.title}</h1>
 
                     <p className={styles.meta}>
-                        <span className={styles.metaItem}>By {JOURNAL_AUTHOR.name}</span>
                         <span className={styles.metaItem}>
                             <CalendarIcon />
                             <time dateTime={article.publishedAt}>

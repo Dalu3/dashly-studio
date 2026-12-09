@@ -39,6 +39,7 @@
     margin: var(--space-0) calc(var(--track-bleed) * -1);
     padding: var(--space-3xs) var(--track-bleed) var(--space-md);
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--track-bleed);
     scrollbar-width: none;

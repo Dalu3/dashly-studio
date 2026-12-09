@@ -28,6 +28,16 @@
     text-transform: uppercase;
     cursor: pointer;
     list-style: none;
+    /* No grey flash on tap: the chevron and the panel are the feedback. */
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.summary:hover,
+.summary:active {
+    background: transparent;
 }
 
 .summary::-webkit-details-marker {
@@ -80,6 +90,7 @@
 
 .link {
     display: block;
+    -webkit-tap-highlight-color: transparent;
     padding-block: var(--space-2xs);
     padding-inline-start: 2.6em;
     color: var(--color-text-secondary);
@@ -152,7 +163,10 @@
     grid-template-rows: 0fr;
     opacity: 0;
     visibility: hidden;
-    transition: var(--transition-faq-reveal);
+    transition:
+        grid-template-rows var(--duration-slow) var(--ease-standard),
+        opacity var(--duration-slow) var(--ease-standard),
+        visibility 0s linear var(--duration-slow);
 }
 
 .details[data-open="true"] > .reveal {

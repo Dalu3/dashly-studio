@@ -298,6 +298,7 @@
         margin-inline: calc(var(--container-gutter) * -1);
         padding-inline: var(--container-gutter);
         overflow-x: auto;
+        overflow-y: hidden;
         overscroll-behavior-x: contain;
         scroll-padding-inline: var(--container-gutter);
         scroll-snap-type: x mandatory;
@@ -380,7 +381,7 @@
     .aside {
         grid-column: 3;
         position: sticky;
-        top: var(--space-3xl);
+        top: max(var(--space-3xl), calc((100dvh - var(--article-aside-height, 0rem)) / 2));
         align-self: start;
     }
 }
