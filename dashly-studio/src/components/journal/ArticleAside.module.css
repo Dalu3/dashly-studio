@@ -108,13 +108,18 @@
     line-height: var(--line-height-relaxed);
 }
 
+/* Keep a hyphenated word whole instead of breaking it at the hyphen. */
+.noBreak {
+    white-space: nowrap;
+}
+
 /* The site's own text + arrow action (TextArrowAction), as in the header. */
 .aboutAction {
     margin-block-start: var(--space-3xs);
     font-size: var(--type-article-body);
 }
 
-@media (max-width: 47.99rem) {
+@media (max-width: 63.99rem) {
     .share {
         justify-items: center;
         text-align: center;
@@ -126,5 +131,24 @@
 
     .copied {
         inset-inline: var(--space-0);
+    }
+}
+
+/* Tablet and small laptop (aside still sits under the text): there is room beside the picture, so the card goes horizontal
+   instead of showing one very large image. */
+@media (min-width: 40rem) and (max-width: 79.99rem) {
+    .about {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .aboutImage {
+        height: 100%;
+        aspect-ratio: auto;
+    }
+
+    .aboutBody {
+        align-content: center;
+        padding: var(--space-md);
     }
 }

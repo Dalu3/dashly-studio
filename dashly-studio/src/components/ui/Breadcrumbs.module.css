@@ -90,3 +90,11 @@
         overflow-wrap: anywhere;
     }
 }
+
+/* Tablet: the floating header is taller (32px offset + 64px bar), so the trail
+   needs to start below it instead of tucking under. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+    .root {
+        padding-block-start: calc(var(--space-3xl) + var(--space-sm));
+    }
+}

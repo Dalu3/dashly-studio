@@ -66,6 +66,7 @@ function Block({ block }: { block: ArticleBlock }) {
         case "table":
             return (
                 <div className={styles.tableWrap}>
+                    <div className={styles.tableFrame}>
                     <table className={styles.table} role="table" data-columns={block.head.length} data-column-layout={block.columnLayout}>
                         <thead role="rowgroup">
                             <tr role="row">
@@ -77,15 +78,15 @@ function Block({ block }: { block: ArticleBlock }) {
                             </tr>
                         </thead>
                         <tbody role="rowgroup">
-                            {block.rows.map((row) => (
-                                <tr key={row[0]} role="row">
+                            {block.rows.map((row, rowIndex) => (
+                                <tr key={`${rowIndex}-${row[0]}`} role="row">
                                     {row.map((cell, cellIndex) =>
                                         cellIndex === 0 ? (
-                                            <th key={cell} scope="row" role="rowheader">
+                                            <th key={cellIndex} scope="row" role="rowheader">
                                                 {cell}
                                             </th>
                                         ) : (
-                                            <td key={cell} role="cell">
+                                            <td key={cellIndex} role="cell">
                                                 <span className={styles.cellLabel} aria-hidden="true">
                                                     {block.head[cellIndex]}
                                                 </span>
@@ -97,6 +98,7 @@ function Block({ block }: { block: ArticleBlock }) {
                             ))}
                         </tbody>
                     </table>
+                    </div>
                 </div>
             );
     }

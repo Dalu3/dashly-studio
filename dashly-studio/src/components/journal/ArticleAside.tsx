@@ -123,7 +123,8 @@ export function ArticleAside({ title, url, className }: ArticleAsideProps) {
                         Dashly Studio
                     </h2>
                     <p className={styles.aboutText}>
-                        We design and build custom-coded e-commerce and
+                        We design and build custom-coded{" "}
+                        <span className={styles.noBreak}>e-commerce</span> and
                         catalogue websites for UK product businesses, written
                         from scratch with no templates.
                     </p>

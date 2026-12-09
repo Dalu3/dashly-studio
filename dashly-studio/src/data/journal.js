@@ -131,17 +131,17 @@ export const JOURNAL_CLOSING_CTA = {
 const ALL_JOURNAL_ARTICLES = [
     {
         slug: "what-makes-a-good-business-website",
-        title: "What makes a good business website? A 15-minute test",
+        title: "What makes a good business website? A practical guide for business owners",
         excerpt:
-            "A 15-minute test: give someone one task on their phone and watch where they stop.",
+            "What a good business website does, how to spot common problems and which fixes to make first.",
         listingExcerpt:
-            "A 15-minute test for your website: give someone one task on their phone, watch where they stop and fix the first thing that gets in their way.",
+            "A practical guide for business owners: what a good website does, how to find what is going wrong and a 30-minute audit you can run yourself.",
         seoDescription:
-            "Test your business website in 15 minutes: the tasks to give a new visitor, what to watch for, what to fix first and how to tell a design issue from a broken process.",
+            "What makes a good business website? Clear messaging, trust, mobile usability, speed, SEO and the right features, plus a 30-minute audit and a way to prioritise fixes.",
         category: "web-design",
         publishedAt: "2026-11-26",
-        updatedAt: "2026-12-07",
-        readingMinutes: 5,
+        updatedAt: "2026-12-09",
+        readingMinutes: 14,
         cover: {
             tone: "ink",
             src: "/images/blog/what-makes-good-business-website-illustration.webp",
@@ -149,234 +149,913 @@ const ALL_JOURNAL_ARTICLES = [
             width: 1600,
             height: 800,
         },
-        intro: "Open your website on a phone using mobile data. Pretend you’ve never heard of the business. Can you work out what it sells, decide whether it’s for you and take the next step without calling for missing information? A good business website passes that test. An attractive one may not.",
+        intro: "A good business website does more than present your products or services. It helps customers find your business, understand what you offer, trust your company and take the next step without unnecessary effort.",
         takeaways: [
-            "Test the site on a phone with someone who doesn’t know the business, and give them one real task.",
-            "A good site says what you offer, shows evidence and makes the next step obvious.",
-            "Fix a broken process, such as enquiries that never arrive, before redesigning the page.",
+            "A good website makes it easy for customers to understand your offer, find information and make a decision.",
+            "Website speed, mobile usability, SEO and reliable functionality are just as important as visual design.",
+            "Analytics can help you identify where customers experience difficulties instead of relying on guesswork.",
+            "The right website features should solve specific customer or business problems.",
+            "Not every website problem requires a complete redesign. Sometimes a small, targeted improvement is enough."
+        ],
+        lead: [
+            {
+                "type": "p",
+                "text": "A website can look professional and still lose potential customers because of unclear pricing, slow loading times, complicated navigation or a broken enquiry form."
+            },
+            {
+                "type": "p",
+                "text": "So how do you know whether your website is actually doing its job? This guide explains what makes a good business website, how to identify common problems and what you can do to improve them."
+            }
         ],
         sections: [
             {
-                heading: "1. It says what you do straight away",
-                blocks: [
+                "heading": "1. Customers should immediately understand what you offer",
+                "blocks": [
                     {
-                        type: "p",
-                        text: "A visitor should not have to scroll through several sections to learn what you offer. Compare “Bringing your vision to life” with “Bespoke furniture designed and made in Scotland”. The first could belong to almost any business. The second names the product and the place.",
+                        "type": "p",
+                        "text": "When someone visits your website for the first time, they should be able to understand three things:"
                     },
                     {
-                        type: "p",
-                        text: "Put the offer, the customer and, where it matters, the location near the top. Creative wording can follow once the visitor knows they are in the right place.",
-                    },
-                ],
-            },
-            {
-                heading: "2. It answers questions before they are asked",
-                blocks: [
-                    {
-                        type: "p",
-                        text: "List the questions your team hears most often. A kitchen company might explain how the first visit works, what affects the price, whether installation is included, how long a project usually takes and what the customer should prepare. Clear answers help people decide and tend to bring better enquiries.",
+                        "type": "list",
+                        "items": [
+                            "What your business offers.",
+                            "Who your products or services are for.",
+                            "What they can do next."
+                        ]
                     },
                     {
-                        type: "p",
-                        text: "Make the information easy to find. Use familiar menu labels, and put delivery, returns and price details beside the decision they affect, not only in a policy page.",
-                    },
-                ],
-            },
-            {
-                heading: "3. It gives people a reason to believe you",
-                blocks: [
-                    {
-                        type: "p",
-                        text: "Saying you do excellent work is not evidence. Choose proof your customer values.",
+                        "type": "p",
+                        "text": "Many businesses use attractive but vague headlines that say very little about what they actually do."
                     },
                     {
-                        type: "table",
-                        head: [
-                            "Business",
-                            "Useful evidence",
+                        "type": "table",
+                        "head": [
+                            "Unclear headline",
+                            "More effective headline"
                         ],
-                        rows: [
+                        "rows": [
                             [
-                                "Builder or fitter",
-                                "Finished jobs, with the problem and what was done",
+                                "Bringing your vision to life",
+                                "Bespoke kitchens designed and installed in Aberdeen"
                             ],
                             [
-                                "Consultant",
-                                "Case studies and relevant qualifications",
+                                "Discover something extraordinary",
+                                "Handcrafted jewellery made in Scotland"
+                            ],
+                            [
+                                "Your journey starts here",
+                                "Private guided tours of the Isle of Skye"
+                            ],
+                            [
+                                "Solutions for every business",
+                                "Accounting and bookkeeping services for UK small businesses"
+                            ]
+                        ]
+                    },
+                    {
+                        "type": "p",
+                        "text": "Your homepage should introduce your business clearly before asking visitors to explore further. Include a relevant photograph, a short explanation of your offer and a clear action, such as viewing products, booking a consultation or requesting a quote."
+                    },
+                    {
+                        "type": "note",
+                        "text": "How to test it: show your homepage to someone unfamiliar with your business. Ask them to look at it for five seconds, then explain what your company does. If they struggle to answer, your messaging may need improvement."
+                    }
+                ]
+            },
+            {
+                "heading": "2. Your website should answer the questions customers actually have",
+                "blocks": [
+                    {
+                        "type": "p",
+                        "text": "Customers often visit a website because they need specific information before making a decision. For an online shop, that might include delivery costs, product sizes, ingredients or returns. For a service business, it might be pricing, availability, location or how the process works."
+                    },
+                    {
+                        "type": "p",
+                        "text": "If customers cannot find these answers, they may contact your team unnecessarily or leave the website altogether. Start by reviewing the questions you regularly receive through email, Instagram, WhatsApp and telephone calls."
+                    },
+                    {
+                        "type": "table",
+                        "head": [
+                            "Business type",
+                            "Information customers need"
+                        ],
+                        "rows": [
+                            [
+                                "Furniture maker",
+                                "Materials, dimensions, customisation options, lead times and delivery"
+                            ],
+                            [
+                                "Beauty brand",
+                                "Ingredients, product benefits, suitability and instructions"
+                            ],
+                            [
+                                "Hotel",
+                                "Room availability, facilities, check-in times and cancellation policies"
+                            ],
+                            [
+                                "Tour operator",
+                                "Tour duration, meeting points, group sizes and what is included"
+                            ],
+                            [
+                                "Professional services",
+                                "Pricing approach, experience, process and expected timelines"
                             ],
                             [
                                 "Online shop",
-                                "Genuine reviews, detailed photos and clear specifications",
-                            ],
-                            [
-                                "Manufacturer",
-                                "Materials, capabilities and quality standards",
-                            ],
+                                "Product availability, delivery costs, payment options and returns"
+                            ]
+                        ]
+                    },
+                    {
+                        "type": "p",
+                        "text": "Place important information where customers need it. Delivery information, for example, should be easy to find on product pages rather than hidden in a separate policy page. A good website reduces the amount of work customers need to do before making a decision."
+                    }
+                ]
+            },
+            {
+                "heading": "3. Build trust with evidence, not just promises",
+                "blocks": [
+                    {
+                        "type": "p",
+                        "text": "Statements such as “excellent customer service” or “high-quality products” are easy to make. Customers need evidence that helps them decide whether to trust your business. Depending on your industry, useful trust signals include:"
+                    },
+                    {
+                        "type": "list",
+                        "items": [
+                            "Genuine customer reviews.",
+                            "Photographs of completed projects.",
+                            "Case studies explaining the work and its results.",
+                            "Relevant qualifications and certifications.",
+                            "Real photographs of your team or workspace.",
+                            "Clear contact information.",
+                            "Transparent delivery, cancellation and returns policies.",
+                            "Information about warranties and guarantees."
+                        ]
+                    },
+                    {
+                        "type": "p",
+                        "text": "For a furniture maker, photographs of completed installations may be more valuable than a long company introduction. For an online skincare shop, detailed ingredient information and relevant customer reviews may be more useful."
+                    },
+                    {
+                        "type": "p",
+                        "text": "Place this evidence close to the point where customers make decisions. A relevant testimonial beside an enquiry form can be more useful than dozens of reviews on a separate page."
+                    },
+                    {
+                        "type": "p",
+                        "text": "UK registered companies must also display certain company information on their websites, including their registered company name, registration number, registered office address and place of registration."
+                    }
+                ]
+            },
+            {
+                "heading": "4. Make it easy for customers to take the next step",
+                "blocks": [
+                    {
+                        "type": "p",
+                        "text": "Every important page should have a clear purpose. A product page should help customers decide whether to buy. A service page should help them understand the service and make an enquiry. A booking page should make it easy to select an available date and complete a reservation. Buttons should clearly describe what happens next."
+                    },
+                    {
+                        "type": "table",
+                        "head": [
+                            "Generic button",
+                            "More useful alternative"
                         ],
+                        "rows": [
+                            [
+                                "Learn more",
+                                "Explore our kitchen designs"
+                            ],
+                            [
+                                "Submit",
+                                "Request a free quote"
+                            ],
+                            [
+                                "Click here",
+                                "Check available dates"
+                            ],
+                            [
+                                "Get started",
+                                "Book your consultation"
+                            ],
+                            [
+                                "Contact us",
+                                "Ask about a custom order"
+                            ]
+                        ]
                     },
                     {
-                        type: "p",
-                        text: "Be open about who you are: contact details, how you work and your terms. UK companies must also show certain details on their website, such as the registered name, number and office address.",
+                        "type": "p",
+                        "text": "Review the entire customer journey, not just individual pages. For example, an online shop customer may need to:"
                     },
-                ],
+                    {
+                        "type": "list",
+                        "ordered": true,
+                        "items": [
+                            "Find a suitable product.",
+                            "Choose a size, colour or other option.",
+                            "Check delivery information.",
+                            "Add the product to their basket.",
+                            "Complete payment.",
+                            "Receive an order confirmation."
+                        ]
+                    },
+                    {
+                        "type": "p",
+                        "text": "Test each stage yourself. Look for unnecessary steps, confusing instructions, unexpected costs and missing information."
+                    },
+                    {
+                        "type": "p",
+                        "text": "For enquiry forms, only request information you genuinely need. A customer should not have to complete ten fields when their name, email address and a short description would be enough to start a conversation. Always provide a clear confirmation after a successful enquiry, booking or purchase."
+                    }
+                ]
             },
             {
-                heading: "4. It makes the next step obvious",
-                blocks: [
+                "heading": "5. Your website must work properly on mobile devices",
+                "blocks": [
                     {
-                        type: "p",
-                        text: "Offer the action where the visitor is ready for it. Someone reading about a service should not have to return to the homepage to ask for a quote. Name the button after what happens: “Send a photo for a quote” is clearer than “Submit”. After sending, show a confirmation and say what comes next.",
+                        "type": "p",
+                        "text": "A website that looks good on a laptop may still be difficult to use on a phone. Mobile usability involves more than fitting content onto a smaller screen. Customers should be able to read information, navigate pages, select products and complete forms comfortably. Open your website on a real phone and check the following:"
                     },
-                ],
+                    {
+                        "type": "list",
+                        "items": [
+                            "Is the text readable without zooming?",
+                            "Are buttons easy to tap?",
+                            "Does the navigation menu work properly?",
+                            "Can customers close pop-ups easily?",
+                            "Do images fit the screen?",
+                            "Are forms comfortable to complete?",
+                            "Does the checkout work without errors?",
+                            "Can customers find important information without excessive scrolling?"
+                        ]
+                    },
+                    {
+                        "type": "p",
+                        "text": "Pay particular attention to pop-ups, large banners and floating elements. These may occupy a small part of a desktop screen but cover important content on mobile devices."
+                    },
+                    {
+                        "type": "p",
+                        "text": "Accessibility matters too. Use sufficient colour contrast, meaningful image descriptions, clearly labelled form fields and keyboard-friendly navigation. These improvements help people with disabilities and also make the website easier to use in everyday situations."
+                    }
+                ]
             },
             {
-                heading: "5. It works for more people",
-                blocks: [
+                "heading": "6. Website speed affects the customer experience",
+                "blocks": [
                     {
-                        type: "p",
-                        text: "Use readable text with strong contrast, label every form field, make the site usable with a keyboard and describe meaningful images. Don’t rely on colour alone to show an error. These choices also help someone reading on a small screen in bright sunlight.",
-                    },
-                ],
-            },
-            {
-                heading: "6. Your team can keep it accurate",
-                blocks: [
-                    {
-                        type: "p",
-                        text: "Wrong prices and old opening hours undo good design. Check that the right person can change them without a developer, and test forms, links and checkout regularly.",
-                    },
-                ],
-            },
-            {
-                heading: "7. The pages that carry the decision",
-                blocks: [
-                    {
-                        type: "p",
-                        text: "The homepage introduces you and points people onward. It does not need every detail. Many visitors arrive straight on a service or product page from a search or an advert, so those pages must make sense on their own.",
+                        "type": "p",
+                        "text": "Slow websites can make browsing frustrating, particularly when customers are using mobile data. Large images, unnecessary scripts, third-party integrations and inefficient code can all contribute to performance problems."
                     },
                     {
-                        type: "table",
-                        head: [
-                            "Page",
-                            "It should answer",
-                        ],
-                        rows: [
-                            [
-                                "Homepage",
-                                "What you offer, who it is for and where to go next",
-                            ],
-                            [
-                                "Service page",
-                                "What is included, how it works, what affects the price and how to start",
-                            ],
-                            [
-                                "Product page",
-                                "Photos, specification, price, options, availability and delivery",
-                            ],
-                            [
-                                "About page",
-                                "Who is behind the business and why that matters to the buyer",
-                            ],
-                            [
-                                "Contact page",
-                                "How to reach you, where you work and when to expect a reply",
-                            ],
-                        ],
+                        "type": "p",
+                        "text": "You can check your website for free and review both the mobile and desktop results. Google uses three Core Web Vitals to assess important aspects of website performance."
                     },
                     {
-                        type: "p",
-                        text: "You may not need all of these as separate pages. You do need the answers.",
-                    },
-                ],
-            },
-            {
-                heading: "8. Design and extras should earn their place",
-                blocks: [
-                    {
-                        type: "p",
-                        text: "Consistent colours, type and real photography help people recognise you. The right style depends on the audience: a children’s activity centre and a furniture maker should not feel the same. Animation is useful when it explains something or confirms an action, and a distraction when it delays the content.",
-                    },
-                    {
-                        type: "p",
-                        text: "The same applies to features. A flooring supplier may benefit from a calculator that estimates how much material a room needs. A product quiz helps if shoppers struggle to choose. If a feature does not solve a question or save a step, it adds upkeep and little else.",
-                    },
-                ],
-            },
-            {
-                heading: "9. It keeps working after launch",
-                blocks: [
-                    {
-                        type: "p",
-                        text: "Once a month, send a test enquiry, place or simulate an order, open the main pages on a phone and check prices, hours and links. When something fails, the site should say what happened and what to do. A visitor who cannot tell whether a message was sent may not try again.",
-                    },
-                ],
-            },
-            {
-                heading: "10. Test it with one task, not a tour",
-                blocks: [
-                    {
-                        type: "p",
-                        text: "Ask someone who does not know the business to complete a task. Don’t tell them which menu to use.",
-                    },
-                    {
-                        type: "table",
-                        head: [
-                            "Task",
-                            "Watch for",
-                            "First fix to try",
-                        ],
-                        rows: [
-                            [
-                                "Find what you sell",
-                                "They scroll twice and still can’t describe the offer.",
-                                "Put the service, customer and location in the first heading.",
-                            ],
-                            [
-                                "Compare two options",
-                                "They open three tabs to find the difference.",
-                                "Show price, size, delivery or inclusions side by side.",
-                            ],
-                            [
-                                "Decide whether to trust you",
-                                "They see logos but no examples.",
-                                "Put a relevant project or review beside the decision.",
-                            ],
-                            [
-                                "Enquire or buy",
-                                "They tap Submit and can’t tell what happened.",
-                                "Add a confirmation and check you receive the enquiry.",
-                            ],
-                        ],
-                    },
-                    {
-                        type: "p",
-                        text: "For a furniture maker, ask: “Find out whether they make wardrobes for awkward spaces and send a test quote request.” For a shop: “Find a gift under £30 and tell me when it could arrive.”",
-                    },
-                ],
-            },
-            {
-                heading: "11. Separate a design issue from a broken process",
-                blocks: [
-                    {
-                        type: "p",
-                        text: "If people can’t find delivery information, move it before redesigning the page. If the test request never reaches you, fix that first. Then ask a different person to repeat the task and record whether they finished unaided.",
-                    },
-                    {
-                        type: "p",
-                        text: "Judge the site by outcomes such as relevant enquiries, bookings and sales. Twenty good enquiries from 500 visitors can be worth more than 5,000 visitors who do nothing.",
-                    },
-                    {
-                        type: "links",
-                        label: "Related guide",
-                        items: [
+                        "type": "links",
+                        "label": "Free tool",
+                        "items": [
                             {
-                                label: "7 signs your business needs a website redesign",
-                                href: "/blog/7-signs-your-business-needs-a-website-redesign/",
-                            },
-                        ],
+                                "label": "Google PageSpeed Insights",
+                                "href": "https://pagespeed.web.dev/"
+                            }
+                        ]
                     },
-                ],
+                    {
+                        "type": "table",
+                        "head": [
+                            "Metric",
+                            "Recommended result",
+                            "What it measures"
+                        ],
+                        "rows": [
+                            [
+                                "Largest Contentful Paint (LCP)",
+                                "2.5 seconds or less",
+                                "How quickly the main visible content loads"
+                            ],
+                            [
+                                "Interaction to Next Paint (INP)",
+                                "200 milliseconds or less",
+                                "How quickly the website responds to interactions"
+                            ],
+                            [
+                                "Cumulative Layout Shift (CLS)",
+                                "0.1 or less",
+                                "How much content unexpectedly moves during loading"
+                            ]
+                        ]
+                    },
+                    {
+                        "type": "p",
+                        "text": "These thresholds are assessed at the 75th percentile of real-user experiences when sufficient field data is available."
+                    },
+                    {
+                        "type": "h3",
+                        "text": "Common website performance problems"
+                    },
+                    {
+                        "type": "table",
+                        "head": [
+                            "Problem",
+                            "Possible solution"
+                        ],
+                        "rows": [
+                            [
+                                "Large product photographs",
+                                "Compress images and use modern formats such as WebP or AVIF"
+                            ],
+                            [
+                                "Slow-loading homepage banner",
+                                "Optimise the main image and prioritise its loading"
+                            ],
+                            [
+                                "Too many external scripts",
+                                "Remove unnecessary integrations and review when scripts load"
+                            ],
+                            [
+                                "Content moving during loading",
+                                "Reserve space for images, banners and other elements"
+                            ],
+                            [
+                                "Slow response when clicking buttons",
+                                "Reduce unnecessary JavaScript and investigate processing delays"
+                            ],
+                            [
+                                "Slow server response",
+                                "Review hosting, caching and backend performance"
+                            ]
+                        ]
+                    },
+                    {
+                        "type": "p",
+                        "text": "Do not focus exclusively on achieving a PageSpeed score of 100. The goal is to provide a fast and reliable experience for real customers. Laboratory test results can vary between tests and may differ from actual visitor experiences, so where available, use real-user data alongside diagnostic reports."
+                    }
+                ]
             },
+            {
+                "heading": "7. A good website should be easy to find on Google",
+                "blocks": [
+                    {
+                        "type": "p",
+                        "text": "Even a well-designed website has limited value if potential customers cannot discover it. Search engine optimisation, or SEO, helps search engines understand your website and connect relevant pages with people searching for your products or services. Start with these basic checks."
+                    },
+                    {
+                        "type": "h3",
+                        "text": "Check whether Google can find your pages"
+                    },
+                    {
+                        "type": "p",
+                        "text": "Google Search Console is a free tool that shows how your website appears in Google Search. It allows you to check whether important pages are indexed, which search terms bring visitors to your website and whether Google has identified technical issues. Use the URL Inspection tool to check individual pages."
+                    },
+                    {
+                        "type": "links",
+                        "label": "Free tool",
+                        "items": [
+                            {
+                                "label": "Google Search Console",
+                                "href": "https://search.google.com/search-console/"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "h3",
+                        "text": "Give every important page a clear title"
+                    },
+                    {
+                        "type": "p",
+                        "text": "Different pages should have titles that accurately describe their content. For example, an online coffee shop should avoid using the same title for every product."
+                    },
+                    {
+                        "type": "table",
+                        "head": [
+                            "Generic title",
+                            "More descriptive title"
+                        ],
+                        "rows": [
+                            [
+                                "Products – Coffee Shop",
+                                "Brazilian Single Origin Coffee Beans"
+                            ],
+                            [
+                                "Products – Coffee Shop",
+                                "Colombian Medium Roast Coffee Beans"
+                            ],
+                            [
+                                "Products – Coffee Shop",
+                                "Monthly Coffee Subscription"
+                            ]
+                        ]
+                    },
+                    {
+                        "type": "p",
+                        "text": "Descriptive titles help customers and search engines understand the difference between pages."
+                    },
+                    {
+                        "type": "h3",
+                        "text": "Create content around what customers search for"
+                    },
+                    {
+                        "type": "p",
+                        "text": "A furniture company might create separate pages for fitted wardrobes, bespoke kitchens and custom shelving rather than placing every service on one general page. A tour operator might create individual pages for private tours, photography tours and day trips. Each page should provide genuinely useful information about that particular service."
+                    },
+                    {
+                        "type": "p",
+                        "text": "For businesses serving a local area, accurate location information and an up-to-date Google Business Profile are also important."
+                    },
+                    {
+                        "type": "p",
+                        "text": "SEO takes time, and no individual change guarantees higher rankings. However, a clear website structure and useful content provide a stronger foundation for search visibility."
+                    }
+                ]
+            },
+            {
+                "heading": "8. Choose website features that solve real business problems",
+                "blocks": [
+                    {
+                        "type": "p",
+                        "text": "A good website does not necessarily need dozens of advanced features. It needs the right functionality for its customers and the business behind it. Before investing in a new feature, identify the problem it should solve."
+                    },
+                    {
+                        "type": "table",
+                        "head": [
+                            "Business problem",
+                            "Potential website feature"
+                        ],
+                        "columnLayout": "balanced",
+                        "rows": [
+                            [
+                                "Customers struggle to choose between products",
+                                "Product recommendation quiz"
+                            ],
+                            [
+                                "Customers frequently request price estimates",
+                                "Interactive price calculator"
+                            ],
+                            [
+                                "Staff spend time answering repetitive questions",
+                                "FAQ system or chatbot"
+                            ],
+                            [
+                                "Customers want to personalise products",
+                                "Product configurator"
+                            ],
+                            [
+                                "Bookings are managed manually through messages",
+                                "Online booking system"
+                            ],
+                            [
+                                "Customers regularly purchase the same products",
+                                "Subscriptions or easy reordering"
+                            ],
+                            [
+                                "Wholesale orders are handled through email",
+                                "Dedicated trade customer portal"
+                            ],
+                            [
+                                "Customers struggle to find physical retailers",
+                                "Interactive stockist map"
+                            ],
+                            [
+                                "Customers want to create personalised gifts",
+                                "Build-your-own gift box"
+                            ],
+                            [
+                                "Business data is spread across different systems",
+                                "Centralised management dashboard"
+                            ]
+                        ]
+                    },
+                    {
+                        "type": "p",
+                        "text": "For example, a skincare brand could introduce a short quiz that recommends products based on customer preferences. A flooring supplier could offer a calculator that estimates how much flooring is required for a room. A furniture business could allow customers to choose dimensions, materials and finishes before submitting an enquiry."
+                    },
+                    {
+                        "type": "p",
+                        "text": "These features should make decisions easier, reduce repetitive work or improve the customer experience. If a feature does not provide a clear benefit, it may introduce unnecessary development and maintenance costs."
+                    }
+                ]
+            },
+            {
+                "heading": "9. Your website should be easy for your team to manage",
+                "blocks": [
+                    {
+                        "type": "p",
+                        "text": "A website should support your business after launch, not create additional work. Business owners should be able to manage routine updates without contacting a developer every time something changes. Depending on the business, a content management system or administration dashboard should allow authorised team members to:"
+                    },
+                    {
+                        "type": "list",
+                        "items": [
+                            "Add and edit products or services.",
+                            "Update prices and availability.",
+                            "Change website text and photographs.",
+                            "Manage orders, bookings and enquiries.",
+                            "Create discounts and promotional offers.",
+                            "Update opening hours and contact information.",
+                            "Review relevant business statistics.",
+                            "Manage staff access and permissions."
+                        ]
+                    },
+                    {
+                        "type": "p",
+                        "text": "An online shop might also need stock management, invoice information and sales reporting. A hospitality business might need booking calendars and guest enquiry management. The administration system should reflect how your business actually operates."
+                    },
+                    {
+                        "type": "p",
+                        "text": "If your team regularly copies information between spreadsheets, emails and different platforms, there may be opportunities to simplify or automate those processes."
+                    }
+                ]
+            },
+            {
+                "heading": "10. Use analytics to understand what is happening on your website",
+                "blocks": [
+                    {
+                        "type": "p",
+                        "text": "Many businesses make website decisions based on personal preferences rather than customer behaviour. Analytics tools can help you identify where problems occur and decide which improvements deserve attention."
+                    },
+                    {
+                        "type": "h3",
+                        "text": "Google Analytics 4"
+                    },
+                    {
+                        "type": "p",
+                        "text": "Google Analytics helps you understand how visitors arrive at your website and what they do after arriving. You can track important actions such as purchases, submitted enquiries, bookings and interactions with specific website features. For example, if a product receives many visits but few purchases, you could investigate its pricing, product information, delivery costs or checkout experience."
+                    },
+                    {
+                        "type": "links",
+                        "label": "Free tool",
+                        "items": [
+                            {
+                                "label": "Google Analytics",
+                                "href": "https://analytics.google.com/"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "h3",
+                        "text": "Google Search Console"
+                    },
+                    {
+                        "type": "p",
+                        "text": "Google Search Console focuses on your website’s visibility in Google Search. It can help you identify:"
+                    },
+                    {
+                        "type": "list",
+                        "items": [
+                            "Search terms that bring visitors to your website.",
+                            "Pages receiving impressions but relatively few clicks.",
+                            "Important pages that are not indexed.",
+                            "Changes in organic search traffic."
+                        ]
+                    },
+                    {
+                        "type": "h3",
+                        "text": "Microsoft Clarity"
+                    },
+                    {
+                        "type": "p",
+                        "text": "Microsoft Clarity provides heatmaps and session recordings that help you understand how visitors interact with your website. You can investigate whether customers repeatedly click elements that are not interactive, overlook important buttons or experience difficulties completing forms. For example, if several recordings show customers repeatedly opening and closing the mobile navigation menu, it may be worth investigating whether the menu is confusing or difficult to use."
+                    },
+                    {
+                        "type": "links",
+                        "label": "Free tool",
+                        "items": [
+                            {
+                                "label": "Microsoft Clarity",
+                                "href": "https://clarity.microsoft.com/"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "p",
+                        "text": "Analytics and session recordings should be implemented with appropriate privacy protections, consent controls and masking of sensitive information, in accordance with applicable UK data protection and cookie requirements."
+                    },
+                    {
+                        "type": "h3",
+                        "text": "Focus on meaningful business outcomes"
+                    },
+                    {
+                        "type": "p",
+                        "text": "The most useful measurements depend on your business."
+                    },
+                    {
+                        "type": "table",
+                        "head": [
+                            "Business type",
+                            "Useful measurements"
+                        ],
+                        "rows": [
+                            [
+                                "Online shop",
+                                "Purchases, conversion rate, average order value and repeat purchases"
+                            ],
+                            [
+                                "Service business",
+                                "Qualified enquiries, completed forms and consultation bookings"
+                            ],
+                            [
+                                "Hotel",
+                                "Direct bookings and booking completion rate"
+                            ],
+                            [
+                                "Wholesale business",
+                                "Trade enquiries, repeat orders and account registrations"
+                            ],
+                            [
+                                "Local business",
+                                "Relevant enquiries, appointment bookings and telephone clicks"
+                            ]
+                        ]
+                    },
+                    {
+                        "type": "p",
+                        "text": "Website traffic alone does not tell you whether your website is successful. Focus on whether visitors complete actions that matter to your business."
+                    }
+                ]
+            },
+            {
+                "heading": "11. Your website should remain reliable after launch",
+                "blocks": [
+                    {
+                        "type": "p",
+                        "text": "Websites require ongoing attention. Products change, integrations are updated, links become outdated and technical problems can appear over time. Create a regular maintenance routine."
+                    },
+                    {
+                        "type": "table",
+                        "head": [
+                            "Frequency",
+                            "What to check"
+                        ],
+                        "rows": [
+                            [
+                                "Weekly",
+                                "Important enquiry forms, order notifications and booking functionality"
+                            ],
+                            [
+                                "Monthly",
+                                "Mobile usability, broken links, prices, stock and opening hours"
+                            ],
+                            [
+                                "Quarterly",
+                                "Website performance, analytics, SEO and outdated content"
+                            ],
+                            [
+                                "Regularly, according to your setup",
+                                "Security updates, backups, access permissions and recovery procedures"
+                            ]
+                        ]
+                    },
+                    {
+                        "type": "p",
+                        "text": "Do not assume that an enquiry form works simply because it displays a success message. Submit a test enquiry and confirm that it reaches the correct person. For online shops, regularly test the checkout and order confirmation process."
+                    },
+                    {
+                        "type": "p",
+                        "text": "Reliable functionality is more important than adding new visual elements to a website that already has unresolved technical problems."
+                    }
+                ]
+            },
+            {
+                "heading": "12. How to identify what is wrong with your website",
+                "blocks": [
+                    {
+                        "type": "p",
+                        "text": "Different problems require different solutions. A website redesign may improve the visual experience, but it will not automatically fix every issue. Use the following table to identify where to investigate first."
+                    },
+                    {
+                        "type": "table",
+                        "head": [
+                            "Problem",
+                            "What to investigate",
+                            "Possible improvement"
+                        ],
+                        "rows": [
+                            [
+                                "Visitors arrive but rarely enquire",
+                                "Messaging, calls to action, trust signals and forms",
+                                "Clarify the offer and simplify enquiries"
+                            ],
+                            [
+                                "Customers add products to their basket but do not purchase",
+                                "Delivery costs, payment options and checkout errors",
+                                "Make costs transparent and simplify checkout"
+                            ],
+                            [
+                                "Website receives little organic traffic",
+                                "Indexing, search demand, content and competition",
+                                "Improve technical SEO and relevant content"
+                            ],
+                            [
+                                "Mobile visitors leave without taking action",
+                                "Mobile layout, loading speed and usability",
+                                "Investigate mobile-specific problems"
+                            ],
+                            [
+                                "Customers repeatedly ask the same questions",
+                                "Missing or difficult-to-find information",
+                                "Improve product and service pages"
+                            ],
+                            [
+                                "Staff spend too much time managing orders",
+                                "Manual processes and disconnected systems",
+                                "Introduce automation or management tools"
+                            ],
+                            [
+                                "Enquiries never reach the business",
+                                "Form functionality, email delivery and integrations",
+                                "Repair the enquiry process"
+                            ],
+                            [
+                                "Customers struggle to choose products",
+                                "Product information, navigation and comparison options",
+                                "Add filters, comparisons or recommendations"
+                            ]
+                        ]
+                    },
+                    {
+                        "type": "p",
+                        "text": "These are starting points for investigation, not automatic diagnoses. Use analytics, customer feedback and practical testing to establish the actual cause."
+                    }
+                ]
+            },
+            {
+                "heading": "13. A 30-minute website audit you can do yourself",
+                "blocks": [
+                    {
+                        "type": "p",
+                        "text": "You do not need technical knowledge to identify many common website problems. Set aside 30 minutes and complete the following checks."
+                    },
+                    {
+                        "type": "h3",
+                        "text": "Minutes 1–5: First impressions"
+                    },
+                    {
+                        "type": "list",
+                        "items": [
+                            "Open your homepage on a phone.",
+                            "Check whether your main heading clearly explains what you offer.",
+                            "Find your primary call to action.",
+                            "Check whether your contact details are easy to locate.",
+                            "Look for outdated information or distracting pop-ups."
+                        ]
+                    },
+                    {
+                        "type": "h3",
+                        "text": "Minutes 6–10: Customer journey"
+                    },
+                    {
+                        "type": "list",
+                        "items": [
+                            "Find a specific product or service.",
+                            "Check its price or pricing information.",
+                            "Find delivery details, availability or relevant terms.",
+                            "Complete a test enquiry or go through the booking or checkout process.",
+                            "Check whether the next steps are clearly explained."
+                        ]
+                    },
+                    {
+                        "type": "h3",
+                        "text": "Minutes 11–15: Website performance"
+                    },
+                    {
+                        "type": "list",
+                        "items": [
+                            "Open Google PageSpeed Insights.",
+                            "Test your homepage and one important product or service page.",
+                            "Review mobile performance.",
+                            "Check the Core Web Vitals results where available.",
+                            "Note the main performance recommendations."
+                        ]
+                    },
+                    {
+                        "type": "h3",
+                        "text": "Minutes 16–20: Google visibility"
+                    },
+                    {
+                        "type": "list",
+                        "items": [
+                            "Open Google Search Console if you have it connected.",
+                            "Check whether your most important pages are indexed.",
+                            "Review search terms and popular landing pages.",
+                            "Check whether page titles accurately describe their content."
+                        ]
+                    },
+                    {
+                        "type": "p",
+                        "text": "If you have not set up Search Console, make this one of your next actions."
+                    },
+                    {
+                        "type": "h3",
+                        "text": "Minutes 21–25: Trust and content"
+                    },
+                    {
+                        "type": "list",
+                        "items": [
+                            "Check whether your reviews are relevant and up to date.",
+                            "Review product photographs or project examples.",
+                            "Check delivery, returns and cancellation information.",
+                            "Confirm that business details and contact information are accurate."
+                        ]
+                    },
+                    {
+                        "type": "h3",
+                        "text": "Minutes 26–30: Business management"
+                    },
+                    {
+                        "type": "list",
+                        "items": [
+                            "Check whether your team can update important information.",
+                            "Confirm that test enquiries reach the correct inbox.",
+                            "Review any repetitive tasks that could be automated.",
+                            "Write down the three most important problems you identified."
+                        ]
+                    },
+                    {
+                        "type": "p",
+                        "text": "For a more reliable usability test, ask someone unfamiliar with your business to complete a real task without instructions. For example:"
+                    },
+                    {
+                        "type": "list",
+                        "items": [
+                            "Find a suitable gift under £30 and check when it could arrive.",
+                            "Find out whether the company makes fitted wardrobes and request a quote.",
+                            "Find an available private tour for two people.",
+                            "Choose a skincare product suitable for a particular preference."
+                        ]
+                    },
+                    {
+                        "type": "p",
+                        "text": "Watch where they hesitate, what they cannot find and whether they complete the task without help."
+                    }
+                ]
+            },
+            {
+                "heading": "14. Which website improvements should you prioritise?",
+                "blocks": [
+                    {
+                        "type": "p",
+                        "text": "You do not need to fix everything at once. Start with problems that prevent customers from completing important actions or create unnecessary risks for your business."
+                    },
+                    {
+                        "type": "table",
+                        "head": [
+                            "Priority",
+                            "Examples"
+                        ],
+                        "rows": [
+                            [
+                                "Critical",
+                                "Broken checkout, failed enquiries, security issues and incorrect payment functionality"
+                            ],
+                            [
+                                "High",
+                                "Poor mobile usability, inaccessible forms, missing pricing information and serious loading problems"
+                            ],
+                            [
+                                "Medium",
+                                "Weak SEO, confusing navigation, outdated content and insufficient customer information"
+                            ],
+                            [
+                                "Growth opportunities",
+                                "Product quizzes, subscriptions, custom dashboards and business automation"
+                            ],
+                            [
+                                "Cosmetic",
+                                "Minor visual changes, decorative animations and non-essential design adjustments"
+                            ]
+                        ]
+                    },
+                    {
+                        "type": "p",
+                        "text": "The exact priority depends on your business goals and the problems your customers experience. Sometimes improving one product page, repairing a form or simplifying the checkout can be more valuable than redesigning the entire website."
+                    },
+                    {
+                        "type": "p",
+                        "text": "However, if your existing website is difficult to maintain, has widespread usability problems or cannot support the functionality your business needs, a more substantial rebuild may be worth considering."
+                    },
+                    {
+                        "type": "links",
+                        "label": "Related guide",
+                        "items": [
+                            {
+                                "label": "7 signs your business needs a website redesign",
+                                "href": "/blog/7-signs-your-business-needs-a-website-redesign/"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "heading": "Final thoughts",
+                "blocks": [
+                    {
+                        "type": "p",
+                        "text": "A good business website should make life easier for both customers and the people running the business. Customers should be able to find information, make decisions and complete purchases or enquiries without unnecessary difficulties. Business owners should be able to manage their websites, understand customer behaviour and introduce new functionality as their businesses grow."
+                    },
+                    {
+                        "type": "p",
+                        "text": "The best improvements start with identifying a real problem, understanding its cause and choosing a solution that supports your business goals."
+                    }
+                ]
+            }
         ],
     },
     {

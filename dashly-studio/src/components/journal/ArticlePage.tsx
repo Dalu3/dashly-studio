@@ -197,7 +197,7 @@ export default function ArticlePage({ slug }: { slug: string }) {
                         View all articles
                     </TextArrowAction>
                 </div>
-                <ul className={journalStyles.grid} data-cursor-area>
+                <ul className={`${journalStyles.grid} ${styles.relatedCarousel}`} data-cursor-area>
                     {related.map((item) => (
                         <li key={item.slug} className={journalStyles.gridItem}>
                             <ArticleCard article={item} headingLevel="h3" />

@@ -142,6 +142,9 @@
 .tableWrap {
     container-type: inline-size;
     max-width: 100%;
+}
+
+.tableFrame {
     overflow: hidden;
     border: 1px solid var(--color-border-default);
     border-radius: var(--radius-md);
@@ -163,15 +166,18 @@
 
 .table th,
 .table td {
-    padding: var(--space-2xs) var(--space-xs);
+    padding: var(--space-xs);
     text-align: start;
     vertical-align: top;
+    line-height: 1.45;
     overflow-wrap: anywhere;
     white-space: normal;
 }
 
 .table thead th {
-    background: var(--color-surface-sunken);
+    border-block-end: 1px solid var(--color-border-default);
+    background: var(--color-surface-accent-subtle);
+    color: var(--color-text-primary);
     font-weight: var(--font-weight-bold);
 }
 
@@ -191,40 +197,31 @@
     border-block-start: 1px solid var(--color-border-default);
 }
 
+.table tr > * + * {
+    border-inline-start: 1px solid var(--color-border-default);
+}
+
 .cellLabel {
     display: none;
 }
 
-/* --bp-sm: stack comparisons when the column is narrower than a large phone. */
+/* --bp-sm: on a narrow column keep real tables, but give the text columns
+   more room than the label column and tighten the cell padding. */
 @container (max-width: 30rem) {
-    .table,
-    .table tbody,
-    .table tr,
     .table th,
     .table td {
-        display: block;
+        padding-inline: var(--space-2xs);
     }
 
-    .table thead {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
+    .table[data-columns="2"]:not([data-column-layout="balanced"]) thead th:first-child {
+        width: 30%;
     }
 
-    .table tbody th {
-        background: var(--color-surface-sunken);
+    .table:not([data-columns="2"]) {
+        font-size: 0.9375em;
     }
 
-    .table tbody tr + tr > td {
-        border-block-start: 0;
-    }
-
-    .cellLabel {
-        display: block;
-        margin-block-end: var(--space-3xs);
-        font-weight: var(--font-weight-semibold);
+    .table:not([data-columns="2"]) thead th:first-child {
+        width: 28%;
     }
 }
-

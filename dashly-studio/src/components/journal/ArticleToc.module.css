@@ -58,16 +58,33 @@
     display: grid;
     margin: var(--space-0);
     padding: var(--space-0) var(--space-sm) var(--space-xs);
-    list-style: decimal;
-    padding-inline-start: var(--space-lg);
+    list-style: none;
+    counter-reset: toc;
+    padding-inline: var(--space-sm);
     color: var(--color-text-secondary);
     font-size: var(--type-article-body);
+}
+
+.list > li {
+    position: relative;
+    counter-increment: toc;
+}
+
+/* Left-aligned numbers in a fixed column, so "10." lines up with "1." */
+.list > li::before {
+    content: counter(toc) ".";
+    position: absolute;
+    inset-block-start: var(--space-2xs);
+    inset-inline-start: 0;
+    font-size: var(--type-article-body);
+    line-height: var(--line-height-body-compact);
+    font-variant-numeric: tabular-nums;
 }
 
 .link {
     display: block;
     padding-block: var(--space-2xs);
-    padding-inline-start: var(--space-3xs);
+    padding-inline-start: 2.6em;
     color: var(--color-text-secondary);
     font-size: var(--type-article-body);
     line-height: var(--line-height-body-compact);
@@ -84,6 +101,10 @@
 
 .link[aria-current="location"] {
     color: var(--color-text-primary);
+    /* Looks bold without widening the glyphs, so the line breaks (and the
+       whole list) stay exactly where they are when the item becomes current. */
+    -webkit-text-stroke: 1px currentColor;
+    paint-order: stroke fill;
 }
 
 .link:focus-visible {
@@ -116,8 +137,15 @@
     }
 
     .list {
-        list-style: none;
         padding-inline: var(--space-0);
+    }
+
+    .list > li::before {
+        content: none;
+    }
+
+    .link {
+        padding-inline-start: var(--space-3xs);
     }
 }
 

@@ -158,6 +158,7 @@
 .takeaways {
     box-sizing: border-box;
     padding: var(--space-sm);
+    border-radius: var(--radius-md);
     background: var(--color-surface-accent-subtle);
 }
 
@@ -284,6 +285,31 @@
 
     .relatedGrid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Tablet: related articles scroll sideways as a carousel instead of wrapping
+   to a lonely third card. Phones stack; laptops show three columns. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+    .related .relatedCarousel {
+        display: flex;
+        gap: var(--space-md);
+        margin-inline: calc(var(--container-gutter) * -1);
+        padding-inline: var(--container-gutter);
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-padding-inline: var(--container-gutter);
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .related .relatedCarousel::-webkit-scrollbar {
+        display: none;
+    }
+
+    .related .relatedCarousel > li {
+        flex: 0 0 calc(50% - var(--space-md));
+        scroll-snap-align: start;
     }
 }
 
