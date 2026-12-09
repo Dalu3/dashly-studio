@@ -809,9 +809,9 @@
 }
 
 /* The closing band runs straight into the footer, so the same distance sits
-   inside it, under its content. */
+   inside it, under its content (64px phones and tablets, 80px laptops). */
 .root > section[aria-labelledby="journal-cta-title"] {
-    padding-block-end: var(--space-section-gap);
+    padding-block-end: var(--space-2xl);
 }
 
 div.sections {
@@ -982,7 +982,7 @@ section.sections .block {
 }
 
 /* Laptop exception: the closing band keeps its earlier, tighter spacing (88px
-   inside on top, 112px below, 72px above). The negative margin trims the gap; #main-content
+   inside on top, 80px below, 72px above). The negative margin trims the gap; #main-content
    is needed to outrank the margin reset in index.css. */
 @media (min-width: 64rem) {
     :global(#main-content).root > section[aria-labelledby="journal-cta-title"] {
@@ -990,7 +990,7 @@ section.sections .block {
             var(--space-xl) + var(--space-md) - var(--space-section-gap)
         );
         padding-block: calc(var(--space-2xl) + var(--space-md))
-            calc(var(--space-3xl) + var(--space-sm));
+            calc(var(--space-2xl) + var(--space-md));
     }
 }
 
