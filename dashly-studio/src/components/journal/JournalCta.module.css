@@ -238,9 +238,10 @@
     min-height: 3.25rem;
     box-sizing: border-box;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-sm);
-    padding: var(--space-3xs) var(--space-2xs) var(--space-3xs) var(--space-lg);
+    /* Label and arrow sit together as one centred group. */
+    justify-content: center;
+    gap: var(--space-2xs);
+    padding: var(--space-3xs) var(--space-sm);
     border-radius: var(--radius-pill);
     background: var(--color-action-primary-bg);
     color: var(--color-action-primary-text);
@@ -399,13 +400,6 @@
 
     .note {
         flex-basis: 100%;
-    }
-
-    /* Label and arrow sit together as one centred group. */
-    .cardButton {
-        justify-content: center;
-        gap: var(--space-2xs);
-        padding-inline: var(--space-sm);
     }
 }
 
