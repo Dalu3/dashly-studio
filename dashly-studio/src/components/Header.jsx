@@ -3,6 +3,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { createPortal } from "react-dom";
 import { navigateToHash, scrollToTop } from "../utils/scrollToHash";
 import { navigateToPath } from "../utils/navigateToPath";
+import { preloadRoute } from "../utils/routePreload";
 import { openEstimator } from "./estimator/estimatorEvents";
 import { TextArrowAction } from "./ui/TextArrowAction.jsx";
 import { SERVICES_PAGES_ENABLED } from "../data/services.js";
@@ -33,7 +34,17 @@ function isNavPathActive(pathname, path) {
     return pathname === basePath || pathname.startsWith(`${basePath}/`);
 }
 
+/**
+ * The home page and the inner pages start with different header shapes. Keying
+ * on which one this is mounts the right shape at once on an in-app route change,
+ * instead of morphing into it over the new page's hero.
+ */
 function Header() {
+    const key = window.location.pathname === "/" ? "home" : "inner";
+    return <HeaderBar key={key} />;
+}
+
+function HeaderBar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isMenuClosing, setIsMenuClosing] = useState(false);
     const initialScrollPhase = window.location.pathname === "/" ? "top" : "floating";
@@ -231,6 +242,8 @@ function Header() {
                 href={path}
                 aria-current={isNavPathActive(window.location.pathname, path) ? "page" : undefined}
                 onClick={(event) => handlePathLinkClick(event, path)}
+                onPointerEnter={() => preloadRoute(path)}
+                onFocus={() => preloadRoute(path)}
             >
                 {label}
             </a>
@@ -273,6 +286,8 @@ function Header() {
         menuCloseCompletedRef.current = true;
         setIsMenuClosing(false);
         setIsMenuOpen(true);
+        // Touch screens have no hover: opening the menu is the earliest hint.
+        preloadRoute("/services/");
     };
 
     const closeMobileMenu = () => {

@@ -24,12 +24,13 @@ import {
 } from "./seo/siteMetadata.js";
 import { syncRouteMetadata } from "./seo/routeMetadata.js";
 import { SERVICES_PAGES_ENABLED } from "./data/services.js";
+import { getLoadedPendulumPage, loadPendulumPage } from "./utils/routePreload.js";
 
 const Privacy = lazy(() => import("./components/Privacy.jsx"));
 const Terms = lazy(() => import("./components/Terms.jsx"));
 const JournalPage = lazy(() => import("./components/journal/JournalPage"));
 const ArticlePage = lazy(() => import("./components/journal/ArticlePage"));
-const PendulumPage = lazy(() => import("./components/pendulum/PendulumPage"));
+const LazyPendulumPage = lazy(loadPendulumPage);
 const ServiceDetailPage = lazy(() => import("./components/pendulum/ServiceDetailPage"));
 
 function LegalRouteFallback({ title }) {
@@ -38,6 +39,13 @@ function LegalRouteFallback({ title }) {
             <h1>{title}</h1>
         </main>
     );
+}
+
+// A page that is already downloaded renders directly: `lazy` would still paint
+// its empty fallback once. The choice is held for the life of the mount.
+function ServicesRoute() {
+    const [Page] = useState(() => getLoadedPendulumPage() ?? LazyPendulumPage);
+    return <Page />;
 }
 
 function AnalyticsPageTracker({ pathname, routeKey }) {
@@ -109,7 +117,7 @@ function AppFrame({ pathname }) {
             <>
                 <Header />
                 <Suspense fallback={<RouteLoader />}>
-                    <PendulumPage />
+                    <ServicesRoute />
                 </Suspense>
                 <Footer />
             </>
