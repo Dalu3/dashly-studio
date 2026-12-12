@@ -6,9 +6,16 @@
             to bottom,
             var(--color-surface-page),
             var(--color-surface-accent-subtle)
-        ) top / 100% var(--space-section-padding) no-repeat,
+        ) top / 100% calc(var(--space-section-padding) * 3) no-repeat,
         var(--color-surface-accent-subtle);
     padding-block: var(--space-section-padding);
+}
+
+/* Laptop: more air above the heading, so it sits clear of the fade. */
+@media (min-width: 64rem) {
+    .root {
+        padding-top: calc(var(--space-section-padding) * 1.75);
+    }
 }
 
 .container {
