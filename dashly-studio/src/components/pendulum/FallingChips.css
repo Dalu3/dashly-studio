@@ -1,0 +1,191 @@
+/* "Everything your website needs": chips that drop, drag and can be thrown. */
+.services-chips {
+    --chips-heading-width: 12em;
+    --chips-copy-width: 34rem;
+    --chips-height: 2.5rem;
+    --chips-mark-size: 3.25rem;
+    --chips-floor: 16rem;
+    --chips-fade: 7rem;
+
+    position: relative;
+    overflow: hidden;
+    /* Soft hand-off from the page colour into the blue, eased to avoid a band. */
+    background:
+        linear-gradient(
+            to bottom,
+            var(--color-surface-page),
+            color-mix(in srgb, var(--color-surface-page) 78%, transparent) 25%,
+            color-mix(in srgb, var(--color-surface-page) 40%, transparent) 55%,
+            color-mix(in srgb, var(--color-surface-page) 12%, transparent) 80%,
+            transparent
+        ) top / 100% var(--chips-fade) no-repeat,
+        var(--color-action-accent-bg);
+    color: var(--color-action-accent-text);
+    /* Covers the accent hairline that shows above the fade at a fractional pixel. */
+    box-shadow: 0 -1px 0 var(--color-surface-page);
+}
+
+.services-chips-copy {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-md);
+    /* The copy starts only after the fade from the page colour has finished. */
+    padding: var(--chips-fade) var(--container-gutter) var(--space-xl);
+    text-align: center;
+}
+
+.services-chips-copy h2 {
+    max-width: var(--chips-heading-width);
+    margin: 0;
+    font-size: var(--type-section-title);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tighter);
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+.services-chips-copy p {
+    max-width: var(--chips-copy-width);
+    margin: 0;
+    font-size: var(--type-body);
+    line-height: var(--line-height-normal);
+    text-wrap: balance;
+}
+
+/* A solid dark pill: a plain text link gets lost on the blue block. */
+.services-chips-copy .services-chips-cta {
+    min-height: 3.25rem;
+    box-sizing: border-box;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: var(--space-2xs) var(--space-xs) var(--space-2xs) var(--space-lg);
+    border-radius: var(--radius-pill);
+    background: var(--color-action-primary-bg);
+    color: var(--color-action-primary-text);
+    font-size: var(--type-body);
+    line-height: var(--line-height-type-body);
+    transition:
+        color var(--duration-slow) var(--ease-standard),
+        background-color var(--duration-slow) var(--ease-standard);
+}
+
+/* On hover (and after a tap on touch screens) the pill turns white with a
+   dark label. */
+.services-chips-copy .services-chips-cta:hover {
+    background: var(--color-surface-raised);
+    color: var(--color-text-primary);
+}
+
+/* A crisp edge under the blue block: the chips rest on it, so the form below
+   keeps one flat dark tone instead of its usual fade from the page colour. */
+/* The blue block has no bottom padding of its own (the chips sit on its edge),
+   so the form section supplies the whole gap between blocks. */
+.services-page #contact {
+    padding-top: var(--space-section-gap);
+    background: var(--color-surface-process);
+}
+/* Covers the light hairline that shows where the two dark blocks meet at a
+   fractional pixel. */
+.services-page + footer { box-shadow: 0 -1px 0 var(--color-surface-process); }
+
+.services-chips-stage {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0 var(--container-gutter) var(--space-3xl);
+    list-style: none;
+}
+
+.services-chip {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: var(--chips-height);
+    padding-inline: var(--space-sm);
+    border-radius: var(--radius-pill);
+    font-size: var(--type-control);
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+}
+
+.services-chip--light { background: var(--color-surface-raised); color: var(--color-text-primary); }
+.services-chip--dark { background: var(--color-surface-inverse); color: var(--color-text-inverse); }
+.services-chip--pale { background: var(--color-surface-accent-subtle); color: var(--color-text-primary); }
+
+.services-chip--mark {
+    width: var(--chips-mark-size);
+    height: var(--chips-mark-size);
+    padding: var(--space-2xs);
+}
+
+.services-chip--mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* Live physics: the whole block becomes the play area, above a clear floor. */
+.services-chips.is-live { padding-bottom: var(--chips-floor); }
+
+.services-chips.is-live .services-chips-stage {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+    pointer-events: none;
+}
+
+.services-chips.is-live .services-chip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+    cursor: grab;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    box-shadow: var(--shadow-md);
+}
+
+.services-chips.is-live .is-dropped .services-chip { visibility: visible; }
+.services-chips.is-live .services-chip.is-dragged { cursor: grabbing; }
+
+@media (min-width: 48rem) {
+    .services-chips {
+        --chips-height: 2.875rem;
+        --chips-mark-size: 4rem;
+        --chips-floor: 14rem;
+        --chips-fade: 9rem;
+    }
+
+    .services-chip:not(.services-chip--mark) { padding-inline: var(--space-md); }
+}
+
+/* Wide screens fit the pile in about two rows, so the block can be shorter. */
+@media (min-width: 64rem) {
+    .services-chips { --chips-floor: 10rem; }
+}
+
+@media (max-width: 47.999rem) {
+    /* Outranks the display rules above, live or not. */
+    .services-chips .services-chips-stage .services-chip--extra { display: none; }
+}
+
+/* Phones: the same space above the headline as between the button and the
+   resting pile of chips. */
+@media (max-width: 47.999rem) {
+    .services-chips { --chips-fade: 11rem; --chips-floor: 17rem; }
+    .services-chips-copy { padding-top: calc(var(--chips-fade) + var(--space-lg)); padding-bottom: 0; }
+}
+
+/* Tablets: a stretch of solid blue between the fade and the headline. */
+@media (min-width: 48rem) and (max-width: 63.999rem) {
+    .services-chips-copy { padding-top: calc(var(--chips-fade) + var(--space-2xl)); }
+}
