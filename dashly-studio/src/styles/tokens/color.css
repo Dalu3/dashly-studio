@@ -17,16 +17,12 @@
     /* ---- Primitives: neutrals ------------------------------------------ */
     --c-ink-900: #171715;
     --c-ink-000: #000000;
-    --c-ink-800: #2a2a26;
+    --c-ink-800: #242424;
     --c-ink-600: #55524f;
-    --c-ink-500: #646363;
     --c-ink-400: #989898;
-    --c-ink-300: #cccccc;
 
     --c-paper-000: #ffffff;
     --c-paper-050: #f6f6f6;
-    --c-paper-100: #f5f5f5;
-    --c-paper-200: #f5f5f1;
 
     /* ---- Primitives: brand accent -------------------------------------- */
     --c-accent-300: #8edcff;
@@ -41,7 +37,7 @@
     --c-success-500: #52b83c;
 
     /* ---- Primitives: channels (for alpha composition) ------------------- */
-    --c-ink-800-rgb: 42 42 38;
+    --c-ink-800-rgb: 36 36 36;
     --c-accent-400-rgb: 99 213 255;
     --c-error-500-rgb: 217 45 32;
     --c-success-500-rgb: 82 184 60;
@@ -55,24 +51,22 @@
     --color-surface-glass: rgb(var(--c-white-rgb) / 0.38);
     --color-surface-glass-highlight: rgb(var(--c-white-rgb) / 0.58);
     --color-surface-glass-shade: rgb(var(--c-white-rgb) / 0.28);
-    --color-surface-sunken: var(--c-paper-100);
-    /* Exact hex from Figma node 458:88 — a few shades cooler than
-       --c-ink-800, which shadow.css also depends on. */
-    --color-surface-inverse: #2c2c2c;
+    --color-surface-sunken: var(--c-paper-050);
+    /* The one dark surface of the site (Figma node 491:175), used by the
+       footer and every dark block. */
+    --color-surface-inverse: var(--c-ink-800);
     /* Exact hex from Figma node 466:121 (the Contact section background). */
     --color-surface-accent-subtle: #d6edf8;
-    /* Exact surface from the process frame in Figma node 491:175. */
-    --color-surface-process: #242424;
+    --color-surface-process: var(--color-surface-inverse);
 
     /* ---- Semantic: text ------------------------------------------------- */
     --color-text-primary: var(--c-ink-800);
     --color-text-black: var(--c-ink-000);
     --color-text-secondary: var(--c-ink-600);
     --color-text-muted: var(--c-ink-400);
-    /* Exact hex from Figma's Footer text (node 458:88) — every text node in
-       that frame, at every weight, uses this one solid colour. */
-    --color-text-inverse: #d6edf8;
-    --color-text-process-muted: rgb(214 237 248 / 0.6);
+    /* Text on dark surfaces: one solid colour at every weight. */
+    --color-text-inverse: var(--c-paper-000);
+    --color-text-process-muted: rgb(var(--c-white-rgb) / 0.6);
     --color-text-process-number: var(--c-ink-600);
     --color-text-accent: var(--c-accent-500);
 
@@ -108,5 +102,5 @@
     /* ---- Semantic: overlays --------------------------------------------- */
     --color-overlay-scrim: rgb(var(--c-black-rgb) / 0.5);
     --color-overlay-veil: rgb(var(--c-white-rgb) / 0.9);
-    --color-process-route: rgb(214 237 248 / 0.2);
+    --color-process-route: rgb(var(--c-paper-050-rgb) / 0.2);
 }

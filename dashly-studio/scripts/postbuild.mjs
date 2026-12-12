@@ -566,7 +566,7 @@ function createOgImageBuffer() {
         background: [246, 246, 246, 255],
         card: [255, 255, 255, 255],
         border: [221, 232, 236, 255],
-        dark: [42, 42, 38, 255],
+        dark: [36, 36, 36, 255],
         accent: [142, 220, 255, 255],
         muted: [79, 90, 94, 255],
         subtle: [233, 239, 242, 255],
