@@ -179,8 +179,8 @@
 
     /* FAQ type keeps the section light and editorial. */
     --font-size-faq-title: min(var(--type-section-title), 3.375rem);
-    --font-size-faq-question: var(--font-size-md);
-    --font-size-faq-answer: var(--font-size-sm);
+    --font-size-faq-question: 0.875rem; /* 1rem from laptop */
+    --font-size-faq-answer: 0.875rem;
 
     /* ---- Laptop/desktop type scale (the approved --bp-lg composition) ----
        The six sizes the whole page's laptop layout is built from. Every
@@ -230,6 +230,8 @@
 /* --bp-lg: user-approved restoration of the laptop article reading size. */
 @media (min-width: 64rem) {
     :root {
+        --font-size-faq-question: 1rem;
+
         --type-article-body: 1rem;
     }
 }

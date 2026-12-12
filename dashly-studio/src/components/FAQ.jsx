@@ -54,6 +54,10 @@ export default function FAQ() {
                                     <button
                                         id={questionId}
                                         className="faq-question"
+                                        // A mouse click must not leave focus
+                                        // behind: the browser would show the
+                                        // keyboard underline on the next key press.
+                                        onMouseDown={(event) => event.preventDefault()}
                                         onClick={() => toggleFAQ(i)}
                                         type="button"
                                         aria-expanded={isOpen}
@@ -63,8 +67,8 @@ export default function FAQ() {
                                             {item.question}
                                         </span>
                                         <span className="faq-icon" aria-hidden="true">
-                                            <svg viewBox="0 0 16 10" focusable="false">
-                                                <path d="m1 1 7 7 7-7" />
+                                            <svg viewBox="0 0 16 16" focusable="false">
+                                                <path d="M8 1v14M1 8h14" />
                                             </svg>
                                         </span>
                                     </button>

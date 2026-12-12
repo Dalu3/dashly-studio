@@ -58,8 +58,27 @@
     min-width: 0;
 }
 
+.faq-list {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2xs);
+}
+
+/* Each question is its own card. An open one is lifted by its shadow. */
 .faq-item {
-    border-bottom: 1px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-xs);
+    transition:
+        box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.faq-item.active {
+    box-shadow: var(--shadow-lg);
+}
+
+.faq-item h3 {
+    border-radius: inherit;
 }
 
 .faq-question {
@@ -68,23 +87,28 @@
     justify-content: space-between;
     width: 100%;
     min-height: var(--faq-control-min-height);
-    padding: var(--space-sm) var(--space-0);
+    padding: var(--space-2xs) var(--space-sm);
     border: 0;
+    border-radius: inherit;
     background: transparent;
     color: var(--color-text-primary);
     font-family: var(--font-family-sans);
     font-size: var(--font-size-faq-question);
-    font-weight: var(--font-weight-regular);
+    font-weight: var(--font-weight-medium);
     letter-spacing: var(--letter-spacing-wide-plus);
     line-height: var(--line-height-body-compact);
     text-align: left;
     cursor: pointer;
 }
 
+/* No frame around the question; keyboard users get an underline instead. */
 .faq-question:focus-visible {
-    outline: 1px solid var(--color-focus-ring);
-    outline-offset: var(--space-3xs);
-    box-shadow: var(--shadow-focus-ring);
+    outline: none;
+}
+
+.faq-question:focus-visible .faq-question-text {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
 }
 
 .faq-question-text {
@@ -99,28 +123,54 @@
     }
 }
 
+/* A plus in a round badge; opening turns it into a cross. */
 .faq-icon {
     display: grid;
-    flex: 0 0 var(--faq-chevron-size);
-    width: var(--faq-chevron-size);
+    place-items: center;
+    flex: 0 0 auto;
+    width: calc(var(--faq-chevron-size) + var(--space-xs));
+    aspect-ratio: 1;
+    border-radius: var(--radius-circle);
+    background: var(--color-surface-accent-subtle);
     color: currentColor;
-    transition: var(--transition-transform);
+    transition:
+        transform var(--duration-normal) var(--ease-standard),
+        background-color var(--duration-normal) var(--ease-standard);
 }
 
 .faq-icon svg {
     display: block;
-    width: 100%;
-    height: auto;
-    overflow: visible;
+    width: var(--space-xs);
+    height: var(--space-xs);
     fill: none;
     stroke: currentColor;
-    stroke-width: 1;
+    stroke-width: 1.5;
     stroke-linecap: round;
-    stroke-linejoin: round;
+    transition: var(--transition-transform);
+}
+
+/* A plus turned 45deg looks smaller, so the cross is scaled up to match. The
+   stroke keeps its thickness. */
+.faq-item.active .faq-icon svg {
+    transform: scale(1.15);
+}
+
+.faq-icon path {
+    vector-effect: non-scaling-stroke;
 }
 
 .faq-item.active .faq-icon {
-    transform: rotate(180deg);
+    transform: rotate(45deg);
+}
+
+@media (hover: hover) {
+    .faq-item:hover {
+        box-shadow: var(--shadow-md);
+    }
+
+    .faq-item.active:hover {
+        box-shadow: var(--shadow-lg);
+    }
 }
 
 .faq-answer {
@@ -145,15 +195,16 @@
 .faq-answer p {
     max-width: var(--measure-default);
     margin: var(--space-0);
-    padding: var(--space-0) calc(var(--faq-chevron-size) + var(--space-md))
-        var(--space-sm) var(--space-0);
+    padding: var(--space-0)
+        calc(var(--faq-chevron-size) + var(--space-xs) + var(--space-sm))
+        var(--space-xs) var(--space-sm);
 }
 
 /* Phones and tablets: the answer uses the full width, under the chevron too,
    so it wraps into fewer, longer lines. Laptop keeps the chevron gutter. */
 @media (max-width: 63.999rem) {
     .faq-answer p {
-        padding-right: var(--space-0);
+        padding-right: var(--space-sm);
     }
 }
 
@@ -205,6 +256,20 @@
     .faq-intro {
         margin-bottom: var(--space-0);
         padding-top: var(--space-sm);
+    }
+
+    .faq-item {
+        border-radius: var(--radius-lg);
+    }
+
+    .faq-question {
+        padding: var(--space-xs) var(--space-md);
+    }
+
+    .faq-answer p {
+        padding: var(--space-0)
+            calc(var(--faq-chevron-size) + var(--space-md) + var(--space-md))
+            var(--space-sm) var(--space-md);
     }
 }
 
