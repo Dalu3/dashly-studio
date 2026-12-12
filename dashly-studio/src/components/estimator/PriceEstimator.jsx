@@ -525,7 +525,11 @@ export default function PriceEstimator({ answers, setAnswers, currentStep, setCu
     const startAgain = () => { setShowResult(false); onReset(); };
     const talk = () => {
         handOffEstimate(createEstimateSummary(answers, estimate, pricingConfig));
-        requestClose(() => navigateToHash(null, "#contact"));
+        // Pages such as /services carry their own contact form, which takes
+        // the hand-off above. Stay on that form rather than routing to the
+        // homepage, whose form would then mount empty.
+        const contactPath = document.getElementById("contact") ? window.location.pathname : "/";
+        requestClose(() => navigateToHash(null, "#contact", contactPath));
     };
     const progress = showResult ? 100 : ((currentStep + 1) / STEPS.length) * 100;
     const estimateDisplayReduction = website?.id === "landing" ? 50 : 150;

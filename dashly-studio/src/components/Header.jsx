@@ -41,7 +41,6 @@ function Header() {
     const scrollPhaseRef = useRef(initialScrollPhase);
     const scrollPositionRef = useRef({ x: 0, y: 0 });
     const pendingLogoScrollRef = useRef(false);
-    const pendingHashScrollRef = useRef(null);
     const pendingEstimatorOpenRef = useRef(null);
     const pendingPathRef = useRef(null);
     const menuCloseCompletedRef = useRef(true);
@@ -199,7 +198,13 @@ function Header() {
         }
 
         if (isMenuOpen) {
-            pendingHashScrollRef.current = hash;
+            // The open menu covers the whole screen, so move the page to the
+            // section underneath it at once. The menu then fades out over the
+            // right section instead of revealing the old position and
+            // smooth-scrolling across the page.
+            navigateToHash(null, hash, "/", { behavior: "instant" });
+            // The scroll lock restores this position when the menu closes.
+            scrollPositionRef.current = { x: window.scrollX, y: window.scrollY };
             closeMobileMenu();
             return;
         }
@@ -293,15 +298,6 @@ function Header() {
             pendingPathRef.current = null;
 
             window.requestAnimationFrame(() => navigateToPath(path));
-        }
-
-        if (pendingHashScrollRef.current) {
-            const hash = pendingHashScrollRef.current;
-            pendingHashScrollRef.current = null;
-
-            window.requestAnimationFrame(() =>
-                navigateToHash(null, hash, "/"),
-            );
         }
 
         if (pendingEstimatorOpenRef.current) {

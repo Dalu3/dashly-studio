@@ -204,6 +204,19 @@ function estimatorFields(summary: Record<string, unknown> | null) {
     };
 }
 
+/** The visitor's estimator answers as plain lines for the Message field, so
+ *  they can see (and edit) what they chose before sending. */
+function estimatorMessage(fields: ReturnType<typeof estimatorFields>) {
+    return [
+        "My price estimator answers:",
+        fields.websiteType && `Website: ${fields.websiteType}`,
+        fields.pages && `Pages: ${fields.pages}`,
+        fields.features && `Features: ${fields.features}`,
+        fields.startingPoint && `Starting point: ${fields.startingPoint}`,
+        fields.range && `Estimate: ${fields.range}`,
+    ].filter(Boolean).join("\n");
+}
+
 function validateForm(values: FormValues): FormErrors {
     return {
         name: validateField("name", values.name),
@@ -243,6 +256,9 @@ export function ContactForm() {
     // Set once the visitor arrives from a "free website review" CTA.
     const [reviewRequested, setReviewRequested] = useState(false);
     const estimator = estimatorFields(estimateSummary);
+    // The last estimator summary written into Message, so a later run can
+    // replace it without touching text the visitor typed.
+    const autoMessageRef = useRef("");
 
     useEffect(() => {
         const applyEstimateSummary = (summary: Record<string, unknown> | null) => {
@@ -258,11 +274,21 @@ export function ContactForm() {
                     : estimatorType === "Web Application"
                       ? "Web Application"
                       : "Multi-Page Web";
+            const message = estimatorMessage(estimatorFields(summary));
+            // Read before the ref moves on: the updater below runs later.
+            const previousAutoMessage = autoMessageRef.current;
             setFormValues((current) => ({
                 ...current,
                 projectType,
                 timeline: String(summary.timeline ?? current.timeline),
+                // Never overwrite what the visitor wrote themselves; a summary
+                // from an earlier run of the estimator may be replaced.
+                message: !current.message.trim() || current.message === previousAutoMessage
+                    ? message
+                    : current.message,
             }));
+            autoMessageRef.current = message;
+            setErrors((current) => ({ ...current, projectType: "", message: "" }));
         };
         // The estimator may have handed off before this form mounted
         // (quiz finished on another page, then routed to /#contact).

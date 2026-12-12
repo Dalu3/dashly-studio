@@ -331,6 +331,9 @@
     .mobile-menu--open .mobile-menu__links a:nth-child(5) { transition-delay: calc(var(--duration-normal) + var(--duration-instant)); }
     .mobile-menu--open .mobile-menu__links a:nth-child(6) { transition-delay: calc(var(--duration-normal) + var(--duration-fast)); }
     .mobile-menu--open .mobile-menu__links a:nth-child(7) { transition-delay: calc(var(--duration-normal) + var(--duration-fast) + var(--duration-instant)); }
+    /* The CTA always enters last, one step after the final link, however many
+       links the list holds. */
+    .mobile-menu--open .mobile-menu__links a.mobile-menu__cta { transition-delay: calc(var(--duration-normal) + var(--duration-fast) + var(--duration-fast)); }
 }
 
 /* The same pill from large phones up, so 480-767px does not fall back to a

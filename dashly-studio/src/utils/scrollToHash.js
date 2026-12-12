@@ -348,7 +348,7 @@ export function scrollToHash(hash, options) {
     return scrollToElement(element, options);
 }
 
-export function navigateToHash(event, hash, pathname = "/") {
+export function navigateToHash(event, hash, pathname = "/", scrollOptions) {
     if (event) {
         event.preventDefault();
     }
@@ -367,7 +367,7 @@ export function navigateToHash(event, hash, pathname = "/") {
 
         let attempts = 0;
         const scrollWhenTargetIsReady = () => {
-            if (scrollToHash(hash) || attempts >= 120) return;
+            if (scrollToHash(hash, scrollOptions) || attempts >= 120) return;
             attempts += 1;
             requestAnimationFrame(scrollWhenTargetIsReady);
         };
@@ -380,13 +380,13 @@ export function navigateToHash(event, hash, pathname = "/") {
         window.history.pushState({}, "", targetUrl);
     }
 
-    if (scrollToHash(hash)) {
+    if (scrollToHash(hash, scrollOptions)) {
         return;
     }
 
     let attempts = 0;
     const scrollWhenTargetIsReady = () => {
-        if (scrollToHash(hash) || attempts >= 120) {
+        if (scrollToHash(hash, scrollOptions) || attempts >= 120) {
             return;
         }
 
