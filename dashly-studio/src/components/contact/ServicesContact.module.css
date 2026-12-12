@@ -1,0 +1,214 @@
+/**
+ * Services page contact band around the shared form. The dark background is set in FallingChips.css so the chips rest on a crisp edge.
+ */
+
+.root {
+    padding-block: var(--space-section-padding);
+    color: var(--color-text-primary);
+}
+
+.container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: calc(
+        var(--container-wide) + var(--container-gutter) +
+            var(--container-gutter)
+    );
+    margin-inline: auto;
+    padding-inline: var(--container-gutter);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.intro {
+    color: var(--color-text-inverse);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.heading {
+    font-family: var(--font-family-sans);
+    font-size: var(--type-section-title);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-type-display);
+}
+
+/* Keeps "your website." on its own line, with room for the loop above it. */
+.closing {
+    display: block;
+    margin-block-start: var(--space-2xs);
+    white-space: nowrap;
+}
+
+/* Hand-drawn loop around the last word. */
+.circled {
+    position: relative;
+    display: inline-block;
+    /* The loop reaches past the word, so it needs air before it. */
+    margin-inline-start: 0.5em;
+}
+
+.circled svg {
+    position: absolute;
+    inset: -0.3em -0.6em auto;
+    width: calc(100% + 1.2em);
+    height: 1.64em;
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--color-text-accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.circled svg[data-draw] path {
+    stroke-dasharray: 1 1;
+}
+
+.circled svg[data-draw="waiting"] path {
+    stroke-dashoffset: 1;
+    opacity: 0;
+}
+
+.circled svg[data-draw="drawing"] path {
+    stroke-dashoffset: 0;
+    transition:
+        stroke-dashoffset 1100ms ease-in-out 200ms,
+        opacity 0s linear 200ms;
+}
+
+.lead {
+    max-width: var(--measure-default);
+    font-weight: var(--font-weight-light);
+    font-size: var(--type-control);
+    line-height: var(--line-height-body-compact);
+    text-wrap: balance; /* no single word left on the last line */
+}
+
+.promises {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--type-control);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-body-compact);
+}
+
+.promises li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.promises svg {
+    flex: none;
+    width: calc(var(--space-sm) + var(--space-3xs));
+    height: calc(var(--space-sm) + var(--space-3xs));
+}
+
+.promises circle {
+    fill: var(--color-action-accent-bg);
+}
+
+.promises path {
+    fill: none;
+    stroke: var(--color-text-primary);
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Tighter rows than on the home page. A field showing an error gets the
+   extra room back, so its message never sits on the next label. */
+.root form {
+    row-gap: var(--space-sm);
+}
+
+.root form > div {
+    margin-block-end: 0;
+}
+
+.root form > div:has([aria-invalid="true"]) {
+    margin-block-end: var(--space-xs);
+}
+
+/* Phones: tighter still. An invalid field keeps 28px below it, so its message
+   stays clear of the next label. */
+@media (max-width: 47.999rem) {
+    .root form {
+        row-gap: var(--space-xs);
+    }
+
+    .root form label {
+        margin-block-end: var(--space-3xs);
+    }
+
+    .root form > div:has([aria-invalid="true"]) {
+        margin-block-end: var(--space-sm);
+    }
+
+    /* The note keeps a little air under Send. */
+    .root form button[type="submit"] + p {
+        margin-block-start: calc(var(--space-3xs) * -1);
+    }
+}
+
+/* Phones and tablets stack the pitch above the form, so each block gets its
+   own breathing room. */
+@media (max-width: 63.999rem) {
+    .intro {
+        gap: var(--space-md);
+    }
+
+    .promises {
+        gap: var(--space-sm);
+    }
+
+    .container {
+        gap: var(--space-xl);
+    }
+}
+
+/* The card lines up with the text above it instead of reaching past it. */
+@media (max-width: 47.999rem) {
+    .root form {
+        width: 100%;
+        margin-inline: 0;
+        padding-block: var(--space-md);
+    }
+}
+
+/* The fields and button are the home page ones. */
+@media (min-width: 64rem) {
+    /* Laptop type is bigger, so the blocks get more air between them. */
+    .intro {
+        gap: var(--space-lg);
+    }
+
+    .closing {
+        margin-block-start: var(--space-xs);
+    }
+
+    .promises {
+        gap: var(--space-sm);
+    }
+
+    /* 18px reading size on laptop; phones stay at 16px so each promise fits
+       on one line. */
+    .lead,
+    .promises {
+        font-size: var(--type-document-body);
+    }
+
+    .container {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+        gap: var(--space-2xl);
+    }
+}
