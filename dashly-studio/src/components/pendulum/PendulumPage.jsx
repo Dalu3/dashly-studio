@@ -7,10 +7,13 @@ import { SERVICE_OFFERINGS } from "../../data/services";
 import { SERVICE_DETAILS } from "../../data/serviceDetails";
 import { PROJECTS } from "../selected-work/projects";
 import { ServiceFinder } from "./ServiceFinder.jsx";
+import { FallingChips } from "./FallingChips.jsx";
+import ServicesContact from "../contact/ServicesContact";
 import { ArrowControl } from "../ui/ArrowControl.jsx";
 import { EstimatorHost } from "../estimator/EstimatorHost.jsx";
 import { openEstimator } from "../estimator/estimatorEvents.js";
 import { navigateToHash } from "../../utils/scrollToHash";
+import { PROJECT_TYPE_SELECT_EVENT } from "../../constants/projectTypes";
 
 // Which of our own projects illustrates each service. A service without one
 // shows a simple drawing instead.
@@ -20,6 +23,28 @@ const SERVICE_PROJECTS = {
     ecommerce: "sowhite",
     "web-application": "for-people",
 };
+
+// Extras for websites that already exist. They have no page of their own.
+const ADD_ONS = ["Chatbots", "Site Upgrades"];
+
+// The form's "What do you need?" answer for each chip.
+const PROJECT_TYPES = {
+    landing: "Landing Page",
+    "multi-page": "Multi-Page Web",
+    catalogue: "Catalogue Web",
+    ecommerce: "E-commerce",
+    "web-application": "Web Application",
+    Chatbots: "Chatbot",
+    "Site Upgrades": "Site Upgrades",
+};
+
+/** Scrolls to the enquiry form with that answer already picked. */
+function askAbout(event, projectType) {
+    // A modified click keeps the link's own behaviour, e.g. open in a new tab.
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    window.dispatchEvent(new CustomEvent(PROJECT_TYPE_SELECT_EVENT, { detail: { projectType } }));
+    navigateToHash(event, "#contact", "/services");
+}
 
 const SHORT_LABELS = { "multi-page": "Multi-Page", catalogue: "Catalogue", "web-application": "Web App" };
 
@@ -40,12 +65,20 @@ export default function PendulumPage() {
         const styles = getComputedStyle(root.current);
         const color = (name) => styles.getPropertyValue(`--pendulum-${name}`).trim();
         const instance = createPendulum(root.current, {
-            questions: [{ text: "Need a website?", link: "/#contact" }],
+            // They take turns, changing while hidden behind the cord.
+            questions: [
+                { text: "Need a website?", link: "/#contact" },
+                { text: "Need more sales?", link: "/services/e-commerce/" },
+                { text: "Need a web app?", link: "/services/web-application/" },
+                { text: "Need a chatbot?", link: "/#contact" },
+                { text: "Need a redesign?", link: "/#contact" },
+            ],
             answer: "We got you.",
             answerLink: "/#contact",
             logo: `${import.meta.env.BASE_URL}images/dashly-pendulum-mark.svg`,
             colors: { bg: color("bg"), ink: color("ink"), paper: color("paper"), tile: color("tile"), bg2: color("bg2") },
-            speed: 1.8,
+            // Quicker on phones, where the swing is short.
+            speed: window.matchMedia("(max-width: 47.999rem)").matches ? 1.9 : 1.3,
             wipe: true,
         });
         return () => { instance.destroy(); };
@@ -79,8 +112,7 @@ export default function PendulumPage() {
             <div key="wipe" className="pd-wipe" aria-hidden="true" />
             <div key="glow" className="pd-glow" aria-hidden="true" />
             <div key="brand-orbit" className="pendulum-brand-orbit" aria-hidden="true" />
-            <p key="brand-label" className="pendulum-brand-label"><span aria-hidden="true" /> The Dashly way <span aria-hidden="true">↗</span></p>
-            <h1 key="accessible-title" className="pd-sr" data-sr>Need a website? We got you.</h1>
+            <h1 key="accessible-title" className="pd-sr">Need a website? We got you.</h1>
             <div key="headlines" className="pd-lines" aria-hidden="true">
                 <p className="pd-line pd-q"><span data-q>Need a website?</span></p>
                 <p className="pd-line pd-a"><span data-a>We got <span className="pd-accent">you.</span></span></p>
@@ -93,28 +125,25 @@ export default function PendulumPage() {
             <canvas key="tile-canvas" className="pd-gl" aria-hidden="true" />
             <button key="tile-control" className="pd-grab" aria-label="Drag and throw the tile, or swing it with the left and right arrow keys" />
             <div key="hero-actions" className="pendulum-hero-action">
-              <p><span>Custom websites built around your business,</span> <span>from a single page to a full online shop.</span></p>
+              {/* Phones get a shorter line; CSS shows one version or the other. */}
+              <p>
+                <span className="pendulum-copy-wide">Custom websites built around your business,</span>{" "}
+                <span className="pendulum-copy-wide">from a single page to a full online shop.</span>
+                <span className="pendulum-copy-phone">Custom websites, from one page to a shop.</span>
+              </p>
               <div className="pendulum-hero-end">
               <ul className="pendulum-chips" aria-label="Our services">
                 {SERVICE_OFFERINGS.map((service, position) => (
                   <Fragment key={service.id}>
-                    {/* Starts the second row, so the chips always read 3 + 2. */}
-                    {position === 3 && <li className="pendulum-chips-break" aria-hidden="true" />}
-                    <li><a href={`/services/${service.slug}/`}>{SHORT_LABELS[service.id] ?? service.label}</a></li>
+                    {/* Starts the second row, so the chips read 4 + 3 where they fit. */}
+                    {position === 4 && <li className="pendulum-chips-break" aria-hidden="true" />}
+                    <li><a href={`/services/${service.slug}/`} onClick={(event) => askAbout(event, PROJECT_TYPES[service.id])}>{SHORT_LABELS[service.id] ?? service.label}</a></li>
                   </Fragment>
                 ))}
+                {ADD_ONS.map((label) => (
+                  <li key={label}><a href="#contact" onClick={(event) => askAbout(event, PROJECT_TYPES[label])}>{label}</a></li>
+                ))}
               </ul>
-              <a className="pendulum-badge" href="#services-overview" aria-label="See what we do" onClick={(event) => navigateToHash(event, "#services-overview", "/services")}>
-                <svg viewBox="0 0 100 100" aria-hidden="true">
-                  <circle className="pendulum-badge-disc" cx="50" cy="50" r="50" />
-                  <g className="pendulum-badge-ring">
-                    <path id="pendulum-badge-path" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" fill="none" />
-                    <text><textPath href="#pendulum-badge-path" textLength="224" lengthAdjust="spacing">SCROLL <tspan className="pendulum-badge-dot">·</tspan> FIVE SERVICES <tspan className="pendulum-badge-dot">·</tspan> PICK YOURS <tspan className="pendulum-badge-dot">·</tspan> </textPath></text>
-                  </g>
-                  <circle className="pendulum-badge-core" cx="50" cy="50" r="17" />
-                  <path className="pendulum-badge-arrow" d="M50 43v14M44.5 51.5L50 57l5.5-5.5" />
-                </svg>
-              </a>
               </div>
             </div>
           </section>
@@ -163,6 +192,8 @@ export default function PendulumPage() {
               />
             </div>
           </section>
+          <FallingChips />
+          <ServicesContact />
           <EstimatorHost />
         </main>
     );

@@ -31,33 +31,6 @@
     rotate: var(--pendulum-brand-orbit-rotation);
     pointer-events: none;
 }
-.pendulum-brand-label {
-    position: absolute;
-    z-index: var(--pendulum-hero-action-z);
-    top: var(--pendulum-brand-label-top);
-    left: 50%;
-    translate: -50% 0;
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    width: max-content;
-    margin: 0;
-    padding: var(--space-2xs) var(--space-sm);
-    border: 1px solid var(--color-border-glass);
-    border-radius: var(--radius-pill);
-    background: var(--color-surface-glass);
-    color: var(--color-text-primary);
-    font-size: var(--type-metadata);
-    font-weight: var(--font-weight-semibold);
-    backdrop-filter: blur(var(--pendulum-brand-glass-blur));
-    pointer-events: none;
-}
-.pendulum-brand-label > span:first-child {
-    width: var(--space-2xs);
-    height: var(--space-2xs);
-    border-radius: 50%;
-    background: var(--color-action-accent-bg);
-}
 .pd-glow::after {
     content: ""; position: absolute; inset: 0; opacity: var(--pendulum-grain-opacity); mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -76,9 +49,10 @@
 .pd-line > span { display: block; max-width: var(--pendulum-word-width); }
 .pd-q { color: var(--pd-ink, var(--pendulum-ink)); }
 .pd-a { color: var(--pd-ink, var(--pendulum-ink)); }
-.pd-a .pd-accent { color: var(--pd-paper, var(--pendulum-paper)); }
+.pd-a .pd-accent { color: var(--color-text-accent); }
 .pd-a { text-shadow: none; }
-.pd:not(.pd-on) .pd-a { visibility: hidden; }
+/* The answer waits for the first frame, which clips it to its side of the cord. */
+.pd:not(.pd-live, .pd-still) .pd-a { visibility: hidden; }
 
 .pd-hit { position: absolute; inset: var(--pendulum-hit-inset); z-index: 3; }
 .pd-cord { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
@@ -96,6 +70,11 @@
     border-radius: var(--pendulum-grab-radius); background: var(--pendulum-shadow-color);
     filter: blur(var(--pendulum-shadow-blur)); will-change: transform;
 }
+.pd-wipe, .pd-cord, .pd-gl, .pd-shadow {
+    opacity: 0;
+    transition: opacity var(--duration-deliberate) var(--ease-standard);
+}
+.pd-live :is(.pd-wipe, .pd-cord, .pd-gl, .pd-shadow) { opacity: 1; }
 .pd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .pd-still .pd-q, .pd-still .pd-grab, .pd-still .pd-shadow { display: none; }
 .pd-still .pd-a { visibility: visible; }
@@ -123,10 +102,11 @@
 }
 .pendulum-hero-action p { text-wrap: balance; }
 /* The sentence breaks at its comma. The narrowest phones can't fit the first
-   half on one line, so there it wraps freely. */
-@media (min-width: 22.5rem) {
+   half on one line, so phones wrap it freely. */
+@media (min-width: 30rem) {
     .pendulum-hero-action p span { display: block; }
 }
+.pendulum-hero-action p .pendulum-copy-phone { display: none; }
 .pendulum-hero-end { display: flex; align-items: center; gap: var(--space-md); width: 100%; }
 .pendulum-chips {
     display: flex;
@@ -139,51 +119,26 @@
     list-style: none;
     pointer-events: auto;
 }
-.pendulum-chips-break { flex-basis: 100%; height: var(--space-2xs); }
+.pendulum-chips { row-gap: var(--space-2xs); }
+/* Phones wrap naturally: four chips do not fit on one row there. */
+.pendulum-chips-break { display: none; }
+@media (min-width: 40rem) {
+    .pendulum-chips-break { display: block; flex-basis: 100%; }
+}
 .pendulum-chips a {
     display: block;
     padding: var(--space-2xs) var(--space-xs);
     border: 1px solid var(--color-border-default);
     border-radius: var(--radius-pill);
     color: var(--color-text-primary);
-    font-size: var(--type-metadata);
+    font-size: var(--type-small);
     font-weight: var(--font-weight-bold);
     text-decoration: none;
     background: var(--color-surface-glass);
     backdrop-filter: blur(var(--pendulum-brand-glass-blur));
-    transition: background-color var(--duration-normal) var(--ease-standard);
+    transition: background-color var(--duration-slow) var(--ease-standard);
 }
 .pendulum-chips a:hover { background: var(--color-surface-raised); }
-.pendulum-badge-core { fill: var(--pendulum-accent); }
-.pendulum-badge-arrow { fill: none; stroke: var(--color-text-primary); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-
-/* Round scroll link, sized and lettered like the home work-card badge. */
-.pendulum-badge {
-    display: block;
-    flex: none;
-    width: var(--pendulum-badge-size);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    pointer-events: auto;
-    transition: scale var(--duration-normal) var(--ease-standard);
-}
-.pendulum-badge:hover { scale: 1.06; }
-.pendulum-badge svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.pendulum-badge-disc { fill: var(--color-surface-raised); }
-.pendulum-badge text {
-    fill: var(--color-text-primary);
-    font-size: calc(var(--font-size-2xs) * 0.75);
-    font-weight: var(--font-weight-semibold);
-}
-.pendulum-badge-dot { font-size: 1.15em; font-weight: var(--font-weight-bold); }
-.pendulum-badge-ring {
-    transform-origin: center;
-    animation: pendulum-badge-spin calc(var(--duration-deliberate) * 16) var(--ease-linear) infinite;
-}
-@keyframes pendulum-badge-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-    .pendulum-badge-ring { animation: none; }
-}
 .pendulum-page :focus-visible { outline: var(--space-3xs) solid var(--pendulum-paper); outline-offset: var(--space-3xs); }
 
 /* Services index: one clear route per website type. */
@@ -197,7 +152,8 @@
     margin-inline: auto;
 }
 .services-directory {
-    padding-block: var(--space-3xl);
+    /* Site rhythm: a full section gap under the hero, half before the next band. */
+    padding-block: var(--space-section-gap) var(--space-section-padding);
     scroll-margin-top: var(--space-4xl);
 }
 .services-directory-intro {
@@ -332,7 +288,7 @@
     outline-offset: var(--space-3xs);
     box-shadow: var(--shadow-focus-ring);
 }
-.services-finder { margin-top: var(--space-3xl); }
+.services-finder { margin-top: var(--space-section-gap); }
 .services-finder-heading {
     max-width: var(--services-finder-heading-width);
     margin: 0 0 var(--space-lg);
@@ -551,26 +507,57 @@
     font-size: var(--type-h3);
     line-height: var(--line-height-type-h3);
 }
-/* Below laptop: the badge sits above the strip, at the right, so the text and
-   chips get the full width and each fits in two rows. */
-@media (max-width: 63.999rem) {
-    .pendulum-hero-action { padding-top: calc(var(--pendulum-badge-size) / 2 + var(--space-xs)); }
-    .pendulum-hero-action .pendulum-badge { position: absolute; top: 0; right: 0; translate: 0 -50%; }
-}
-/* Phones: a smaller size keeps the sentence to two lines. */
-@media (max-width: 47.999rem) {
-    .pendulum-hero-action p { font-size: var(--type-small); }
-}
-@media (min-width: 64rem) {
+/* Sentence and chips share a row only where four chips still fit beside it. */
+@media (min-width: 80rem) {
     .pendulum-hero-action { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-xl); }
     /* The sentence keeps its two lines; the chip column gives way instead. */
     .pendulum-hero-action p { flex: none; }
     .pendulum-hero-end { flex: 0 1 auto; width: auto; min-width: 0; }
     .pendulum-chips { flex: 0 1 var(--pendulum-chips-width); justify-content: flex-end; min-width: 0; }
+}
+@media (min-width: 64rem) {
     .services-directory-copy { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--space-xl); }
     .services-directory-action > span:first-child { display: inline; }
 }
 @media (prefers-reduced-motion: reduce) {
     .services-page [data-services-reveal].is-pending { opacity: 1; transform: none; transition: none; }
     .services-card-link { transition: none; }
+}
+
+@media (max-width: 47.999rem) {
+    /* The answer stacks like the question does, so both are narrow enough for
+       the cord to swing clear of them instead of resting across the letters. */
+    /* A thin gutter so the longest question stays centred. */
+    .pendulum-page { --pendulum-word-width: 8ch; --pendulum-text-gutter: 2%; }
+    /* Phones: the headline and the copy under it both sit higher on the first screen. */
+    .pendulum-page {
+        --pendulum-text-lift: 25svh;
+        /* A wide tilted orbit centred on the headline; the desktop proportions
+           turn into a tall egg on a narrow screen. */
+        --pendulum-brand-orbit-width: 96vw;
+        --pendulum-brand-orbit-height: 58vw;
+        --pendulum-brand-orbit-top: calc(50% - var(--pendulum-text-lift) / 2);
+        --pendulum-hero-action-bottom: var(--space-lg);
+    }
+    /* One centred column under the headline: sentence, then chips. */
+    .pendulum-page { --pendulum-text-lift: 16svh; }
+    .pendulum-hero-action { align-items: center; text-align: center; }
+    .pendulum-chips { justify-content: center; }
+    .pendulum-hero-action p .pendulum-copy-wide { display: none; }
+    .pendulum-hero-action p .pendulum-copy-phone { display: block; }
+    /* The sentence reads as a subheading on phones. */
+    .pendulum-hero-action p {
+        font-size: var(--font-size-h3);
+        font-weight: var(--font-weight-bold);
+        line-height: var(--line-height-type-display);
+    }
+    /* Keeps pairs like "web app?" on one line. */
+    .pd-line > span { text-wrap: balance; }
+}
+/* Shorter phones: the headline, and the tile under it, sit higher to make room. */
+@media (max-width: 47.999rem) and (max-height: 52rem) {
+    .pendulum-page { --pendulum-text-lift: 24svh; }
+}
+@media (max-width: 47.999rem) and (max-height: 45rem) {
+    .pendulum-page { --pendulum-text-lift: 34svh; }
 }

@@ -106,7 +106,8 @@
         4rem
     );
     /* Approved for the two alternating lines on the Services pendulum hero. */
-    --type-services-pendulum: clamp(2.5rem, calc(1.179577rem + 5.633803vw), 6.25rem);
+    /* The floor follows narrow screens so the longest word still fits. */
+    --type-services-pendulum: clamp(min(3rem, 14vw), calc(1.6rem + 6vw), 7rem);
     --type-display-marquee: clamp(
         2.1875rem,
         calc(1.549296rem + 2.723005vw),

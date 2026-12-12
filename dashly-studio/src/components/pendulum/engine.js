@@ -136,11 +136,11 @@ export function createPendulum(el, options = {}) {
   }
 
   /* ---------- layout: the tile hangs below the words; only the cord crosses them ---------- */
-  let W = 1, H = 1, phone = false, pivot = { x: 0, y: 0 }, L = 0, amp = 0, tileSize = 80, widest = null;
+  let W = 1, H = 1, phone = false, pivot = { x: 0, y: 0 }, L = 0, amp = 0, clear = 0, tileSize = 80, widest = null;
   const ink = (n) => { const rg = document.createRange(); rg.selectNodeContents(n); return rg.getBoundingClientRect(); };
   // the tile follows the hero's height too, so a short hero still has room for the words
   const tileSizeFor = () => Math.min(phone ? Math.min(W * 0.18, 76) : Math.min(Math.max(W * 0.075, 84), 136), H * 0.15) * cfg.tileScale;
-  const pivotY = () => -H * (phone ? 1.25 : 0.8); // high above: the cord stays nearly upright
+  const pivotY = () => -H * (phone ? 0.4 : 0.8); // high above; nearer on phones, so the tile swings in a visible arc
   function measureAll() {
     // the swing is sized for the widest of every question and the answer, so each new question goes in fully hidden
     const hr = el.getBoundingClientRect(), keep = qText.textContent; let l = 1e9, rr = -1e9, t = 1e9, b = -1e9;
@@ -167,7 +167,8 @@ export function createPendulum(el, options = {}) {
     const tb = textBox(); pivot = { x: W / 2, y: pivotY() };
     const Lt = tb.b + tileSize * 1.05 - pivot.y;                       // the tile's centre, just below the words
     let a = Math.atan((Math.max(W / 2 - tb.l, tb.r - W / 2) + (phone ? 12 : 26)) / (tb.t - pivot.y)); // the cord clears the words
-    a = Math.min(a * 1.18, Math.asin(Math.min(0.98, (W / 2 - tileSize * (phone ? 0.5 : 0.75)) / Lt)));     // and the tile stays on screen
+    clear = a; // the smallest angle at which the cord misses every word
+    a = Math.min(a * (phone ? 2.1 : 1.18), Math.asin(Math.min(0.98, (W / 2 + tileSize * (phone ? 0.8 : -0.75)) / Lt))); // wide on phones: the tile swings partly off the screen
     // ease toward new values, so a longer question widens the swing smoothly
     L = snap || !L ? Lt : L + (Lt - L) * 0.15; amp = snap || !amp ? a : amp + (a - amp) * 0.15;
   }
@@ -179,7 +180,8 @@ export function createPendulum(el, options = {}) {
   let phase = 0, kick = 0, kickV = 0, theta = 0, omega = 0, lastSide = 1, dragging = null, hist = [];
   function step(dt) {
     phase += (Math.PI * 2 * dt) / (3.4 / cfg.speed);
-    const steady = REDUCED ? 0 : amp * Math.sin(phase);
+    // with reduced motion the cord rests just left of the words, never across them
+    const steady = REDUCED ? -clear : amp * Math.sin(phase);
     if (dragging) { kick = dragging.theta - steady; kickV = 0; }
     else { kickV += (-kick * 7 - kickV * 1.1) * dt; kick += kickV * dt; } // a soft spring: a throw swings for a while
     const prev = theta; theta = Math.max(-1.2, Math.min(1.2, steady + kick)); omega = (theta - prev) / Math.max(1e-4, dt);
@@ -258,10 +260,14 @@ export function createPendulum(el, options = {}) {
     grab.style.width = grab.style.height = `${tileSize * 1.3}px`;
     grab.style.transform = `translate(${tx - tileSize * 0.65}px, ${ty - tileSize * 0.65}px)`;
     renderer.render(scene, camera);
+    el.classList.add("pd-live"); // the first frame is drawn: fade the pendulum in
     raf = requestAnimationFrame(frame);
   }
 
   apply(); layout(); el.classList.add("pd-on");
+  // Start at rest at the far left, where the cord clears the words: the question
+  // stays whole, as it read before the pendulum arrived, then swings into view.
+  phase = -Math.PI / 2; theta = REDUCED ? -clear : -amp;
   document.fonts?.ready.then(() => { if (alive) { refit(); layout(); } });
   raf = requestAnimationFrame(frame);
 
@@ -275,7 +281,7 @@ export function createPendulum(el, options = {}) {
       apply(); layout();
     },
     destroy() {
-      alive = false; el.classList.remove("pd-on"); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
+      alive = false; el.classList.remove("pd-on", "pd-live"); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
       document.fonts?.removeEventListener?.("loadingdone", refit);
       grab.removeEventListener("pointerdown", down); grab.removeEventListener("pointermove", move);
       grab.removeEventListener("pointerup", release); grab.removeEventListener("pointercancel", release);

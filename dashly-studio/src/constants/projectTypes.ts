@@ -6,6 +6,8 @@ export const PROJECT_TYPE_OPTIONS = [
     "Catalogue Web",
     "E-commerce",
     "Web Application",
+    "Chatbot",
+    "Site Upgrades",
 ] as const;
 
 export type ProjectType = (typeof PROJECT_TYPE_OPTIONS)[number];
