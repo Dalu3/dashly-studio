@@ -52,6 +52,19 @@
     box-shadow: var(--shadow-focus-ring);
 }
 
+/* Browsers paint autofilled fields blue and ignore `background`. An inset
+   shadow covers that fill, so a suggested value looks like a typed one. */
+.control:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-text-primary);
+    box-shadow: inset 0 0 0 100px var(--color-surface-raised);
+}
+
+.control:-webkit-autofill:focus-visible {
+    box-shadow:
+        var(--shadow-focus-ring),
+        inset 0 0 0 100px var(--color-surface-raised);
+}
+
 .control.isInvalid {
     border-color: var(--color-feedback-error);
 }
@@ -214,6 +227,10 @@
         margin-bottom: var(--space-3xs);
     }
 
+    .error {
+        margin-top: var(--space-0);
+    }
+
     .control {
         padding-block: var(--space-2xs);
     }
@@ -221,5 +238,16 @@
     .textarea {
         min-height: calc(var(--space-3xl) - var(--space-sm));
         height: calc(var(--space-3xl) - var(--space-sm));
+    }
+}
+
+/* Phones: 14px across the form. What gets typed into an input or textarea
+   stays 16px, because iOS Safari zooms the page on focus below that. */
+@media (max-width: 47.999rem) {
+    .label,
+    .control::placeholder,
+    .selectTrigger,
+    .option {
+        font-size: var(--font-size-small);
     }
 }

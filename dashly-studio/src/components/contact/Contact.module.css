@@ -268,14 +268,15 @@
         width: calc(100% + (var(--space-3xs) * 2));
         margin-inline: calc(var(--space-3xs) * -1);
         padding: var(--space-sm);
-        /* 20px still clears a 4px + one-line error (~19.6px) on phones. */
-        gap: calc(var(--space-sm) + var(--space-3xs));
+        /* 16px still clears a one-line error: on phones it sits flush under
+           its control (see .error in FormControls.module.css). */
+        gap: var(--space-sm);
     }
 
-    /* The note under Send belongs to the button: 8px instead of the 20px
+    /* The note under Send belongs to the button: 8px instead of the 16px
        row gap, which only exists to clear field errors. */
     .privacyNotice {
-        margin-top: calc(var(--space-xs) * -1);
+        margin-top: calc(var(--space-2xs) * -1);
     }
 
     .submit:active:not(:disabled) {
@@ -316,10 +317,10 @@
     margin-bottom: calc(var(--space-sm) - var(--space-md));
 }
 
-/* Phone row gap is 20px (see .card above), so pull back 4px to 16px. */
+/* Phone row gap is already 16px (see .card above): nothing to pull back. */
 @media (max-width: 47.999rem) {
     .noErrorSlot {
-        margin-bottom: calc(var(--space-3xs) * -1);
+        margin-bottom: var(--space-0);
     }
 }
 .estimateSummary {
