@@ -38,6 +38,26 @@ export default function FAQ() {
                 <header className="faq-intro">
                     <h2 id="faq-title">FAQ</h2>
                     <p>Everything You Need to Know</p>
+                    <svg
+                        className="faq-bubbles"
+                        viewBox="0 0 240 184"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <g className="faq-bubble faq-bubble-question">
+                            <path d="M28 8h88a24 24 0 0 1 24 24v40a24 24 0 0 1-24 24H52l-30 22 8-27C16 87 4 78 4 62V32A24 24 0 0 1 28 8Z" />
+                            <path
+                                className="faq-bubble-mark"
+                                d="M60 40c1-8 6-12 13-12s13 5 13 12c0 9-13 9-13 20M73 74v.1"
+                            />
+                        </g>
+                        <g className="faq-bubble faq-bubble-reply">
+                            <path d="M136 80h76a24 24 0 0 1 24 24v26c0 14-9 23-21 25l8 23-28-22h-59a24 24 0 0 1-24-24v-28a24 24 0 0 1 24-24Z" />
+                            <circle cx="150" cy="118" r="5" />
+                            <circle cx="174" cy="118" r="5" />
+                            <circle cx="198" cy="118" r="5" />
+                        </g>
+                    </svg>
                 </header>
                 <div className="faq-list">
                     {faqItems.map((item, i) => {

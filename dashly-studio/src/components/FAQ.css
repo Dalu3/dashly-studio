@@ -53,6 +53,54 @@
     line-height: var(--line-height-body-compact);
 }
 
+/* Decorative question-and-reply bubbles; laptop only, so on small screens
+   the questions are not pushed down. */
+.faq-bubbles {
+    display: none;
+}
+
+.faq-bubble {
+    filter: drop-shadow(
+        0 var(--space-2xs) var(--space-xs) rgb(var(--c-ink-800-rgb) / 0.1)
+    );
+}
+
+.faq-bubble-question {
+    fill: var(--color-surface-raised);
+}
+
+.faq-bubble-reply {
+    fill: var(--color-action-accent-bg);
+}
+
+.faq-bubble-reply circle {
+    fill: var(--color-action-accent-text);
+}
+
+.faq-bubble .faq-bubble-mark {
+    fill: none;
+    stroke: var(--color-text-primary);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .faq-bubble {
+        animation: faq-bubble-float 5s ease-in-out infinite alternate;
+    }
+
+    .faq-bubble-reply {
+        animation-delay: -2.5s;
+    }
+}
+
+@keyframes faq-bubble-float {
+    to {
+        transform: translateY(-6px);
+    }
+}
+
 .faq-list,
 .faq-item {
     min-width: 0;
@@ -256,6 +304,15 @@
     .faq-intro {
         margin-bottom: var(--space-0);
         padding-top: var(--space-sm);
+    }
+
+    .faq-bubbles {
+        display: block;
+        width: 15rem;
+        max-width: 100%;
+        margin-top: var(--space-xl);
+        margin-left: var(--space-2xl);
+        overflow: visible;
     }
 
     .faq-item {
