@@ -11,6 +11,7 @@ import Testimonials from "./testimonials/Testimonials.jsx";
 import FAQ from "./FAQ.jsx";
 import Contact from "./contact/Contact";
 import { HomeJournal } from "./journal/HomeJournal";
+import "./HomePage.css";
 
 export default function HomePage() {
     return (
@@ -22,9 +23,11 @@ export default function HomePage() {
             <Packages />
             <Stages />
             <Testimonials />
-            <HomeJournal />
-            <FAQ />
-            <Contact />
+            <div className="home-flow">
+                <HomeJournal />
+                <FAQ />
+                <Contact />
+            </div>
             <EstimatorHost />
         </main>
     );

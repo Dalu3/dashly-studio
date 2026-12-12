@@ -1,0 +1,29 @@
+/* Blog, FAQ and contact share one backdrop: it picks up the testimonials'
+   soft blue, clears to the page colour and returns to blue above the footer. */
+.home-flow {
+    background: linear-gradient(
+        to bottom,
+        var(--color-surface-accent-subtle) 0%,
+        var(--color-surface-page) 35%,
+        var(--color-surface-page) 55%,
+        var(--color-surface-accent-subtle) 100%
+    );
+}
+
+.home-flow > section {
+    background: transparent;
+}
+
+/* Phones: the stacked form makes the contact section almost half of this
+   backdrop, so the blue returns earlier to sit behind its heading and copy. */
+@media (max-width: 47.999rem) {
+    .home-flow {
+        background: linear-gradient(
+            to bottom,
+            var(--color-surface-accent-subtle) 0%,
+            var(--color-surface-page) 30%,
+            var(--color-surface-page) 45%,
+            var(--color-surface-accent-subtle) 72%
+        );
+    }
+}
