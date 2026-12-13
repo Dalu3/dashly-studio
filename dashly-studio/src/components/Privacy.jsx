@@ -9,7 +9,7 @@ export default function Privacy() {
     return (
         <main className="privacy-container" id="main-content" tabIndex={-1}>
             <h1>Privacy Policy</h1>
-            <p>Last updated: 8 December 2026</p>
+            <p>Last updated: 13 December 2026</p>
 
             <section>
                 <h2>1. Who We Are</h2>
@@ -382,14 +382,24 @@ export default function Privacy() {
                 <p>
                     If you leave an enquiry in the chat, we collect your name,
                     email address, message and any estimate choices, and use them
-                    only to respond to you.
+                    only to respond to you. If you ask for a free website review
+                    or a call, we also collect your website address or the days
+                    and times you choose.
+                </p>
+                <p>
+                    So that you can carry on a conversation after moving between
+                    pages, we keep a random code in your browser&apos;s local
+                    storage for up to 24 hours. It contains nothing you typed. We
+                    also count which steps of the chat are used (the date,
+                    website or Instagram, the name of the step and a number).
+                    These counts do not identify you.
                 </p>
                 <p>
                     The conversation is stored for up to 24 hours after your last
                     message. Chat enquiries are stored in the chat system for up
-                    to 12 months. To prevent spam, we keep a one-way coded version
-                    of your IP address, not the address itself, for about two
-                    days.
+                    to 12 months. To prevent spam and repeated enquiries, we keep
+                    one-way coded versions of your IP address and of an enquiry,
+                    not the originals, for about two days.
                 </p>
                 <p>
                     You can ask us to delete your details by emailing{" "}
@@ -400,10 +410,11 @@ export default function Privacy() {
                     <strong>Instagram chat assistant.</strong> The same assistant
                     can answer direct messages sent to our Instagram account. It
                     only replies after you tap one of its options, send the word
-                    &ldquo;menu&rdquo;, or start with a greeting or a short
-                    message about our prices or services. It does not reply to,
-                    or keep, other messages sent to us, which we read and answer
-                    ourselves. It follows set rules, does not use artificial
+                    &ldquo;menu&rdquo;, or ask a clear question about our
+                    services, prices or how to contact us. It does not reply to
+                    other messages, which we read and answer ourselves; our team
+                    may get a notification that a message is waiting, without its
+                    text. It follows set rules, does not use artificial
                     intelligence, and tells you it is an automated assistant.
                 </p>
                 <p>
@@ -629,7 +640,16 @@ export default function Privacy() {
                 </p>
                 <p>
                     <strong>Cloudflare</strong> runs the website and Instagram
-                    chat and stores chat enquiries.
+                    chat and stores chat enquiries. It also keeps technical logs
+                    of requests to the chat for a few days, which help us find
+                    and fix faults.
+                </p>
+                <p>
+                    <strong>Telegram</strong> delivers notifications about new
+                    chat enquiries and faults to our team. They contain a
+                    reference number and project details such as the service,
+                    estimate or chosen call times, not your name, email address
+                    or message.
                 </p>
                 <p>
                     <strong>Meta Platforms (Instagram)</strong> delivers messages
