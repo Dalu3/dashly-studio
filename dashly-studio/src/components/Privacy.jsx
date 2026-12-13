@@ -384,7 +384,9 @@ export default function Privacy() {
                     email address, message and any estimate choices, and use them
                     only to respond to you. If you ask for a free website review
                     or a call, we also collect your website address or the days
-                    and times you choose.
+                    and times you choose. With an enquiry from the website chat we
+                    also keep the address of the page you sent it from, without
+                    anything typed into that address.
                 </p>
                 <p>
                     So that you can carry on a conversation after moving between
