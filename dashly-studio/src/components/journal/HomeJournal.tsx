@@ -1,13 +1,11 @@
-import { JOURNAL_ARTICLES, JOURNAL_PATH } from "@/data/journal.js";
+import { JOURNAL_PATH, getLatestArticles } from "@/data/journal.js";
 import { ArticleCard } from "./ArticleCard";
 import { JournalLink } from "./JournalLink";
 import { TextArrowAction } from "../ui/TextArrowAction.jsx";
 import styles from "./HomeJournal.module.css";
 import sectionStyles from "../testimonials/Testimonials.module.css";
 
-const articles = [...JOURNAL_ARTICLES]
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .slice(0, 5);
+const articles = getLatestArticles();
 
 export function HomeJournal() {
     return (

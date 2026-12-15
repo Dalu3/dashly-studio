@@ -7428,7 +7428,7 @@ const ALL_JOURNAL_ARTICLES = [
         ],
     },
     {
-        slug: "how-much-does-a-website-cost-in-the-uk-in-2027",
+        slug: "how-much-does-a-website-cost-in-the-uk",
         seoTitle: "Website costs in the UK in 2027",
         title: "How much does a website cost in the UK in 2027?",
         excerpt:
@@ -7439,7 +7439,7 @@ const ALL_JOURNAL_ARTICLES = [
             "How much does a website cost in the UK in 2027? Explore indicative development ranges, optional features, running costs and advice on comparing quotes.",
         category: "tips-insights",
         publishedAt: "2026-05-05",
-        updatedAt: "2026-12-09",
+        updatedAt: "2026-12-13",
         readingMinutes: 9,
         cover: {
             tone: "accent",
@@ -7448,7 +7448,7 @@ const ALL_JOURNAL_ARTICLES = [
             width: 1600,
             height: 800,
         },
-        "intro": "The cost of a professional website in the UK can range from £500 for a simple landing page to £10,000 or more for a complex e-commerce website or custom web application.",
+        "intro": "The cost of a professional website in the UK can range from £600 for a simple landing page to £10,000 or more for a complex e-commerce website or custom web application.",
         "lead": [
             {
                 "type": "p",
@@ -7460,7 +7460,7 @@ const ALL_JOURNAL_ARTICLES = [
             }
         ],
         "takeaways": [
-            "Professional website development can start from £500.",
+            "Professional website development can start from £600.",
             "Custom e-commerce websites can start from £2,500.",
             "Website functionality often affects the price more than the number of pages.",
             "Hosting, maintenance and external services should be included in your budget.",
@@ -7483,11 +7483,11 @@ const ALL_JOURNAL_ARTICLES = [
                         "rows": [
                             [
                                 "Landing page",
-                                "£500–£1,000"
+                                "£600–£1,000"
                             ],
                             [
                                 "Small business website",
-                                "£1,000–£2,000"
+                                "£900–£2,000"
                             ],
                             [
                                 "Multi-page business website",
@@ -7495,11 +7495,11 @@ const ALL_JOURNAL_ARTICLES = [
                             ],
                             [
                                 "Portfolio website",
-                                "£800–£2,000"
+                                "£900–£2,000"
                             ],
                             [
                                 "Product catalogue website",
-                                "£1,500–£3,500"
+                                "£1,700–£3,500"
                             ],
                             [
                                 "Small e-commerce website",
@@ -7675,12 +7675,16 @@ const ALL_JOURNAL_ARTICLES = [
                                 "£200–£700"
                             ],
                             [
+                                "Customer accounts",
+                                "£1,500"
+                            ],
+                            [
                                 "Wholesale customer portal",
-                                "£500–£1,500+"
+                                "£1,500+"
                             ],
                             [
                                 "External system integration",
-                                "£150–£800+"
+                                "£200–£800+"
                             ],
                             [
                                 "AI-powered customer support chatbot",
@@ -7727,7 +7731,7 @@ const ALL_JOURNAL_ARTICLES = [
                             ],
                             [
                                 "Maintenance and technical support",
-                                "£30–£150+/month"
+                                "£35–£150+/month"
                             ],
                             [
                                 "Business email services",
@@ -8696,7 +8700,7 @@ const ALL_JOURNAL_ARTICLES = [
             "How much does a custom e-commerce website cost in the UK? Explore indicative development prices, feature costs, running expenses and budgeting advice.",
         category: "ecommerce",
         publishedAt: "2026-02-26",
-        updatedAt: "2026-12-09",
+        updatedAt: "2026-12-13",
         readingMinutes: 7,
         cover: {
             tone: "paper",
@@ -8785,7 +8789,6 @@ const ALL_JOURNAL_ARTICLES = [
                             "Shopping basket and checkout.",
                             "Secure payment integration.",
                             "Delivery and collection options.",
-                            "Customer accounts.",
                             "Administration dashboard.",
                             "Product and order management.",
                             "Editable website content.",
@@ -8910,12 +8913,16 @@ const ALL_JOURNAL_ARTICLES = [
                                 "£200–£700"
                             ],
                             [
+                                "Customer accounts",
+                                "£1,500"
+                            ],
+                            [
                                 "Wholesale customer portal",
-                                "£500–£1,500+"
+                                "£1,500+"
                             ],
                             [
                                 "External system integration",
-                                "£150–£800+"
+                                "£200–£800+"
                             ],
                             [
                                 "AI-powered customer support chatbot",
@@ -8939,7 +8946,7 @@ const ALL_JOURNAL_ARTICLES = [
                 "blocks": [
                     {
                         "type": "p",
-                        "text": "One of our recent e-commerce projects at Dashly Studio is SoWhite, an online beauty retailer."
+                        "text": "One of our recent e-commerce projects at Dashly Studio is SoWhite, an oral-care brand."
                     },
                     {
                         "type": "p",
@@ -9001,7 +9008,7 @@ const ALL_JOURNAL_ARTICLES = [
                             ],
                             [
                                 "Maintenance and technical support",
-                                "£30–£150+/month"
+                                "£35–£150+/month"
                             ],
                             [
                                 "Email services",
@@ -10281,7 +10288,7 @@ const RELATED_JOURNAL_ARTICLES = {
     ],
     "how-to-choose-the-right-website-for-your-business": [
         "what-makes-a-good-business-website",
-        "how-much-does-a-website-cost-in-the-uk-in-2027",
+        "how-much-does-a-website-cost-in-the-uk",
         "custom-web-design-vs-website-templates-which-is-better-for-your-business"
     ],
     "what-is-seo-and-why-does-your-business-need-it": [
@@ -10319,7 +10326,7 @@ const RELATED_JOURNAL_ARTICLES = {
         "why-is-my-website-not-showing-up-on-google",
         "why-site-speed-is-a-sales-feature-for-product-businesses"
     ],
-    "how-much-does-a-website-cost-in-the-uk-in-2027": [
+    "how-much-does-a-website-cost-in-the-uk": [
         "how-much-does-a-custom-e-commerce-website-cost-in-the-uk",
         "how-to-choose-the-right-website-for-your-business",
         "custom-web-design-vs-website-templates-which-is-better-for-your-business"
@@ -10331,7 +10338,7 @@ const RELATED_JOURNAL_ARTICLES = {
     ],
     "how-much-does-a-custom-e-commerce-website-cost-in-the-uk": [
         "shopify-vs-custom-e-commerce-websites-which-is-right-for-your-business",
-        "how-much-does-a-website-cost-in-the-uk-in-2027",
+        "how-much-does-a-website-cost-in-the-uk",
         "template-or-custom-when-a-uk-wholesaler-outgrows-shopify-themes"
     ],
     "why-site-speed-is-a-sales-feature-for-product-businesses": [
@@ -10345,6 +10352,18 @@ const RELATED_JOURNAL_ARTICLES = {
         "template-or-custom-when-a-uk-wholesaler-outgrows-shopify-themes"
     ]
 };
+
+/** Renamed articles, old slug to new. The build leaves a redirect at each old address. */
+export const ARTICLE_REDIRECTS = {
+    "how-much-does-a-website-cost-in-the-uk-in-2027": "how-much-does-a-website-cost-in-the-uk",
+};
+
+/** Newest articles, as listed on the homepage and in its prerendered copy. */
+export function getLatestArticles(count = 5) {
+    return [...JOURNAL_ARTICLES]
+        .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+        .slice(0, count);
+}
 
 /** Same-category articles first, then the newest of the rest. */
 export function getRelatedArticles(article, count = 3) {
