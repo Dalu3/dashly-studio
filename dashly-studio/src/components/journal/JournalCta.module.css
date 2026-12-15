@@ -166,6 +166,7 @@
     font-weight: var(--font-weight-bold);
     letter-spacing: var(--letter-spacing-tighter);
     line-height: var(--line-height-type-display);
+    text-transform: none;
     text-wrap: balance;
 }
 

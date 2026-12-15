@@ -58,6 +58,8 @@
     font-weight: var(--font-weight-semibold);
     letter-spacing: var(--letter-spacing-tight);
     line-height: var(--line-height-snug);
+    /* Article titles are sentences: the global heading rule must not shout them. */
+    text-transform: none;
     overflow-wrap: break-word;
 }
 

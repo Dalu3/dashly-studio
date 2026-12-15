@@ -409,3 +409,12 @@
     min-height: 0;
     transform: rotate(135deg);
 }
+
+/* Laptop and up: the longer subtitle is set in the approved body role and
+   given the full column, so it stays readable and short beside the title. */
+@media (min-width: 64rem) {
+    .hero-copy__message p {
+        max-width: none;
+        font-size: var(--type-body);
+    }
+}

@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 import "./MainPage.css";
 import { ArrowControl } from "./ui/ArrowControl";
 import { TextArrowAction } from "./ui/TextArrowAction.jsx";
@@ -30,7 +32,14 @@ export function MainPage() {
                         <span key={line}>{line}</span>
                     ))}
                 </h1>
-                <p>{homeContent.heroSubtitle}</p>
+                <p>
+                    {homeContent.heroSubtitle.split("\n").map((line, index) => (
+                        <Fragment key={line}>
+                            {index > 0 && <br />}
+                            {line}
+                        </Fragment>
+                    ))}
+                </p>
                 {/* Phone-only call to action (shown in MainPage.css), styled
                     like the testimonials section's "Request a call". */}
                 <TextArrowAction

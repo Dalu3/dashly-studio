@@ -643,6 +643,7 @@
     font-weight: var(--font-weight-bold);
     letter-spacing: var(--letter-spacing-tighter);
     line-height: var(--line-height-type-h2);
+    text-transform: none;
 }
 
 /* Phones: each section ends with its own "View all articles" under the cards

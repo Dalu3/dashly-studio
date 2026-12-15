@@ -101,6 +101,7 @@
     font-size: 1rem; /* 16px, a notch above the 14px text beneath */
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-type-h3);
+    text-transform: none;
 }
 
 .aboutText {

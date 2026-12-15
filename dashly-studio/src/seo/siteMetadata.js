@@ -41,8 +41,8 @@ export const homeContent = {
     // "for UK companies" is joined by non-breaking spaces (\u00A0) so it
     // always moves to a new line as one phrase; everything else still wraps
     // naturally with the width.
-    heroSubtitle: "Dashly Studio designs and builds custom websites for\u00A0UK\u00A0companies, from simple sites to online shops",
-    heroTitleLines: ["We create websites", "For business"],
+    heroSubtitle: "From advanced e-commerce features to smart integrations and automation,\nwe build the functionality you need to increase sales, save time and grow.",
+    heroTitleLines: ["We build custom websites", "For business"],
     packagesIntro: "Choose the type of website you need, then move into a build that is designed to rank, load quickly, and turn visits into enquiries.",
     stagesIntro: "A clear process keeps your website project moving from planning to launch without guesswork, missed pages, or weak structure.",
     faqIntro: "These are the questions we hear most often from small businesses planning a new website, landing page, or redesign.",
@@ -173,7 +173,7 @@ function getBusinessSchema() {
         "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
         url: `${SITE_URL}/`,
-        description: homeContent.heroSubtitle + ".",
+        description: homeContent.heroSubtitle.replace(/\n/g, " "),
         email: SITE_EMAIL,
         areaServed: serviceAreas,
         knowsAbout: ["Web design", "Website development", "Landing page design"],
