@@ -168,7 +168,7 @@ export function createPendulum(el, options = {}) {
     const Lt = tb.b + tileSize * 1.05 - pivot.y;                       // the tile's centre, just below the words
     let a = Math.atan((Math.max(W / 2 - tb.l, tb.r - W / 2) + (phone ? 12 : 26)) / (tb.t - pivot.y)); // the cord clears the words
     clear = a; // the smallest angle at which the cord misses every word
-    a = Math.min(a * (phone ? 2.1 : 1.18), Math.asin(Math.min(0.98, (W / 2 + tileSize * (phone ? 0.8 : -0.75)) / Lt))); // wide on phones: the tile swings partly off the screen
+    a = Math.min(a * (phone ? 2.7 : 1.18), Math.asin(Math.min(0.98, (W / 2 + tileSize * (phone ? 1.0 : -0.75)) / Lt))); // wide on phones: the tile swings partly off the screen
     // ease toward new values, so a longer question widens the swing smoothly
     L = snap || !L ? Lt : L + (Lt - L) * 0.15; amp = snap || !amp ? a : amp + (a - amp) * 0.15;
   }
