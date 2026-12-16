@@ -46,7 +46,9 @@ export function createPendulum(el, options = {}) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
   catch { el.classList.add("pd-still"); return { update() {}, setPaused() {}, destroy() {} }; } // no WebGL: the words still read
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  // Phones draw fewer pixels: the canvas covers the whole hero for one small tile.
+  const maxDpr = Math.min(devicePixelRatio, matchMedia("(max-width: 47.999rem)").matches ? 1.5 : 2);
+  renderer.setPixelRatio(maxDpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene(), camera = new THREE.OrthographicCamera(0, 1, 0, -1, -2000, 2000); // CSS pixels: the tile meets the 2D cord exactly
 
@@ -221,33 +223,45 @@ export function createPendulum(el, options = {}) {
   grab.addEventListener("keydown", keydown);
 
   // the headline links to the question on show, or to answerLink while the answer is up
-  let lastHref = "";
+  let lastHref = "", lastLabel = "";
   const setLink = (showingQ) => {
     const href = (showingQ && questions[q].link) || cfg.answerLink || "#";
     if (href !== lastHref) { hit.setAttribute("href", href); lastHref = href; }
-    hit.setAttribute("aria-label", showingQ ? questions[q].text : cfg.answer);
+    const label = showingQ ? questions[q].text : cfg.answer;
+    if (label !== lastLabel) { hit.setAttribute("aria-label", label); lastLabel = label; } // only on change: it runs every frame
   };
 
   /* ---------- frame: only while the hero is on screen ---------- */
   let paused = false;
-  let visible = true, raf = 0, last = performance.now(), alive = true;
-  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf && alive) { last = performance.now(); raf = requestAnimationFrame(frame); } });
+  let visible = true, started = false, raf = 0, last = performance.now(), alive = true;
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && started && !raf && alive) { last = performance.now(); raf = requestAnimationFrame(frame); } });
   io.observe(el);
   // Slow devices: if frames keep taking long, render fewer pixels (2x -> 1.5x -> 1x).
   // It only ever steps down, and a hidden tab or a pause never counts as slow.
-  let dpr = Math.min(devicePixelRatio, 2), slowMs = 0, slowFrames = 0;
+  let dpr = maxDpr, slowMs = 0, slowFrames = 0;
   function watchSpeed(gap) {
     if (dpr <= 1 || gap > 100) { slowMs = 0; slowFrames = 0; return; } // a long gap is a tab switch, not slowness
     slowMs += gap; slowFrames += 1;
     if (slowFrames < 45) return;
     const average = slowMs / slowFrames; slowMs = 0; slowFrames = 0;
-    if (average > 25) { dpr = Math.max(1, dpr - 0.5); renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); }
+    if (average > 40) { dpr = Math.max(1, dpr - 0.5); renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); }
+  }
+  // The first frames are drawn unseen with the cord at rest: the textures upload
+  // and the page finishes loading, so the swing never starts on a stutter.
+  let live = false, calm = 0, waited = 0;
+  function warmUp(gap) {
+    calm = gap < 45 ? calm + 1 : 0; waited += Math.min(Math.max(gap, 0), 100);
+    if (calm < 6 && waited < 1500) return;
+    live = true; el.classList.add("pd-live"); // fade the pendulum in
   }
   function frame(now) {
     raf = 0; if (!visible || !alive) return;
-    watchSpeed(now - last);
+    const gap = now - last;
+    if (live) watchSpeed(gap);
     const dt = Math.min(0.033, (now - last) / 1000); last = now;
-    fit(false); if (!paused) step(dt);
+    fit(false);
+    if (!live) theta = REDUCED ? -clear : -amp;
+    else if (!paused) step(dt);
     const tx = pivot.x + Math.sin(theta) * L, ty = pivot.y + Math.cos(theta) * L;
     // the tile first: it hangs from its loop, turning a little round the cord as it swings
     tile.position.set(tx, -ty, 0); tile.scale.setScalar(tileSize);
@@ -271,7 +285,7 @@ export function createPendulum(el, options = {}) {
     grab.style.width = grab.style.height = `${tileSize * 1.3}px`;
     grab.style.transform = `translate(${tx - tileSize * 0.65}px, ${ty - tileSize * 0.65}px)`;
     renderer.render(scene, camera);
-    el.classList.add("pd-live"); // the first frame is drawn: fade the pendulum in
+    if (!live) warmUp(gap);
     raf = requestAnimationFrame(frame);
   }
 
@@ -280,7 +294,17 @@ export function createPendulum(el, options = {}) {
   // stays whole, as it read before the pendulum arrived, then swings into view.
   phase = -Math.PI / 2; theta = REDUCED ? -clear : -amp;
   document.fonts?.ready.then(() => { if (alive) { refit(); layout(); } });
-  raf = requestAnimationFrame(frame);
+  // Compiling the glossy materials on the first draw stalls slower devices for a
+  // moment, so let the GPU do it in the background and start swinging after.
+  const start = () => { started = true; if (alive && visible && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  const compiled = renderer.compileAsync ? renderer.compileAsync(scene, camera) : Promise.resolve();
+  // Also wait for the fonts (they change the swing's size) and for the rest of
+  // the page to load, but never longer than a couple of seconds.
+  const loaded = new Promise((done) => {
+    if (document.readyState === "complete") done(); else addEventListener("load", done, { once: true });
+  });
+  const patience = new Promise((done) => setTimeout(done, 2500));
+  Promise.race([Promise.allSettled([compiled, document.fonts?.ready, loaded]), patience]).then(start);
 
   return {
     /** change any option live, e.g. update({ colors: { bg: "#111" }, questions: ["Need a gift?"] }) */
@@ -297,10 +321,13 @@ export function createPendulum(el, options = {}) {
       grab.removeEventListener("pointerdown", down); grab.removeEventListener("pointermove", move);
       grab.removeEventListener("pointerup", release); grab.removeEventListener("pointercancel", release);
       grab.removeEventListener("lostpointercapture", release); grab.removeEventListener("keydown", keydown);
-      scene.traverse((object) => { if (object.isMesh) object.geometry.dispose(); });
-      env.traverse((object) => { if (object.isMesh) { object.geometry.dispose(); object.material.dispose(); } });
-      body.dispose(); faceMat.dispose(); faceTex.dispose(); loopMat.dispose();
-      envRT?.dispose(); pmrem.dispose(); renderer.dispose();
+      // three.js is still polling the materials while they compile: free them after.
+      compiled.finally(() => {
+        scene.traverse((object) => { if (object.isMesh) object.geometry.dispose(); });
+        env.traverse((object) => { if (object.isMesh) { object.geometry.dispose(); object.material.dispose(); } });
+        body.dispose(); faceMat.dispose(); faceTex.dispose(); loopMat.dispose();
+        envRT?.dispose(); pmrem.dispose(); renderer.dispose();
+      });
     },
   };
 }

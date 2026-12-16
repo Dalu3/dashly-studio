@@ -6,7 +6,7 @@ import { PROJECT_TYPE_SELECT_EVENT } from "../constants/projectTypes";
 import { navigateToHash } from "../utils/scrollToHash";
 import { openEstimator } from "./estimator/estimatorEvents";
 import { SECTION_PREWARM_ROOT_MARGIN } from "../constants/performance";
-import { SERVICE_OFFERINGS } from "../data/services";
+import { SERVICE_OFFERINGS, SERVICES_PAGES_ENABLED } from "../data/services";
 import { getServicePriceLabel } from "./estimator/pricingConfig";
 
 const READING_COPY =
@@ -382,6 +382,22 @@ export default function Packages() {
                             Answer 4 quick questions to get a tailored estimate.
                         </span>
                     </button>
+                    {SERVICES_PAGES_ENABLED && (
+                        <a className="packages-estimate__button packages-all-services" href="/services/">
+                            <span className="packages-estimate__label">Explore All Services</span>
+                            <img
+                                src={arrowImage}
+                                className="packages-estimate__icon"
+                                alt=""
+                                width="1080"
+                                height="1350"
+                                aria-hidden="true"
+                            />
+                            <span className="packages-estimate__mobile-caption">
+                                See what each service includes, with real examples.
+                            </span>
+                        </a>
+                    )}
                 </div>
             </div>
         </section>

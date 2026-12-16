@@ -177,56 +177,86 @@ export default function ServicesPage() {
         const wide = window.matchMedia("(min-width: 64rem)");
         const steps = [...element.querySelectorAll(".services-journey-step")];
         const drop = element.querySelector(".services-journey-drop path");
+        const dropLine = element.querySelector(".services-journey-drop");
+        const marker = element.querySelector(".services-journey-marker");
+        const section = element.closest(".services-journey");
+        const route = element.querySelector(".services-journey-route-progress");
         let frame = 0;
+        // Measured only when the layout changes, not on every scroll frame.
+        let centres = [], radius = 0, routeLength = 0;
+        // What is drawn glides towards where the scroll says it should be, so a
+        // mouse wheel step does not make the dot jump.
+        let shown = null, previous = 0, underlined = "";
 
         // Below the desktop layout the steps stack, so the same bouncing line runs downwards.
         // Its height follows the text, so it is drawn from where the numbers actually sit.
-        const updateDown = (bounds) => {
-            const radius = steps[0].querySelector(".services-journey-number").offsetWidth / 2;
-            const bulge = radius * 1.5;
-            const centres = steps.map((step) => step.offsetTop + radius);
-            drop.setAttribute("d", centres.slice(1).reduce(
-                (path, y, index) => `${path} Q ${radius + bulge * 2} ${(centres[index] + y) / 2} ${radius} ${y}`,
-                `M ${radius} ${centres[0]}`,
-            ));
-            if (still) return;
-            const y = Math.max(centres[0], Math.min(centres[centres.length - 1], window.innerHeight * 0.6 - bounds.top));
-            const next = Math.max(1, centres.findIndex((centre) => centre >= y));
-            const along = (y - centres[next - 1]) / (centres[next] - centres[next - 1]);
-            element.style.setProperty("--journey-drop-x", `${radius + bulge * 2 * 2 * along * (1 - along)}px`);
-            element.style.setProperty("--journey-drop-y", `${y}px`);
-            steps.forEach((step, index) => step.classList.toggle("is-reached", y >= centres[index]));
-        };
-
-        const update = () => {
-            frame = 0;
-            const bounds = element.getBoundingClientRect();
-            const start = window.innerHeight * 0.78;
-            const progress = Math.max(0, Math.min(1, (start - bounds.top) / (window.innerHeight * 0.5)));
-            if (!still) element.closest(".services-journey").style.setProperty("--journey-underline", String(Math.min(1, progress * 3)));
-            if (!wide.matches) {
-                updateDown(bounds);
+        const measure = () => {
+            if (wide.matches) {
+                routeLength = route.getTotalLength();
                 return;
             }
-            if (still) return;
-            const route = element.querySelector(".services-journey-route-progress");
-            if (route) {
-                const point = route.getPointAtLength(route.getTotalLength() * progress);
-                element.style.setProperty("--journey-marker-x", `${point.x / 10}%`);
-                element.style.setProperty("--journey-marker-y", String(point.y));
+            radius = steps[0].querySelector(".services-journey-number").offsetWidth / 2;
+            centres = steps.map((step) => step.offsetTop + radius);
+            drop.setAttribute("d", centres.slice(1).reduce(
+                (path, y, index) => `${path} Q ${radius * 4} ${(centres[index] + y) / 2} ${radius} ${y}`,
+                `M ${radius} ${centres[0]}`,
+            ));
+        };
+
+        /** 0..1 along the line on desktop; the dot's height in px when the steps stack. */
+        const target = (bounds) => {
+            if (!wide.matches) return Math.max(centres[0], Math.min(centres[centres.length - 1], window.innerHeight * 0.6 - bounds.top));
+            return Math.max(0, Math.min(1, (window.innerHeight * 0.78 - bounds.top) / (window.innerHeight * 0.5)));
+        };
+
+        const draw = (value) => {
+            if (!wide.matches) {
+                const next = Math.max(1, centres.findIndex((centre) => centre >= value));
+                const along = (value - centres[next - 1]) / (centres[next] - centres[next - 1]);
+                // Set on the two moving parts only, so Safari does not restyle the text too.
+                marker.style.setProperty("--journey-drop-x", `${radius + radius * 6 * along * (1 - along)}px`);
+                marker.style.setProperty("--journey-drop-y", `${value}px`);
+                dropLine.style.setProperty("--journey-drop-y", `${value}px`);
+                steps.forEach((step, index) => step.classList.toggle("is-reached", value >= centres[index]));
+                return;
             }
-            steps.forEach((step, index) => step.classList.toggle("is-reached", progress >= index / 3));
+            const point = route.getPointAtLength(routeLength * value);
+            element.style.setProperty("--journey-marker-x", `${point.x / 10}%`);
+            element.style.setProperty("--journey-marker-y", String(point.y));
+            steps.forEach((step, index) => step.classList.toggle("is-reached", value >= index / 3));
+        };
+
+        const update = (now) => {
+            frame = 0;
+            const bounds = element.getBoundingClientRect();
+            if (still) return;
+            const underline = Math.max(0, Math.min(1, (window.innerHeight * 0.78 - bounds.top) / (window.innerHeight * 0.5)));
+            const drawn = String(Math.min(1, underline * 3));
+            if (drawn !== underlined) { section.style.setProperty("--journey-underline", drawn); underlined = drawn; }
+            const goal = target(bounds);
+            // Off screen there is nothing to glide, so go straight to the end state.
+            const onScreen = bounds.bottom > 0 && bounds.top < window.innerHeight;
+            const elapsed = previous ? Math.min(64, now - previous) : 16;
+            if (!onScreen && shown === goal) return;
+            shown = shown === null || !onScreen ? goal : shown + (goal - shown) * (1 - Math.exp(-elapsed / 90));
+            const settled = Math.abs(goal - shown) < (wide.matches ? 0.002 : 0.5);
+            if (settled) shown = goal;
+            draw(shown);
+            previous = settled ? 0 : now;
+            if (!settled) schedule();
         };
         const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-        update();
-        const observer = new ResizeObserver(schedule);
+        const relayout = () => { measure(); shown = null; schedule(); };
+        measure();
+        update(performance.now());
+        const observer = new ResizeObserver(relayout);
         observer.observe(element);
         window.addEventListener("scroll", schedule, { passive: true });
-        window.addEventListener("resize", schedule);
+        window.addEventListener("resize", relayout);
         return () => {
             observer.disconnect();
             window.removeEventListener("scroll", schedule);
-            window.removeEventListener("resize", schedule);
+            window.removeEventListener("resize", relayout);
             if (frame) cancelAnimationFrame(frame);
         };
     }, []);

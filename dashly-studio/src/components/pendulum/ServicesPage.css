@@ -35,6 +35,11 @@
     content: ""; position: absolute; inset: 0; opacity: var(--pendulum-grain-opacity); mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+/* Phones: blending the grain over a moving hero is costly in Safari; plain
+   opacity looks almost the same. */
+@media (max-width: 47.999rem) {
+    .pd-glow::after { mix-blend-mode: normal; opacity: calc(var(--pendulum-grain-opacity) / 2); }
+}
 .pd-wipe { position: absolute; inset: 0; z-index: 0; background: var(--pd-bg2); display: none; }
 .pd-wipe-on .pd-wipe { display: block; }
 .pd-lines { position: absolute; inset: 0; z-index: 2; }
@@ -626,8 +631,8 @@
     /* The dot runs along the line and tucks in behind each number. */
     .services-journey-marker {
         position: absolute;
-        top: var(--journey-drop-y, 0);
-        left: var(--journey-drop-x, 0);
+        top: 0;
+        left: 0;
         display: block;
         width: var(--space-md);
         height: var(--space-md);
@@ -635,7 +640,7 @@
         box-sizing: border-box;
         border: calc(var(--space-3xs) * 1.5) solid var(--services-journey-accent);
         background: var(--services-journey-surface);
-        translate: -50% -50%;
+        translate: calc(var(--journey-drop-x, 0px) - 50%) calc(var(--journey-drop-y, 0px) - 50%);
         pointer-events: none;
     }
 }

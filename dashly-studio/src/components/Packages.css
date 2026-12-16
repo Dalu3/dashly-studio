@@ -590,3 +590,37 @@
         justify-content: space-between;
     }
 }
+
+/* Phones only: their "Services" link is tucked away in the menu, so
+   "All services" sits under the estimate as the second half of one card. */
+.packages-estimate a.packages-all-services {
+    display: none;
+}
+
+@media (max-width: 47.999rem) {
+    .packages-estimate {
+        gap: var(--space-0);
+        margin-block-start: var(--space-lg);
+        padding: var(--space-0);
+        border-radius: var(--radius-lg);
+        background: var(--color-surface-raised);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .packages-estimate .packages-estimate__button {
+        border-radius: var(--radius-lg);
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .packages-estimate .packages-estimate__button:focus-visible {
+        box-shadow: var(--shadow-focus-ring);
+    }
+
+    .packages-estimate a.packages-all-services {
+        display: grid;
+        border-top: 1px solid var(--color-border-subtle);
+        border-start-start-radius: var(--space-0);
+        border-start-end-radius: var(--space-0);
+    }
+}
