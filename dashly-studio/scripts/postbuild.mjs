@@ -21,8 +21,10 @@ import {
 } from "../src/seo/siteMetadata.js";
 import { SERVICE_OFFERINGS, SERVICES_PAGES_ENABLED } from "../src/data/services.js";
 import { SERVICE_DETAILS } from "../src/data/serviceDetails.js";
+import { SERVICE_JOURNEY, STUDIO_POINTS, TEMPLATE_POINTS } from "../src/data/servicesPage.js";
 import { PROJECT_METADATA } from "../src/data/projects.js";
 import { PROCESS_STAGES } from "../src/data/stages.js";
+import { getServicePriceLabel } from "../src/components/estimator/pricingConfig.js";
 import {
     JOURNAL_ARTICLES,
     JOURNAL_AUTHOR,
@@ -230,13 +232,20 @@ function renderHomeFallback() {
 }
 
 function renderServicesFallback() {
-    const services = SERVICE_OFFERINGS.map((service) =>
-        `<li>${renderLink(`/services/${service.slug}/`, `${service.label} — ${service.teaser}`)}</li>`,
+    const services = SERVICE_OFFERINGS.map(
+        (service) =>
+            `<li><h3>${renderLink(`/services/${service.slug}/`, service.label)}</h3><p>${escapeHtml(SERVICE_DETAILS[service.id].detail)}</p><p>${escapeHtml(getServicePriceLabel(service))}</p></li>`,
     ).join("\n");
+    const steps = SERVICE_JOURNEY.map(
+        (step) => `<li><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.description)}</p></li>`,
+    ).join("\n");
+    const list = (points) => `<ul>${points.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul>`;
 
     return `<main id="main-content" tabindex="-1">
-    <section><h1>Need a website? We got you.</h1><p>${renderLink("/#contact", "Let’s make yours")}</p></section>
-    <section id="services-overview"><h2>Websites we build</h2><p>Choose a service to see more.</p><ol>${services}</ol><p>Not sure which one fits? ${renderLink("/#estimator", "Take the price quiz")} or ${renderLink("/#contact", "Ask us a question")}.</p></section>
+    <section><h1>Need a website? We got you.</h1><p>Custom websites built around your business, from a single page to a full online shop.</p><p>${renderLink("/#contact", "Let’s make yours")}</p></section>
+    <section id="services-overview"><h2>Pick your kind of website</h2><p>All custom-coded around your business.</p><ol>${services}</ol><p>Not sure which one fits? ${renderLink("/#estimator", "Take the price quiz")} or ${renderLink("/#contact", "Ask us a question")}.</p></section>
+    <section id="how-we-work"><h2>From first idea to live website.</h2><p>Four clear steps, with you involved at every stage.</p><ol>${steps}</ol></section>
+    <section><h2>Outgrown your template?</h2><p>A template gets you online. A custom build is shaped by your products, your customers and where you want to grow, not the other way round.</p><h3>A template or generic builder</h3>${list(TEMPLATE_POINTS)}<h3>Dashly Studio</h3>${list(STUDIO_POINTS)}</section>
 </main>`;
 }
 

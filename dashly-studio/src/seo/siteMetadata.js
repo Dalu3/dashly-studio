@@ -63,9 +63,9 @@ export const homePage = {
 
 export const servicesPage = {
     key: "services", kind: "services", path: "/services/",
-    title: "Website Design Services | Dashly Studio",
-    description: "Explore custom landing pages, business websites, catalogues, online stores and web applications by Dashly Studio.",
-    robots: PAGE_ROBOTS_NOINDEX, indexable: false,
+    title: "Custom Website & E-commerce Services UK | Dashly Studio",
+    description: "Custom e-commerce, business and catalogue websites and web apps for UK product businesses. See what each service does and its starting price.",
+    robots: PAGE_ROBOTS_INDEX, indexable: true,
 };
 
 export const serviceDetailPages = SERVICE_OFFERINGS.map((service) => ({

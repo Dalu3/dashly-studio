@@ -1,22 +1,7 @@
+import { STUDIO_POINTS, TEMPLATE_POINTS } from "../../data/servicesPage.js";
 import "./ServicesCompare.css";
 
-const TEMPLATE_POINTS = [
-    "The same layout as thousands of other sites",
-    "Your products squeezed into someone else’s structure",
-    "Plugins stacked on plugins, slowing every page",
-    "Hard to change once your range grows",
-    "Launch day, then you’re on your own",
-];
-
 const THUMB_DOWN = "M17 3v11M17 14h2.500a1.500 1.500 0 0 0 1.500-1.500v-8A1.500 1.500 0 0 0 19.500 3H7.700a2 2 0 0 0-2 1.700l-1.200 7A2 2 0 0 0 6.500 14H10l-.8 4a2 2 0 0 0 2 2.400c.6 0 1.100-.3 1.400-.9L17 14";
-
-const STUDIO_POINTS = [
-    "Designed around your products and how people buy",
-    "Custom-coded, so pages stay fast",
-    "Designed and built by the same studio",
-    "Room to grow as your range and orders do",
-    "Clear next steps after launch",
-];
 
 function Card({ variant, title, points, mark, icon }) {
     return (

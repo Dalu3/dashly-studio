@@ -5,6 +5,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { createPendulum } from "./engine";
 import { SERVICE_OFFERINGS } from "../../data/services";
 import { SERVICE_DETAILS } from "../../data/serviceDetails";
+import { SERVICE_JOURNEY } from "../../data/servicesPage.js";
 import { PROJECTS } from "../selected-work/projects";
 import { ServiceFinder } from "./ServiceFinder.jsx";
 import { FallingChips } from "./FallingChips.jsx";
@@ -148,13 +149,6 @@ function onServiceCardClick(event, projectType) {
 }
 
 const SHORT_LABELS = {"multi-page": "Multi-Page", catalogue: "Catalogue", "web-application": "Web App" };
-
-const SERVICE_JOURNEY = [
-    { title: "Share your idea", description: "Tell us your goals and the website you have in mind. We’ll talk through what matters most." },
-    { title: "Shape the plan", description: "We map the pages, features and scope, then give you a clear proposal before work begins." },
-    { title: "Design and build", description: "We turn the plan into a custom website, sharing progress and refining the details with you." },
-    { title: "Launch and grow", description: "After testing and your approval, we launch your site and help you with what comes next." },
-];
 
 function openChatbot() {
     const launcher = document.querySelector(".dsb-launcher");
