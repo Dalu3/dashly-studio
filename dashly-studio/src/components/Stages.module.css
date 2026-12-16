@@ -181,7 +181,7 @@
     font-size: var(--process-stage-title-size);
     line-height: var(--line-height-snug);
     z-index: var(--z-raised);
-    text-transform: capitalize;
+    text-transform: uppercase;
     white-space: nowrap;
     transform: translate3d(0, var(--stage-copy-shift), 0);
     transition: var(--transition-opacity), var(--transition-transform);

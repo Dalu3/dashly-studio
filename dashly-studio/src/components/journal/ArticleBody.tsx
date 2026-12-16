@@ -1,16 +1,38 @@
 import { Fragment, useLayoutEffect, useRef } from "react";
 
 import { getSectionId } from "@/data/journal.js";
+import { parseInlineLinks } from "@/data/inlineLinks.js";
 
 import { ArticleCover } from "./ArticleCover";
 import { JournalLink } from "./JournalLink";
 import styles from "./ArticleBody.module.css";
 import type { ArticleBlock, ArticleSection } from "./types";
 
+/** A paragraph's text, with any `[words](/path/)` turned into internal links. */
+function InlineText({ text }: { text: string }) {
+    return (
+        <>
+            {parseInlineLinks(text).map((segment: { text: string; href?: string }, index: number) =>
+                segment.href ? (
+                    <JournalLink key={index} href={segment.href} className={styles.inlineLink}>
+                        {segment.text}
+                    </JournalLink>
+                ) : (
+                    <Fragment key={index}>{segment.text}</Fragment>
+                ),
+            )}
+        </>
+    );
+}
+
 function Block({ block }: { block: ArticleBlock }) {
     switch (block.type) {
         case "p":
-            return <p>{block.text}</p>;
+            return (
+                <p>
+                    <InlineText text={block.text} />
+                </p>
+            );
         case "h3":
             return <h3>{block.text}</h3>;
         case "list": {

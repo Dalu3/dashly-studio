@@ -28,17 +28,31 @@ export function MainPage() {
                     {homeContent.heroTitleLines[1]}
                 </span>
                 <h1 id="hero-title">
-                    {homeContent.heroTitleLines.map((line) => (
-                        <span key={line}>{line}</span>
+                    {homeContent.heroTitleLines.map((line, index) => (
+                        <Fragment key={line}>
+                            {index > 0 && " "}
+                            <span>{line}</span>
+                        </Fragment>
                     ))}
                 </h1>
                 <p>
-                    {homeContent.heroSubtitle.split("\n").map((line, index) => (
-                        <Fragment key={line}>
-                            {index > 0 && <br />}
-                            {line}
-                        </Fragment>
-                    ))}
+                    <span className="hero-copy__subtitle-full">
+                        {homeContent.heroSubtitle
+                            .split("\n")
+                            .map((line, index) => (
+                                <Fragment key={line}>
+                                    {index > 0 && (
+                                        <>
+                                            <br className="hero-copy__break" />{" "}
+                                        </>
+                                    )}
+                                    {line}
+                                </Fragment>
+                            ))}
+                    </span>
+                    <span className="hero-copy__subtitle-short">
+                        {homeContent.heroSubtitleShort}
+                    </span>
                 </p>
                 {/* Phone-only call to action (shown in MainPage.css), styled
                     like the testimonials section's "Request a call". */}

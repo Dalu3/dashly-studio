@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { articlePages, journalPage, SITE_URL, indexablePages, staticPages } from "../src/seo/siteMetadata.js";
 import { getJournalImageSrcSet } from "../src/data/journalImages.js";
 import { JOURNAL_ARTICLES, getArticlePath } from "../src/data/journal.js";
+import { stripInlineLinks } from "../src/data/inlineLinks.js";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const projectRoot = path.resolve(path.dirname(scriptPath), "..");
@@ -73,9 +74,11 @@ export async function checkBlogSeo(distDir = path.join(projectRoot, "dist")) {
             assert.equal(meta("property", "article:modified_time"), article.updatedAt);
             assert.ok(/<article>/.test(html) && html.includes(article.intro.replaceAll("&", "&amp;").replaceAll('"', "&quot;")), `${context}: missing static content`);
             const visibleHtml = decode(html);
+            const visibleText = visibleHtml.replace(/<[^>]+>/g, "");
             const checkBlock = (block) => {
                 const strings = [block.text, ...(block.items ?? []).filter((item) => typeof item === "string"), ...(block.head ?? []), ...(block.rows ?? []).flat(), ...Object.values(block.children ?? {}).flat()].filter(Boolean);
-                for (const text of strings) assert.ok(visibleHtml.includes(text), `${context}: missing article text: ${text.slice(0, 70)}`);
+                // Paragraphs may carry inline links, so compare the words a reader sees.
+                for (const text of strings) assert.ok(visibleText.includes(stripInlineLinks(text)), `${context}: missing article text: ${text.slice(0, 70)}`);
             };
             for (const text of article.takeaways) assert.ok(visibleHtml.includes(text), `${context}: missing takeaway`);
             for (const block of article.lead ?? []) checkBlock(block);

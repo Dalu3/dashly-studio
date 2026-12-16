@@ -5,13 +5,18 @@
  * estimator's eligible website types. Pricing remains in the estimator's
  * pricing configuration because it is not public service-copy content.
  */
-/**
- * The standalone /services/ overview and /services/<slug>/ pages are built but
- * not published yet. While false they have no route, nav or footer link,
- * prerendered file or sitemap entry. The service data above stays in use by
- * the homepage Packages section and the Price Estimator.
- */
+/** The /services/ overview: route, nav and footer links, prerender and sitemap. */
 export const SERVICES_PAGES_ENABLED = true;
+
+/**
+ * The separate /services/<slug>/ pages are built but not published yet. While
+ * false they have no route or prerendered file, and nothing links to them.
+ */
+export const SERVICE_DETAIL_PAGES_ENABLED = false;
+
+/** Where a service on the overview points: its own page, or the enquiry form. */
+export const getServiceHref = (service) =>
+    SERVICE_DETAIL_PAGES_ENABLED ? `/services/${service.slug}/` : "#contact";
 
 export const SERVICE_OFFERINGS = [
     {

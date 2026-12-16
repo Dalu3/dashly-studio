@@ -3,7 +3,7 @@
 // so React cannot reuse an animated DOM node for a different decorative layer.
 import { Fragment, useEffect, useRef, useState } from "react";
 import { createPendulum } from "./engine";
-import { SERVICE_OFFERINGS } from "../../data/services";
+import { getServiceHref, SERVICE_OFFERINGS } from "../../data/services";
 import { SERVICE_DETAILS } from "../../data/serviceDetails";
 import { SERVICE_JOURNEY } from "../../data/servicesPage.js";
 import { PROJECTS } from "../selected-work/projects";
@@ -238,8 +238,8 @@ export default function ServicesPage() {
             // They take turns, changing while hidden behind the cord.
             questions: [
                 { text: "Need a website?", link: "/#contact" },
-                { text: "Need more sales?", link: "/services/e-commerce/" },
-                { text: "Need a web app?", link: "/services/web-application/" },
+                { text: "Need more sales?", link: "/#contact" },
+                { text: "Need a web app?", link: "/#contact" },
                 { text: "Need a chatbot?", link: "/#contact" },
                 { text: "Need a redesign?", link: "/#contact" },
             ],
@@ -368,7 +368,7 @@ export default function ServicesPage() {
                   <Fragment key={service.id}>
                     {/* Starts the second row, so the chips read 4 + 3 where they fit. */}
                     {position === 4 && <li className="pendulum-chips-break" aria-hidden="true" />}
-                    <li><a href={`/services/${service.slug}/`} onClick={(event) => askAbout(event, PROJECT_TYPES[service.id])}>{SHORT_LABELS[service.id] ?? service.label}</a></li>
+                    <li><a href={getServiceHref(service)} onClick={(event) => askAbout(event, PROJECT_TYPES[service.id])}>{SHORT_LABELS[service.id] ?? service.label}</a></li>
                   </Fragment>
                 ))}
                 {ADD_ONS.map((label) => (
@@ -409,8 +409,8 @@ export default function ServicesPage() {
               <ol className="services-grid" ref={directory}>
                 {SERVICE_OFFERINGS.map((service) => (
                     <li key={service.id} id={`service-${service.id}`} className={`services-card services-card--${service.id}`}>
-                      {/* For now a click goes to the enquiry form; the href stays for search engines and new tabs. */}
-                      <a className="services-card-link" href={`/services/${service.slug}/`} onClick={(event) => onServiceCardClick(event, PROJECT_TYPES[service.id])}>
+                      {/* For now a click goes to the enquiry form; the href covers new tabs. */}
+                      <a className="services-card-link" href={getServiceHref(service)} onClick={(event) => onServiceCardClick(event, PROJECT_TYPES[service.id])}>
                         <span className="services-card-visual">
                           <img
                             src={SERVICE_PROJECTS[service.id].image}

@@ -131,7 +131,20 @@
     text-decoration: underline;
 }
 
-.links a:focus-visible {
+.inlineLink {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+}
+
+.inlineLink:hover {
+    text-decoration-color: currentcolor;
+}
+
+.links a:focus-visible,
+.inlineLink:focus-visible {
     outline: none;
     box-shadow: var(--shadow-focus-ring);
 }

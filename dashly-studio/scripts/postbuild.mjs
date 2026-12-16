@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
 import { checkBlogSeo } from "./check-blog-seo.mjs";
 import { getJournalImageSrcSet, JOURNAL_ARTICLE_IMAGE_SIZES } from "../src/data/journalImages.js";
+import { parseInlineLinks } from "../src/data/inlineLinks.js";
 import {
     SITE_IMAGE,
     SITE_IMAGE_ALT,
@@ -19,18 +20,21 @@ import {
     notFoundPage,
     staticPages,
 } from "../src/seo/siteMetadata.js";
-import { SERVICE_OFFERINGS, SERVICES_PAGES_ENABLED } from "../src/data/services.js";
+import { SERVICE_DETAIL_PAGES_ENABLED, SERVICE_OFFERINGS, SERVICES_PAGES_ENABLED } from "../src/data/services.js";
 import { SERVICE_DETAILS } from "../src/data/serviceDetails.js";
 import { SERVICE_JOURNEY, STUDIO_POINTS, TEMPLATE_POINTS } from "../src/data/servicesPage.js";
 import { PROJECT_METADATA } from "../src/data/projects.js";
 import { PROCESS_STAGES } from "../src/data/stages.js";
+import { TESTIMONIALS } from "../src/data/testimonials.js";
 import { getServicePriceLabel } from "../src/components/estimator/pricingConfig.js";
 import {
+    ARTICLE_REDIRECTS,
     JOURNAL_ARTICLES,
     JOURNAL_AUTHOR,
     JOURNAL_COPY,
     JOURNAL_PATH,
     formatArticleDate,
+    getLatestArticles,
     getArticleBySlug,
     getArticlePath,
     getCategory,
@@ -175,7 +179,7 @@ let HOME_PROJECT_ASSETS = new Map();
 
 function renderHomeFallback() {
     const services = SERVICE_OFFERINGS.map(
-        (service) => `<li><h3>${escapeHtml(service.label)}</h3><p>${escapeHtml(service.description)}</p></li>`,
+        (service) => `<li><h3>${escapeHtml(service.label)}</h3><p>${escapeHtml(getServicePriceLabel(service))}</p><p>${escapeHtml(service.description)}</p></li>`,
     ).join("\n");
     const projects = PROJECT_METADATA.map(
         (project) => {
@@ -190,6 +194,16 @@ function renderHomeFallback() {
     const stages = PROCESS_STAGES.map(
         (stage, index) =>
             `<li><article><p>Stage ${index + 1}</p><h3>${escapeHtml(stage.title)}</h3><p>${escapeHtml(stage.description)}</p></article></li>`,
+    ).join("\n");
+    const testimonials = TESTIMONIALS.map((item) => {
+        const quote = item.quote ? `<blockquote><p>${escapeHtml(item.quote)}</p></blockquote>` : "";
+        const author = [item.name, item.role, item.source].filter(Boolean).join(" · ");
+
+        return `<figure><p>Rated ${item.rating} out of 5</p>${quote}<figcaption>${escapeHtml(author)}</figcaption></figure>`;
+    }).join("\n");
+    const articles = getLatestArticles().map(
+        (article) =>
+            `<li><h3>${renderLink(getArticlePath(article.slug), article.title)}</h3><p>${escapeHtml(article.listingExcerpt)}</p></li>`,
     ).join("\n");
     const faq = faqItems
         .map(
@@ -220,6 +234,16 @@ function renderHomeFallback() {
         <p>From strategy to development, every step is shaped around your business and its goals.</p>
         <ol>${stages}</ol>
     </section>
+    <section id="testimonials" aria-labelledby="testimonials-title">
+        <h2 id="testimonials-title">Kind words from the people we build for</h2>
+        ${testimonials}
+    </section>
+    <section aria-labelledby="home-journal-title">
+        <h2 id="home-journal-title">Blog &amp; insights</h2>
+        <p>Ideas and practical advice for a better business website.</p>
+        <ul>${articles}</ul>
+        <p>${renderLink(JOURNAL_PATH, "View all articles")}</p>
+    </section>
     <section id="faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Frequently asked questions</h2>
         ${faq}
@@ -234,7 +258,7 @@ function renderHomeFallback() {
 function renderServicesFallback() {
     const services = SERVICE_OFFERINGS.map(
         (service) =>
-            `<li><h3>${renderLink(`/services/${service.slug}/`, service.label)}</h3><p>${escapeHtml(SERVICE_DETAILS[service.id].detail)}</p><p>${escapeHtml(getServicePriceLabel(service))}</p></li>`,
+            `<li><h3>${SERVICE_DETAIL_PAGES_ENABLED ? renderLink(`/services/${service.slug}/`, service.label) : escapeHtml(service.label)}</h3><p>${escapeHtml(SERVICE_DETAILS[service.id].detail)}</p><p>${escapeHtml(getServicePriceLabel(service))}</p></li>`,
     ).join("\n");
     const steps = SERVICE_JOURNEY.map(
         (step) => `<li><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.description)}</p></li>`,
@@ -279,10 +303,17 @@ function renderLegalFallback(page) {
 </main>`;
 }
 
+/** A paragraph with its `[words](/path/)` links as real anchors. */
+function renderInlineText(text) {
+    return parseInlineLinks(text)
+        .map((segment) => (segment.href ? renderLink(segment.href, segment.text) : escapeHtml(segment.text)))
+        .join("");
+}
+
 function renderJournalBlock(block) {
     switch (block.type) {
         case "p":
-            return `<p>${escapeHtml(block.text)}</p>`;
+            return `<p>${renderInlineText(block.text)}</p>`;
         case "h3":
             return `<h3>${escapeHtml(block.text)}</h3>`;
         case "list": {
@@ -684,6 +715,32 @@ async function writeStaticPages(baseHtml) {
     await fs.writeFile(path.join(distDir, "404.html"), notFoundHtml);
 }
 
+// GitHub Pages cannot send a 301, so each renamed article keeps a small page at
+// its old address: an instant meta refresh, which Google treats as a permanent
+// redirect, plus a canonical pointing at the new address.
+async function writeRedirectPages() {
+    for (const [from, to] of Object.entries(ARTICLE_REDIRECTS)) {
+        const target = `${SITE_URL}${getArticlePath(to)}`;
+        const outputDir = path.join(distDir, getArticlePath(from));
+        const html = `<!doctype html>
+<html lang="en-GB">
+    <head>
+        <meta charset="UTF-8" />
+        <title>This page has moved | ${SITE_NAME}</title>
+        <meta http-equiv="refresh" content="0; url=${target}" />
+        <link rel="canonical" href="${target}" />
+    </head>
+    <body>
+        <p>This page has moved to ${renderLink(target, target)}.</p>
+    </body>
+</html>
+`;
+
+        await fs.mkdir(outputDir, { recursive: true });
+        await fs.writeFile(path.join(outputDir, "index.html"), html);
+    }
+}
+
 async function writeRobotsAndSitemap() {
     const robots = `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
     const sitemapEntries = indexablePages
@@ -738,6 +795,7 @@ async function main() {
     await ensureOgImage();
     await resolveHomeProjectAssets();
     await writeStaticPages(baseHtml);
+    await writeRedirectPages();
     await writeRobotsAndSitemap();
     await ensureCnameAndNoJekyll();
     await checkBlogSeo(distDir);

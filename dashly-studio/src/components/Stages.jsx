@@ -34,12 +34,12 @@ const processImage = (name) => processImageUrls[`../assets/process/${name}.webp`
 const stageMedia = [
     // stage 1 is the one portrait master, and at 933px wide it is already
     // below the 1200 tier, so it ships only the two smaller variants.
-    { base: "stage-1-discovery", width: 933, height: 1400, variants: [400, 800], slot: 232, wideSlot: 284, className: styles.stage1 },
-    { base: "stage-2-strategy", width: 1400, height: 933, variants: [400, 800, 1200], slot: 275, wideSlot: 335, className: styles.stage2 },
-    { base: "stage-3-wireframes", width: 1400, height: 933, variants: [400, 800, 1200], slot: 261, wideSlot: 319, className: styles.stage3 },
-    { base: "stage-4-design", width: 1400, height: 933, variants: [400, 800, 1200], slot: 293, wideSlot: 357, className: styles.stage4 },
-    { base: "stage-5-development", width: 1400, height: 786, variants: [400, 800, 1200], slot: 376, wideSlot: 460, className: styles.stage5 },
-    { base: "stage-6-launch", width: 1400, height: 933, variants: [400, 800, 1200], slot: 284, wideSlot: 347, className: styles.stage6 },
+    { base: "stage-1-discovery", alt: "Designer taking notes on a tablet at a desk during a discovery call", width: 933, height: 1400, variants: [400, 800], slot: 232, wideSlot: 284, className: styles.stage1 },
+    { base: "stage-2-strategy", alt: "Laptop, printed plans and a highlighter on a desk while planning the website structure", width: 1400, height: 933, variants: [400, 800, 1200], slot: 275, wideSlot: 335, className: styles.stage2 },
+    { base: "stage-3-wireframes", alt: "Hand-drawn website wireframe sketches on paper next to a closed laptop", width: 1400, height: 933, variants: [400, 800, 1200], slot: 261, wideSlot: 319, className: styles.stage3 },
+    { base: "stage-4-design", alt: "Two monitors showing interface design layouts on a desk", width: 1400, height: 933, variants: [400, 800, 1200], slot: 293, wideSlot: 357, className: styles.stage4 },
+    { base: "stage-5-development", alt: "Close-up of website code on a screen", width: 1400, height: 786, variants: [400, 800, 1200], slot: 376, wideSlot: 460, className: styles.stage5 },
+    { base: "stage-6-launch", alt: "Laptop and monitors showing a finished website design ready for launch", width: 1400, height: 933, variants: [400, 800, 1200], slot: 284, wideSlot: 347, className: styles.stage6 },
 ];
 
 const stages = PROCESS_STAGES.map((stage, index) => {
@@ -55,6 +55,7 @@ const stages = PROCESS_STAGES.map((stage, index) => {
             `${processImage(media.base)} ${media.width}w`,
         ].join(", "),
         imageSizes: `(min-width: 90rem) ${media.wideSlot}px, ${media.slot}px`,
+        imageAlt: media.alt,
         imageWidth: media.width,
         imageHeight: media.height,
         className: media.className,
@@ -550,7 +551,7 @@ export default function Stages() {
             <div className={styles.canvas}>
                 <header className={styles.header}>
                     <h2 className={styles.heading} id="process-title">
-                                   HOW WE MAKE IT WORK
+                                   How we make it work
                     </h2>
                     <p className={styles.intro}>
                                 From strategy to development, every step is shaped around your business and its goals, ensuring the final website works exactly as it should.
@@ -626,7 +627,7 @@ export default function Stages() {
                                             src={stage.image}
                                             srcSet={stage.imageSrcSet}
                                             sizes={stage.imageSizes}
-                                            alt=""
+                                            alt={stage.imageAlt}
                                             width={stage.imageWidth}
                                             height={stage.imageHeight}
                                             loading="lazy"

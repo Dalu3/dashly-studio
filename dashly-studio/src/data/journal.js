@@ -407,7 +407,7 @@ const ALL_JOURNAL_ARTICLES = [
                 "blocks": [
                     {
                         "type": "p",
-                        "text": "Slow websites can make browsing frustrating, particularly when customers are using mobile data. Large images, unnecessary scripts, third-party integrations and inefficient code can all contribute to performance problems."
+                        "text": "[Slow websites](/blog/why-site-speed-is-a-sales-feature-for-product-businesses/) can make browsing frustrating, particularly when customers are using mobile data. Large images, unnecessary scripts, third-party integrations and inefficient code can all contribute to performance problems."
                     },
                     {
                         "type": "p",
@@ -501,7 +501,7 @@ const ALL_JOURNAL_ARTICLES = [
                 "blocks": [
                     {
                         "type": "p",
-                        "text": "Even a well-designed website has limited value if potential customers cannot discover it. Search engine optimisation, or SEO, helps search engines understand your website and connect relevant pages with people searching for your products or services. Start with these basic checks."
+                        "text": "Even a well-designed website has limited value if potential customers cannot discover it. [Search engine optimisation, or SEO](/blog/what-is-seo-and-why-does-your-business-need-it/), helps search engines understand your website and connect relevant pages with people searching for your products or services. Start with these basic checks."
                     },
                     {
                         "type": "h3",
@@ -1467,7 +1467,7 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "Wix supports many important SEO features, including:"
+                        "text": "Wix supports many important [SEO features](/blog/what-is-seo-and-why-does-your-business-need-it/), including:"
                     },
                     {
                         "type": "list",
@@ -1492,7 +1492,7 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "This can be particularly useful for websites with large product catalogues, complex filtering systems or unusual content structures."
+                        "text": "This can be particularly useful for websites with [large product catalogues](/blog/behind-the-build-structuring-a-large-product-catalogue-for-search/), complex filtering systems or unusual content structures."
                     },
                     {
                         "type": "p",
@@ -2375,7 +2375,7 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "Examples include customer portals, quotation calculators, product configurators, wholesale ordering systems and business management dashboards."
+                        "text": "Examples include customer portals, quotation calculators, product configurators, [wholesale ordering systems](/blog/template-or-custom-when-a-uk-wholesaler-outgrows-shopify-themes/) and business management dashboards."
                     },
                     {
                         "type": "p",
@@ -2953,7 +2953,7 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "Being indexed does not automatically mean your website will appear on the first page of Google."
+                        "text": "[Being indexed](/blog/why-is-my-website-not-showing-up-on-google/) does not automatically mean your website will appear on the first page of Google."
                     },
                     {
                         "type": "p",
@@ -3149,7 +3149,7 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "Each category can target relevant searches while helping customers navigate the product catalogue more easily."
+                        "text": "Each category can target relevant searches while helping customers navigate the [product catalogue](/blog/behind-the-build-structuring-a-large-product-catalogue-for-search/) more easily."
                     },
                     {
                         "type": "p",
@@ -3853,7 +3853,7 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "A slow website can cause visitors to leave before viewing products, completing purchases or submitting enquiries."
+                        "text": "[A slow website](/blog/why-site-speed-is-a-sales-feature-for-product-businesses/) can cause visitors to leave before viewing products, completing purchases or submitting enquiries."
                     },
                     {
                         "type": "p",
@@ -3916,7 +3916,7 @@ const ALL_JOURNAL_ARTICLES = [
                 "blocks": [
                     {
                         "type": "p",
-                        "text": "Technical SEO helps search engines discover, understand and index your website correctly."
+                        "text": "[Technical SEO](/blog/what-is-seo-and-why-does-your-business-need-it/) helps search engines discover, understand and index your website correctly."
                     },
                     {
                         "type": "table",
@@ -4695,7 +4695,7 @@ const ALL_JOURNAL_ARTICLES = [
                 "blocks": [
                     {
                         "type": "p",
-                        "text": "Online shops can experience additional SEO challenges because of their product catalogues, filters and product variations."
+                        "text": "Online shops can experience additional SEO challenges because of their [product catalogues](/blog/behind-the-build-structuring-a-large-product-catalogue-for-search/), filters and product variations."
                     },
                     {
                         "type": "table",
@@ -4781,7 +4781,7 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "A slow website can negatively affect customer experience and search performance. However, poor loading speed alone does not normally explain why an entire website is missing from Google."
+                        "text": "[A slow website](/blog/why-site-speed-is-a-sales-feature-for-product-businesses/) can negatively affect customer experience and search performance. However, poor loading speed alone does not normally explain why an entire website is missing from Google."
                     }
                 ]
             },
@@ -5118,7 +5118,7 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "A custom e-commerce website is designed and developed around the specific requirements of the business."
+                        "text": "[A custom e-commerce website](/blog/how-much-does-a-custom-e-commerce-website-cost-in-the-uk/) is designed and developed around the specific requirements of the business."
                     },
                     {
                         "type": "table",
@@ -5314,7 +5314,7 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "For example, a business could manage its online orders, wholesale enquiries, promotional offers and sales statistics from a single administration dashboard."
+                        "text": "For example, a business could manage its online orders, [wholesale enquiries](/blog/template-or-custom-when-a-uk-wholesaler-outgrows-shopify-themes/), promotional offers and sales statistics from a single administration dashboard."
                     },
                     {
                         "type": "p",
@@ -5415,7 +5415,7 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "This flexibility can be especially valuable for businesses with large product catalogues and complex shopping functionality."
+                        "text": "This flexibility can be especially valuable for businesses with [large product catalogues](/blog/behind-the-build-structuring-a-large-product-catalogue-for-search/) and complex shopping functionality."
                     },
                     {
                         "type": "p",
@@ -5946,7 +5946,7 @@ const ALL_JOURNAL_ARTICLES = [
                 "blocks": [
                     {
                         "type": "p",
-                        "text": "A template-based website will often have a lower initial development cost. However, the initial price does not always reflect what the website will cost to operate over several years."
+                        "text": "A template-based website will often have a [lower initial development cost](/blog/how-much-does-a-website-cost-in-the-uk/). However, the initial price does not always reflect what the website will cost to operate over several years."
                     },
                     {
                         "type": "p",
@@ -6360,7 +6360,7 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "We offer a complimentary website review to identify practical improvements and help you decide whether your business needs a redesign, additional functionality or a completely new website."
+                        "text": "We offer a complimentary website review to identify practical improvements and help you decide whether your business [needs a redesign](/blog/7-signs-your-business-needs-a-website-redesign/), additional functionality or a completely new website."
                     },
                 ]
             }
@@ -6546,11 +6546,11 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "Custom development provides greater control over website code, image optimisation, loading strategies, page structure and technical SEO."
+                        "text": "Custom development provides greater control over website code, image optimisation, loading strategies, page structure and [technical SEO](/blog/what-is-seo-and-why-does-your-business-need-it/)."
                     },
                     {
                         "type": "p",
-                        "text": "This can be particularly valuable for e-commerce websites with large product catalogues, advanced filters and complex functionality."
+                        "text": "This can be particularly valuable for e-commerce websites with [large product catalogues](/blog/behind-the-build-structuring-a-large-product-catalogue-for-search/), advanced filters and complex functionality."
                     },
                     {
                         "type": "p",
@@ -6782,7 +6782,7 @@ const ALL_JOURNAL_ARTICLES = [
                 "blocks": [
                     {
                         "type": "p",
-                        "text": "Slow loading times can make browsing frustrating and interrupt the customer journey."
+                        "text": "[Slow loading times](/blog/why-site-speed-is-a-sales-feature-for-product-businesses/) can make browsing frustrating and interrupt the customer journey."
                     },
                     {
                         "type": "p",
@@ -7121,7 +7121,7 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "What to do: Improve individual pages, navigation and technical SEO first. If the website’s entire structure no longer reflects your business, a redesign may provide an opportunity to reorganise it more effectively."
+                        "text": "What to do: Improve individual pages, navigation and [technical SEO](/blog/what-is-seo-and-why-does-your-business-need-it/) first. If the website’s entire structure no longer reflects your business, a redesign may provide an opportunity to reorganise it more effectively."
                     },
                     {
                         "type": "p",
@@ -7897,7 +7897,7 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "A template-based website can be a suitable starting point for businesses with straightforward requirements."
+                        "text": "A [template-based website](/blog/custom-web-design-vs-website-templates-which-is-better-for-your-business/) can be a suitable starting point for businesses with straightforward requirements."
                     },
                     {
                         "type": "p",
@@ -7965,7 +7965,7 @@ const ALL_JOURNAL_ARTICLES = [
                 "blocks": [
                     {
                         "type": "p",
-                        "text": "Redesigning an existing website can sometimes require as much work as building a new one."
+                        "text": "[Redesigning an existing website](/blog/7-signs-your-business-needs-a-website-redesign/) can sometimes require as much work as building a new one."
                     },
                     {
                         "type": "p",
@@ -8300,7 +8300,7 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "Shopify supports various B2B features, although availability and flexibility depend on the subscription plan, applications and technical setup."
+                        "text": "[Shopify](/blog/shopify-vs-custom-e-commerce-websites-which-is-right-for-your-business/) supports various B2B features, although availability and flexibility depend on the subscription plan, applications and technical setup."
                     },
                     {
                         "type": "p",
@@ -8763,7 +8763,7 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "A smaller online shop may only require a product catalogue, checkout and administration dashboard, while a more advanced website may include personalised shopping features, complex promotions, automation and external integrations."
+                        "text": "A smaller online shop may only require a [product catalogue](/blog/behind-the-build-structuring-a-large-product-catalogue-for-search/), checkout and administration dashboard, while a more advanced website may include personalised shopping features, complex promotions, automation and external integrations."
                     },
                     {
                         "type": "p",
@@ -9031,7 +9031,7 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "Unlike many template-based platforms, a fully custom-coded website does not require a subscription to an e-commerce platform. However, hosting, maintenance, payment processing and any third-party services still need to be considered."
+                        "text": "Unlike many [template-based platforms](/blog/custom-web-design-vs-website-templates-which-is-better-for-your-business/), a fully custom-coded website does not require a subscription to an e-commerce platform. However, hosting, maintenance, payment processing and any third-party services still need to be considered."
                     }
                 ]
             },
@@ -9398,7 +9398,7 @@ const ALL_JOURNAL_ARTICLES = [
                 "blocks": [
                     {
                         "type": "p",
-                        "text": "Online shops often become slower as their product catalogues, integrations and functionality expand."
+                        "text": "Online shops often become slower as their [product catalogues](/blog/behind-the-build-structuring-a-large-product-catalogue-for-search/), integrations and functionality expand."
                     },
                     {
                         "type": "table",
@@ -9886,7 +9886,7 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "Not all of these combinations provide enough unique value to deserve a separate indexed page."
+                        "text": "Not all of these combinations provide enough unique value to deserve a separate [indexed page](/blog/why-is-my-website-not-showing-up-on-google/)."
                     },
                     {
                         "type": "p",
@@ -10124,7 +10124,7 @@ const ALL_JOURNAL_ARTICLES = [
                     },
                     {
                         "type": "p",
-                        "text": "Product availability should be managed through a clear catalogue strategy rather than individual decisions made without considering SEO."
+                        "text": "Product availability should be managed through a clear catalogue strategy rather than individual decisions made without [considering SEO](/blog/what-is-seo-and-why-does-your-business-need-it/)."
                     }
                 ]
             },

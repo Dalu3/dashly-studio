@@ -7,7 +7,7 @@ import {
     getArticlePath,
     getCategory,
 } from "../data/journal.js";
-import { SERVICE_OFFERINGS, SERVICES_PAGES_ENABLED } from "../data/services.js";
+import { SERVICE_DETAIL_PAGES_ENABLED, SERVICE_OFFERINGS, SERVICES_PAGES_ENABLED } from "../data/services.js";
 
 export const SITE_URL = "https://dashly.studio";
 export const SITE_NAME = "Dashly Studio";
@@ -23,9 +23,11 @@ export const PAGE_ROBOTS_NOINDEX = "noindex,follow";
 // footer links. They are intentionally the exact production URLs used by the
 // site, including the Facebook share URL currently exposed in the footer.
 export const SOCIAL_LINKS = [
-    "https://www.instagram.com/dashly__studio?igsh=bDhteTk3cTNwbHZs&utm_source=qr",
+    "https://www.instagram.com/dashly__studio",
     "https://www.facebook.com/share/1CJ437vchm/?mibextid=wwXIfr",
     "https://www.linkedin.com/company/dashly-studio/",
+    // Structured data only: the visible links use the three entries above.
+    "https://clutch.co/profile/dashly-studio",
 ];
 
 export const faqItems = [
@@ -42,6 +44,9 @@ export const homeContent = {
     // always moves to a new line as one phrase; everything else still wraps
     // naturally with the width.
     heroSubtitle: "From advanced e-commerce features to smart integrations and automation,\nwe build the functionality you need to increase sales, save time and grow.",
+    // Shorter subtitle shown on phones only (below 480px); the full one above
+    // stays for tablet, laptop and the SEO description.
+    heroSubtitleShort: "Custom functionality to increase sales and simplify daily operations.",
     heroTitleLines: ["We build custom websites", "For business"],
     packagesIntro: "Choose the type of website you need, then move into a build that is designed to rank, load quickly, and turn visits into enquiries.",
     stagesIntro: "A clear process keeps your website project moving from planning to launch without guesswork, missed pages, or weak structure.",
@@ -57,7 +62,7 @@ const serviceAreas = [
 export const homePage = {
     key: "home", kind: "home", path: "/",
     title: "Custom Web Design & Development UK | Dashly Studio",
-    description: "Scotland-based web design and development studio creating custom websites for businesses across the UK. Built without templates. Explore our work and get an estimate.",
+    description: "Scotland-based studio building custom websites for UK businesses. E-commerce features, integrations and automation that help you sell more and save time.",
     robots: PAGE_ROBOTS_INDEX, indexable: true,
 };
 
@@ -138,7 +143,9 @@ export const pageMetadata = {
     ...(SERVICES_PAGES_ENABLED
         ? {
               [servicesPage.key]: servicesPage,
-              ...Object.fromEntries(serviceDetailPages.map((page) => [page.key, page])),
+              ...(SERVICE_DETAIL_PAGES_ENABLED
+                  ? Object.fromEntries(serviceDetailPages.map((page) => [page.key, page]))
+                  : {}),
           }
         : {}),
     [journalPage.key]: journalPage,
@@ -175,8 +182,21 @@ function getBusinessSchema() {
         url: `${SITE_URL}/`,
         description: homeContent.heroSubtitle.replace(/\n/g, " "),
         email: SITE_EMAIL,
+        logo: `${SITE_URL}/pwa-512.png`,
+        founder: { "@type": "Person", name: JOURNAL_AUTHOR.name },
+        address: {
+            "@type": "PostalAddress",
+            addressLocality: "Aberdeen",
+            addressCountry: "GB",
+        },
         areaServed: serviceAreas,
-        knowsAbout: ["Web design", "Website development", "Landing page design"],
+        knowsAbout: [
+            "Web design",
+            "Website development",
+            "E-commerce website development",
+            "Website redesign",
+            "Landing page design",
+        ],
         sameAs: SOCIAL_LINKS,
     };
 }

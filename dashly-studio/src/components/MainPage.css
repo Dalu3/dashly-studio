@@ -121,12 +121,20 @@
         font-size: var(--hero-mobile-display-size);
         font-weight: var(--font-weight-bold);
         letter-spacing: var(--letter-spacing-normal);
+        text-rendering: geometricPrecision;
+    }
+
+    /* On phones the two title parts read as one sentence and wrap by width:
+       "WE BUILD CUSTOM / WEBSITES FOR BUSINESS". */
+    .hero-copy__message h1 span {
+        display: inline;
     }
 
     .hero-copy__message p {
         max-width: none;
-        font-weight: var(--font-weight-bold);
-        letter-spacing: var(--letter-spacing-wide-plus);
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--line-height-normal);
+        letter-spacing: var(--letter-spacing-normal);
     }
 
     .hero-copy__meta {
@@ -168,6 +176,7 @@
         display: inline-flex;
         justify-self: start;
         font-size: var(--type-body);
+        font-weight: var(--font-weight-bold);
         line-height: var(--line-height-type-body);
     }
 
@@ -332,6 +341,12 @@
         position: static;
     }
 
+    /* Below laptop the title is one sentence that wraps by width; the
+       authored two-line split is a laptop-and-up composition. */
+    .hero-copy__message h1 span:is(:first-child, :last-child) {
+        display: inline;
+    }
+
     .hero-copy__grid-sizer {
         display: none;
     }
@@ -354,6 +369,7 @@
         grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
         align-items: center;
         gap: var(--space-lg);
+        font-size: var(--hero-mobile-meta-size);
         transform: none;
     }
 
@@ -416,5 +432,77 @@
     .hero-copy__message p {
         max-width: none;
         font-size: var(--type-body);
+    }
+}
+
+/* The subtitle's authored line break is dropped at every width so the text
+   wraps naturally to the available width instead of leaving a short line
+   and a single orphaned word ("automation,") as the window narrows. */
+.hero-copy__break {
+    display: none;
+}
+
+.hero-copy__message p {
+    text-wrap: pretty;
+}
+
+/* Phones get the short subtitle; everything wider gets the full one. */
+.hero-copy__subtitle-short {
+    display: none;
+}
+
+@media (max-width: 29.999rem) {
+    .hero-copy__subtitle-full {
+        display: none;
+    }
+
+    .hero-copy__subtitle-short {
+        display: inline;
+    }
+}
+
+/* Large phones and tablets (480-1023px): the subtitle and the bottom
+   row keep growing with the title. Without this they stayed pinned near the
+   phone sizes while the title kept getting bigger, so they read as tiny.
+   Subtitle = half the title size (continuous with the phone value at 480px);
+   the meta row scales with the available width so all three items still fit. */
+@media (min-width: 30rem) and (max-width: 63.999rem) {
+    .hero-copy__message p {
+        font-size: clamp(1rem, calc(var(--type-display-primary) * 0.5), 1.5rem);
+        line-height: var(--line-height-normal);
+    }
+
+    /* Same phone composition as below 480px: "Request a call" sits under the
+       subtitle, and the bottom row keeps only the two location items. */
+    /* Never larger than what still fits "WEBSITES FOR BUSINESS" on one line,
+       so the title stays on two lines right after the 480px breakpoint. */
+    .hero-copy__message h1 {
+        font-size: min(
+            var(--type-display-primary),
+            calc((100vw - 3rem) * 0.0745)
+        );
+    }
+
+    .hero-copy__message .hero-copy__call {
+        display: inline-flex;
+        justify-self: start;
+        font-size: clamp(1rem, calc(var(--type-display-primary) * 0.5), 1.5rem);
+        font-weight: var(--font-weight-bold);
+        line-height: var(--line-height-normal);
+    }
+
+    .hero-copy__message {
+        bottom: calc(
+            env(safe-area-inset-bottom) + var(--space-2xl) + var(--space-lg)
+        );
+    }
+
+    .hero-copy__meta-center {
+        display: none;
+    }
+
+    .hero-copy__meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        font-size: clamp(0.875rem, calc((100vw - 3rem) * 0.0322), 1.125rem);
     }
 }

@@ -12,9 +12,9 @@
     --hero-mobile-header-height: 2.875rem;
     --hero-mobile-copy-inline: var(--container-gutter);
     --hero-mobile-display-size: clamp(
-        1.5rem,
-        calc(0.028rem + 7.273vw),
-        2rem
+        1.125rem,
+        calc((100vw - 2 * var(--hero-mobile-copy-inline)) * 0.0745),
+        2.25rem
     );
     --hero-mobile-message-top: 58%;
     /* The values resolve to the approved 375px composition, then grow

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
-import { SERVICE_OFFERINGS } from "../../data/services";
+import { getServiceHref, SERVICE_OFFERINGS } from "../../data/services";
 import { ProjectDiscoverCursor } from "../selected-work/ProjectDiscoverCursor";
 import projectCardStyles from "../selected-work/ProjectCard.module.css";
 import { ArrowControl } from "../ui/ArrowControl.jsx";
@@ -68,7 +68,7 @@ export function ServiceFinder({ projects, onQuiz, onChat, onExplore }) {
                     <div className="services-finder-copy">
                         <h3>{service.label}</h3>
                         <p>{service.description}</p>
-                        <TextArrowAction className="services-finder-pill" href={`/services/${service.slug}/`} onClick={(event) => onExplore(event, service.id)}>
+                        <TextArrowAction className="services-finder-pill" href={getServiceHref(service)} onClick={(event) => onExplore(event, service.id)}>
                             Get in touch
                         </TextArrowAction>
                     </div>

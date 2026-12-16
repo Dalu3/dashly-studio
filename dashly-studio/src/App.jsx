@@ -23,7 +23,7 @@ import {
     normalizePathname,
 } from "./seo/siteMetadata.js";
 import { syncRouteMetadata } from "./seo/routeMetadata.js";
-import { SERVICES_PAGES_ENABLED } from "./data/services.js";
+import { SERVICE_DETAIL_PAGES_ENABLED, SERVICES_PAGES_ENABLED } from "./data/services.js";
 import { getLoadedServicesPage, loadServicesPage } from "./utils/routePreload.js";
 
 const Privacy = lazy(() => import("./components/Privacy.jsx"));
@@ -125,7 +125,7 @@ function AppFrame({ pathname }) {
     }
     const page = getPageMetadataByPath(pathname);
 
-    if (SERVICES_PAGES_ENABLED && page?.kind === "service-detail") {
+    if (SERVICE_DETAIL_PAGES_ENABLED && page?.kind === "service-detail") {
         return (
             <>
                 <Header />
