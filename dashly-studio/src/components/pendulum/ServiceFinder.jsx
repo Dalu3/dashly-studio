@@ -1,6 +1,18 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
+import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import { SERVICE_OFFERINGS } from "../../data/services";
+import { ProjectDiscoverCursor } from "../selected-work/ProjectDiscoverCursor";
+import projectCardStyles from "../selected-work/ProjectCard.module.css";
 import { ArrowControl } from "../ui/ArrowControl.jsx";
+import { TextArrowAction } from "../ui/TextArrowAction.jsx";
+
+const PROJECT_CAPTIONS = {
+    sowhite: "SoWhite online store",
+    "for-people": "For People healthcare platform",
+    "private-practice": "Website for a private doctor",
+    "digital-cv": "Interactive portfolio website",
+};
 
 // What the visitor is after, in their words, and the service that answers it.
 const NEEDS = [
@@ -11,14 +23,38 @@ const NEEDS = [
     { id: "web-application", label: "I need a custom tool" },
 ];
 
-export function ServiceFinder({ projects, onQuiz, onChat }) {
+function ServiceProjectPreview({ project }) {
+    const linkRef = useRef(null);
+    const hasFineDesktopPointer = useMediaQuery("(min-width: 64rem) and (hover: hover) and (pointer: fine)");
+    const prefersReducedMotion = usePrefersReducedMotion();
+    const showDiscoverCursor = hasFineDesktopPointer && !prefersReducedMotion;
+
+    return (
+        <figure className="services-finder-picture">
+            <a
+                ref={linkRef}
+                className={showDiscoverCursor ? projectCardStyles.cursorEnabled : undefined}
+                href={project.url}
+                target={project.url.startsWith("/") ? undefined : "_blank"}
+                rel="noreferrer"
+                aria-label={`Discover ${project.title}`}
+            >
+                <img src={project.image} alt={project.imageAlt} width={project.width} height={project.height} loading="lazy" decoding="async" />
+            </a>
+            <figcaption>
+                {PROJECT_CAPTIONS[project.id] ?? `Our project: ${project.description}`}
+            </figcaption>
+            <ProjectDiscoverCursor targetRef={linkRef} enabled={showDiscoverCursor} />
+        </figure>
+    );
+}
+
+export function ServiceFinder({ projects, onQuiz, onChat, onExplore }) {
     const [selected, setSelected] = useState("ecommerce");
     const service = SERVICE_OFFERINGS.find((item) => item.id === selected);
     const project = projects[selected];
-
     return (
         <div className="services-finder" data-services-reveal>
-            <p className="services-directory-eyebrow">Not sure yet?</p>
             <h2 id="finder-heading" className="services-finder-heading">What are you after?</h2>
             <div className="services-finder-needs" role="group" aria-labelledby="finder-heading">
                 {NEEDS.map((need) => (
@@ -29,33 +65,21 @@ export function ServiceFinder({ projects, onQuiz, onChat }) {
             </div>
             <div className="services-finder-cards">
                 <div className="services-finder-main" aria-live="polite">
-                    <div className="services-finder-title">
-                        <p className="services-finder-label">We’d suggest</p>
-                        <h3>{service.label}</h3>
-                    </div>
                     <div className="services-finder-copy">
+                        <h3>{service.label}</h3>
                         <p>{service.description}</p>
-                        <a className="services-finder-pill" href={`/services/${service.slug}/`}>
-                            See the details <ArrowControl className="services-finder-pill-arrow" />
-                        </a>
+                        <TextArrowAction className="services-finder-pill" href={`/services/${service.slug}/`} onClick={(event) => onExplore(event, service.id)}>
+                            Get in touch
+                        </TextArrowAction>
                     </div>
-                    {project ? (
-                        <figure className="services-finder-picture">
-                            <img src={project.image} alt={project.imageAlt} width={project.width} height={project.height} loading="lazy" decoding="async" />
-                            <figcaption>Our project: {project.description}</figcaption>
-                        </figure>
-                    ) : (
-                        <span className="services-card-tiles" aria-hidden="true"><i /><i /><i /><i /><i /><i /></span>
-                    )}
+                    {project && <ServiceProjectPreview key={project.id} project={project} />}
                 </div>
                 <button type="button" className="services-finder-side services-finder-side--quiz" onClick={(event) => onQuiz(event.currentTarget)}>
-                    <span className="services-finder-art services-finder-art--quiz" aria-hidden="true"><i /><i /><i /></span>
                     <span className="services-finder-side-title">Take the quiz</span>
                     <span className="services-finder-side-text">The Price Estimator matches you to a service and a rough cost.</span>
                     <span className="services-finder-side-action">Price Estimator <ArrowControl /></span>
                 </button>
-                <button type="button" className="services-finder-side services-finder-side--chat" onClick={onChat}>
-                    <span className="services-finder-art services-finder-art--chat" aria-hidden="true"><i /><i /></span>
+                <button type="button" className="services-finder-side" onClick={onChat}>
                     <span className="services-finder-side-title">Ask the chatbot</span>
                     <span className="services-finder-side-text">Describe your project in your own words and get an answer straight away.</span>
                     <span className="services-finder-side-action">Open the chat <ArrowControl /></span>

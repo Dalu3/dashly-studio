@@ -54,7 +54,7 @@
 /* The answer waits for the first frame, which clips it to its side of the cord. */
 .pd:not(.pd-live, .pd-still) .pd-a { visibility: hidden; }
 
-.pd-hit { position: absolute; inset: var(--pendulum-hit-inset); z-index: 3; }
+.pd-hit { position: absolute; inset: var(--pendulum-hit-inset); z-index: 3; pointer-events: none; }
 .pd-cord { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
 .pd-cord line { stroke: var(--pd-cord, var(--pendulum-tile)); stroke-width: 2.4; stroke-linecap: round; }
 .pd-cord circle { fill: var(--pd-cord, var(--pendulum-tile)); }
@@ -165,7 +165,7 @@
     }
 }
 .services-directory {
-    padding-block: var(--space-section-gap) var(--space-section-padding); /* top: 160px on desktop, 100px below */
+    padding-block: calc(var(--space-section-gap) * 0.75) var(--space-section-padding); /* top: 120px on desktop, 75px below; below: 80px / 50px */
     background: var(--color-surface-inverse);
     color: var(--color-text-inverse);
     scroll-margin-top: var(--space-4xl);
@@ -186,7 +186,7 @@
     letter-spacing: var(--letter-spacing-wide);
 }
 .services-directory-note {
-    margin: var(--space-md) 0 0;
+    margin: var(--space-sm) 0 0;
     color: var(--color-text-inverse);
     font-size: var(--type-body);
     font-weight: var(--font-weight-light);
@@ -212,9 +212,9 @@
 .services-directory-nav a {
     display: flex;
     align-items: center;
-    gap: var(--space-sm);
-    min-height: calc(var(--services-nav-number-size) + var(--services-nav-item-inset) + var(--services-nav-item-inset));
-    padding: var(--services-nav-item-inset);
+    gap: var(--services-nav-item-label-gap);
+    padding-block: var(--services-nav-item-block-inset);
+    padding-inline: var(--services-nav-item-inset) var(--services-nav-label-inset);
     border-radius: var(--radius-pill);
     background: var(--services-nav-item-bg);
     color: var(--color-text-inverse);
@@ -224,8 +224,11 @@
     white-space: nowrap;
     transition: background-color var(--duration-fast) var(--ease-standard), translate var(--duration-fast) var(--ease-standard);
 }
-.services-directory-nav a:hover { background: var(--services-nav-item-bg-hover); translate: var(--space-3xs) 0; }
-.services-directory-nav a:hover .services-nav-index { background: var(--services-nav-number-hover-bg); color: var(--services-nav-number-hover-ink); }
+/* Hover only on real pointers: on touch it sticks after a tap and flashes blue before the scroll. */
+@media (hover: hover) {
+    .services-directory-nav a:hover { background: var(--services-nav-item-bg-hover); translate: var(--space-3xs) 0; }
+    .services-directory-nav a:hover .services-nav-index { background: var(--services-nav-number-hover-bg); color: var(--services-nav-number-hover-ink); }
+}
 .services-directory-nav a[aria-current] { background: var(--services-nav-active-bg); color: var(--services-nav-active-ink); }
 .services-directory-nav a[aria-current] .services-nav-index { background: var(--services-nav-active-number-bg); color: var(--services-nav-active-number-ink); }
 .services-directory-nav a:focus-visible { outline: 1px solid var(--color-focus-ring); outline-offset: var(--space-3xs); }
@@ -253,6 +256,9 @@
     --card-muted: var(--services-card-ink);
     --card-visual-bg: var(--color-surface-accent-subtle);
     display: grid;
+    justify-self: center;
+    inline-size: 100%;
+    max-inline-size: var(--services-stacked-card-max-width);
     min-width: 0;
     scroll-margin-top: var(--space-4xl);
 }
@@ -290,9 +296,14 @@
 .services-card-top > span:first-child {
     padding: var(--space-2xs) var(--space-sm);
     border-radius: var(--radius-pill);
-    border: 1px solid var(--color-surface-raised);
-    background: var(--color-surface-glass); /* same pill as the chips in the hero */
-    color: var(--services-card-label-ink);
+    border: 1px solid var(--color-border-glass);
+    /* Glass: a soft accent tint with a bright top edge, a blur behind it and a
+       thin inner highlight, like the chips in the hero. */
+    background: linear-gradient(180deg, var(--color-surface-glass-highlight), var(--color-action-accent-bg-subtle));
+    -webkit-backdrop-filter: var(--backdrop-blur-subtle);
+    backdrop-filter: var(--backdrop-blur-subtle);
+    box-shadow: inset 0 1px 1px var(--color-surface-glass-highlight), inset 0 -1px 2px rgb(var(--c-accent-400-rgb) / 0.18), var(--shadow-xs);
+    color: var(--color-action-accent-text);
 }
 .services-card-arrow { flex: 0 0 auto; width: var(--space-lg); height: var(--space-lg); object-fit: contain; }
 .services-card-visual {
@@ -301,24 +312,16 @@
     place-items: center;
     aspect-ratio: var(--services-card-image-ratio);
     border-radius: var(--radius-lg);
-    background: var(--card-visual-bg);
 }
 .services-card-visual img {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    /* The whole project picture: cropping would cut the screens and their captions. */
+    height: auto;
+    border-radius: var(--radius-md);
     transition: scale var(--duration-slow) var(--ease-standard);
 }
 .services-card-link:hover .services-card-visual img { scale: 1.035; }
-.services-card-tiles {
-    display: grid;
-    grid-template-columns: repeat(3, var(--space-2xl));
-    grid-auto-rows: var(--space-2xl);
-    gap: var(--space-xs);
-}
-.services-card-tiles i { border-radius: var(--radius-md); background: rgb(var(--c-white-rgb) / 0.1); }
-.services-card-tiles i:nth-child(2) { background: var(--color-action-accent-bg); }
 .services-card-main {
     display: grid;
     gap: var(--space-sm);
@@ -367,25 +370,9 @@
 }
 @media (max-width: 47.999rem) {
     .services-directory-layout { gap: var(--services-mobile-showcase-gap); }
-    .services-directory-nav ol {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        overflow: visible;
-        gap: var(--services-mobile-nav-gap);
-    }
-    .services-directory-nav li { min-width: 0; }
-    .services-directory-nav li:last-child { grid-column: 1 / -1; }
-    .services-directory-nav a {
-        min-height: calc(var(--services-mobile-nav-number-size) + var(--services-nav-item-inset) + var(--services-nav-item-inset));
-        gap: var(--space-2xs);
-        font-size: var(--type-small); /* two columns: larger text would split "E-Commerce" */
-        white-space: normal;
-    }
-    .services-nav-index {
-        flex-basis: var(--services-mobile-nav-number-size);
-        width: var(--services-mobile-nav-number-size);
-        height: var(--services-mobile-nav-number-size);
-    }
+    /* Same space above the pill row as below it (the row's own band adds the same inset to both). */
+    .services-directory-intro { margin-bottom: var(--services-mobile-showcase-gap); }
+    .services-directory-nav a { font-size: var(--type-small); }
     .services-card-content {
         gap: var(--services-mobile-card-content-gap);
         padding: var(--services-mobile-card-content-inset);
@@ -402,21 +389,81 @@
     }
     .services-directory-nav ol { flex-direction: column; overflow: visible; }
     .services-card-link {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     }
-    .services-card-visual { aspect-ratio: auto; min-height: 22rem; }
+    .services-card { max-inline-size: none; }
+    .services-card-visual {
+        align-self: center;
+        /* A little narrower than the pictures, so only their empty side edges are trimmed. */
+        aspect-ratio: 31 / 20;
+    }
+    .services-card-visual img { height: 100%; object-fit: cover; }
 }
-/* Phones: the cards stack, each one sliding over the last as the page scrolls.
-   On short screens the stuck card sits higher so its button stays in view. */
-@media (max-width: 47.999rem) {
+/* Under the compact header, the swipeable navigator pins above the card stack. */
+@media (max-width: 63.999rem) {
+    .services-directory-nav {
+        position: sticky;
+        top: var(--services-compact-nav-top);
+        z-index: var(--z-sticky);
+        height: var(--services-compact-nav-height);
+        display: flex;
+        align-items: center;
+        background: var(--color-surface-inverse);
+    }
+    /* The row runs out to both screen edges: pills slide off the right edge and
+       come back in from the left with no padding cutting them. The page gutter
+       moves inside the row, so at rest the first pill still lines up with the text. */
+    .services-directory-nav { margin-inline: calc(var(--container-gutter) * -1); }
+    .services-directory-nav ol {
+        display: flex;
+        width: 100%;
+        overflow-x: auto;
+        padding-inline: var(--container-gutter);
+        scroll-padding-inline: var(--container-gutter);
+        overscroll-behavior-x: contain; /* the pill follow-scroll is eased in JS */
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: var(--space-xs);
+    }
+    .services-directory-nav ol::-webkit-scrollbar { display: none; }
     .services-grid { grid-auto-rows: 1fr; }
-    .services-card { position: sticky; top: min(var(--space-3xl), calc(100svh - 39rem)); }
-    .services-card-link { position: relative; grid-template-rows: auto 1fr; background: var(--color-surface-inverse); }
+    .services-card { position: sticky; top: var(--services-compact-stack-top); }
+    .services-card-link { background: var(--color-surface-inverse); }
+    .services-card-link:hover { translate: none; box-shadow: var(--shadow-xs); border-color: var(--color-border-inverse-subtle); }
+    .services-card-link:hover .services-card-visual img { scale: 1; }
+}
+@media (max-width: 47.999rem) {
+    .services-card { top: max(var(--services-compact-stack-top), min(calc(var(--services-compact-stack-top) + var(--space-sm)), calc(100svh - 39rem))); }
+    .services-card-link { position: relative; grid-template-rows: auto 1fr; }
+    .services-card-visual { aspect-ratio: auto; }
     /* The label sits on the picture, in its top left corner. */
     .services-card-top { position: absolute; top: calc(var(--services-card-inset) + var(--space-xs)); left: calc(var(--services-card-inset) + var(--space-xs)); z-index: 1; }
-    .services-card-top > span:first-child { padding: var(--space-3xs) var(--space-xs); background: var(--color-surface-raised); }
+    .services-card-top > span:first-child { padding: var(--space-3xs) var(--space-xs); }
     /* Shorter texts leave the spare height above the price row, not under it. */
-    .services-card-footer { margin-top: auto; }
+    .services-card-footer { margin-top: auto; flex-wrap: nowrap; gap: var(--space-xs); }
+    /* A quieter button: price and button share one row, so there is no gap
+       between them, and the button is smaller and lighter. */
+    .services-card-action {
+        gap: var(--space-xs);
+        padding: var(--space-2xs) var(--space-2xs) var(--space-2xs) var(--space-sm);
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-medium);
+        white-space: nowrap;
+    }
+    .services-card-arrow { width: var(--space-md); height: var(--space-md); }
+}
+/* Laptop: same stacking. Each card sticks level with the sticky navigation and
+   the next one slides over it, so the opaque background is needed. */
+@media (min-width: 64rem) {
+    .services-card { position: sticky; top: var(--services-nav-sticky-top); }
+    .services-card-link { background: var(--color-surface-inverse); }
+    /* Smoothness: the cards own a compositor layer, and while they stack the
+       hover lift and big shadow are off, or they jitter as cards slide under
+       the cursor. */
+    .services-card { will-change: transform; }
+    .services-card-link,
+    .services-card-link:hover { translate: none; box-shadow: none; transition: border-color var(--duration-normal) var(--ease-standard); }
+    .services-card-visual img { will-change: scale; }
 }
 .services-card-link:focus-visible,
 .service-detail-page a:focus-visible {
@@ -461,6 +508,12 @@
     color: var(--services-journey-muted);
     font-size: var(--type-body);
     line-height: var(--line-height-normal);
+}
+@media (max-width: 47.999rem) {
+    .services-journey-highlight svg { top: calc(100% - var(--space-3xs)); }
+    /* The underline hangs about 8px below the title, so the 16px gap shared with
+       the other section heads is counted from the underline, not the text. */
+    .services-journey-intro > p:last-child { margin-top: calc(var(--space-sm) + var(--space-2xs)); }
 }
 .services-journey-timeline { position: relative; margin-top: var(--space-3xl); }
 .services-journey-route { display: none; }
@@ -621,99 +674,138 @@
     background: var(--color-text-primary);
     color: var(--color-surface-raised);
 }
+@media (width < 48rem) {
+    .services-finder-needs button { min-height: var(--services-finder-control-min-height); }
+}
 .services-finder-cards { display: grid; gap: var(--services-card-gap); }
 .services-finder-main {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-md);
     min-width: 0;
     padding: var(--space-md);
+    border: 1px solid var(--color-border-inverse-subtle);
     border-radius: var(--radius-xl);
-    background: var(--color-surface-inverse);
+    background: linear-gradient(to bottom right, var(--color-surface-inverse-raised), transparent)
+        var(--color-surface-inverse);
+    box-shadow: var(--shadow-glass);
     color: var(--color-text-inverse);
 }
-.services-finder-copy { display: grid; align-content: end; justify-items: start; gap: var(--space-md); max-width: var(--services-finder-copy-width); }
+.services-finder-copy { display: grid; align-content: center; justify-items: start; gap: var(--space-sm); max-width: var(--services-finder-copy-width); }
 .services-finder-copy p { margin: 0; font-size: var(--type-small); line-height: var(--line-height-normal); }
-.services-finder-title h3 {
+.services-finder-copy h3 {
     margin: 0;
     color: var(--color-action-accent-bg);
+}
+.services-finder-copy h3,
+.services-finder-side-title {
     text-transform: uppercase;
     font-size: var(--type-h3);
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-type-h3);
 }
-.services-finder-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    padding: var(--space-2xs) var(--space-2xs) var(--space-2xs) var(--space-md);
-    border-radius: var(--radius-pill);
-    background: var(--color-action-accent-bg);
-    color: var(--color-text-primary);
-    font-size: var(--type-control);
-    font-weight: var(--font-weight-semibold);
-    text-decoration: none;
+.services-finder-main .services-finder-pill { color: var(--color-text-inverse); font-size: var(--type-control); }
+.services-finder-main .services-finder-pill:hover { color: var(--color-text-accent); }
+.services-finder-picture { display: grid; align-self: center; gap: var(--space-2xs); min-width: 0; margin: 0; font-size: var(--type-small); color: var(--color-surface-accent-subtle); }
+.services-finder-picture img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+.services-finder-picture figcaption { text-wrap: balance; }
+@media (width < 48rem) {
+    .services-finder-cards { gap: var(--space-xs); }
+    .services-finder-needs { margin-bottom: var(--space-xs); }
 }
-.services-finder-pill-arrow { border-radius: var(--radius-circle); background: var(--color-surface-raised); padding: var(--space-3xs); box-sizing: border-box; }
-.services-finder-picture { display: grid; align-content: end; gap: var(--space-2xs); min-width: 0; margin: 0; font-size: var(--type-small); color: var(--color-surface-accent-subtle); }
-.services-finder-picture img { display: block; width: 100%; height: var(--services-finder-image-height); object-fit: cover; border-radius: var(--radius-md); }
 .services-finder-side {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-xs);
-    padding: var(--space-md);
-    border: 0;
+    gap: var(--space-2xs);
+    min-width: 0;
+    padding: var(--space-sm);
+    border: 1px solid var(--color-border-glass);
     border-radius: var(--radius-xl);
+    background: linear-gradient(
+        to bottom right,
+        var(--color-surface-glass-highlight),
+        var(--finder-side-glass-shade, var(--color-surface-glass-shade))
+    );
+    -webkit-backdrop-filter: var(--backdrop-blur-subtle);
+    backdrop-filter: var(--backdrop-blur-subtle);
+    box-shadow: var(--shadow-glass);
     color: var(--color-text-primary);
     font-family: inherit;
     text-align: left;
     cursor: pointer;
-    transition: translate var(--duration-normal) var(--ease-standard);
+    transition: var(--transition-colors), box-shadow var(--duration-fast) var(--ease-standard);
 }
-.services-finder-side:hover { translate: 0 calc(var(--space-3xs) * -1); }
-.services-finder-side--quiz { background: var(--color-surface-accent-subtle); }
-.services-finder-side--chat { background: var(--color-surface-raised); border: 1px solid var(--color-border-default); }
-.services-finder-side-title { text-transform: uppercase; font-size: var(--type-h3); font-weight: var(--font-weight-bold); line-height: var(--line-height-type-h3); }
-.services-finder-side-text { font-size: var(--type-small); line-height: var(--line-height-normal); }
+.services-finder-side--quiz {
+    --finder-side-glass-shade: var(--color-surface-accent-subtle);
+}
+@supports (color: color-mix(in srgb, white, transparent)) {
+    .services-finder-side {
+        --finder-side-glass-shade: color-mix(in srgb, var(--color-surface-accent-subtle) 35%, var(--color-surface-glass-shade));
+    }
+    .services-finder-side--quiz {
+        --finder-side-glass-shade: color-mix(in srgb, var(--color-surface-accent-subtle) 80%, var(--color-surface-glass-shade));
+    }
+}
+@media (hover: hover) {
+    /* The inset ring doubles the 1px border without shifting the layout. */
+    .services-finder-side:hover {
+        border-color: var(--color-focus-ring);
+        box-shadow: var(--shadow-glass), inset 0 0 0 1px var(--color-focus-ring);
+    }
+    .services-finder-side:hover .services-finder-side-action {
+        color: var(--color-text-accent);
+    }
+}
+.services-finder-side-text { color: var(--color-text-secondary); font-size: var(--type-small); line-height: var(--line-height-normal); }
 .services-finder-side-action {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 100%;
+    align-self: stretch;
+    gap: var(--space-xs);
     margin-top: auto;
-    padding-top: var(--space-sm);
+    padding-top: var(--space-2xs);
     font-size: var(--type-small);
     font-weight: var(--font-weight-bold);
+    transition: var(--transition-colors);
 }
 /* Keeps the arrow art inside its circle, so it sits level with the label. */
-.services-finder-pill-arrow,
 .services-finder-side-action > span { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 .services-finder-needs button:focus-visible,
 .services-finder-side:focus-visible,
+.services-finder-picture a:focus-visible,
 .services-finder-pill:focus-visible {
     outline: 1px solid var(--color-focus-ring);
     outline-offset: var(--space-3xs);
     box-shadow: var(--shadow-focus-ring);
 }
+@media (min-width: 30rem) {
+    .services-finder-side-action { justify-content: flex-start; }
+    .services-finder-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (30rem <= width < 48rem) {
+    .services-finder-main .services-finder-pill { white-space: normal; }
+}
 @media (min-width: 48rem) {
     .services-finder-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .services-finder-main { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; }
-    .services-finder-title { grid-column: 1; }
-    /* Title, text and button on the left; the picture takes the card's full height. */
-    .services-finder-copy { display: flex; flex-direction: column; align-items: flex-start; }
-    .services-finder-pill { margin-top: auto; }
-    .services-finder-picture { grid-column: 2; grid-row: 1 / -1; display: flex; flex-direction: column; }
-    .services-finder-picture img { flex: 1 0 var(--services-finder-image-height); height: 0; }
-    .services-finder-main > .services-card-tiles { grid-column: 2; grid-row: 1 / -1; place-self: center; }
+    .services-finder-side { gap: var(--space-xs); padding: var(--space-md); }
+    .services-finder-side-action { padding-top: var(--space-xs); }
+    .services-finder-main { grid-column: 1 / -1; }
 }
 @media (min-width: 64rem) {
     .services-finder-cards { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
-    .services-finder-main { grid-column: 1; grid-row: 1 / -1; column-gap: var(--space-md); padding: var(--space-lg); }
-    /* The picture sits closer to the card's edges than the text does. */
-    .services-finder-picture { margin-block: calc(var(--space-md) - var(--space-lg)); margin-inline-end: calc(var(--space-md) - var(--space-lg)); }
+    .services-finder-section { padding-block: var(--space-xl); }
+    .services-finder-main {
+        grid-column: 1;
+        grid-row: 1 / -1;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    }
+    .services-finder-side { gap: var(--space-2xs); padding-block: var(--space-sm); }
+    .services-finder-side-action { padding-top: var(--space-2xs); }
 }
 @media (prefers-reduced-motion: reduce) {
-    .services-finder-side { transition: none; }
+    .services-finder-side-action { transition: none; }
 }
 .services-page [data-services-reveal].is-pending {
     opacity: 0;

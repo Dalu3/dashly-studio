@@ -24,6 +24,8 @@
 
     /* ---- Gutters (page edge padding) -------------------------------------- */
     --container-gutter: var(--space-sm); /* mobile default */
+    --compact-header-top: var(--hero-mobile-header-top);
+    --compact-header-min-height: var(--hero-mobile-header-height);
 
     /* ---- Container widths --------------------------------------------------- */
     --container-narrow: 45rem; /*  720px — prose, legal pages */
@@ -101,6 +103,8 @@
 @media (min-width: 30rem) {
     :root {
         --container-gutter: var(--space-md);
+        --compact-header-top: var(--space-lg);
+        --compact-header-min-height: calc(var(--space-lg) + var(--space-lg));
     }
 }
 

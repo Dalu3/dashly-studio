@@ -1,5 +1,4 @@
-import { useId, useRef } from "react";
-import { createPortal } from "react-dom";
+import { useRef } from "react";
 
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
@@ -8,9 +7,7 @@ import { cn } from "@/utils/cn";
 import type { Project } from "./projects";
 import styles from "./ProjectCard.module.css";
 import { useCardTilt } from "./useCardTilt";
-import { useProjectCardCursor } from "./useProjectCardCursor";
-
-const CURSOR_WORD_OFFSETS = ["0%", "33.333%", "66.667%"] as const;
+import { ProjectDiscoverCursor } from "./ProjectDiscoverCursor";
 
 export interface ProjectCardProps {
     project: Project;
@@ -47,8 +44,6 @@ export function ProjectCard({
     } = project;
     const cardRef = useRef<HTMLElement>(null);
     const frameRef = useRef<HTMLDivElement>(null);
-    const cursorRef = useRef<HTMLSpanElement>(null);
-    const cursorPathId = `project-card-cursor-${useId().replace(/:/g, "")}`;
     const hasFineDesktopPointer = useMediaQuery(
         "(min-width: 64rem) and (hover: hover) and (pointer: fine)",
     );
@@ -56,41 +51,6 @@ export function ProjectCard({
     const isCursorEnabled = hasFineDesktopPointer && !prefersReducedMotion;
 
     useCardTilt(cardRef, frameRef);
-    useProjectCardCursor(cardRef, cursorRef, isCursorEnabled);
-
-    const cursor = isCursorEnabled
-        ? createPortal(
-              <span
-                  ref={cursorRef}
-                  className={styles.cursor}
-                  data-active="false"
-                  aria-hidden="true"
-              >
-                  <svg viewBox="0 0 100 100" focusable="false">
-                      <circle className={styles.cursorCircle} cx="50" cy="50" r="50" />
-                      <g className={styles.cursorSpinner}>
-                          <defs>
-                              <path
-                                  id={cursorPathId}
-                                  d="M 50,50 m -30,0 a 30,30 0 1,1 60,0 a 30,30 0 1,1 -60,0"
-                              />
-                          </defs>
-                          {CURSOR_WORD_OFFSETS.map((startOffset) => (
-                              <text key={startOffset} className={styles.cursorText}>
-                                  <textPath
-                                      href={`#${cursorPathId}`}
-                                      startOffset={startOffset}
-                                  >
-                                      DISCOVER <tspan className={styles.cursorSeparator}>·</tspan>
-                                  </textPath>
-                              </text>
-                          ))}
-                      </g>
-                  </svg>
-              </span>,
-              document.body,
-          )
-        : null;
 
     return (
         <article
@@ -100,7 +60,7 @@ export function ProjectCard({
             <a
                 className={styles.link}
                 href={url}
-                target="_blank"
+                target={url?.startsWith("/") ? undefined : "_blank"}
                 rel="noreferrer"
             >
                 <div ref={frameRef} className={styles.frame}>
@@ -153,7 +113,7 @@ export function ProjectCard({
                     </p>
                 </div>
             </a>
-            {cursor}
+            <ProjectDiscoverCursor targetRef={cardRef} enabled={isCursorEnabled} followAcrossCarousel />
         </article>
     );
 }

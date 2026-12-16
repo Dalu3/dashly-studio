@@ -1,7 +1,7 @@
 // @refresh reset
 // The pendulum owns inline transforms and its canvas. Remount on Fast Refresh
 // so React cannot reuse an animated DOM node for a different decorative layer.
-import { Fragment, useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { createPendulum } from "./engine";
 import { SERVICE_OFFERINGS } from "../../data/services";
 import { SERVICE_DETAILS } from "../../data/serviceDetails";
@@ -9,7 +9,8 @@ import { PROJECTS } from "../selected-work/projects";
 import { ServiceFinder } from "./ServiceFinder.jsx";
 import { FallingChips } from "./FallingChips.jsx";
 import { ServicesCompare } from "./ServicesCompare.jsx";
-import { ServicesBudget } from "./ServicesBudget.jsx";
+// Hidden for now: "We work with your budget" block. Restore the import and the element below to bring it back.
+// import { ServicesBudget } from "./ServicesBudget.jsx";
 import ServicesContact from "../contact/ServicesContact";
 import { EstimatorHost } from "../estimator/EstimatorHost.jsx";
 import { openEstimator } from "../estimator/estimatorEvents.js";
@@ -17,28 +18,35 @@ import { getServicePriceLabel } from "../estimator/pricingConfig.js";
 import { navigateToHash, scrollToHash } from "../../utils/scrollToHash";
 import { PROJECT_TYPE_SELECT_EVENT } from "../../constants/projectTypes";
 import arrowIcon from "../../assets/arrow.svg";
-import landingVisual from "../../assets/services/landing-page.webp";
-import multiPageVisual from "../../assets/services/multi-page-website.webp";
-import catalogueVisual from "../../assets/services/catalogue-website.webp";
-import ecommerceVisual from "../../assets/services/e-commerce.webp";
-import webApplicationVisual from "../../assets/services/web-application.webp";
+import catalogueProjectImage from "../../assets/services/sowhite-catalogue-en.webp";
 
-const SERVICE_VISUALS = {
-    landing: { image: landingVisual, alt: "A focused single-page website represented by one luminous interface" },
-    "multi-page": { image: multiPageVisual, alt: "Several connected website pages arranged in layers" },
-    catalogue: { image: catalogueVisual, alt: "A curated collection of products displayed in an ordered grid" },
-    ecommerce: { image: ecommerceVisual, alt: "An online shop with product displays and a clear path to purchase" },
-    "web-application": { image: webApplicationVisual, alt: "Connected interface modules forming a custom web application" },
-};
 
-// Which of our own projects illustrates each service. A service without one
-// shows a simple drawing instead.
-const SERVICE_PROJECTS = {
+// The real project shown for each service, on its card and in the finder.
+const SERVICE_PROJECT_IDS = {
     landing: "digital-cv",
     "multi-page": "private-practice",
+    catalogue: "sowhite",
     ecommerce: "sowhite",
     "web-application": "for-people",
 };
+
+const SERVICE_PROJECTS = Object.fromEntries(
+    Object.entries(SERVICE_PROJECT_IDS).map(([service, id]) => {
+        const project = PROJECTS.find((item) => item.id === id);
+
+        if (service === "catalogue" && project) {
+            return [service, {
+                ...project,
+                image: catalogueProjectImage,
+                imageAlt: "The English SoWhite homepage displayed on a tablet",
+                width: 1642,
+                height: 958,
+            }];
+        }
+
+        return [service, project];
+    }),
+);
 
 // Extras for websites that already exist. They have no page of their own.
 const ADD_ONS = ["Chatbots", "Site Upgrades"];
@@ -62,13 +70,81 @@ function askAbout(event, projectType) {
     navigateToHash(event, "#contact", "/services");
 }
 
+/** Eases a row sideways over ~0.7s (native smooth scroll is short and stops dead).
+ *  A touch or sideways wheel on the row cancels it, so the user always wins.
+ *  A vertical wheel over the row is only scrolling the page. */
+const rowGlides = new WeakMap();
+function glideRow(row, target) {
+    rowGlides.get(row)?.();
+    const from = row.scrollLeft;
+    const to = Math.max(0, Math.min(target, row.scrollWidth - row.clientWidth));
+    if (Math.abs(to - from) < 1) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { row.scrollLeft = to; return; }
+    const duration = 700;
+    const start = performance.now();
+    let frame = 0;
+    const stop = () => { cancelAnimationFrame(frame); row.removeEventListener("touchstart", stop); row.removeEventListener("wheel", onWheel); rowGlides.delete(row); };
+    const onWheel = (event) => { if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) stop(); };
+    const step = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // easeInOutCubic
+        row.scrollLeft = from + (to - from) * eased;
+        if (t < 1) frame = requestAnimationFrame(step); else stop();
+    };
+    row.addEventListener("touchstart", stop, { passive: true });
+    row.addEventListener("wheel", onWheel, { passive: true });
+    rowGlides.set(row, stop);
+    frame = requestAnimationFrame(step);
+}
+
+/** Scrolls until a stacked card sits in its stuck place. A stacked card reports
+ *  the place it is stuck at, not where it belongs in the list, so measuring it
+ *  makes the page barely move. Work out its natural place from the list instead. */
+function scrollToStackedCard(card) {
+    const grid = card.parentElement;
+    const cards = [...grid.children];
+    const style = getComputedStyle(grid);
+    const gap = Number.parseFloat(style.rowGap) || 0;
+    const before = cards.slice(0, cards.indexOf(card)).reduce((sum, item) => sum + item.getBoundingClientRect().height + gap, 0);
+    const stuckAt = Number.parseFloat(getComputedStyle(card).top) || 0;
+    const top = window.scrollY + grid.getBoundingClientRect().top + before - stuckAt;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+}
+
 /** Glides to a service card from the side menu instead of jumping to it. */
 function scrollToService(event) {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
     const hash = event.currentTarget.getAttribute("href");
     window.history.pushState({}, "", hash);
+    const card = document.getElementById(hash.slice(1));
+    if (card && getComputedStyle(card).position === "sticky") {
+        scrollToStackedCard(card);
+        return;
+    }
     scrollToHash(hash);
+}
+
+/** Phones: a stacked card that is not fully open (not in its stuck place, cut off
+ *  by the screen edge, or covered by the next card) opens on the first tap. */
+function isCardFullyOpen(card) {
+    const rect = card.getBoundingClientRect();
+    const stuckAt = Number.parseFloat(getComputedStyle(card).top) || 0;
+    const next = card.nextElementSibling;
+    const covered = next && next.getBoundingClientRect().top < rect.bottom - 2;
+    return Math.abs(rect.top - stuckAt) <= 4 && rect.bottom <= window.innerHeight + 1 && !covered;
+}
+
+/** A tap on a card: first open it fully if it is not, then go to the form. */
+function onServiceCardClick(event, projectType) {
+    const card = event.currentTarget.closest(".services-card");
+    if (card && getComputedStyle(card).position === "sticky" && !isCardFullyOpen(card)) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        scrollToStackedCard(card);
+        return;
+    }
+    askAbout(event, projectType);
 }
 
 const SHORT_LABELS = {"multi-page": "Multi-Page", catalogue: "Catalogue", "web-application": "Web App" };
@@ -93,6 +169,12 @@ function openChatbot() {
 export default function ServicesPage() {
     const root = useRef(null);
     const journey = useRef(null);
+    const directory = useRef(null);
+    const nav = useRef(null);
+    const [activeServiceId, setActiveServiceId] = useState(SERVICE_OFFERINGS[0].id);
+    // A tapped pill lights up at once and keeps the highlight while the page glides
+    // to its card, so the pills in between do not flash on the way.
+    const pinned = useRef(null);
 
     useEffect(() => {
         const element = journey.current;
@@ -201,34 +283,62 @@ export default function ServicesPage() {
         };
     }, []);
 
-    // Marks the side menu item whose card is currently in view.
     useEffect(() => {
-        const links = [...document.querySelectorAll(".services-directory-nav a")];
-        const cards = [...document.querySelectorAll(".services-card")];
-        if (!links.length || !cards.length) return undefined;
-
+        const grid = directory.current;
+        const cards = [...grid.children];
+        const compact = window.matchMedia("(max-width: 63.999rem)");
         let frame = 0;
-        // The current card is the last one whose top has passed a line a little
-        // above the middle of the screen. Above the list, that is the first one.
         const update = () => {
             frame = 0;
-            const line = window.innerHeight * 0.4;
-            const current = cards.findLast((card) => card.getBoundingClientRect().top <= line) ?? cards[0];
-            links.forEach((link) => {
-                if (link.getAttribute("href") === `#${current.id}`) link.setAttribute("aria-current", "true");
-                else link.removeAttribute("aria-current");
-            });
+            const style = getComputedStyle(cards[0]);
+            // On narrow screens, track the card covering the centre of the reading area
+            // while it slides over the previous card.
+            const navigationBottom = nav.current.parentElement.getBoundingClientRect().bottom;
+            const line = compact.matches
+                ? (navigationBottom + window.innerHeight) / 2
+                : Number.parseFloat(style.top) + 1;
+            const bounds = grid.getBoundingClientRect();
+            if (bounds.top > line || bounds.bottom <= line) return;
+
+            const current = cards.findLast((card) => card.getBoundingClientRect().top <= line);
+            if (!current) return;
+            const id = current.id.slice("service-".length);
+            const pin = pinned.current;
+            if (pin) {
+                if (id === pin.id || performance.now() > pin.until) pinned.current = null;
+                else return;
+            }
+            setActiveServiceId(id);
         };
+        const release = () => { pinned.current = null; };
         const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
         update();
         window.addEventListener("scroll", schedule, { passive: true });
         window.addEventListener("resize", schedule);
+        // The user taking over the scroll ends the pin.
+        window.addEventListener("touchstart", release, { passive: true });
+        window.addEventListener("wheel", release, { passive: true });
         return () => {
+            window.removeEventListener("touchstart", release);
+            window.removeEventListener("wheel", release);
             window.removeEventListener("scroll", schedule);
             window.removeEventListener("resize", schedule);
             if (frame) cancelAnimationFrame(frame);
         };
     }, []);
+
+    useEffect(() => {
+        const row = nav.current;
+        const link = row.querySelector('[aria-current="true"]');
+        if (link && row.scrollWidth > row.clientWidth) {
+            const rowBounds = row.getBoundingClientRect();
+            const itemBounds = link.parentElement.getBoundingClientRect();
+            const target = row.scrollLeft + itemBounds.left - rowBounds.left
+                - (row.clientWidth - itemBounds.width) / 2;
+            glideRow(row, target);
+        }
+        return () => rowGlides.get(row)?.();
+    }, [activeServiceId]);
 
     return (
         <main className="services-page" id="main-content" tabIndex={-1}>
@@ -241,7 +351,10 @@ export default function ServicesPage() {
                 <p className="pd-line pd-q"><span data-q>Need a website?</span></p>
                 <p className="pd-line pd-a"><span data-a>We got <span className="pd-accent">you.</span></span></p>
             </div>
-            <a key="headline-link" className="pd-hit" href="/#contact" aria-label="Let’s talk about your project" />
+            {/* Not a link: clicking the headline must not jump to the form.
+                Only the chips and the finder actions lead there. The engine
+                still writes href / aria-label here, which do nothing on a div. */}
+            <div key="headline-link" className="pd-hit" aria-hidden="true" />
             <div key="tile-shadow" className="pd-shadow" aria-hidden="true" />
             <svg key="cord" className="pd-cord" aria-hidden="true">
               <line /><circle r="3.4" />
@@ -282,10 +395,16 @@ export default function ServicesPage() {
               </div>
               <div className="services-directory-layout">
               <nav className="services-directory-nav" aria-label="Website types">
-                <ol>
+                <ol ref={nav}>
                   {SERVICE_OFFERINGS.map((service) => (
                     <li key={service.id}>
-                      <a href={`#service-${service.id}`} onClick={scrollToService}>
+                      <a href={`#service-${service.id}`} onClick={(event) => {
+                        scrollToService(event);
+                        if (event.defaultPrevented) {
+                          pinned.current = { id: service.id, until: performance.now() + 1800 };
+                          setActiveServiceId(service.id);
+                        }
+                      }} aria-current={activeServiceId === service.id ? "true" : undefined}>
                         <span className="services-nav-index">{SERVICE_DETAILS[service.id].index}</span>
                         <span>{service.label}</span>
                       </a>
@@ -293,13 +412,20 @@ export default function ServicesPage() {
                   ))}
                 </ol>
               </nav>
-              <ol className="services-grid">
+              <ol className="services-grid" ref={directory}>
                 {SERVICE_OFFERINGS.map((service) => (
-                    <li key={service.id} id={`service-${service.id}`} className={`services-card services-card--${service.id}`} data-services-reveal>
+                    <li key={service.id} id={`service-${service.id}`} className={`services-card services-card--${service.id}`}>
                       {/* For now a click goes to the enquiry form; the href stays for search engines and new tabs. */}
-                      <a className="services-card-link" href={`/services/${service.slug}/`} onClick={(event) => askAbout(event, PROJECT_TYPES[service.id])}>
+                      <a className="services-card-link" href={`/services/${service.slug}/`} onClick={(event) => onServiceCardClick(event, PROJECT_TYPES[service.id])}>
                         <span className="services-card-visual">
-                          <img src={SERVICE_VISUALS[service.id].image} alt={SERVICE_VISUALS[service.id].alt} width="1586" height="992" loading="lazy" decoding="async" />
+                          <img
+                            src={SERVICE_PROJECTS[service.id].image}
+                            alt={SERVICE_PROJECTS[service.id].imageAlt}
+                            width={SERVICE_PROJECTS[service.id].width}
+                            height={SERVICE_PROJECTS[service.id].height}
+                            loading="lazy"
+                            decoding="async"
+                          />
                         </span>
                         <span className="services-card-content">
                           <span className="services-card-top">
@@ -311,7 +437,7 @@ export default function ServicesPage() {
                           </span>
                           <span className="services-card-footer">
                             <span className="services-card-price">{getServicePriceLabel(service)}</span>
-                            <span className="services-card-action">Explore service <img className="services-card-arrow" src={arrowIcon} alt="" width="1080" height="1350" /></span>
+                            <span className="services-card-action">Get in touch <img className="services-card-arrow" src={arrowIcon} alt="" width="1080" height="1350" /></span>
                           </span>
                         </span>
                       </a>
@@ -349,7 +475,7 @@ export default function ServicesPage() {
           <section className="services-finder-section" aria-labelledby="finder-heading">
             <div className="services-shell">
               <ServiceFinder
-                projects={Object.fromEntries(Object.entries(SERVICE_PROJECTS).map(([service, id]) => [service, PROJECTS.find((item) => item.id === id)]))}
+                projects={SERVICE_PROJECTS}
                 onQuiz={openEstimator}
                 onChat={openChatbot}
                 onExplore={(event, id) => askAbout(event, PROJECT_TYPES[id])}
@@ -357,7 +483,7 @@ export default function ServicesPage() {
             </div>
           </section>
           <ServicesCompare />
-          <ServicesBudget />
+          {/* <ServicesBudget /> */}
           <FallingChips />
           <ServicesContact />
           <EstimatorHost />

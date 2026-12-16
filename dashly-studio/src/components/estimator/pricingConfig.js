@@ -205,6 +205,14 @@ export const pricingConfig = {
     estimateRange: { minimumMultiplier: 0.9, maximumMultiplier: 1.1, rounding: 50 },
 };
 
+// Shared by Packages and Services so public starting prices match the estimator.
+export function getServicePriceLabel(service) {
+    const type = pricingConfig.websiteTypes.find(({ id }) => id === service.estimatorWebsiteTypeId);
+    return type?.basePrice
+        ? `from £${type.basePrice.toLocaleString("en-GB")}`
+        : "custom quote";
+}
+
 export const initialEstimatorAnswers = {
     websiteTypeId: "",
     pageCount: 1,

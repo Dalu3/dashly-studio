@@ -104,6 +104,14 @@ values at every viewport.
 
 ### Mandatory rules
 
+The four Services journey step descriptions use the existing 18px
+`--type-document-body` size as a scoped exception requested by the user.
+
+By explicit request, the Services overview uses the existing Testimonials
+heading size from 64rem for section headings and the featured result title
+in the finder. This uses `--font-size-4xl`, capped at 59.2px. The hero,
+card and step titles, and sizes below 64rem keep their own roles.
+
 1. Never hardcode `font-size` in component CSS or SCSS. This includes raw `px`,
    `rem`, `vw`, local `clamp()` values and a `font` shorthand that supplies its
    own size.

@@ -55,11 +55,11 @@ export default function ServicesContact() {
             <div className={styles.container}>
                 <div className={styles.intro}>
                     <h2 id="contact-heading" className={styles.heading}>
-                        Let&rsquo;s talk about{" "}
+                        Let&rsquo;s build{" "}
                         <span className={styles.closing}>
                             your{" "}
                             <span className={styles.circled}>
-                                website.
+                                website
                                 <svg
                                     ref={loopRef}
                                     viewBox="0 0 300 100"
@@ -68,7 +68,7 @@ export default function ServicesContact() {
                                 >
                                     <path pathLength="1" d="M128 9C214 2 293 17 295 49c2 31-64 45-146 45S6 80 5 53C4 25 72 8 176 8" />
                                 </svg>
-                            </span>
+                            </span>.
                         </span>
                     </h2>
                     <p className={styles.lead}>

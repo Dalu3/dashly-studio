@@ -12,6 +12,7 @@ export function useProjectCardCursor(
     cardRef: RefObject<HTMLElement | null>,
     cursorRef: RefObject<HTMLElement | null>,
     enabled: boolean,
+    followAcrossCarousel: boolean,
 ) {
     useEffect(() => {
         const card = cardRef.current;
@@ -30,7 +31,7 @@ export function useProjectCardCursor(
         let isHovering = false;
 
         const getCursorZone = () => {
-            return card.closest('[role="region"]');
+            return followAcrossCarousel ? card.closest('[role="region"]') : card;
         };
 
         const isInsideCursorZone = (target: EventTarget | null) => {
@@ -81,9 +82,9 @@ export function useProjectCardCursor(
             /* Keep the already-visible cursor as the owner while travelling
                between cards. Its document-level move handler continues to
                follow the pointer, so no second cursor needs to fade in. */
-            const activeCursor = document.querySelector<HTMLElement>(
-                '[data-active="true"]',
-            );
+            const activeCursor = followAcrossCarousel
+                ? document.querySelector<HTMLElement>('[data-project-cursor][data-active="true"]')
+                : null;
 
             if (activeCursor && activeCursor !== cursor) {
                 return;
@@ -168,5 +169,5 @@ export function useProjectCardCursor(
 
             cursor.dataset.active = "false";
         };
-    }, [cardRef, cursorRef, enabled]);
+    }, [cardRef, cursorRef, enabled, followAcrossCarousel]);
 }

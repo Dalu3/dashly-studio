@@ -233,8 +233,19 @@ export function createPendulum(el, options = {}) {
   let visible = true, raf = 0, last = performance.now(), alive = true;
   const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf && alive) { last = performance.now(); raf = requestAnimationFrame(frame); } });
   io.observe(el);
+  // Slow devices: if frames keep taking long, render fewer pixels (2x -> 1.5x -> 1x).
+  // It only ever steps down, and a hidden tab or a pause never counts as slow.
+  let dpr = Math.min(devicePixelRatio, 2), slowMs = 0, slowFrames = 0;
+  function watchSpeed(gap) {
+    if (dpr <= 1 || gap > 100) { slowMs = 0; slowFrames = 0; return; } // a long gap is a tab switch, not slowness
+    slowMs += gap; slowFrames += 1;
+    if (slowFrames < 45) return;
+    const average = slowMs / slowFrames; slowMs = 0; slowFrames = 0;
+    if (average > 25) { dpr = Math.max(1, dpr - 0.5); renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); }
+  }
   function frame(now) {
     raf = 0; if (!visible || !alive) return;
+    watchSpeed(now - last);
     const dt = Math.min(0.033, (now - last) / 1000); last = now;
     fit(false); if (!paused) step(dt);
     const tx = pivot.x + Math.sin(theta) * L, ty = pivot.y + Math.cos(theta) * L;

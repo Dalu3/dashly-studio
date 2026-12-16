@@ -25,7 +25,7 @@
 import cvWebWork from "@/assets/work/cv-web-work.webp";
 import forPeopleWork from "@/assets/work/forpeople-work.webp";
 import privateDocWork from "@/assets/work/private-doc-work.webp";
-import soWhiteWork from "@/assets/work/sowhite-work.webp";
+import soWhiteWork from "@/assets/work/sowhite-store-collage-en.webp";
 import { PROJECT_METADATA } from "@/data/projects.js";
 
 export interface Project {

@@ -35,9 +35,11 @@
     font-size: var(--type-section-title);
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-type-display);
+    letter-spacing: var(--letter-spacing-wide);
+    word-spacing: 0.08em; /* near-normal gaps; the room for the loop is on .circled */
 }
 
-/* Keeps "your website." on its own line, with room for the loop above it. */
+/* Keeps the circled word on its own line. */
 .closing {
     display: block;
     margin-block-start: var(--space-2xs);
@@ -48,8 +50,8 @@
 .circled {
     position: relative;
     display: inline-block;
-    /* The loop reaches past the word, so it needs air before it. */
-    margin-inline-start: 0.5em;
+    /* The loop reaches 0.6em left of the word, so this keeps it clear of "your". */
+    margin-inline-start: 0.4em;
 }
 
 .circled svg {

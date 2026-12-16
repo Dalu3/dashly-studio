@@ -41,7 +41,6 @@
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-tight);
     letter-spacing: var(--letter-spacing-tighter);
-    text-transform: uppercase;
     text-wrap: balance;
 }
 
@@ -178,10 +177,9 @@
     .services-chips .services-chips-stage .services-chip--extra { display: none; }
 }
 
-/* Phones: the same space above the headline as between the button and the
-   resting pile of chips. */
+/* Phones: a short fade, so the headline is not left far below the section above. */
 @media (max-width: 47.999rem) {
-    .services-chips { --chips-fade: 11rem; --chips-floor: 17rem; }
+    .services-chips { --chips-fade: 7rem; --chips-floor: 17rem; }
     .services-chips-copy { padding-top: calc(var(--chips-fade) + var(--space-lg)); padding-bottom: 0; }
 }
 

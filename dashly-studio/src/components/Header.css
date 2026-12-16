@@ -343,10 +343,10 @@
     .glass-navbar--scrolling,
     .glass-navbar--floating {
         position: fixed;
-        top: var(--space-lg);
+        top: var(--compact-header-top);
         right: var(--container-gutter);
         left: var(--container-gutter);
-        min-height: calc(var(--space-lg) + var(--space-lg));
+        min-height: var(--compact-header-min-height);
         padding: 0 var(--space-lg);
         border-radius: var(--radius-pill);
         border: 1px solid var(--color-border-glass);
@@ -382,10 +382,10 @@
     .glass-navbar--scrolling,
     .glass-navbar--floating {
         position: fixed;
-        top: var(--hero-mobile-header-top);
+        top: var(--compact-header-top);
         right: var(--hero-mobile-header-inset);
         left: var(--hero-mobile-header-inset);
-        min-height: var(--hero-mobile-header-height);
+        min-height: var(--compact-header-min-height);
         padding: 0 var(--space-md);
         border-radius: var(--radius-pill);
         border: 1px solid var(--color-border-glass);

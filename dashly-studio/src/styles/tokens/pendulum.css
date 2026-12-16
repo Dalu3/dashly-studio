@@ -39,15 +39,75 @@
 
 /* Services index and detail page design system. */
 .services-page {
-    --services-content-width: 76rem;
+    --services-content-width: var(--container-wide);
     --services-row-border: var(--color-border-default);
     --services-arrow-bg: var(--color-action-accent-bg);
-    --services-heading-width: 10.5em;
-    --services-note-width: 22rem;
+    --services-heading-width: var(--container-default);
     --services-visual-height: 12rem;
     --services-visual-width: 26rem;
-    --services-finder-heading-width: 7em;
+    --services-card-inset: var(--space-xs);
+    --services-card-content-inset: var(--space-lg);
+    --services-card-gap: var(--space-md);
+    --services-card-image-ratio: 16 / 9;
+    --services-stacked-card-max-width: 42rem;
+    --services-card-desktop-visual-height: 22rem;
+    --services-card-surface: var(--color-surface-accent-subtle);
+    --services-card-ink: var(--color-text-primary);
+    --services-card-label-ink: var(--color-text-primary);
+    --services-card-action-bg: var(--color-action-primary-bg);
+    --services-card-action-ink: var(--color-action-primary-text);
+    --services-card-action-hover-bg: var(--color-surface-raised);
+    --services-card-action-hover-ink: var(--color-text-primary);
+    --services-nav-width: 17rem;
+    --services-nav-sticky-top: var(--space-4xl);
+    --services-compact-nav-top: calc(var(--compact-header-top) + var(--compact-header-min-height) + var(--space-xs));
+    --services-compact-nav-height: 3.5rem;
+    --services-compact-stack-top: calc(var(--services-compact-nav-top) + var(--services-compact-nav-height));
+    --services-nav-item-gap: var(--space-xs);
+    --services-nav-item-inset: var(--space-2xs);
+    --services-nav-item-block-inset: var(--space-3xs);
+    --services-nav-item-label-gap: var(--space-2xs);
+    --services-nav-label-inset: var(--space-md);
+    --services-nav-number-size: var(--space-lg);
+    --services-nav-item-bg: var(--color-surface-inverse-raised);
+    --services-nav-item-bg-hover: var(--color-border-inverse-subtle);
+    --services-nav-number-bg: var(--color-surface-inverse-raised);
+    --services-nav-number-text: var(--color-text-inverse);
+    --services-nav-number-hover-bg: var(--color-action-accent-bg);
+    --services-nav-number-hover-ink: var(--color-action-accent-text);
+    --services-nav-active-bg: var(--color-surface-accent-subtle);
+    --services-nav-active-ink: var(--color-text-primary);
+    --services-nav-active-number-bg: var(--color-action-primary-bg);
+    --services-nav-active-number-ink: var(--color-action-primary-text);
+    --services-showcase-gap: var(--space-xl);
+    --services-mobile-showcase-gap: var(--space-md);
+    --services-mobile-card-content-inset: var(--space-md);
+    --services-mobile-card-content-gap: var(--space-sm);
+    --services-mobile-teaser-size: 0.875rem; /* 14px */
+    --services-finder-control-min-height: 2.75rem;
+    --services-finder-copy-width: 26rem;
     --services-reveal-distance: var(--space-sm);
+    --services-journey-space-top: 6.25rem; /* 100px */
+    --services-journey-surface: var(--color-surface-page);
+    --services-journey-ink: var(--color-text-primary);
+    --services-journey-muted: var(--color-text-secondary);
+    --services-journey-accent: var(--color-action-accent-bg);
+    --services-journey-node-active: var(--color-action-primary-bg);
+    --services-journey-node-active-ink: var(--color-action-primary-text);
+    --services-journey-node-idle: var(--color-surface-raised);
+    --services-journey-node-idle-ink: var(--color-text-primary);
+    --services-journey-line: var(--color-surface-accent-subtle);
+    --services-journey-node-size: var(--space-xl);
+    --services-journey-track-height: var(--space-2xl);
+    --services-journey-copy-width: 28rem;
+}
+
+@media (min-width: 64rem) {
+    .services-page {
+        --services-nav-number-size: 3.5rem;
+        --services-nav-item-block-inset: calc(var(--space-xs) / 2);
+        --services-nav-item-label-gap: var(--space-xs);
+    }
 }
 
 .service-detail-page {

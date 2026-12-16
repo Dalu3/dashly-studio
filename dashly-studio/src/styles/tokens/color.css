@@ -55,6 +55,7 @@
     /* The one dark surface of the site (Figma node 491:175), used by the
        footer and every dark block. */
     --color-surface-inverse: var(--c-ink-800);
+    --color-surface-inverse-raised: rgb(var(--c-white-rgb) / 0.08);
     /* Exact hex from Figma node 466:121 (the Contact section background). */
     --color-surface-accent-subtle: #d6edf8;
     --color-surface-process: var(--color-surface-inverse);
@@ -75,6 +76,7 @@
     --color-border-default: rgb(var(--c-ink-800-rgb) / 0.22);
     --color-border-strong: var(--c-ink-800);
     --color-border-glass: rgb(var(--c-white-rgb) / 0.46);
+    --color-border-inverse-subtle: rgb(var(--c-white-rgb) / 0.18);
 
     /* ---- Semantic: interactive ------------------------------------------ */
     --color-action-primary-bg: var(--c-ink-800);

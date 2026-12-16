@@ -16,3 +16,14 @@ task-specific approval. In particular:
 
 After significant UI work, run the typography hardcode audit described in
 `DEVELOPMENT.md` on every modified file.
+
+For CTA arrows, reuse Dashly's `TextArrowAction` with `src/assets/arrow.svg`
+or `src/assets/arrow-white.svg` on dark backgrounds. Use `ArrowControl` when
+a badge is required. Do not use Unicode arrows, inline SVGs or generic icons.
+
+Before adding or updating a section, compare each heading and description
+with equivalent elements in existing sections on that page. Reuse the
+approved typography tokens for the same roles. On Services, use
+`--type-section-title` for main section headings, `--type-h3` for step and
+card headings, and `--type-body` for standard explanatory copy. Follow
+`DEVELOPMENT.md` for existing approved exceptions.

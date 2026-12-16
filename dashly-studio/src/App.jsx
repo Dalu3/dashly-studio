@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useSta
 import "./App.css";
 import "./components/NotFound.css";
 import "./styles/tokens/pendulum.css";
-import "./components/pendulum/PendulumPage.css";
+import "./components/pendulum/ServicesPage.css";
 import Header from "./components/Header.jsx";
 import Footer from "./components/footer/Footer";
 import { RouteLoader } from "./components/ui/PageLoader.jsx";
@@ -24,13 +24,13 @@ import {
 } from "./seo/siteMetadata.js";
 import { syncRouteMetadata } from "./seo/routeMetadata.js";
 import { SERVICES_PAGES_ENABLED } from "./data/services.js";
-import { getLoadedPendulumPage, loadPendulumPage } from "./utils/routePreload.js";
+import { getLoadedServicesPage, loadServicesPage } from "./utils/routePreload.js";
 
 const Privacy = lazy(() => import("./components/Privacy.jsx"));
 const Terms = lazy(() => import("./components/Terms.jsx"));
 const JournalPage = lazy(() => import("./components/journal/JournalPage"));
 const ArticlePage = lazy(() => import("./components/journal/ArticlePage"));
-const LazyPendulumPage = lazy(loadPendulumPage);
+const LazyServicesPage = lazy(loadServicesPage);
 const ServiceDetailPage = lazy(() => import("./components/pendulum/ServiceDetailPage"));
 
 function LegalRouteFallback({ title }) {
@@ -44,7 +44,7 @@ function LegalRouteFallback({ title }) {
 // A page that is already downloaded renders directly: `lazy` would still paint
 // its empty fallback once. The choice is held for the life of the mount.
 function ServicesRoute() {
-    const [Page] = useState(() => getLoadedPendulumPage() ?? LazyPendulumPage);
+    const [Page] = useState(() => getLoadedServicesPage() ?? LazyServicesPage);
     return <Page />;
 }
 

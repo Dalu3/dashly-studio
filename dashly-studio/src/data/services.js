@@ -11,7 +11,7 @@
  * prerendered file or sitemap entry. The service data above stays in use by
  * the homepage Packages section and the Price Estimator.
  */
-export const SERVICES_PAGES_ENABLED = false;
+export const SERVICES_PAGES_ENABLED = true;
 
 export const SERVICE_OFFERINGS = [
     {
@@ -23,6 +23,16 @@ export const SERVICE_OFFERINGS = [
             "A one-page website designed to turn visitors into customers with a clear message and strong call to action.",
         projectType: "Landing Page",
         estimatorWebsiteTypeId: "landing",
+    },
+    {
+        id: "ecommerce",
+        slug: "e-commerce",
+        label: "E-Commerce",
+        teaser: "A store designed to make buying feel easy.",
+        description:
+            "Sell products online with a secure store, product management and shopping cart.",
+        projectType: "E-commerce",
+        estimatorWebsiteTypeId: "ecommerce",
     },
     {
         id: "multi-page",
@@ -43,16 +53,6 @@ export const SERVICE_OFFERINGS = [
             "Display your products or services in a structured online catalogue without online payments. Perfect for browsing and enquiries.",
         projectType: "Catalogue Web",
         estimatorWebsiteTypeId: "catalogue",
-    },
-    {
-        id: "ecommerce",
-        slug: "e-commerce",
-        label: "E-Commerce",
-        teaser: "A store designed to make buying feel easy.",
-        description:
-            "Sell products online with a secure store, product management and shopping cart.",
-        projectType: "E-commerce",
-        estimatorWebsiteTypeId: "ecommerce",
     },
     {
         id: "web-application",

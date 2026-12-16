@@ -10,9 +10,9 @@ export const PROJECT_METADATA = [
         description: "Online store for SoWhite, an oral-care brand.",
         mobileDescription: "Online store for the SoWhite brand.",
         imageAlt: "SoWhite oral-care online store on desktop, tablet and phone screens",
-        assetBase: "sowhite-work",
-        width: 1260,
-        height: 735,
+        assetBase: "sowhite-store-collage-en",
+        width: 1616,
+        height: 942,
         href: "https://new.sowhite.com.ua/",
     },
     {
@@ -34,8 +34,8 @@ export const PROJECT_METADATA = [
         mobileDescription: "Custom healthcare website with tailored CMS.",
         imageAlt: "Healthcare Platform custom website with a tailored CMS",
         assetBase: "forpeople-work",
-        width: 630,
-        height: 380,
+        width: 1616,
+        height: 973,
         href: "https://forpeople.com.ua/",
     },
     {
