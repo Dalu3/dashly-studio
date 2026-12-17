@@ -118,6 +118,14 @@ const DIRECTION_DAMPING = 80;
 const RIPPLE_STIFFNESS = 600;
 const RIPPLE_DAMPING = 22;
 
+/**
+ * A finger gets almost no trail: it sits on top of the spot it is touching, so
+ * the same springs that feel soft behind a mouse read as lag. These are the
+ * time constants (seconds) of a plain ease towards the touch.
+ */
+const TOUCH_FOLLOW_TIME = 0.012;
+const TOUCH_RIPPLE_TIME = 0.035;
+
 /** Critically-damped-ish spring integrator for a single scalar, applied
  *  per-axis for a Vector3. Shared shape for strength/position/direction so
  *  all three settle with the same character. */
@@ -338,7 +346,15 @@ export function createCursorInteraction(
         );
         strength = Math.min(Math.max(strength, -0.12), MAX_CURSOR_STRENGTH);
 
-        for (const axis of ["x", "y", "z"] as const) {
+        if (activeTouchPointerId !== null) {
+            const follow = 1 - Math.exp(-dt / TOUCH_FOLLOW_TIME);
+            followPoint.lerp(targetPoint, follow);
+            followDir.lerp(targetDir, follow);
+            ripplePoint.lerp(targetPoint, 1 - Math.exp(-dt / TOUCH_RIPPLE_TIME));
+            followPointVelocity.set(0, 0, 0);
+            followDirVelocity.set(0, 0, 0);
+            ripplePointVelocity.set(0, 0, 0);
+        } else for (const axis of ["x", "y", "z"] as const) {
             [followPoint[axis], followPointVelocity[axis]] = springStep(
                 followPoint[axis],
                 followPointVelocity[axis],
