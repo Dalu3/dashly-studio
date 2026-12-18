@@ -169,6 +169,8 @@
         font-size: var(--font-size-4xl);
     }
 }
+html.is-over-dark,
+html.is-over-dark body { background-color: var(--color-surface-inverse); }
 .services-directory {
     padding-block: calc(var(--space-section-gap) * 0.75) var(--space-section-padding); /* top: 120px on desktop, 75px below; below: 80px / 50px */
     background: var(--color-surface-inverse);
@@ -441,10 +443,9 @@
     .services-card { top: max(var(--services-compact-stack-top), min(calc(var(--services-compact-stack-top) + var(--space-sm)), calc(var(--services-screen, 100svh) - 39rem))); }
     .services-card-link { position: relative; grid-template-rows: auto 1fr; }
     .services-card-visual { aspect-ratio: auto; }
-    /* The label sits above the title, clear of the picture. Tighter gaps keep
-       the whole card on short screens. */
+    /* No labels on phones. Tighter gaps keep the whole card on short screens. */
     .services-card-content { gap: var(--space-xs); padding-block: var(--space-sm); }
-    .services-card-top > span:first-child { padding: var(--space-3xs) var(--space-xs); }
+    .services-card-top { display: none; }
     /* Shorter texts leave the spare height above the price row, not under it. */
     .services-card-footer { margin-top: auto; flex-wrap: nowrap; gap: var(--space-xs); }
     /* A quieter button: price and button share one row, so there is no gap

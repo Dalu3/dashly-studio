@@ -215,6 +215,29 @@ export default function ServicesPage() {
         };
     }, []);
 
+    // Phone browsers show the page's own background behind their see-through
+    // bars and in areas not painted yet. It is light, so over the dark cards
+    // block it flickered white. Match it while that block fills the screen.
+    useEffect(() => {
+        const section = directory.current.closest(".services-directory");
+        if (!("IntersectionObserver" in window)) return undefined;
+
+        const html = document.documentElement;
+        const theme = document.querySelector('meta[name="theme-color"]');
+        const lightTheme = theme?.content;
+        const paint = (dark) => {
+            html.classList.toggle("is-over-dark", dark);
+            if (theme) theme.content = dark ? getComputedStyle(section).backgroundColor : lightTheme;
+        };
+        // Only the middle of the screen counts, so it flips as the block's edge passes it.
+        const observer = new IntersectionObserver(([entry]) => paint(entry.isIntersecting), { rootMargin: "-45% 0px" });
+        observer.observe(section);
+        return () => {
+            observer.disconnect();
+            paint(false);
+        };
+    }, []);
+
     useEffect(() => {
         const element = journey.current;
         if (!element) return undefined;
