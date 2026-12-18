@@ -218,7 +218,21 @@ function easeOutCubic(progress) {
     return 1 - Math.pow(1 - progress, 3);
 }
 
-function smoothScrollWindowTo(top, duration = getScrollDuration()) {
+// Sine has a much lower peak speed than a cubic over the same time.
+function easeInOutSine(progress) {
+    return (1 - Math.cos(Math.PI * progress)) / 2;
+}
+
+/** A long trip takes longer, within limits, so it never turns into a blur. */
+function getGlideDuration(distance) {
+    return Math.min(1300, 600 + Math.abs(distance) * 0.1);
+}
+
+function smoothScrollWindowTo(
+    top,
+    duration = getScrollDuration(),
+    easing = easeOutCubic,
+) {
     cancelActiveScroll();
     attachActiveScrollInterrupts();
     markHeroScrollActivity();
@@ -252,8 +266,9 @@ function smoothScrollWindowTo(top, duration = getScrollDuration()) {
         }
 
         const elapsed = timestamp - startTime;
-        const progress = Math.min(1, elapsed / duration);
-        const easedProgress = easeOutCubic(progress);
+        // The first frame's timestamp can be slightly before startTime.
+        const progress = Math.min(1, Math.max(0, elapsed / duration));
+        const easedProgress = easing(progress);
         const currentY = Math.round(
             startY + (nextScrollTop - startY) * easedProgress,
         );
@@ -316,6 +331,19 @@ export function scrollToElement(element, options = {}) {
               ? getElevatedSectionScrollTop(element, elementTop)
             : getSectionContentScrollTop(element, elementTop);
     const behavior = options.behavior ?? "smooth";
+
+    if (
+        behavior === "smooth" &&
+        options.glide &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+        smoothScrollWindowTo(
+            nextScrollTop,
+            getGlideDuration(nextScrollTop - window.scrollY),
+            easeInOutSine,
+        );
+        return true;
+    }
 
     if (behavior === "smooth") {
         if (shouldUseNativeSmoothScroll()) {

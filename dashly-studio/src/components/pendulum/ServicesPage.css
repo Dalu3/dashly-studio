@@ -438,11 +438,12 @@
     .services-card-link:hover .services-card-visual img { scale: 1; }
 }
 @media (max-width: 47.999rem) {
-    .services-card { top: max(var(--services-compact-stack-top), min(calc(var(--services-compact-stack-top) + var(--space-sm)), calc(100svh - 39rem))); }
+    .services-card { top: max(var(--services-compact-stack-top), min(calc(var(--services-compact-stack-top) + var(--space-sm)), calc(var(--services-screen, 100svh) - 39rem))); }
     .services-card-link { position: relative; grid-template-rows: auto 1fr; }
     .services-card-visual { aspect-ratio: auto; }
-    /* The label sits on the picture, in its top left corner. */
-    .services-card-top { position: absolute; top: calc(var(--services-card-inset) + var(--space-xs)); left: calc(var(--services-card-inset) + var(--space-xs)); z-index: 1; }
+    /* The label sits above the title, clear of the picture. Tighter gaps keep
+       the whole card on short screens. */
+    .services-card-content { gap: var(--space-xs); padding-block: var(--space-sm); }
     .services-card-top > span:first-child { padding: var(--space-3xs) var(--space-xs); }
     /* Shorter texts leave the spare height above the price row, not under it. */
     .services-card-footer { margin-top: auto; flex-wrap: nowrap; gap: var(--space-xs); }

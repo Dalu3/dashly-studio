@@ -68,7 +68,8 @@ function askAbout(event, projectType) {
     // A modified click keeps the link's own behaviour, e.g. open in a new tab.
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
     window.dispatchEvent(new CustomEvent(PROJECT_TYPE_SELECT_EVENT, { detail: { projectType } }));
-    navigateToHash(event, "#contact", "/services");
+    // The form is many screens below, where native smooth scrolling rushes.
+    navigateToHash(event, "#contact", "/services", { glide: true });
 }
 
 /** Eases a row sideways over ~0.7s (native smooth scroll is short and stops dead).
@@ -126,20 +127,23 @@ function scrollToService(event) {
     scrollToHash(hash);
 }
 
-/** Phones: a stacked card that is not fully open (not in its stuck place, cut off
- *  by the screen edge, or covered by the next card) opens on the first tap. */
+/** Phones: a stacked card that is not fully open (not in its stuck place, or
+ *  covered by the next card) opens on the first tap. A card taller than a short
+ *  screen still counts as open, as scrolling cannot show more of it. */
 function isCardFullyOpen(card) {
     const rect = card.getBoundingClientRect();
     const stuckAt = Number.parseFloat(getComputedStyle(card).top) || 0;
     const next = card.nextElementSibling;
     const covered = next && next.getBoundingClientRect().top < rect.bottom - 2;
-    return Math.abs(rect.top - stuckAt) <= 4 && rect.bottom <= window.innerHeight + 1 && !covered;
+    return Math.abs(rect.top - stuckAt) <= 4 && !covered;
 }
 
-/** A tap on a card: first open it fully if it is not, then go to the form. */
+/** A tap on "Get in touch" goes to the form. A tap elsewhere on a card first
+ *  opens it fully if it is not. */
 function onServiceCardClick(event, projectType) {
     const card = event.currentTarget.closest(".services-card");
-    if (card && getComputedStyle(card).position === "sticky" && !isCardFullyOpen(card)) {
+    const onAction = event.target.closest(".services-card-action");
+    if (!onAction && card && getComputedStyle(card).position === "sticky" && !isCardFullyOpen(card)) {
         if (event.metaKey || event.ctrlKey || event.shiftKey) return;
         event.preventDefault();
         scrollToStackedCard(card);
@@ -169,6 +173,47 @@ export default function ServicesPage() {
     // A tapped pill lights up at once and keeps the highlight while the page glides
     // to its card, so the pills in between do not flash on the way.
     const pinned = useRef(null);
+
+    // In-app browsers such as Telegram resize the page itself as their bars hide
+    // and show, which moves even svh sizes. On touch screens the hero and the
+    // card stack keep the first measurement until the width changes (rotation).
+    // Declared before the pendulum starts, so it measures the held size.
+    useEffect(() => {
+        const hero = root.current;
+        const page = hero.closest(".services-page");
+        if (!page || !window.matchMedia("(pointer: coarse)").matches) return undefined;
+
+        let width = 0;
+        const release = () => {
+            hero.style.removeProperty("height");
+            hero.style.removeProperty("--pendulum-text-lift");
+            page.style.removeProperty("--services-screen");
+        };
+        const hold = () => {
+            if (window.innerWidth === width) return;
+            width = window.innerWidth;
+            release();
+
+            const probe = document.createElement("div");
+            probe.style.cssText = "position:absolute;visibility:hidden;height:100svh";
+            page.append(probe);
+            const screen = probe.offsetHeight;
+            probe.remove();
+
+            // The lift also changes at height breakpoints, so it is held too.
+            const lift = getComputedStyle(hero).getPropertyValue("--pendulum-text-lift").trim();
+            if (lift.endsWith("svh")) hero.style.setProperty("--pendulum-text-lift", `${(screen * Number.parseFloat(lift)) / 100}px`);
+            hero.style.height = `${screen}px`;
+            page.style.setProperty("--services-screen", `${screen}px`);
+        };
+
+        hold();
+        window.addEventListener("resize", hold);
+        return () => {
+            window.removeEventListener("resize", hold);
+            release();
+        };
+    }, []);
 
     useEffect(() => {
         const element = journey.current;
