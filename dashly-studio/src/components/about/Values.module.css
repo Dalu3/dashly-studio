@@ -1,0 +1,286 @@
+.values {
+    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+    gap: var(--space-md);
+    padding-block: min(var(--space-section-sm), var(--space-section-padding));
+    overflow: hidden;
+    background: var(--color-surface-inverse);
+    color: var(--color-text-inverse);
+}
+
+.srOnly {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.marquee {
+    display: grid;
+    gap: var(--space-3xs);
+    font-size: var(--type-display-marquee);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.row {
+    display: flex;
+    width: max-content;
+    animation: slide 60s linear infinite;
+}
+
+/* The top row travels right, the bottom one left. */
+.row[data-reverse="true"] {
+    animation-direction: reverse;
+}
+
+/* Starts the bottom row a little along, so the two never line up. */
+.row:not([data-reverse]) {
+    animation-delay: -11s;
+}
+
+.half,
+.pair {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.half {
+    padding-right: var(--space-md);
+}
+
+.outline {
+    /* The solid fill covers strokes where the font's contours overlap. */
+    color: var(--color-surface-inverse);
+    -webkit-text-stroke: 2px var(--color-text-inverse);
+    paint-order: stroke fill;
+}
+
+.dot {
+    width: 0.18em;
+    aspect-ratio: 1;
+    border: 2px solid var(--color-action-accent-bg);
+    border-radius: 50%;
+}
+
+.squiggle {
+    width: 1.1em;
+    height: 0.5em;
+    overflow: visible;
+    fill: none;
+    stroke: var(--color-action-accent-bg);
+    stroke-width: 10;
+    stroke-linecap: round;
+}
+
+.cards {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0;
+    box-sizing: border-box;
+    width: min(100%, var(--about-values-stack-width));
+    justify-self: center;
+    padding: 0 max(var(--container-gutter), var(--space-md));
+    list-style: none;
+}
+
+.cards li {
+    --card-rotation: -2deg;
+    --card-offset: 0rem;
+
+    display: grid;
+    rotate: var(--card-rotation);
+    translate: 0 var(--card-offset);
+    margin-inline-end: var(--space-xs);
+}
+
+.card {
+    display: grid;
+    align-content: start;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-xs) var(--about-values-heading-gap);
+    padding: var(--space-md);
+    border-radius: var(--radius-xl);
+    background: var(--color-surface-accent-subtle);
+    color: var(--color-action-accent-text);
+}
+
+.cards li:nth-child(2) .card {
+    background: var(--color-action-accent-bg);
+}
+
+.cards li:nth-child(3) .card {
+    background: var(--color-surface-raised);
+}
+
+/* The icon sits in a round badge that contrasts with its card. */
+.icon {
+    display: grid;
+    place-items: center;
+    width: var(--about-values-badge-size);
+    aspect-ratio: 1;
+    margin-bottom: var(--space-0);
+    border-radius: var(--radius-circle);
+    background: var(--color-surface-raised);
+}
+
+.cards li:nth-child(3) .icon {
+    background: var(--color-surface-accent-subtle);
+}
+
+.drawing {
+    width: var(--about-values-icon-size);
+    height: var(--about-values-icon-size);
+    overflow: visible;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.drawing path {
+    stroke-dasharray: 1;
+}
+
+.cards h3,
+.cards p {
+    margin: 0;
+}
+
+.cards h3 {
+    font-size: var(--type-h3);
+    line-height: var(--line-height-type-h3);
+    text-wrap: balance;
+}
+
+.cards p {
+    grid-column: 1 / -1;
+    font-size: var(--type-body);
+    line-height: var(--line-height-normal);
+}
+
+.cards li:nth-child(2) {
+    --card-rotation: 2deg;
+    margin-inline: var(--space-xs) 0;
+}
+
+.cards li:nth-child(3) {
+    --card-rotation: -1deg;
+}
+
+@media (min-width: 64rem) {
+    .values {
+        gap: var(--space-lg);
+        padding-block: var(--space-section-sm);
+    }
+
+    .marquee {
+        gap: var(--space-2xs);
+    }
+
+    .half,
+    .pair {
+        gap: var(--space-xl);
+    }
+
+    .half {
+        padding-right: var(--space-xl);
+    }
+
+    .cards {
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: var(--space-sm) var(--container-gutter);
+    }
+
+    .cards li {
+        --card-rotation: -3deg;
+        margin-inline: 0;
+    }
+
+    .cards li:nth-child(2) {
+        --card-rotation: 2deg;
+        --card-offset: var(--space-md);
+        margin-inline: 0;
+    }
+
+    .cards li:nth-child(3) {
+        --card-rotation: -1.5deg;
+    }
+
+    .card {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: var(--space-xs);
+    }
+
+    .cards h3 {
+        text-wrap: wrap;
+    }
+
+    .icon {
+        width: var(--space-2xl);
+        margin-bottom: var(--space-md);
+    }
+}
+
+@media (min-width: 80rem) {
+    .values {
+        gap: var(--space-xl);
+        padding-block: var(--space-section-padding);
+    }
+
+    .card {
+        padding: var(--space-lg);
+    }
+
+    .icon {
+        width: var(--space-3xl);
+        margin-bottom: var(--space-lg);
+    }
+
+    .drawing {
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+}
+
+/* The card straightens, lifts, and its drawing is traced again. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    /* Keep the hover target fixed while the visible card moves. */
+    .card {
+        pointer-events: none;
+        transition: transform var(--duration-deliberate) var(--ease-standard);
+    }
+
+    .cards li:hover .card {
+        transform: rotate(calc(-1 * var(--card-rotation)))
+            translateY(calc(-1 * (var(--space-md) + var(--card-offset))));
+    }
+
+    .cards li:hover .drawing path {
+        animation: trace 1.4s var(--ease-standard);
+    }
+}
+
+@keyframes trace {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes slide {
+    to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .row {
+        animation: none;
+    }
+}
