@@ -33,6 +33,12 @@
     --container-wide: 82.5rem; /* 1320px — showcase / portfolio */
     --container-full: 100%;
 
+    /* Let the stacked founder story and portrait grow together. */
+    --about-story-portrait-width: var(--container-narrow);
+    --about-story-copy-gap: var(--space-sm);
+    --about-story-signature-gap: var(--space-2xs);
+    --about-story-media-gap: var(--space-md);
+
     --about-values-stack-width: 32rem;
     /* Give headings more room on 320–400px phones. */
     --about-values-badge-size: clamp(var(--space-lg), calc(20vw - var(--space-lg)), var(--space-xl));
@@ -117,6 +123,15 @@
 @media (min-width: 48rem) {
     :root {
         --container-gutter: var(--space-lg);
+    }
+}
+
+@media (min-width: 64rem) {
+    :root {
+        --about-story-portrait-width: 28rem;
+        --about-story-copy-gap: var(--space-md);
+        --about-story-signature-gap: var(--space-xl);
+        --about-story-media-gap: var(--space-xl);
     }
 }
 

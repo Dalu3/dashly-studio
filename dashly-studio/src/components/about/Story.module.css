@@ -1,0 +1,115 @@
+/* Same page surface and column edges as the sections around it. */
+.story {
+    display: grid;
+    gap: var(--about-story-media-gap);
+    /* The header's edges: under the logo and "Let's Talk". */
+    padding: var(--space-section-padding)
+        max(var(--container-gutter), (100% - var(--container-wide)) / 2);
+    background: var(--color-surface-page);
+}
+
+.copy {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: var(--about-story-copy-gap);
+    width: 100%;
+    max-width: var(--about-story-portrait-width);
+    justify-self: center;
+}
+
+.copy p,
+.heading {
+    margin: 0;
+}
+
+.heading {
+    composes: title from "./SectionTypography.module.css";
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-type-display);
+    text-wrap: balance;
+}
+
+.headingAccent {
+    display: block;
+    color: var(--color-text-accent);
+}
+
+.text {
+    composes: description from "./SectionTypography.module.css";
+    color: var(--color-text-secondary);
+}
+
+.name strong,
+.name span {
+    display: block;
+}
+
+.desktopName {
+    display: none;
+}
+
+.profile {
+    display: grid;
+    gap: var(--space-sm);
+    width: 100%;
+    max-width: var(--about-story-portrait-width);
+    margin: 0;
+    place-self: center;
+}
+
+.name strong {
+    font-size: var(--type-lead);
+}
+
+.name span {
+    color: var(--color-text-secondary);
+    font-size: var(--type-body);
+    line-height: var(--line-height-normal);
+}
+
+.linkedinCursor {
+    width: var(--space-3xl);
+    height: var(--space-3xl);
+}
+
+.portraitLink {
+    display: block;
+    width: 100%;
+    max-width: var(--about-story-portrait-width);
+    place-self: center;
+    border-radius: var(--radius-xl);
+}
+
+.portrait {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-xl);
+}
+
+/* Keep the introduction together and centre it beside the portrait. */
+@media (min-width: 64rem) {
+    .story {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        column-gap: var(--space-3xl);
+    }
+
+    .copy {
+        max-width: var(--measure-default);
+        justify-self: start;
+    }
+
+    .text {
+        max-width: calc(var(--measure-narrow) - var(--space-2xs));
+    }
+
+    .copy .desktopName {
+        display: block;
+        margin-top: var(--about-story-signature-gap);
+    }
+
+    .profile .name {
+        display: none;
+    }
+}

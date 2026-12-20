@@ -4,18 +4,26 @@ import { createPortal } from "react-dom";
 import styles from "./ProjectCard.module.css";
 import { useProjectCardCursor } from "./useProjectCardCursor";
 
-const CURSOR_WORD_OFFSETS = ["0%", "33.333%", "66.667%"] as const;
+/* Length of the r=30 circle the words run round. */
+const CURSOR_PATH_LENGTH = 2 * Math.PI * 30;
 
 interface ProjectDiscoverCursorProps {
     targetRef: RefObject<HTMLElement | null>;
     enabled: boolean;
     followAcrossCarousel?: boolean;
+    label?: string;
+    /* How many times the label goes round: fewer for a longer one. */
+    repeats?: number;
+    className?: string;
 }
 
 export function ProjectDiscoverCursor({
     targetRef,
     enabled,
     followAcrossCarousel = false,
+    label = "DISCOVER",
+    repeats = 3,
+    className,
 }: ProjectDiscoverCursorProps) {
     const cursorRef = useRef<HTMLSpanElement>(null);
     const cursorPathId = `project-card-cursor-${useId().replace(/:/g, "")}`;
@@ -26,7 +34,7 @@ export function ProjectDiscoverCursor({
         ? createPortal(
               <span
                   ref={cursorRef}
-                  className={styles.cursor}
+                  className={[styles.cursor, className].filter(Boolean).join(" ")}
                   data-project-cursor=""
                   data-active="false"
                   aria-hidden="true"
@@ -40,13 +48,19 @@ export function ProjectDiscoverCursor({
                                   d="M 50,50 m -30,0 a 30,30 0 1,1 60,0 a 30,30 0 1,1 -60,0"
                               />
                           </defs>
-                          {CURSOR_WORD_OFFSETS.map((startOffset) => (
-                              <text key={startOffset} className={styles.cursorText}>
+                          {Array.from({ length: repeats }, (_, index) => (
+                              <text key={index} className={styles.cursorText}>
                                   <textPath
                                       href={`#${cursorPathId}`}
-                                      startOffset={startOffset}
+                                      startOffset={`${(index * 100) / repeats}%`}
+                                      /* Spaces the words evenly round the circle. */
+                                      textLength={
+                                          label === "DISCOVER" || repeats === 1
+                                              ? undefined
+                                              : CURSOR_PATH_LENGTH / repeats - 3
+                                      }
                                   >
-                                      DISCOVER <tspan className={styles.cursorSeparator}>·</tspan>
+                                      {label} <tspan className={styles.cursorSeparator}>·</tspan>
                                   </textPath>
                               </text>
                           ))}

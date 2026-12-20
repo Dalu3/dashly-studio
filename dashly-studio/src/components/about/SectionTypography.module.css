@@ -1,0 +1,20 @@
+/* User-approved match to Home's Packages, Process and Testimonials titles.
+   Keep this breakpoint mapping shared across About's main section headings. */
+.title {
+    font-size: var(--type-h2);
+    letter-spacing: var(--letter-spacing-wide);
+}
+
+/* Standard section introductions use Home's Packages description spacing. */
+.description {
+    font-size: var(--type-body);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-normal);
+    letter-spacing: var(--letter-spacing-normal);
+}
+
+@media (min-width: 64rem) {
+    .title {
+        font-size: var(--font-size-4xl);
+    }
+}

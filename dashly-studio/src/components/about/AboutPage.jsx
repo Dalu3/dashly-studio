@@ -1,5 +1,6 @@
 import styles from "./AboutPage.module.css";
 import LightStreaks from "./LightStreaks.jsx";
+import Story from "./Story.jsx";
 
 function AboutPage() {
     return (
@@ -19,6 +20,8 @@ function AboutPage() {
                     </p>
                 </div>
             </section>
+
+            <Story />
         </main>
     );
 }

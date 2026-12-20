@@ -109,6 +109,17 @@ By explicit request, the About page first-screen headline uses
 hero use `--type-about-metadata` (13px at 375px, scaling linearly to 15px at
 1024px and remaining at 15px on larger screens).
 
+By explicit request, the About founder story's heading matches Home's Packages,
+Process and Testimonials headings at every viewport: `--type-h2` below 64rem
+and the existing `--font-size-4xl` from 64rem, capped at 59.2px. This approved
+reuse of the frozen legacy size is centralized in
+`src/components/about/SectionTypography.module.css`. The heading uses
+`--letter-spacing-wide`. The founder story description uses `--type-body`
+and regular weight, with spacing matching Home's Packages descriptions:
+`--line-height-normal` and `--letter-spacing-normal`. The founder's name
+uses `--type-lead`, with the job title using `--type-body`. Both sit below the
+portrait on mobile and tablet, and below the introduction from 64rem.
+
 The four Services journey step descriptions use the existing 18px
 `--type-document-body` size as a scoped exception requested by the user.
 
