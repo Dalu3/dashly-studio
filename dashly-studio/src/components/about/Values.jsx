@@ -6,33 +6,33 @@ const SQUIGGLE = buildCoil(2);
 // Each card has a line icon (100 × 100) that draws itself on hover.
 const VALUES = [
     {
-        title: "Made for you",
-        text: "Every website is built around how your business works, not squeezed into a template.",
-        // A pencil and sparkle: an original design crafted for each business.
+        title: "Quality first",
+        text: "We care about every detail, from creative design to functionality and performance.",
+        // A quality seal with a check mark.
         drawing: [
-            "M17 65L57 25Q65 17 73 25L77 29Q85 37 77 45L37 85L14 88Z",
-            "M51 31L71 51M17 65L37 85",
-            "M78 61Q80 73 92 75Q80 77 78 89Q76 77 64 75Q76 73 78 61Z",
-            "M26 12Q27 20 35 21Q27 22 26 30Q25 22 17 21Q25 20 26 12Z",
+            "M50 11L59 18L70 17L74 27L84 32L82 43L89 50L82 59L84 69L74 73L70 83L59 82L50 89L41 82L30 83L26 73L16 69L18 59L11 50L18 43L16 32L26 27L30 17L41 18Z",
+            "M33 50L45 62L68 38",
         ],
     },
     {
-        title: "Clear from the start",
-        text: "You get a fixed quote before work begins, so the price only changes if the scope does.",
-        // A signed-off quote: the price is agreed before work begins.
+        title: "Transparency & trust",
+        text: "We believe in honest communication and clear pricing at every stage.",
+        // Overlapping speech bubbles: transparent, two-way communication.
         drawing: [
-            "M33 12H67Q80 12 80 25V75Q80 88 67 88H33Q20 88 20 75V25Q20 12 33 12Z",
-            "M61 33C61 20 42 20 42 34V40C42 46 39 49 35 51H62M35 39H54",
-            "M37 69L46 77L64 62",
+            "M73 34H79Q89 34 89 44V67Q89 77 79 77H72V88L56 77H49Q39 77 39 67V60",
+            "M22 14H61Q73 14 73 26V48Q73 60 61 60H39L20 73V60Q10 59 10 48V26Q10 14 22 14Z",
+            "M25 31H58M25 44H47",
         ],
     },
     {
-        title: "Here after launch",
-        text: "Two weeks of free fixes after launch, then an optional monthly care plan.",
-        // A heart inside a conversation bubble: ongoing, personal care.
+        title: "Long-term thinking",
+        text: "We build flexible digital solutions that support your business and its long-term growth.",
+        // A growing seedling: building for the future.
         drawing: [
-            "M50 13C72 13 88 27 88 46S72 79 50 79C44 79 38 78 33 76L18 85Q14 87 16 82L20 66C15 60 12 53 12 46C12 27 28 13 50 13Z",
-            "M50 62C43 57 31 49 31 40C31 29 44 27 50 37C56 27 69 29 69 40C69 49 57 57 50 62Z",
+            "M50 85V49",
+            "M50 60C28 60 14 47 14 23C37 23 50 36 50 60Z",
+            "M50 49C50 25 65 12 86 12C86 35 73 49 50 49Z",
+            "M22 88Q50 78 78 88",
         ],
     },
 ];
