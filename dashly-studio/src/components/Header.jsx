@@ -11,9 +11,8 @@ import { SERVICES_PAGES_ENABLED } from "../data/services.js";
 // A link is either an in-page section (`hash`) or another page (`path`).
 const navLinks = [
     { label: "Work", hash: "#work" },
+    { label: "About", path: "/about/" },
     ...(SERVICES_PAGES_ENABLED ? [{ label: "Services", path: "/services/" }] : []),
-    { label: "Stages", hash: "#stages" },
-    { label: "FAQ", hash: "#faq" },
     { label: "Price Estimator", hash: "#estimator" },
 ];
 
@@ -21,11 +20,10 @@ const navLinks = [
 const navLink = (label) => navLinks.find((link) => link.label === label);
 const mobileNavLinks = [
     navLink("Work"),
+    navLink("About"),
     navLink("Services"),
-    navLink("Stages"),
     { label: "Testimonials", hash: "#testimonials" },
     { label: "Blog", path: "/blog/" },
-    navLink("FAQ"),
     navLink("Price Estimator"),
 ].filter(Boolean);
 

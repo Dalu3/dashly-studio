@@ -104,6 +104,11 @@ values at every viewport.
 
 ### Mandatory rules
 
+By explicit request, the About page first-screen headline uses
+`--type-about-hero-display` (34px at 320px, 38px at 375px, 120px at 1440px). The studio and location labels in this
+hero use `--type-about-metadata` (13px at 375px, scaling linearly to 15px at
+1024px and remaining at 15px on larger screens).
+
 The four Services journey step descriptions use the existing 18px
 `--type-document-body` size as a scoped exception requested by the user.
 

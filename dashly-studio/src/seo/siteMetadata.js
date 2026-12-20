@@ -138,7 +138,16 @@ export const articlePages = JOURNAL_ARTICLES.map((article) => ({
     updatedAt: article.updatedAt,
 }));
 
+// noindex (and out of the sitemap) until the copy is approved.
+export const aboutPage = {
+    key: "about", kind: "about", path: "/about/",
+    title: "About Us | Dashly Studio",
+    description: "Dashly Studio is an Aberdeen web design and development studio building custom websites for businesses across the UK.",
+    robots: PAGE_ROBOTS_NOINDEX, indexable: false,
+};
+
 export const pageMetadata = {
+    [aboutPage.key]: aboutPage,
     [homePage.key]: homePage,
     ...(SERVICES_PAGES_ENABLED
         ? {

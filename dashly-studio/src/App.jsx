@@ -30,6 +30,7 @@ const Privacy = lazy(() => import("./components/Privacy.jsx"));
 const Terms = lazy(() => import("./components/Terms.jsx"));
 const JournalPage = lazy(() => import("./components/journal/JournalPage"));
 const ArticlePage = lazy(() => import("./components/journal/ArticlePage"));
+const AboutPage = lazy(() => import("./components/about/AboutPage"));
 const LazyServicesPage = lazy(loadServicesPage);
 const ServiceDetailPage = lazy(() => import("./components/pendulum/ServiceDetailPage"));
 
@@ -180,6 +181,18 @@ function AppFrame({ pathname }) {
                     ) : (
                         <ArticlePage slug={page.slug} />
                     )}
+                </Suspense>
+                <Footer />
+            </>
+        );
+    }
+
+    if (page.kind === "about") {
+        return (
+            <>
+                <Header />
+                <Suspense fallback={<RouteLoader />}>
+                    <AboutPage />
                 </Suspense>
                 <Footer />
             </>

@@ -444,6 +444,9 @@ function renderStaticFallback(page) {
             ? renderServicesFallback()
         : page.kind === "service-detail"
             ? renderServiceDetailFallback(page)
+        : page.kind === "about"
+            ? `<main id="main-content"><h1>The story behind Dashly Studio</h1><p>${escapeHtml(page.description)}</p>
+                <p>${renderLink("/#contact", "Let’s talk")}</p></main>`
         : page.kind === "journal"
             ? renderJournalFallback()
         : page.kind === "article"
