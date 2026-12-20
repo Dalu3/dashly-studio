@@ -1,0 +1,275 @@
+.stage {
+    display: grid;
+    gap: var(--space-md);
+    padding: var(--space-section-padding)
+        max(var(--container-gutter), (100% - var(--container-default)) / 2);
+}
+
+.title {
+    composes: title from "./SectionTypography.module.css";
+    margin: 0;
+    line-height: var(--line-height-tight);
+}
+
+.intro {
+    display: grid;
+    gap: var(--space-lg);
+    min-width: 0;
+}
+
+.options {
+    display: grid;
+    gap: var(--space-3xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.option {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-md);
+    width: 100%;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-family: inherit;
+    font-size: var(--type-body);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-type-body);
+    text-align: start;
+    cursor: pointer;
+    transition: var(--transition-colors);
+}
+
+.optionNumber {
+    color: inherit;
+    font-size: var(--type-small);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--font-weight-semibold);
+}
+
+.option:not([aria-current="true"]):hover {
+    background: var(--color-surface-raised);
+    color: var(--color-text-primary);
+}
+
+.option[aria-current="true"] {
+    border-color: var(--color-action-accent-bg);
+    background: var(--color-surface-accent-subtle);
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+.option:focus-visible {
+    outline: 1px solid var(--color-focus-ring);
+    outline-offset: var(--space-3xs);
+}
+
+.deck {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: 100%;
+    padding: var(--space-md);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-xl);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-sm);
+    color: var(--color-text-primary);
+}
+
+.deck > li:nth-child(even) .card {
+    background: linear-gradient(120deg, var(--color-surface-raised), var(--color-surface-accent-subtle));
+    border-color: var(--color-border-subtle);
+}
+
+.card h3,
+.card p {
+    margin: 0;
+}
+
+.body {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.visual {
+    order: -1;
+    overflow: hidden;
+    aspect-ratio: var(--about-audience-visual-ratio);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-inverse);
+}
+
+.visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card h3 {
+    font-size: var(--type-h3);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-type-h3);
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+.text {
+    max-width: var(--about-audience-text-width);
+    color: var(--color-text-secondary);
+    font-size: var(--type-body);
+    line-height: var(--line-height-normal);
+}
+
+.foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    position: relative;
+    margin-top: auto;
+    padding-top: var(--space-xl);
+}
+
+.foot::before {
+    content: "";
+    position: absolute;
+    top: var(--space-md);
+    right: 0;
+    left: 0;
+    border-top: 1px solid var(--color-border-subtle);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tags li {
+    padding: var(--space-3xs) var(--space-2xs);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-secondary);
+    font-size: var(--type-small);
+}
+
+.card .talk {
+    margin-left: auto;
+    font-size: var(--type-body);
+    line-height: var(--line-height-type-body);
+}
+
+@media (min-width: 48rem) {
+    .deck {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Pin the previous desktop composition while the cards scroll off the stack. */
+@media (min-width: 64rem) and (min-height: 44rem) and (prefers-reduced-motion: no-preference) {
+    .track {
+        position: relative;
+        height: calc(100svh + (var(--count) - 1) * var(--about-audience-card-scroll));
+    }
+
+    .stage {
+        position: absolute;
+        inset: 0 0 auto;
+        align-content: center;
+        box-sizing: border-box;
+        height: 100svh;
+        overflow: hidden;
+        grid-template-columns: minmax(0, 1fr) minmax(0, var(--about-audience-stack-width));
+        justify-content: space-between;
+        align-items: start;
+        column-gap: var(--space-xl);
+    }
+
+    .track[data-pin="pinned"] .stage {
+        position: fixed;
+    }
+
+    .track[data-pin="after"] .stage {
+        top: auto;
+        bottom: 0;
+    }
+
+    .intro {
+        align-self: center;
+    }
+
+    .deck {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        isolation: isolate;
+    }
+
+    .deck > li {
+        --gone: clamp(0, var(--cards, 0) * (var(--count) - 1) - var(--index), 1);
+        --depth: clamp(0, var(--index) - var(--cards, 0) * (var(--count) - 1), 3);
+        z-index: calc(var(--count) - var(--index));
+        grid-area: 1 / 1;
+        transform: translate(
+            calc(var(--gone) * -12%),
+            calc(var(--gone) * -130svh + var(--depth) * var(--space-sm))
+        ) rotate(calc(var(--gone) * -14deg)) scale(calc(1 - var(--depth) * 0.05));
+        transform-origin: bottom center;
+    }
+
+    .deck > li:focus-within {
+        z-index: var(--z-raised);
+        transform: none;
+    }
+
+    .card {
+        min-height: min(var(--about-audience-card-height), calc(100svh - var(--about-audience-card-clearance)));
+        padding: var(--space-lg);
+    }
+
+    .body {
+        grid-template-columns: minmax(0, 1fr) minmax(0, var(--about-audience-visual-width));
+        align-items: center;
+    }
+
+    .body h3 {
+        grid-column: 1 / -1;
+    }
+
+    .visual {
+        order: 0;
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .text {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .foot {
+        gap: var(--space-sm);
+        padding-top: var(--space-xl);
+    }
+
+    .foot::before {
+        top: var(--space-md);
+    }
+}

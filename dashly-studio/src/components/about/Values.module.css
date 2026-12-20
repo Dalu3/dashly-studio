@@ -1,8 +1,8 @@
 .values {
     grid-template-columns: minmax(0, 1fr);
     display: grid;
-    gap: var(--space-md);
-    padding-block: min(var(--space-section-sm), var(--space-section-padding));
+    gap: var(--space-xl);
+    padding-block: var(--space-section-padding);
     overflow: hidden;
     background: var(--color-surface-inverse);
     color: var(--color-text-inverse);
@@ -18,9 +18,9 @@
 }
 
 .marquee {
+    composes: textSize from "../selected-work/Marquee.module.css";
     display: grid;
     gap: var(--space-3xs);
-    font-size: var(--type-display-marquee);
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-tight);
     text-transform: uppercase;
@@ -30,7 +30,7 @@
 .row {
     display: flex;
     width: max-content;
-    animation: slide 60s linear infinite;
+    animation: slide var(--about-values-marquee-duration) var(--ease-linear) infinite;
 }
 
 /* The top row travels right, the bottom one left. */
@@ -40,7 +40,7 @@
 
 /* Starts the bottom row a little along, so the two never line up. */
 .row:not([data-reverse]) {
-    animation-delay: -11s;
+    animation-delay: calc(var(--about-values-marquee-duration) * -11 / 60);
 }
 
 .half,
@@ -85,7 +85,7 @@
     box-sizing: border-box;
     width: min(100%, var(--about-values-stack-width));
     justify-self: center;
-    padding: 0 max(var(--container-gutter), var(--space-md));
+    padding: 0 var(--space-md);
     list-style: none;
 }
 
@@ -101,6 +101,7 @@
 
 .card {
     display: grid;
+    scale: var(--about-values-card-scale);
     align-content: start;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
@@ -178,7 +179,6 @@
 @media (min-width: 64rem) {
     .values {
         gap: var(--space-lg);
-        padding-block: var(--space-section-sm);
     }
 
     .marquee {
@@ -197,7 +197,11 @@
     .cards {
         width: 100%;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        padding: var(--space-sm) var(--container-gutter);
+        /* Match the floating navigation's inner content edges. */
+        padding: var(--space-sm) max(
+            calc(2 * var(--container-gutter) + 1px),
+            calc((100% - var(--container-wide)) / 2 + 1px)
+        );
     }
 
     .cards li {
@@ -234,7 +238,6 @@
 @media (min-width: 80rem) {
     .values {
         gap: var(--space-xl);
-        padding-block: var(--space-section-padding);
     }
 
     .card {

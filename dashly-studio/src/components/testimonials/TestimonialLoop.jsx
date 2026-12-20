@@ -45,7 +45,7 @@ const HOME_COPY = 2;
  * Decorative copy only (aria-hidden); the section renders an accessible,
  * static list of the same reviews for assistive technology.
  */
-export function TestimonialLoop({ children, className = "" }) {
+export function TestimonialLoop({ children, className = "", reverse = false }) {
     const rootRef = useRef(null);
     const trackRef = useRef(null);
     const copyRef = useRef(null);
@@ -63,7 +63,7 @@ export function TestimonialLoop({ children, className = "" }) {
         // phones round scroll offsets to whole (device) pixels and update
         // them on the main thread, which made a 28px/s drift step and stutter.
         // A transform is composited and moves smoothly at any speed.
-        let drift = 0; // px, within (-copyWidth, 0]
+        let drift = 0; // px, within (-copyWidth, copyWidth)
         let lastSeen = -1; // scrollLeft after our last write or the last movement
         let frame = 0;
         let lastTime = 0;
@@ -121,10 +121,10 @@ export function TestimonialLoop({ children, className = "" }) {
                 if (!resumedAt) resumedAt = time;
                 const ramp = Math.min(1, (time - resumedAt) / RESUME_RAMP);
                 // A brief linear ramp: no jerk, but visibly moving at once.
-                const speed = AUTO_SPEED * ramp;
+                const speed = AUTO_SPEED * ramp * (reverse ? -1 : 1);
                 drift -= (speed * elapsedMs) / 1000;
                 // Copies are identical, so jumping back one copy is invisible.
-                if (drift <= -copyWidth) drift += copyWidth;
+                drift %= copyWidth;
                 applyDrift();
             }
 
@@ -277,7 +277,7 @@ export function TestimonialLoop({ children, className = "" }) {
             root.removeEventListener("touchcancel", onTouchEnd);
             root.removeEventListener("scroll", onScroll);
         };
-    }, []);
+    }, [reverse]);
 
     return (
         <div

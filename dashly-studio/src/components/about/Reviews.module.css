@@ -1,0 +1,16 @@
+.row {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin-inline: calc(-1 * var(--about-clients-gutter));
+}
+
+/* The shared carousel already includes space for card shadows. */
+.row > * > * {
+    margin-block-start: 0;
+}
+
+@media (min-width: 64rem) {
+    .row {
+        margin-inline: calc(-100% * 7 / 86);
+    }
+}

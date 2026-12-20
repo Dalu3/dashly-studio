@@ -21,6 +21,9 @@
     --duration-slower: 650ms;
     --duration-deliberate: 900ms;
 
+    /* About Values marquee completes a shorter cycle on phones. */
+    --about-values-marquee-duration: 30s;
+
     /* Viewport positions for copy that reveals as it is read. */
     --scroll-reading-start: 0.8;
     --scroll-reading-end: 0.25;
@@ -49,6 +52,12 @@
     /* Only for elements whose animated properties genuinely vary. Prefer the
        specific tokens above — `all` forces the browser to watch every property. */
     --transition-all: all var(--duration-normal) var(--ease-standard);
+}
+
+@media (min-width: 48rem) {
+    :root {
+        --about-values-marquee-duration: 60s;
+    }
 }
 
 /**

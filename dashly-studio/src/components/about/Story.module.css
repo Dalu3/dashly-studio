@@ -14,7 +14,7 @@
     justify-items: start;
     gap: var(--about-story-copy-gap);
     width: 100%;
-    max-width: var(--about-story-portrait-width);
+    max-width: var(--container-narrow);
     justify-self: center;
 }
 
@@ -88,10 +88,20 @@
     border-radius: var(--radius-xl);
 }
 
+@media (min-width: 48rem) and (max-width: 63.999rem) {
+    .profile {
+        max-width: var(--container-narrow);
+    }
+
+    .portraitLink {
+        justify-self: start;
+    }
+}
+
 /* Keep the introduction together and centre it beside the portrait. */
 @media (min-width: 64rem) {
     .story {
-        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, var(--about-story-portrait-width));
         column-gap: var(--space-3xl);
     }
 

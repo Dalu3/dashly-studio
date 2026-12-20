@@ -7,9 +7,9 @@ import sectionStyles from "../testimonials/Testimonials.module.css";
 
 const articles = getLatestArticles();
 
-export function HomeJournal() {
+export function HomeJournal({ blendTop = false }: { blendTop?: boolean }) {
     return (
-        <section className={styles.root} aria-labelledby="home-journal-title">
+        <section className={blendTop ? `${styles.root} ${styles.blendTop}` : styles.root} aria-labelledby="home-journal-title">
             <div className={styles.container}>
                 <header className={styles.header}>
                     <h2 id="home-journal-title" className={sectionStyles.title}>Blog &amp; insights</h2>

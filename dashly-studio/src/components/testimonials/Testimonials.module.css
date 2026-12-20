@@ -7,13 +7,18 @@
  * roles only (see DEVELOPMENT.md).
  */
 
-.root {
+/* The card row, also used on the About page. */
+.cards {
     /* Card geometry — a share of the viewport on phones so the next card
        peeks in, capped at the reference width on desktop. */
     --testimonial-card-width: clamp(16.5rem, 80vw, 26rem);
     --testimonial-card-gap: clamp(var(--space-sm), 0.4rem + 2vw, var(--space-lg));
     --carousel-gap: var(--testimonial-card-gap);
 
+    color: var(--color-text-primary);
+}
+
+.root {
     position: relative;
     /* Top: the dark Stages block above ends on its own background, so its
        bottom padding is not visible white space here — this section carries
@@ -216,19 +221,19 @@
 
 /* DragCarousel hides the cursor on desktop for Selected Work's custom
    DISCOVER cursor. This section has no custom cursor, so restore grab. */
-.root .carousel,
-.root .carousel * {
+.cards .carousel,
+.cards .carousel * {
     cursor: grab;
 }
 
-.root .carousel:active,
-.root .carousel:active * {
+.cards .carousel:active,
+.cards .carousel:active * {
     cursor: grabbing;
 }
 
 /* Cards that open the Google reviews on tap or click. */
-.root .cardLinked,
-.root .cardLinked * {
+.cards .cardLinked,
+.cards .cardLinked * {
     cursor: pointer;
 }
 

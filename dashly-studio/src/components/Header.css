@@ -133,6 +133,11 @@
         );
         padding-inline: var(--container-gutter);
     }
+
+    .glass-navbar--scrolling,
+    .glass-navbar--floating {
+        inset-inline: var(--container-gutter);
+    }
 }
 
 /* The compact navigation is shared by phone and tablet. Laptop navigation

@@ -109,16 +109,38 @@ By explicit request, the About page first-screen headline uses
 hero use `--type-about-metadata` (13px at 375px, scaling linearly to 15px at
 1024px and remaining at 15px on larger screens).
 
-By explicit request, the About founder story's heading matches Home's Packages,
-Process and Testimonials headings at every viewport: `--type-h2` below 64rem
-and the existing `--font-size-4xl` from 64rem, capped at 59.2px. This approved
-reuse of the frozen legacy size is centralized in
-`src/components/about/SectionTypography.module.css`. The heading uses
-`--letter-spacing-wide`. The founder story description uses `--type-body`
-and regular weight, with spacing matching Home's Packages descriptions:
-`--line-height-normal` and `--letter-spacing-normal`. The founder's name
-uses `--type-lead`, with the job title using `--type-body`. Both sit below the
-portrait on mobile and tablet, and below the introduction from 64rem.
+By explicit request, About's main section headings (clients statement
+"Trusted by businesses like yours", founder story,
+Why Dashly Studio, capabilities and audience) match Home's Packages, Process
+and Testimonials headings at every viewport: `--type-h2` below 64rem and the
+existing `--font-size-4xl` from 64rem, capped at 59.2px. This approved reuse of
+the frozen legacy size is centralized in
+`src/components/about/SectionTypography.module.css`; do not duplicate the
+breakpoint mapping in individual sections. The About hero keeps its separate
+display role. By explicit request, the decorative Values marquee matches
+Selected Work at every viewport using the shared `textSize` class in
+`src/components/selected-work/Marquee.module.css`. Descriptions use
+`--type-body`; card headings and supporting metadata retain their own roles.
+Section-heading letter spacing also matches Home's `--letter-spacing-wide`.
+Standard About section introductions (founder story and Why Dashly Studio)
+use `--type-body` and regular weight, with spacing matching Home's Packages
+descriptions: `--line-height-normal` and `--letter-spacing-normal`. This shared
+description composition is in `SectionTypography.module.css`.
+The founder's name and job title sit below the portrait on mobile and tablet,
+and below the introduction from 64rem.
+
+The user-approved About typography alignment maps Capabilities card headings
+to `--type-h3`. By subsequent explicit request, its service lists match Home's
+testimonial card body sizes (14px below 64rem, 16px from 64rem) using the
+existing `--type-article-body` token.
+About comparison-card lists and text CTAs use `--type-body`, scoped to About
+so shared components on other pages are unaffected. Review prose matches
+Home's approved 14px / 16px sizes using the existing `--type-article-body`
+token; review author names and source metadata use `--type-small`.
+The founder's name remains a prominent identity signature (`--type-lead`),
+with the job title in `--type-body` (subsequently enlarged at the user's
+explicit request for readability). Decorative review-logo initials and
+the circular review badge retain their display roles.
 
 The four Services journey step descriptions use the existing 18px
 `--type-document-body` size as a scoped exception requested by the user.

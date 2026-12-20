@@ -48,6 +48,23 @@
     padding-inline-end: var(--marquee-gap, var(--space-lg));
 }
 
+/* Shared display size for Selected Work and Our Values. */
+.textSize {
+    font-size: var(--type-h2);
+}
+
+@media (max-width: 20rem) {
+    .textSize {
+        font-size: var(--type-h3);
+    }
+}
+
+@media (min-width: 64rem) {
+    .textSize {
+        font-size: var(--font-size-4xl);
+    }
+}
+
 @keyframes marquee-shift {
     from {
         transform: translate3d(0, 0, 0);

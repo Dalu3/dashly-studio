@@ -79,9 +79,9 @@
 }
 
 .tickerText {
+    composes: textSize from "./Marquee.module.css";
     display: block;
     font-family: var(--font-family-sans);
-    font-size: var(--type-h2);
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-none);
     letter-spacing: var(--letter-spacing-tighter);
@@ -99,23 +99,11 @@
     margin-block-start: clamp(var(--space-lg), 1rem + 3vw, var(--space-2xl));
 }
 
-@media (max-width: 20rem) {
-    .tickerText {
-        font-size: var(--type-h3);
-    }
-}
-
-/* The ticker is decorative, so it uses the existing compact heading token
-   while the real h2 above carries the section's accessible heading. */
 @media (min-width: 64rem) {
     .ticker {
         /* Match the Hero display scale while keeping the repeated words close
            enough to read as a single continuous line. */
         --marquee-gap: var(--space-lg);
         --marquee-speed-factor: 1;
-    }
-
-    .tickerText {
-        font-size: var(--font-size-4xl);
     }
 }

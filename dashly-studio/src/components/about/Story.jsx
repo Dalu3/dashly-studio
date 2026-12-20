@@ -56,8 +56,8 @@ export default function Story() {
                         className={styles.portrait}
                         src={founderPhoto}
                         alt="Daria Lysunets, founder of Dashly Studio, working on a laptop"
-                        width="1080"
-                        height="1110"
+                        width="1200"
+                        height="1200"
                         loading="lazy"
                     />
                 </a>

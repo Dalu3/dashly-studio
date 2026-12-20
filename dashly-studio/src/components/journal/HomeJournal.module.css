@@ -6,6 +6,15 @@
     overflow: clip;
 }
 
+.blendTop {
+    background: linear-gradient(
+        to bottom,
+        var(--color-surface-page),
+        var(--color-surface-accent-subtle) var(--space-section-md),
+        var(--color-surface-page)
+    );
+}
+
 .container {
     box-sizing: border-box;
     width: 100%;
@@ -58,6 +67,10 @@
 @media (max-width: 47.999rem) {
     .root {
         padding-block: var(--space-2xl) var(--space-lg);
+    }
+
+    .blendTop {
+        padding-block: var(--space-section-padding);
     }
 
     .header {

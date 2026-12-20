@@ -120,13 +120,45 @@ function TestimonialCard({ item, index }) {
     );
 }
 
-export default function Testimonials() {
-    // Every screen size gets the slow, continuous loop (swipe, trackpad or
-    // mouse-drag to browse). Anyone who has asked the OS to reduce motion gets
-    // the still drag carousel instead.
+/* The review cards themselves, shared with the About page. Every screen size
+   gets the slow, continuous loop (swipe, trackpad or mouse-drag to browse).
+   Anyone who has asked the OS to reduce motion gets the still drag carousel
+   instead. */
+export function TestimonialCards() {
     const prefersReducedMotion = usePrefersReducedMotion();
     const useLoop = !prefersReducedMotion;
 
+    return (
+        <div className={styles.cards}>
+            {useLoop ? (
+                <>
+                    {/* Decorative moving copy (aria-hidden inside TestimonialLoop);
+                        screen readers get the same reviews once, still. */}
+                    <TestimonialLoop className={styles.loop}>
+                        <div className={styles.loopRow}>
+                            {TESTIMONIALS.map((item, index) => (
+                                <TestimonialCard key={item.id} item={item} index={index} />
+                            ))}
+                        </div>
+                    </TestimonialLoop>
+                    <div className={styles.srOnly}>
+                        {TESTIMONIALS.map((item, index) => (
+                            <TestimonialCard key={item.id} item={item} index={index} />
+                        ))}
+                    </div>
+                </>
+            ) : (
+                <DragCarousel className={styles.carousel} label="Client testimonials">
+                    {TESTIMONIALS.map((item, index) => (
+                        <TestimonialCard key={item.id} item={item} index={index} />
+                    ))}
+                </DragCarousel>
+            )}
+        </div>
+    );
+}
+
+export default function Testimonials() {
     return (
         <section
             className={styles.root}
@@ -162,30 +194,7 @@ export default function Testimonials() {
                 </header>
             </div>
 
-            {useLoop ? (
-                <>
-                    {/* Decorative moving copy (aria-hidden inside TestimonialLoop);
-                        screen readers get the same reviews once, still. */}
-                    <TestimonialLoop className={styles.loop}>
-                        <div className={styles.loopRow}>
-                            {TESTIMONIALS.map((item, index) => (
-                                <TestimonialCard key={item.id} item={item} index={index} />
-                            ))}
-                        </div>
-                    </TestimonialLoop>
-                    <div className={styles.srOnly}>
-                        {TESTIMONIALS.map((item, index) => (
-                            <TestimonialCard key={item.id} item={item} index={index} />
-                        ))}
-                    </div>
-                </>
-            ) : (
-                <DragCarousel className={styles.carousel} label="Client testimonials">
-                    {TESTIMONIALS.map((item, index) => (
-                        <TestimonialCard key={item.id} item={item} index={index} />
-                    ))}
-                </DragCarousel>
-            )}
+            <TestimonialCards />
         </section>
     );
 }
