@@ -21,10 +21,10 @@ export const PAGE_ROBOTS_NOINDEX = "noindex,follow";
 
 // Keep these URLs as the single source for structured data and the visible
 // footer links. They are intentionally the exact production URLs used by the
-// site, including the Facebook share URL currently exposed in the footer.
+// site.
 export const SOCIAL_LINKS = [
     "https://www.instagram.com/dashly__studio",
-    "https://www.facebook.com/share/1CJ437vchm/?mibextid=wwXIfr",
+    "https://www.facebook.com/dashly.studio/",
     "https://www.linkedin.com/company/dashly-studio/",
     // Structured data only: the visible links use the three entries above.
     "https://clutch.co/profile/dashly-studio",
