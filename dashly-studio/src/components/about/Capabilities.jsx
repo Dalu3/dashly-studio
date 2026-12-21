@@ -1,5 +1,8 @@
-import websitesImage from "../../assets/services/multi-page-website.webp";
+import websitesImage from "../../assets/work/dashly-studio-homepage-hello.webp";
+import shopImage from "../../assets/work/sowhite-homepage-preview.webp";
+import healthcareImage from "../../assets/work/healthcare-website-preview.webp";
 import designImage from "../../assets/work/sowhite-store-collage-en.webp";
+import { SERVICE_OFFERINGS } from "../../data/services.js";
 import { screenUrl } from "../sowhite/screenUrl.js";
 import { TextArrowAction } from "../ui/TextArrowAction.jsx";
 import styles from "./Capabilities.module.css";
@@ -17,13 +20,12 @@ const GROUPS = [
         title: "Websites",
         variant: "websites",
         image: websitesImage,
-        items: [
-            "Business website",
-            "Landing pages",
-            "Catalogue websites",
-            "Online shops",
-            "Web applications",
+        imageAlt: "Dashly Studio homepage with a soft blue hello lettering",
+        stack: [
+            { src: shopImage, alt: "SoWhite online shop homepage" },
+            { src: healthcareImage, alt: "Safe Health medical centre website on tablets and phones" },
         ],
+        items: SERVICE_OFFERINGS.map(({ label }) => label),
     },
     {
         title: "Design",
@@ -64,11 +66,11 @@ export default function Capabilities() {
     return (
         <section className={styles.section} aria-labelledby="about-capabilities">
             <h2 className={styles.heading} id="about-capabilities">
-                What we work with
+                What we work <span className={styles.accent}>with.</span>
             </h2>
 
             <div className={styles.grid}>
-                {GROUPS.map(({ title, variant, image, imageAlt = "", secondaryImage, secondaryImageAlt, items }) => (
+                {GROUPS.map(({ title, variant, image, imageAlt = "", stack, secondaryImage, secondaryImageAlt, items }) => (
                     <div className={styles.group} data-variant={variant} key={title}>
                         <div className={styles.content}>
                             <h3 className={styles.title}>{title}</h3>
@@ -90,17 +92,29 @@ export default function Capabilities() {
                             </ul>
                         </div>
                         {image && (
-                            <div className={styles.visual}>
-                                <img className={styles.preview} src={image} alt={imageAlt} loading="lazy" decoding="async" />
-                                {secondaryImage && (
-                                    <img
-                                        className={styles.secondaryPreview}
-                                        src={secondaryImage}
-                                        alt={secondaryImageAlt}
-                                        loading="lazy"
-                                        decoding="async"
-                                    />
-                                )}
+                            <div className={styles.visualSlot}>
+                                <div className={styles.visual}>
+                                    {stack?.map((shot) => (
+                                        <img
+                                            className={styles.stacked}
+                                            key={shot.src}
+                                            src={shot.src}
+                                            alt={shot.alt}
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
+                                    ))}
+                                    <img className={styles.preview} src={image} alt={imageAlt} loading="lazy" decoding="async" />
+                                    {secondaryImage && (
+                                        <img
+                                            className={styles.secondaryPreview}
+                                            src={secondaryImage}
+                                            alt={secondaryImageAlt}
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
+                                    )}
+                                </div>
                             </div>
                         )}
                     </div>

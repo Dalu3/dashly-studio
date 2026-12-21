@@ -50,7 +50,10 @@
     --about-gallery-card-ratio: 3 / 4;
     --about-gallery-photo-position: center 65%;
     --about-gallery-columns: repeat(5, minmax(0, 1fr));
-    --about-capabilities-preview-size: 21rem;
+    --about-capabilities-preview-size: 40rem;
+    --about-capabilities-supporting-columns: minmax(0, 5fr) minmax(0, 4fr);
+    --about-capabilities-supporting-preview-width: 145%;
+    --about-capabilities-menu-inset: calc(max(2 * var(--container-gutter), (100% - var(--container-wide)) / 2) + 1px);
     --about-values-stack-width: 32rem;
     --about-values-card-scale: 1;
     /* Give headings more room on 320–400px phones. */
