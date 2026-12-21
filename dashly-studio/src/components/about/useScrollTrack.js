@@ -1,9 +1,7 @@
 import { useEffect, useRef } from "react";
 
-// The body is a scroll container here, so `position: sticky` cannot pin a
-// screen. This marks a tall track as before / pinned / after, so CSS can fix its
-// first child in place, and publishes how far the track has been scrolled (0 to
-// 1) on the parent as `property`. The value eases, so the motion glides.
+// Publish progress along the sticky stage's scroll track (0 to 1).
+// The value eases so the motion glides.
 export function useScrollTrack(property, enabled, onProgress) {
     const trackRef = useRef(null);
 
@@ -35,9 +33,6 @@ export function useScrollTrack(property, enabled, onProgress) {
         };
 
         const schedule = () => {
-            const { top, distance } = measure();
-            // Set at once, not on the next frame, so the screen never jumps.
-            track.dataset.pin = top > 0 ? "before" : -top >= distance ? "after" : "pinned";
             if (!frame) frame = requestAnimationFrame(update);
         };
 
@@ -49,7 +44,6 @@ export function useScrollTrack(property, enabled, onProgress) {
             cancelAnimationFrame(frame);
             window.removeEventListener("scroll", schedule);
             window.removeEventListener("resize", schedule);
-            delete track.dataset.pin;
             track.parentElement.style.removeProperty(property);
         };
     }, [property, enabled, onProgress]);

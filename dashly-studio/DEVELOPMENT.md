@@ -137,6 +137,9 @@ About comparison-card lists and text CTAs use `--type-body`, scoped to About
 so shared components on other pages are unaffected. Review prose matches
 Home's approved 14px / 16px sizes using the existing `--type-article-body`
 token; review author names and source metadata use `--type-small`.
+Audience card descriptions use the existing `--type-article-body` role for
+compact card text, at the user's request. Their text CTA uses `--type-body`
+(subsequently enlarged at the user's explicit request).
 The founder's name remains a prominent identity signature (`--type-lead`),
 with the job title in `--type-body` (subsequently enlarged at the user's
 explicit request for readability). Decorative review-logo initials and
