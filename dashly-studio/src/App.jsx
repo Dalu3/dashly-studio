@@ -29,6 +29,7 @@ import { getLoadedServicesPage, loadServicesPage } from "./utils/routePreload.js
 
 const Privacy = lazy(() => import("./components/Privacy.jsx"));
 const Terms = lazy(() => import("./components/Terms.jsx"));
+const SoWhite = lazy(() => import("./components/sowhite/SoWhite"));
 const JournalPage = lazy(() => import("./components/journal/JournalPage"));
 const ArticlePage = lazy(() => import("./components/journal/ArticlePage"));
 const AboutPage = lazy(() => import("./components/about/AboutPage"));
@@ -172,12 +173,14 @@ function AppFrame({ pathname }) {
         );
     }
 
-    if (page.kind === "journal" || page.kind === "article") {
+    if (page.kind === "case-study" || page.kind === "journal" || page.kind === "article") {
         return (
             <>
                 <Header />
                 <Suspense fallback={<RouteLoader />}>
-                    {page.kind === "journal" ? (
+                    {page.kind === "case-study" ? (
+                        <SoWhite />
+                    ) : page.kind === "journal" ? (
                         <JournalPage />
                     ) : (
                         <ArticlePage slug={page.slug} />
@@ -366,10 +369,10 @@ function App() {
             <AnalyticsPageTracker pathname={pathname} routeKey={`${pathname}${search}`} />
             <MetaPixelPageTracker routeKey={`${pathname}${search}`} />
             <AppFrame pathname={pathname} />
+            <EstimatorHost />
             <CookieConsent />
         </CookieConsentProvider>
     );
-            <EstimatorHost />
 }
 
 export default App;

@@ -13,7 +13,7 @@ export const PROJECT_METADATA = [
         assetBase: "sowhite-store-collage-en",
         width: 1616,
         height: 942,
-        href: "https://new.sowhite.com.ua/",
+        href: "/work/sowhite/",
     },
     {
         id: "private-practice",

@@ -1,0 +1,25 @@
+/* SoWhite identity, scoped to the project showcase. */
+[data-case="sowhite"] {
+    --case-ink: #212721;
+    --case-mint: #63cc96;
+    --case-action: #458f69;
+    --case-mist: #bcc9c5;
+    --case-paper: #f3f5f5;
+    --case-editorial: #f4efe9;
+    --case-highlight: #e5f7ed;
+    --case-gallery: linear-gradient(135deg, var(--case-mist), var(--case-highlight));
+    --case-rule: color-mix(in srgb, currentColor 22%, transparent);
+    --case-glow: radial-gradient(ellipse at bottom, var(--case-mist), var(--case-paper) 75%);
+    --case-wave: radial-gradient(ellipse 51% 100% at bottom, var(--case-mist) 98%, transparent 100%) 0 0 / 20% 100% repeat-x;
+    --case-inset: clamp(var(--space-sm), 5vw, var(--space-2xl));
+    --case-device: clamp(var(--space-3xs), 0.6vw, var(--space-2xs));
+    --case-phone-width: 19rem;
+    --case-canvas-width: 124%;
+    --case-canvas-height: 112%;
+    --case-laptop-width: 110%;
+    --case-laptop-height: 134%;
+    --case-phone-radius: 10% / 5%;
+    --case-sticky: var(--space-4xl);
+    --case-frame: 16 / 10;
+    --case-control: 2.75rem;
+}

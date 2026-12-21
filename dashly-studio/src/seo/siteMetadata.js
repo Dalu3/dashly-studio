@@ -148,6 +148,14 @@ export const aboutPage = {
 
 export const pageMetadata = {
     [aboutPage.key]: aboutPage,
+    sowhite: {
+        key: "sowhite", kind: "case-study", path: "/work/sowhite/",
+        title: "SoWhite | Custom E-commerce Case Study | Dashly Studio",
+        description: "Explore how Dashly Studio built SoWhite’s oral care platform, from guided product discovery and configurable kits to guest checkout and a tailored Strapi CMS.",
+        image: "/work/sowhite/cover.jpg",
+        imageAlt: "SoWhite’s oral care storefront with a sonic toothbrush and water flosser",
+        robots: PAGE_ROBOTS_INDEX, indexable: true,
+    },
     [homePage.key]: homePage,
     ...(SERVICES_PAGES_ENABLED
         ? {
@@ -339,6 +347,16 @@ export function getArticleSchema(page) {
 
 export function getSchemaForPage(page) {
     if (!page) return null;
+    if (page.kind === "case-study") {
+        return {
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: page.title, description: page.description, inLanguage: "en-GB",
+            url: SITE_URL + page.path, image: SITE_URL + page.image,
+            creator: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+            about: { "@type": "WebSite", name: "SoWhite", url: "https://sowhite.com.ua/" },
+        };
+    }
     if (page.kind === "home") return getHomeSchema();
     if (page.kind === "journal") return getJournalSchema(page);
     if (page.kind === "article") return getArticleSchema(page);

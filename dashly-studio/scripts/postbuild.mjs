@@ -269,7 +269,7 @@ function renderServicesFallback() {
     <section><h1>Need a website? We got you.</h1><p>Custom websites built around your business, from a single page to a full online shop.</p><p>${renderLink("/#contact", "Let’s make yours")}</p></section>
     <section id="services-overview"><h2>Pick your kind of website</h2><p>All custom-coded around your business.</p><ol>${services}</ol><p>Not sure which one fits? ${renderLink("/#estimator", "Take the price quiz")} or ${renderLink("/#contact", "Ask us a question")}.</p></section>
     <section id="how-we-work"><h2>From first idea to live website.</h2><p>Four clear steps, with you involved at every stage.</p><ol>${steps}</ol></section>
-    <section><h2>Outgrown your template?</h2><p>A template gets you online. A custom build is shaped by your products, your customers and where you want to grow, not the other way round.</p><h3>A template or generic builder</h3>${list(TEMPLATE_POINTS)}<h3>Dashly Studio</h3>${list(STUDIO_POINTS)}</section>
+    <section><h2>Outgrown your template?</h2><p>A template gets you online. A custom build is shaped by your products, your customers and where you want to grow, not the other way round.</p><h3>A template or generic builder</h3>${list(TEMPLATE_POINTS)}<h3>Dashly Studio</h3>${list(STUDIO_POINTS)}<p>${renderLink("/work/sowhite/", "SoWhite online store: case study")}</p></section>
 </main>`;
 }
 
@@ -444,6 +444,10 @@ function renderStaticFallback(page) {
             ? renderServicesFallback()
         : page.kind === "service-detail"
             ? renderServiceDetailFallback(page)
+        : page.kind === "case-study"
+            ? `<main id="main-content"><h1>SoWhite — More Than an Online Store</h1><p>${escapeHtml(page.description)}</p>
+                <img width="1200" height="630" src="${page.image}" alt="${escapeHtml(page.imageAlt)}">
+                <p>${renderLink("/#contact", "Discuss your project")}</p></main>`
         : page.kind === "about"
             ? `<main id="main-content"><h1>The story behind Dashly Studio</h1><p>${escapeHtml(page.description)}</p>
                 <p>${renderLink("/#contact", "Let’s talk")}</p></main>`
