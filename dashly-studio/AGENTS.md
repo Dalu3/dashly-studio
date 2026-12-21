@@ -1,5 +1,18 @@
 # Agent instructions
 
+## Commit messages
+
+Every commit message must use the format `[type] - concise description`,
+with exactly one lowercase type:
+
+- `[fix] - Correct Our Values card alignment`
+- `[feature] - Add the About page`
+- `[refactor] - Share marquee typography`
+
+Choose `fix` for bug fixes and corrections, `feature` for new functionality,
+and `refactor` for internal restructuring. Use a clear English description
+of the change. The commit, push and deploy approval requirements still apply.
+
 Before writing or refactoring UI, read and follow
 [`DEVELOPMENT.md`](DEVELOPMENT.md), especially its locked typography governance.
 
