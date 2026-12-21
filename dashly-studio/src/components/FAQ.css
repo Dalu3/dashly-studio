@@ -44,7 +44,7 @@
 }
 
 .faq-intro p {
-    margin: var(--space-2xs) var(--space-0) var(--space-0);
+    margin: var(--space-sm) var(--space-0) var(--space-0);
     color: var(--color-text-primary);
     font-family: var(--font-family-sans);
     font-size: var(--type-body);

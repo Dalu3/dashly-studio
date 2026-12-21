@@ -52,6 +52,13 @@
     color: var(--color-text-black);
 }
 
+/* Tighter lines on laptop only. */
+@media (min-width: 64rem) {
+    .heading {
+        line-height: var(--line-height-type-display);
+    }
+}
+
 @media (max-width: 47.999rem) {
     .heading {
         font-size: var(--type-h2);

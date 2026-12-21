@@ -225,8 +225,9 @@
 @media (min-width: 64rem) {
     :root {
         --process-header-top: var(--space-0);
+        /* Heading height plus a 24px gap. */
         --process-intro-top: calc(
-            var(--process-intro-top-base) - var(--process-header-top-base)
+            var(--process-heading-size) * var(--line-height-type-h2) + var(--space-md)
         );
         /* Keep the Process heading identical to the Packages section title
            at the desktop breakpoint. */

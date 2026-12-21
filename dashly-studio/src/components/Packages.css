@@ -43,7 +43,7 @@
 
 .packages-intro p {
     max-width: calc(var(--measure-narrow) + var(--space-lg));
-    margin-block-start: var(--space-md);
+    margin-block-start: var(--space-sm);
     font-size: var(--type-body);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-normal);

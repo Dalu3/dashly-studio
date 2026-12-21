@@ -49,8 +49,7 @@
 
 .header {
     display: grid;
-    /* Extra room so the hand-drawn underline does not crowd the intro. */
-    gap: var(--space-lg);
+    gap: var(--space-sm);
 }
 
 .title {
@@ -194,7 +193,7 @@
 /* Phones: a tighter stack from the title down to the cards. */
 @media (max-width: 47.999rem) {
     .header {
-        gap: var(--space-md);
+        gap: var(--space-sm);
     }
 
     .introRow {
@@ -367,6 +366,10 @@
             var(--container-wide) + var(--container-gutter) +
                 var(--container-gutter)
         );
+    }
+
+    .header {
+        gap: var(--space-md);
     }
 
     /* Matches .packages-intro h2 and --process-heading-size at --bp-lg. */
