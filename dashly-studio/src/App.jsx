@@ -18,6 +18,7 @@ import {
 } from "./utils/consentScripts";
 import { useCookieConsent } from "./context/useCookieConsent.js";
 import { openEstimator } from "./components/estimator/estimatorEvents.js";
+import { EstimatorHost } from "./components/estimator/EstimatorHost.jsx";
 import {
     getPageMetadataByPath,
     normalizePathname,
@@ -368,6 +369,7 @@ function App() {
             <CookieConsent />
         </CookieConsentProvider>
     );
+            <EstimatorHost />
 }
 
 export default App;

@@ -3,7 +3,6 @@
 // viewport; content does not wait for those enhancements to mount.
 import { Hero } from "./hero/Hero";
 import { MainPage } from "./MainPage.jsx";
-import { EstimatorHost } from "./estimator/EstimatorHost.jsx";
 import { SelectedWork } from "./selected-work/SelectedWork";
 import Packages from "./Packages.jsx";
 import Stages from "./Stages.jsx";
@@ -28,7 +27,6 @@ export default function HomePage() {
                 <FAQ />
                 <Contact />
             </div>
-            <EstimatorHost />
         </main>
     );
 }

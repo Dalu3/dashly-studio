@@ -187,12 +187,6 @@ function HeaderBar() {
         event.preventDefault();
 
         if (hash === "#estimator") {
-            if (window.location.pathname !== "/") {
-                window.history.pushState({}, "", "/#estimator");
-                window.dispatchEvent(new PopStateEvent("popstate"));
-                return;
-            }
-
             const trigger = isMenuOpen
                 ? document.querySelector(".hamburger")
                 : event.currentTarget;

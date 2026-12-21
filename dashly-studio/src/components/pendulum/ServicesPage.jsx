@@ -13,7 +13,6 @@ import { ServicesCompare } from "./ServicesCompare.jsx";
 // Hidden for now: "We work with your budget" block. Restore the import and the element below to bring it back.
 // import { ServicesBudget } from "./ServicesBudget.jsx";
 import ServicesContact from "../contact/ServicesContact";
-import { EstimatorHost } from "../estimator/EstimatorHost.jsx";
 import { openEstimator } from "../estimator/estimatorEvents.js";
 import { getServicePriceLabel } from "../estimator/pricingConfig.js";
 import { navigateToHash, scrollToHash } from "../../utils/scrollToHash";
@@ -578,7 +577,6 @@ export default function ServicesPage() {
           {/* <ServicesBudget /> */}
           <FallingChips />
           <ServicesContact />
-          <EstimatorHost />
         </main>
     );
 }
