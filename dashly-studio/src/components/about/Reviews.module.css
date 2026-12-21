@@ -9,6 +9,11 @@
     margin-block-start: 0;
 }
 
+/* Bring the logos closer while preserving the carousel's shadow clearance. */
+.row {
+    margin-block-end: calc(-1 * (var(--space-md) + var(--space-sm)));
+}
+
 @media (min-width: 64rem) {
     .row {
         margin-inline: calc(-100% * 7 / 86);

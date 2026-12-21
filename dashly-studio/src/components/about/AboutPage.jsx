@@ -12,6 +12,9 @@ import WhyCustom from "./WhyCustom.jsx";
 import { buildCoil } from "./coil.js";
 
 const COIL = buildCoil(3);
+// The Google rating badge is hidden for now; set to true to bring it back.
+const SHOW_RATING_BADGE = false;
+
 // The scalloped edge of the rating badge: eight round petals.
 const PETALS = Array.from({ length: 8 }, (_, index) => {
     const angle = (index / 8) * Math.PI * 2;
@@ -46,7 +49,7 @@ function AboutPage() {
             <section className={styles.statement} aria-labelledby="about-statement">
                 <div className={styles.lockup}>
                     <h2 className={styles.headline} id="about-statement">
-                        <span className={styles.line}>Trusted by</span>
+                        <span className={`${styles.line} ${SHOW_RATING_BADGE ? styles.withBadge : ""}`.trim()}>Trusted by</span>
                         <span className={styles.line}>
                             businesses like{" "}
                             <span className={styles.coilWord}>
@@ -65,6 +68,7 @@ function AboutPage() {
                         </span>
                     </h2>
 
+                    {SHOW_RATING_BADGE && (
                     <a
                         className={styles.badge}
                         href={GOOGLE_REVIEWS_URL}
@@ -92,13 +96,14 @@ function AboutPage() {
                         </svg>
                         <span className={styles.score}>5.0</span>
                     </a>
+                    )}
                 </div>
+
+                <Reviews />
 
                 <div className={styles.clientLogos}>
                     <ClientLogos />
                 </div>
-
-                <Reviews />
             </section>
 
             <Capabilities />

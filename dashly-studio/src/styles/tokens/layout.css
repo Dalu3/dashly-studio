@@ -36,10 +36,10 @@
     /* About section layout. */
     --about-client-logos-max-width: var(--container-default);
     --about-client-logo-fade: min(18%, var(--space-3xl));
-    --about-client-logo-scale: 1.25;
+    --about-client-logo-scale: 0.72;
     --about-clients-gutter: var(--container-gutter);
     --about-clients-gap: var(--space-sm);
-    --about-rating-badge-size: calc(var(--space-3xl) + var(--space-sm));
+    --about-rating-badge-size: calc(var(--space-2xl) + var(--space-sm));
     /* Allow the founder portrait to fill the phone's content width. */
     --about-story-portrait-width: var(--container-narrow);
     --about-story-copy-gap: var(--space-sm);
@@ -143,15 +143,17 @@
 @media (min-width: 48rem) {
     :root {
         --container-gutter: var(--space-lg);
+        --about-client-logo-scale: 1;
         --about-story-portrait-width: 32.5rem;
+        --about-rating-badge-size: calc(var(--space-3xl) + var(--space-lg));
     }
 }
 
 @media (min-width: 64rem) {
     :root {
         --about-clients-gutter: 7%;
-        --about-client-logo-scale: 1.35;
-        --about-rating-badge-size: clamp(7.5rem, 13vw, 12rem);
+        --about-client-logo-scale: 1.08;
+        --about-rating-badge-size: clamp(9rem, 16vw, 15rem);
         --about-story-portrait-width: 28rem;
         --about-story-copy-gap: var(--space-md);
         --about-story-signature-gap: var(--space-xl);
@@ -169,6 +171,6 @@
 @media (64rem <= width < 108rem) {
     :root {
         --about-values-card-scale: 0.95;
-        --about-rating-badge-size: clamp(7.5rem, 9vw, var(--space-4xl));
+        --about-rating-badge-size: clamp(9rem, 11.25vw, 10rem);
     }
 }
