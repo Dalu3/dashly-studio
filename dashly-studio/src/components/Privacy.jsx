@@ -9,1074 +9,328 @@ export default function Privacy() {
     return (
         <main className="privacy-container" id="main-content" tabIndex={-1}>
             <h1>Privacy Policy</h1>
-            <p>Last updated: 13 December 2026</p>
+            <p>Last updated: 19 December 2026</p>
 
             <section>
                 <h2>1. Who We Are</h2>
                 <p>
-                    Dashly Studio is the trading name under which Daria Lysunets
-                    provides web design and development services in Scotland,
-                    United Kingdom.
-                </p>
-                <p>
-                    This Privacy Policy explains how Dashly Studio (“Dashly
-                    Studio”, “we”, “us” or “our”) collects, uses, stores and protects
-                    personal information when you:
-                </p>
-                <ul>
-                    <li>visit our website;</li>
-                    <li>contact us;</li>
-                    <li>submit a project enquiry;</li>
-                    <li>use our price estimator;</li>
-                    <li>communicate with us about our services; or</li>
-                    <li>otherwise interact with Dashly Studio.</li>
-                </ul>
-                <p>
-                    For the purposes of applicable UK data protection law, Daria
+                    Dashly Studio is the trading name of Daria Lysunets, a web
+                    design and development business in Aberdeen, Scotland. Daria
                     Lysunets, trading as Dashly Studio, is the data controller
-                    responsible for the personal information described in this
-                    Privacy Policy.
+                    for the personal information described here.
                 </p>
                 <p>
-                    If you have any questions about this Privacy Policy or how we
-                    handle your personal information, you can contact us using the
-                    contact details provided in Section 15.
+                    Contact us about your information at{" "}
+                    <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.
                 </p>
             </section>
 
             <section>
-                <h2>2. Information We Collect</h2>
+                <h2>2. What We Collect</h2>
                 <p>
-                    We collect information that you provide directly to us and
-                    limited information that may be collected automatically when
-                    you use our website.
-                </p>
-                <p>
-                    <strong>2.1 Information You Provide</strong>
-                </p>
-                <p>
-                    When you contact us or interact with our website, you may
-                    provide information including:
+                    <strong>Information you give us</strong> through our forms,
+                    price estimator, chat, email or while we work together:
                 </p>
                 <ul>
-                    <li>your name;</li>
-                    <li>email address;</li>
-                    <li>phone number, where provided;</li>
-                    <li>company or business name;</li>
-                    <li>website or business information;</li>
-                    <li>project type;</li>
-                    <li>project goals and requirements;</li>
-                    <li>requested services or features;</li>
-                    <li>number of pages or estimated project scope;</li>
-                    <li>budget or budget range;</li>
-                    <li>preferred timeline;</li>
-                    <li>links, references or documents you choose to provide;</li>
-                    <li>messages submitted through contact forms;</li>
-                    <li>information submitted through our price estimator;</li>
+                    <li>your name and contact details;</li>
                     <li>
-                        any other information you choose to include in your enquiry.
+                        your business, website and project details, including
+                        budget and timeline;
+                    </li>
+                    <li>how you heard about us;</li>
+                    <li>your messages and anything you attach or link to.</li>
+                </ul>
+                <p>
+                    <strong>Information collected automatically:</strong> your
+                    IP address and basic browser and device details, which our
+                    hosting and chat providers receive when you visit. If you
+                    allow analytics or advertising, we also collect information
+                    about the pages you view and how you use the website.
+                </p>
+                <p>
+                    <strong>Campaign tags:</strong> if you arrive from an advert
+                    or tagged link, the tags in that address are sent to us with
+                    your contact form, whatever your cookie choice. They are not
+                    stored in your browser.
+                </p>
+                <p>
+                    You do not have to give us any information, but without the
+                    required form fields we cannot reply through that form.
+                    Please do not send sensitive information, such as health or
+                    bank details.
+                </p>
+            </section>
+
+            <section>
+                <h2>3. Why We Use It and Our Lawful Bases</h2>
+                <ul>
+                    <li>
+                        <strong>
+                            Replying to an enquiry, preparing an estimate or
+                            proposal, and doing agreed work:
+                        </strong>{" "}
+                        steps before a contract and performance of a contract.
+                        If you contact us for an organisation, our legitimate
+                        interests.
+                    </li>
+                    <li>
+                        <strong>
+                            Answering other messages, keeping the website and
+                            chat secure, preventing spam, improving the chat,
+                            checking which adverts lead to enquiries, keeping
+                            business records and handling legal claims:
+                        </strong>{" "}
+                        our legitimate interests in running, protecting and
+                        improving our business.
+                    </li>
+                    <li>
+                        <strong>
+                            Tax and accounting records, lawful requests and
+                            complaints:
+                        </strong>{" "}
+                        legal obligation.
+                    </li>
+                    <li>
+                        <strong>Analytics and advertising technologies:</strong>{" "}
+                        your consent, which you can withdraw at any time.
                     </li>
                 </ul>
                 <p>
-                    We only ask for information that is reasonably relevant to
-                    understanding and responding to your enquiry.
-                </p>
-                <p>
-                    Please do not submit sensitive personal information, such as
-                    health information, financial account details, government
-                    identification numbers or other special category data, unless
-                    we specifically request it and there is a legitimate reason to
-                    provide it.
-                </p>
-                <p>
-                    <strong>2.2 Information Collected Automatically</strong>
-                </p>
-                <p>
-                    When you visit our website, certain technical information may
-                    be collected automatically depending on the services and
-                    technologies enabled.
-                </p>
-                <p>This may include:</p>
-                <ul>
-                    <li>IP address;</li>
-                    <li>browser type and version;</li>
-                    <li>device type;</li>
-                    <li>operating system;</li>
-                    <li>screen or viewport information;</li>
-                    <li>referring website or source;</li>
-                    <li>pages viewed;</li>
-                    <li>interactions with the website;</li>
-                    <li>
-                        approximate geographic information derived from your IP
-                        address;
-                    </li>
-                    <li>date and time of your visit;</li>
-                    <li>performance and diagnostic information.</li>
-                </ul>
-                <p>
-                    Some of this information may be collected through cookies,
-                    browser storage, analytics tools or similar technologies.
-                </p>
-                <p>
-                    For more information, see Section 8 — Cookies and Similar
-                    Technologies.
+                    We do not sell your information or make decisions about you
+                    by automated means alone that have legal or similarly
+                    significant effects.
                 </p>
             </section>
 
             <section>
-                <h2>3. How We Collect Your Information</h2>
+                <h2>4. Chat Assistant</h2>
                 <p>
-                    <strong>Directly from you</strong>
+                    The assistant on our website and in our Instagram messages
+                    is automated. It follows set rules and does not use
+                    artificial intelligence.
                 </p>
-                <p>For example, when you:</p>
                 <ul>
-                    <li>submit a contact form;</li>
-                    <li>complete our price estimator;</li>
-                    <li>send us an email;</li>
-                    <li>request information about our services;</li>
-                    <li>provide project details;</li>
                     <li>
-                        communicate with us about a potential or existing project.
+                        If you leave an enquiry, we collect your name, email
+                        address, message and any estimate choices, plus your
+                        website address for a website review, or your chosen
+                        days and times for a call.
+                    </li>
+                    <li>
+                        On the website we also record which page you sent the
+                        enquiry from.
+                    </li>
+                    <li>
+                        On Instagram we do not store your username or ID, only a
+                        coded version of your ID so we can continue the
+                        conversation and delete your enquiry if you ask.
+                    </li>
+                    <li>
+                        To prevent spam we keep coded versions of your IP
+                        address and enquiry. Coded information is still personal
+                        information.
+                    </li>
+                    <li>
+                        We count which chat steps are used. These counts do not
+                        identify you.
                     </li>
                 </ul>
                 <p>
-                    <strong>Automatically</strong>
-                </p>
-                <p>
-                    Certain technical information may be collected automatically
-                    when you access or interact with our website.
-                </p>
-                <p>
-                    <strong>Through service providers</strong>
-                </p>
-                <p>
-                    Where necessary, information may also be processed through
-                    third-party providers that help us operate our website, process
-                    forms, provide analytics, deliver communications or maintain
-                    website security.
-                </p>
-            </section>
-
-            <section>
-                <h2>4. How We Use Your Information</h2>
-                <p>
-                    We may use personal information for the following purposes.
-                </p>
-                <p>
-                    <strong>Responding to enquiries</strong>
-                </p>
-                <p>To:</p>
-                <ul>
-                    <li>respond to your messages;</li>
-                    <li>answer questions;</li>
-                    <li>understand your requirements;</li>
-                    <li>discuss your project;</li>
-                    <li>arrange meetings or further communication.</li>
-                </ul>
-                <p>
-                    <strong>Preparing project estimates and proposals</strong>
-                </p>
-                <p>To:</p>
-                <ul>
-                    <li>understand the type and scope of your project;</li>
-                    <li>assess requested functionality;</li>
-                    <li>prepare indicative estimates;</li>
-                    <li>prepare quotations or proposals;</li>
-                    <li>discuss potential project timelines and deliverables.</li>
-                </ul>
-                <p>
-                    <strong>Providing our services</strong>
-                </p>
-                <p>
-                    Where you become a client, we may process information as
-                    necessary to:
-                </p>
-                <ul>
-                    <li>plan and manage your project;</li>
-                    <li>communicate with you;</li>
-                    <li>deliver agreed design or development services;</li>
-                    <li>maintain appropriate business records.</li>
-                </ul>
-                <p>
-                    <strong>Operating our website</strong>
-                </p>
-                <p>We may process technical information to:</p>
-                <ul>
-                    <li>provide the website;</li>
-                    <li>keep the website secure;</li>
-                    <li>identify errors or technical problems;</li>
-                    <li>prevent misuse or malicious activity;</li>
-                    <li>maintain website performance.</li>
-                </ul>
-                <p>
-                    <strong>Improving our website and services</strong>
-                </p>
-                <p>
-                    Where appropriate, we may use analytics or aggregated
-                    information to:
-                </p>
-                <ul>
-                    <li>understand how visitors use our website;</li>
-                    <li>identify commonly visited content;</li>
-                    <li>improve usability;</li>
-                    <li>improve website performance;</li>
-                    <li>improve our services and marketing.</li>
-                </ul>
-                <p>
-                    <strong>Meeting legal obligations</strong>
-                </p>
-                <p>We may process or retain information where necessary to:</p>
-                <ul>
-                    <li>comply with legal requirements;</li>
-                    <li>maintain tax or accounting records;</li>
-                    <li>respond to lawful requests;</li>
-                    <li>establish, exercise or defend legal claims.</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>5. Our Lawful Bases for Processing</h2>
-                <p>
-                    Under UK data protection law, we must have a lawful basis for
-                    processing personal information.
-                </p>
-                <p>
-                    The lawful basis we rely on depends on why we are processing
-                    the information.
-                </p>
-                <p>
-                    <strong>
-                        Contract and steps before entering into a contract
-                    </strong>
-                </p>
-                <p>
-                    We may process your information where necessary to take steps
-                    at your request before entering into a contract or to perform
-                    an agreement with you.
-                </p>
-                <p>For example, this may apply when you ask us to:</p>
-                <ul>
-                    <li>assess a potential project;</li>
-                    <li>prepare a proposal;</li>
-                    <li>discuss project requirements;</li>
-                    <li>provide agreed services.</li>
-                </ul>
-                <p>
-                    <strong>Legitimate interests</strong>
-                </p>
-                <p>
-                    We may rely on our legitimate interests where processing is
-                    reasonably necessary for operating and protecting our business
-                    and those interests are not overridden by your rights.
-                </p>
-                <p>These interests may include:</p>
-                <ul>
-                    <li>responding to business enquiries;</li>
-                    <li>managing client communications;</li>
-                    <li>maintaining website security;</li>
-                    <li>preventing misuse;</li>
-                    <li>improving our website and services;</li>
-                    <li>maintaining appropriate business records.</li>
-                </ul>
-                <p>
-                    <strong>Consent</strong>
-                </p>
-                <p>
-                    We rely on consent where required, including for certain
-                    optional analytics or marketing communications. Where
-                    processing is based on consent, you may withdraw your consent
-                    at any time.
-                </p>
-                <p>
-                    <strong>Legal obligation</strong>
-                </p>
-                <p>
-                    We may process or retain information where required to comply
-                    with applicable legal, tax, accounting or regulatory
-                    obligations.
-                </p>
-            </section>
-
-            <section>
-                <h2>6. Price Estimator and Project Enquiries</h2>
-                <p>
-                    Our website may include a price estimator or project
-                    questionnaire designed to provide an initial indication of
-                    project cost.
-                </p>
-                <p>The information you provide may include:</p>
-                <ul>
-                    <li>type of website;</li>
-                    <li>number of pages;</li>
-                    <li>design requirements;</li>
-                    <li>development requirements;</li>
-                    <li>e-commerce requirements;</li>
-                    <li>integrations;</li>
-                    <li>content requirements;</li>
-                    <li>animations or interactive functionality;</li>
-                    <li>project timeline;</li>
-                    <li>budget;</li>
-                    <li>contact details.</li>
-                </ul>
-                <p>
-                    We use this information to understand the likely scope of your
-                    project and provide an indicative estimate.
-                </p>
-                <p>
-                    <strong>Estimates are not binding quotations</strong>
-                </p>
-                <p>Any price generated by the website is an estimate only.</p>
-                <p>It:</p>
-                <ul>
-                    <li>is based on the information you provide;</li>
-                    <li>
-                        may not include every technical or project requirement;
-                    </li>
-                    <li>does not constitute a binding quotation;</li>
-                    <li>does not create a contract;</li>
-                    <li>may change following a detailed project review.</li>
-                </ul>
-                <p>
-                    A final project price will only be confirmed separately after
-                    the full scope and requirements have been reviewed.
-                </p>
-                <p>
-                    You are not required to submit your contact details simply to
-                    understand our services unless contact information is necessary
-                    for the functionality you have chosen to use.
-                </p>
-            </section>
-
-            <section>
-                <h2>7. Contact Forms and Communications</h2>
-                <p>
-                    If you contact us through a form or by email, we may process:
-                </p>
-                <ul>
-                    <li>your contact details;</li>
-                    <li>your message;</li>
-                    <li>project information;</li>
-                    <li>any files, references or links you provide;</li>
-                    <li>subsequent communications relating to your enquiry.</li>
-                </ul>
-                <p>
-                    We use this information primarily to respond to you and manage
-                    your enquiry.
-                </p>
-                <p>
-                    If your enquiry relates to a potential contract or project,
-                    processing may be necessary to take steps at your request before
-                    entering into a contract.
-                </p>
-                <p>
-                    For general enquiries, we may rely on our legitimate interest
-                    in communicating with people who contact our business.
-                </p>
-                <p>We do not sell information submitted through our forms.</p>
-                <p>
-                    <strong>Website chat assistant.</strong> Our website has an
-                    automated chat assistant. It follows set rules and answers
-                    from prepared information; it does not use artificial
-                    intelligence, and it does not set cookies.
-                </p>
-                <p>
-                    If you leave an enquiry in the chat, we collect your name,
-                    email address, message and any estimate choices, and use them
-                    only to respond to you. If you ask for a free website review
-                    or a call, we also collect your website address or the days
-                    and times you choose. With an enquiry from the website chat we
-                    also keep the address of the page you sent it from, without
-                    anything typed into that address.
-                </p>
-                <p>
-                    So that you can carry on a conversation after moving between
-                    pages, we keep a random code in your browser&apos;s local
-                    storage for up to 24 hours. It contains nothing you typed. We
-                    also count which steps of the chat are used (the date,
-                    website or Instagram, the name of the step and a number).
-                    These counts do not identify you.
-                </p>
-                <p>
-                    The conversation is stored for up to 24 hours after your last
-                    message. Chat enquiries are stored in the chat system for up
-                    to 12 months. To prevent spam and repeated enquiries, we keep
-                    one-way coded versions of your IP address and of an enquiry,
-                    not the originals, for about two days.
-                </p>
-                <p>
-                    You can ask us to delete your details by emailing{" "}
-                    {SITE_EMAIL}, or by typing DELETE MY DATA in the chat. On the
+                    Instagram messages are delivered by Meta under its own
+                    privacy policy. You can ask us to delete your chat details
+                    by emailing us or typing DELETE MY DATA in the chat. On the
                     website, do this before you leave the page.
                 </p>
-                <p>
-                    <strong>Instagram chat assistant.</strong> The same assistant
-                    can answer direct messages sent to our Instagram account. It
-                    only replies after you tap one of its options, send the word
-                    &ldquo;menu&rdquo;, or ask a clear question about our
-                    services, prices or how to contact us. It does not reply to
-                    other messages, which we read and answer ourselves; our team
-                    may get a notification that a message is waiting, without its
-                    text. It follows set rules, does not use artificial
-                    intelligence, and tells you it is an automated assistant.
-                </p>
-                <p>
-                    Messages on Instagram are delivered through Meta Platforms,
-                    which handles them under its own terms and privacy policy. If
-                    you leave an enquiry in the Instagram chat, we collect the
-                    same details as on the website and use them only to respond
-                    to you. We do not store your Instagram username or Instagram
-                    ID. We keep a one-way coded version of your Instagram ID so
-                    the assistant can recognise the conversation and so that we
-                    can find and delete your enquiry if you ask.
-                </p>
-                <p>
-                    As on the website, the conversation is stored for up to 24
-                    hours after your last message and enquiries for up to 12
-                    months. In the Instagram chat you can type DELETE MY DATA at
-                    any time.
-                </p>
             </section>
 
             <section>
-                <h2>8. Cookies and Similar Technologies</h2>
+                <h2>5. Cookies and Browser Storage</h2>
                 <p>
-                    Our website may use cookies and similar technologies to provide
-                    functionality, remember your preferences, understand website
-                    usage through optional analytics, and measure optional
-                    advertising.
-                </p>
-                <p>These technologies may include:</p>
-                <ul>
-                    <li>cookies;</li>
-                    <li>local storage;</li>
-                    <li>session storage;</li>
-                    <li>tracking or measurement technologies;</li>
-                    <li>scripts or tags;</li>
-                    <li>similar browser-based storage technologies.</li>
-                </ul>
-                <p>
-                    <strong>8.1 Strictly Necessary Technologies</strong>
-                </p>
-                <p>
-                    Strictly necessary technologies may be used where required to:
-                </p>
-                <ul>
-                    <li>provide essential website functionality;</li>
-                    <li>maintain security;</li>
-                    <li>prevent misuse;</li>
-                    <li>store your cookie or privacy preferences;</li>
-                    <li>provide functionality you specifically request.</li>
-                </ul>
-                <p>
-                    These technologies may operate without optional consent where
-                    permitted by law.
-                </p>
-                <p>
-                    <strong>8.2 Analytics Technologies</strong>
-                </p>
-                <p>Analytics technologies may help us understand:</p>
-                <ul>
-                    <li>which pages visitors use;</li>
-                    <li>how visitors interact with the website;</li>
-                    <li>website performance;</li>
-                    <li>technical problems;</li>
-                    <li>general usage patterns.</li>
-                </ul>
-                <p>
-                    Where consent is legally required, analytics technologies will
-                    not be activated until you choose to allow them.
-                </p>
-                <p>
-                    <strong>8.3 Advertising Technologies</strong>
-                </p>
-                <p>
-                    Advertising technologies may be used to measure and improve
-                    our advertising, including to:
+                    <strong>
+                        Needed for the website or for something you ask for:
+                    </strong>
                 </p>
                 <ul>
                     <li>
-                        measure which adverts or campaigns led you to the
-                        website;
+                        your cookie choice, kept until you change or clear it;
                     </li>
                     <li>
-                        measure whether an advert resulted in an enquiry;
+                        a random code that lets you return to a chat, used for
+                        up to 24 hours;
                     </li>
                     <li>
-                        limit how often you are shown the same advert;
-                    </li>
-                    <li>
-                        show adverts that are more relevant to you on other
-                        websites and services.
+                        a temporary note that you asked for a website review,
+                        while you move to the form.
                     </li>
                 </ul>
                 <p>
-                    Advertising technologies are off by default and are not
-                    activated until you choose to allow them. Allowing the
-                    advertising category is what permits advertising storage,
-                    advertising user data and advertising personalisation; while
-                    it is off, all three remain denied.
+                    <strong>Only if you allow analytics:</strong>
                 </p>
+                <ul>
+                    <li>
+                        Google Analytics cookies, to measure how the website is
+                        used: up to 2 years;
+                    </li>
+                    <li>
+                        Microsoft Clarity cookies, for heatmaps and session
+                        replays of how visitors click and scroll: up to 1 year.
+                        Microsoft may also set cookies on its own domains;
+                    </li>
+                    <li>
+                        a temporary record of the blog article that led you to
+                        an enquiry: up to 30 minutes.
+                    </li>
+                </ul>
                 <p>
-                    The advertising technologies we use are Google Ads
-                    measurement and the Meta Pixel. Neither is loaded, and
-                    neither sets cookies, unless you allow the advertising
-                    category. Allowing only analytics does not load them.
+                    <strong>Only if you allow advertising:</strong>
                 </p>
+                <ul>
+                    <li>
+                        Meta Pixel and Google advertising cookies, to measure
+                        our adverts and show relevant ones: up to 90 days. Meta
+                        may link this activity to your Meta account and may be a
+                        joint controller with us for collecting it.
+                    </li>
+                </ul>
                 <p>
-                    <strong>8.4 Cookie Preferences</strong>
-                </p>
-                <p>
-                    When our website presents cookie or privacy controls, you can
-                    choose which optional categories you wish to allow. Analytics
-                    and advertising are both switched off until you turn them on.
-                </p>
-                <p>
-                    Choosing &ldquo;Accept All&rdquo; allows both the analytics
-                    and advertising categories. Choosing &ldquo;Reject
-                    All&rdquo; keeps both off and leaves only the necessary
-                    technologies active. You can also allow one category and not
-                    the other, and change your choice later.
-                </p>
-                <p>
-                    Necessary technologies remain enabled where required for
-                    essential functionality.
-                </p>
-                <p>
-                    We may store your preference in your browser so that we can
-                    remember your choice.
-                </p>
-                <p>
-                    You can change or withdraw your choice at any time through the
-                    {" "}
+                    Analytics and advertising are off until you allow them. We
+                    never send the contents of your enquiry to Meta. You can
+                    change your choice at any time in{" "}
                     <InlineTextAction
                         as="button"
                         onClick={openPreferences}
                         type="button"
                     >
                         Cookie Settings
-                    </InlineTextAction>{" "}
-                    option available on the website.
-                </p>
-                <p>
-                    Withdrawing consent does not affect processing that was lawful
-                    before consent was withdrawn.
-                </p>
-                <p>
-                    <strong>8.5 Browser Controls</strong>
-                </p>
-                <p>Most browsers also allow you to:</p>
-                <ul>
-                    <li>block cookies;</li>
-                    <li>delete stored cookies;</li>
-                    <li>clear website data;</li>
-                    <li>control site-specific storage permissions.</li>
-                </ul>
-                <p>
-                    Blocking necessary website storage may affect certain
-                    functionality.
+                    </InlineTextAction>
+                    , or delete cookies in your browser.
                 </p>
             </section>
 
             <section>
-                <h2>9. Third-Party Service Providers</h2>
-                <p>
-                    This website currently uses the following service providers
-                    and technologies.
-                </p>
-                <p>
-                    <strong>GitHub Pages</strong> hosts the website and serves its
-                    static files.
-                </p>
-                <p>
-                    <strong>Sora web font</strong> is self-hosted by Dashly Studio
-                    and served from this website. The website does not request the
-                    Sora font from Google Fonts.
-                </p>
-                <p>
-                    <strong>Google Analytics 4</strong> is loaded only when you
-                    allow analytics cookies. It helps us understand aggregate use
-                    of the website and may set analytics cookies. It is not
-                    loaded, and sets no analytics cookies, before you allow the
-                    analytics category.
-                </p>
-                <p>
-                    <strong>Microsoft Clarity</strong> is loaded only when you
-                    allow analytics cookies. It records anonymised session
-                    replays and heatmaps showing how visitors click, scroll and
-                    move through the website, so we can find usability problems,
-                    and it may set the first-party cookies{" "}
-                    <code>_clck</code> and <code>_clsk</code>. It is not loaded,
-                    and sets no cookies, before you allow the analytics
-                    category. If you withdraw consent, those cookies are removed.
-                </p>
-                <p>
-                    <strong>Google Ads</strong> measurement is used only when you
-                    allow advertising cookies. It lets us see which adverts led
-                    to an enquiry and may set advertising cookies. While the
-                    advertising category is off, advertising storage, advertising
-                    user data and advertising personalisation are all denied and
-                    any advertising identifiers we can clear are removed.
-                </p>
-                <p>
-                    <strong>Meta Pixel</strong>, provided by Meta Platforms
-                    Ireland Limited, is loaded only when you allow advertising
-                    cookies. It records which pages you view on this website and
-                    when an enquiry is successfully sent, so we can measure and
-                    improve our adverts on Facebook and Instagram and show
-                    relevant adverts there. It may set the cookies{" "}
-                    <code>_fbp</code> and <code>_fbc</code>, and Meta may
-                    combine this information with your Meta account. The
-                    contents of the enquiry form are never sent to Meta. It is
-                    not loaded, and sets no cookies, before you allow the
-                    advertising category, and it stays off if you choose
-                    &ldquo;Reject All&rdquo; or allow analytics only. If you
-                    withdraw consent, it stops sending data and those cookies
-                    are removed. See Meta&apos;s Privacy Policy for how Meta
-                    processes this information.
-                </p>
-                <p>
-                    <strong>EmailJS</strong> processes and delivers contact form
-                    enquiries. The information you submit in the form, such as
-                    your name, email address and project details, is sent through
-                    EmailJS so that we can respond to your enquiry.
-                </p>
-                <p>
-                    <strong>Cloudflare</strong> runs the website and Instagram
-                    chat and stores chat enquiries. It also keeps technical logs
-                    of requests to the chat for a few days, which help us find
-                    and fix faults.
-                </p>
-                <p>
-                    <strong>Telegram</strong> delivers notifications about new
-                    chat enquiries and faults to our team. They contain a
-                    reference number and project details such as the service,
-                    estimate or chosen call times, not your name, email address
-                    or message.
-                </p>
-                <p>
-                    <strong>Meta Platforms (Instagram)</strong> delivers messages
-                    between you and our Instagram account, including our
-                    Instagram chat assistant. Meta handles those messages under
-                    its own terms and privacy policy.
-                </p>
-                <p>
-                    We store your cookie consent choice in your browser&apos;s local
-                    storage. This helps the website remember your preference and
-                    is not shared with a third party by the storage mechanism
-                    itself.
-                </p>
-                <p>
-                    The website&apos;s video and WebGL visual assets are served as
-                    part of the website and run in your browser. They do not add a
-                    separate third-party tracking provider.
-                </p>
-                <p>
-                    We do not currently use a CAPTCHA or bot-protection provider.
-                    We will update this Policy if the services we use materially
-                    change.
-                </p>
-            </section>
-
-            <section>
-                <h2>10. How We Share Personal Information</h2>
-                <p>
-                    We only share personal information where there is an
-                    appropriate reason to do so.
-                </p>
-                <p>Information may be shared with:</p>
-                <p>
-                    <strong>Service providers</strong>
-                </p>
-                <p>
-                    Providers that help us operate our website or business, such as
-                    hosting, email, analytics, security or technical providers.
-                </p>
-                <p>
-                    <strong>Professional advisers</strong>
-                </p>
-                <p>
-                    Where necessary, information may be shared with professional
-                    advisers such as:
-                </p>
+                <h2>6. Who We Share It With</h2>
                 <ul>
-                    <li>accountants;</li>
-                    <li>legal advisers;</li>
-                    <li>insurers.</li>
-                </ul>
-                <p>
-                    <strong>Contractors or project collaborators</strong>
-                </p>
-                <p>
-                    Where necessary to provide an agreed service, limited
-                    information may be shared with designers, developers or other
-                    project collaborators.
-                </p>
-                <p>
-                    Where appropriate, such sharing will be subject to suitable
-                    confidentiality and data protection requirements.
-                </p>
-                <p>
-                    <strong>Public authorities</strong>
-                </p>
-                <p>We may disclose information where required by:</p>
-                <ul>
-                    <li>law;</li>
-                    <li>court order;</li>
-                    <li>regulatory requirement;</li>
-                    <li>lawful governmental request.</li>
-                </ul>
-                <p>
-                    <strong>Business transfers</strong>
-                </p>
-                <p>
-                    If our business or assets are reorganised, transferred or sold,
-                    relevant information may form part of that transaction, subject
-                    to appropriate protections.
-                </p>
-            </section>
-
-            <section>
-                <h2>11. International Data Transfers</h2>
-                <p>
-                    Some third-party service providers may process or store personal
-                    information outside the United Kingdom.
-                </p>
-                <p>
-                    Where this results in a restricted international transfer of
-                    personal information, we take appropriate steps to ensure that
-                    the transfer complies with applicable UK data protection law.
-                </p>
-                <p>Depending on the circumstances, this may include relying on:</p>
-                <ul>
-                    <li>UK adequacy regulations;</li>
-                    <li>an approved UK International Data Transfer Agreement;</li>
-                    <li>the UK Addendum to approved contractual clauses;</li>
-                    <li>another lawful transfer mechanism.</li>
-                </ul>
-                <p>Where appropriate, additional safeguards may also be used.</p>
-            </section>
-
-            <section>
-                <h2>12. How We Protect Your Information</h2>
-                <p>
-                    We take reasonable technical and organisational measures
-                    designed to protect personal information from:
-                </p>
-                <ul>
-                    <li>unauthorised access;</li>
-                    <li>loss;</li>
-                    <li>misuse;</li>
-                    <li>alteration;</li>
-                    <li>disclosure;</li>
-                    <li>destruction.</li>
-                </ul>
-                <p>Measures may include, where appropriate:</p>
-                <ul>
-                    <li>encrypted HTTPS connections;</li>
-                    <li>secure hosting;</li>
-                    <li>access controls;</li>
-                    <li>limited administrative access;</li>
-                    <li>software and dependency maintenance;</li>
-                    <li>secure form handling;</li>
-                    <li>appropriate authentication;</li>
-                    <li>security monitoring.</li>
-                </ul>
-                <p>
-                    However, no method of transmitting or storing information
-                    electronically can be guaranteed to be completely secure.
-                </p>
-            </section>
-
-            <section>
-                <h2>13. How Long We Keep Your Information</h2>
-                <p>
-                    We keep personal information only for as long as necessary for
-                    the purposes described in this Privacy Policy.
-                </p>
-                <p>How long information is retained depends on:</p>
-                <ul>
-                    <li>why it was collected;</li>
-                    <li>whether you become a client;</li>
-                    <li>the nature of our relationship;</li>
-                    <li>legal or accounting requirements;</li>
                     <li>
-                        whether information may be necessary to establish or defend
-                        legal claims.
+                        <strong>GitHub Pages:</strong> website hosting.
+                    </li>
+                    <li>
+                        <strong>EmailJS and Zoho:</strong> delivering and
+                        keeping enquiries and email.
+                    </li>
+                    <li>
+                        <strong>Cloudflare:</strong> running the chat and
+                        storing chat enquiries.
+                    </li>
+                    <li>
+                        <strong>Telegram:</strong> alerting us to new chat
+                        enquiries with a reference number and project details,
+                        not your name, email address or message.
+                    </li>
+                    <li>
+                        <strong>Google and Microsoft:</strong> analytics and
+                        advertising measurement, with your consent.
+                    </li>
+                    <li>
+                        <strong>Meta:</strong> Instagram messages, and
+                        advertising measurement with your consent.
                     </li>
                 </ul>
-                <p>For example:</p>
                 <p>
-                    <strong>General enquiries</strong>
+                    Where necessary, we also share information with our
+                    accountants, legal advisers, insurers or project
+                    collaborators, with authorities where the law requires, or
+                    with a buyer if the business is transferred.
                 </p>
+            </section>
+
+            <section>
+                <h2>7. Transfers Outside the UK</h2>
                 <p>
-                    Information from enquiries that do not become projects may be
-                    retained for up to 12 months after our last communication with
-                    you, after which it will be deleted unless it is necessary to
-                    keep it for a longer period permitted by law or to establish,
-                    exercise or defend a legal claim.
+                    Some of these providers process information outside the
+                    United Kingdom, including in the United States. Such
+                    transfers rely on a safeguard permitted by UK law, such as
+                    UK adequacy regulations (including the UK Extension to the
+                    EU-US Data Privacy Framework), the International Data
+                    Transfer Agreement, or standard contractual clauses with the
+                    UK Addendum. Email us for details or a copy.
                 </p>
-                <p>
-                    <strong>Client information</strong>
-                </p>
-                <p>
-                    Information relating to completed client projects may be
-                    retained for up to 6 years after the end of the business
-                    relationship where necessary for:
-                </p>
+            </section>
+
+            <section>
+                <h2>8. How Long We Keep It</h2>
                 <ul>
-                    <li>project records;</li>
-                    <li>accounting;</li>
-                    <li>tax obligations;</li>
-                    <li>contractual records;</li>
-                    <li>dispute resolution;</li>
-                    <li>legal requirements.</li>
+                    <li>
+                        Enquiries that do not become projects: up to 12 months
+                        after our last contact. Chat enquiries in the chat
+                        system: up to 12 months.
+                    </li>
+                    <li>
+                        Client, project, accounting and complaint records: up to
+                        6 years.
+                    </li>
+                    <li>
+                        Chat conversations: up to 24 hours after your last
+                        message. Spam-prevention codes: about two days.
+                        Technical logs: a few days.
+                    </li>
+                    <li>
+                        Google Analytics data: up to 14 months. Microsoft
+                        Clarity recordings: generally 30 days, and up to 9
+                        months for some.
+                    </li>
+                    <li>
+                        Meta, Google Ads and EmailJS: according to their own
+                        retention policies.
+                    </li>
                 </ul>
                 <p>
-                    <strong>Cookie preferences</strong>
-                </p>
-                <p>
-                    Cookie and consent preferences may remain stored until they
-                    expire, are replaced or are cleared by you. In the current
-                    website implementation, these preferences are stored in local
-                    storage without a separate expiry period.
-                </p>
-                <p>
-                    Some information may need to be kept for longer where required
-                    by law or where necessary to establish, exercise or defend
-                    legal claims.
-                </p>
-                <p>
-                    When information is no longer required, we will delete,
-                    anonymise or securely dispose of it where reasonably
-                    practicable.
+                    We may keep information longer if the law requires it or we
+                    need it for a legal claim.
                 </p>
             </section>
 
             <section>
-                <h2>14. Your Data Protection Rights</h2>
+                <h2>9. Your Rights</h2>
                 <p>
-                    Under UK data protection law, you may have a number of rights in
-                    relation to your personal information.
+                    <strong>
+                        You can object at any time to our use of your
+                        information based on legitimate interests, and to direct
+                        marketing.
+                    </strong>
                 </p>
-                <p>Depending on the circumstances, these may include:</p>
-                <p>
-                    <strong>Right of access</strong>
-                </p>
-                <p>
-                    You may request confirmation that we process your personal
-                    information and ask for a copy of that information.
-                </p>
-                <p>
-                    <strong>Right to rectification</strong>
-                </p>
-                <p>
-                    You may ask us to correct inaccurate information or complete
-                    information that is incomplete.
-                </p>
-                <p>
-                    <strong>Right to erasure</strong>
-                </p>
-                <p>
-                    In certain circumstances, you may ask us to delete personal
-                    information we hold about you.
-                </p>
-                <p>
-                    This right is not absolute and there may be situations where we
-                    are legally entitled or required to retain information.
-                </p>
-                <p>
-                    <strong>Right to restriction</strong>
-                </p>
-                <p>
-                    In certain circumstances, you may ask us to restrict how your
-                    information is processed.
-                </p>
-                <p>
-                    <strong>Right to object</strong>
-                </p>
-                <p>
-                    You may object to certain processing, including processing
-                    based on legitimate interests.
-                </p>
-                <p>
-                    You also have the right to object to the use of your personal
-                    information for direct marketing.
-                </p>
-                <p>
-                    <strong>Right to data portability</strong>
-                </p>
-                <p>
-                    In certain circumstances, you may request personal information
-                    you provided to us in a structured, commonly used and
-                    machine-readable format.
-                </p>
-                <p>
-                    <strong>Right to withdraw consent</strong>
-                </p>
-                <p>
-                    Where we rely on consent, you may withdraw that consent at any
-                    time.
-                </p>
-                <p>
-                    Withdrawal does not affect the lawfulness of processing carried
-                    out before consent was withdrawn.
-                </p>
-                <p>
-                    <strong>Exercising your rights</strong>
-                </p>
-                <p>
-                    To exercise your rights, contact us using the details in Section
-                    15.
-                </p>
-                <p>
-                    We may need to request information to confirm your identity
-                    before responding.
-                </p>
-                <p>
-                    We will respond to valid requests in accordance with applicable
-                    data protection law.
-                </p>
-            </section>
-
-            <section>
-                <h2>15. Contact Us</h2>
-                <p>
-                    If you have questions about this Privacy Policy, how we use your
-                    personal information, or if you wish to exercise your data
-                    protection rights, please contact:
-                </p>
-                <p>Dashly Studio</p>
-                <p>
-                    Email: <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
-                </p>
-                <p>Website: dashly.studio</p>
-                <p>Location: Scotland, United Kingdom</p>
-                <p>
-                    Daria Lysunets, trading as Dashly Studio, is the data
-                    controller for personal information processed through this
-                    website.
-                </p>
-            </section>
-
-            <section>
-                <h2>16. Complaints</h2>
-                <p>
-                    If you have concerns about how we handle your personal
-                    information, please contact us first so that we have an
-                    opportunity to address your concern.
-                </p>
-                <p>
-                    You also have the right to complain to the UK data protection
-                    regulator:
-                </p>
-                <p>Information Commissioner’s Office (ICO)</p>
-                <p>
-                    You can find information about making a complaint through the
-                    ICO’s official website.
-                </p>
-            </section>
-
-            <section>
-                <h2>17. Children’s Privacy</h2>
-                <p>
-                    Our website and professional services are intended for people
-                    seeking web design, development and related business services.
-                </p>
-                <p>They are not directed specifically at children.</p>
-                <p>
-                    We do not knowingly collect personal information from children
-                    where this is not appropriate.
-                </p>
-                <p>
-                    If you believe a child has provided personal information to us
-                    inappropriately, please contact us and we will review the
-                    situation and take appropriate action.
-                </p>
-            </section>
-
-            <section>
-                <h2>18. Third-Party Websites</h2>
-                <p>
-                    Our website may contain links to websites or services operated
-                    by third parties.
-                </p>
-                <p>We do not control these websites and are not responsible for:</p>
+                <p>Depending on the circumstances, you can also ask us to:</p>
                 <ul>
-                    <li>their content;</li>
-                    <li>security;</li>
-                    <li>availability;</li>
-                    <li>privacy practices;</li>
-                    <li>handling of personal information.</li>
+                    <li>give you a copy of your information;</li>
+                    <li>correct or delete it;</li>
+                    <li>restrict how we use it;</li>
+                    <li>
+                        give it to you or another provider in a portable format.
+                    </li>
                 </ul>
                 <p>
-                    When you leave our website, we recommend reviewing the privacy
-                    notice of the relevant third-party service.
+                    Email us to use these rights. We may need to confirm your
+                    identity.
                 </p>
             </section>
 
             <section>
-                <h2>19. Automated Decision-Making</h2>
+                <h2>10. Complaints</h2>
                 <p>
-                    We do not currently use personal information collected through
-                    this website to make decisions that produce legal or similarly
-                    significant effects solely by automated means.
+                    Email us with the subject &ldquo;Data protection
+                    complaint&rdquo;. We will acknowledge it within 30 days,
+                    look into it without undue delay and tell you the outcome.
                 </p>
                 <p>
-                    Our price estimator may automatically calculate an indicative
-                    project price based on the options you select.
-                </p>
-                <p>
-                    This calculation is informational only and does not:
-                </p>
-                <ul>
-                    <li>determine whether we will work with you;</li>
-                    <li>create a contract;</li>
-                    <li>determine a final quotation;</li>
-                    <li>produce a legally binding decision.</li>
-                </ul>
-                <p>Final project scope and pricing are reviewed separately.</p>
-            </section>
-
-            <section>
-                <h2>20. Marketing Communications</h2>
-                <p>
-                    We will only send marketing communications where we have an
-                    appropriate lawful basis to do so.
-                </p>
-                <p>
-                    Where consent is required, we will ask you to actively opt in.
-                </p>
-                <p>
-                    You can unsubscribe or withdraw your consent at any time.
-                </p>
-                <p>
-                    Opting out of marketing does not prevent us from sending
-                    necessary communications about an active enquiry, proposal,
-                    contract or project.
+                    You can also complain to the UK data protection regulator,
+                    the Information Commission (ICO).
                 </p>
             </section>
 
             <section>
-                <h2>21. Changes to This Privacy Policy</h2>
+                <h2>11. Changes to This Policy</h2>
                 <p>
-                    We may update this Privacy Policy from time to time to reflect
-                    changes in:
-                </p>
-                <ul>
-                    <li>our website;</li>
-                    <li>our services;</li>
-                    <li>the technologies we use;</li>
-                    <li>our business practices;</li>
-                    <li>legal or regulatory requirements.</li>
-                </ul>
-                <p>
-                    When we make changes, we will update the Last updated date at
-                    the top of this page.
-                </p>
-                <p>
-                    If a change materially affects how we process personal
-                    information, we will take reasonable steps to provide
-                    additional notice where appropriate.
+                    We will post changes here and update the date above. We will
+                    tell you about significant changes where appropriate.
                 </p>
             </section>
         </main>
