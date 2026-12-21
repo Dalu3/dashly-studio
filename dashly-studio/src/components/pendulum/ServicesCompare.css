@@ -3,9 +3,11 @@
 .services-compare-intro { display: grid; gap: var(--space-sm); }
 .services-compare-intro h2 {
     margin: 0;
-    font-size: var(--type-section-title);
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-tight);
+}
+.services-compare-heading {
+    font-size: var(--type-section-title);
     letter-spacing: var(--letter-spacing-tighter);
 }
 .services-compare-intro h2 span { display: block; color: var(--color-text-accent); }
