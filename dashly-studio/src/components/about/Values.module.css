@@ -3,6 +3,7 @@
     display: grid;
     gap: var(--space-xl);
     padding-block: var(--space-section-padding);
+    padding-block-end: calc(var(--space-section-padding) + var(--values-card-overhang, 0rem));
     overflow: hidden;
     background: var(--color-surface-inverse);
     color: var(--color-text-inverse);

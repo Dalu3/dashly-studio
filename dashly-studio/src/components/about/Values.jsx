@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import styles from "./Values.module.css";
 import { buildCoil } from "./coil.js";
 
@@ -60,6 +61,28 @@ function Row({ reverse }) {
 }
 
 function Values() {
+    const cardsRef = useRef(null);
+
+    useLayoutEffect(() => {
+        const cards = cardsRef.current;
+        const section = cards.parentElement;
+        const measure = () => {
+            const scale = Number(getComputedStyle(cards).getPropertyValue("--about-values-card-scale"));
+            const bottom = Math.max(...Array.from(cards.children, (card) => {
+                const bounds = card.getBoundingClientRect();
+                // The resting card is scaled around the centre of its rotated list item.
+                return bounds.bottom - bounds.height * (1 - scale) / 2;
+            }));
+            const overhang = bottom - cards.getBoundingClientRect().bottom;
+            section.style.setProperty("--values-card-overhang", `${overhang}px`);
+        };
+        const observer = new ResizeObserver(measure);
+        observer.observe(cards);
+        for (const card of cards.children) observer.observe(card);
+        measure();
+        return () => observer.disconnect();
+    }, []);
+
     return (
         <section className={styles.values} aria-labelledby="about-values">
             <h2 className={styles.srOnly} id="about-values">Our values</h2>
@@ -67,7 +90,7 @@ function Values() {
                 <Row reverse />
                 <Row />
             </div>
-            <ul className={styles.cards}>
+            <ul className={styles.cards} ref={cardsRef}>
                 {VALUES.map(({ title, text, drawing }) => (
                     <li key={title}>
                         <div className={styles.card}>
