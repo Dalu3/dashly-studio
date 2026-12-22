@@ -18,9 +18,9 @@ export default function Contact() {
             <div className={styles.container}>
                 <header className={styles.intro}>
                     <h2 id="contact-heading" className={styles.heading}>
-                        <span className={styles.headingLine}>HAVE A PROJECT</span>
+                        <span className={styles.headingLine}>Have a project</span>
                         <span className={cn(styles.headingLine, styles.headingAccent)}>
-                         IN MIND?
+                         in mind?
                         </span>
                     </h2>
                     <p className={styles.body}>

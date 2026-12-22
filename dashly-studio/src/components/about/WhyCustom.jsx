@@ -1,5 +1,6 @@
 import { ServicesCompare } from "../pendulum/ServicesCompare.jsx";
 import { TextArrowAction } from "../ui/TextArrowAction.jsx";
+import { navigateToHash } from "../../utils/scrollToHash";
 import styles from "./WhyCustom.module.css";
 
 const FRICTION_POINTS = [
@@ -34,11 +35,10 @@ export default function WhyCustom() {
             reveal={false}
         >
             <div className={styles.footer}>
-                <p>
-                    <span className={styles.sentence}>Tell us what you have in mind.</span>{" "}
-                    <span className={styles.sentence}>We’ll work out the next step together.</span>
-                </p>
-                <TextArrowAction href="/#contact">
+                <TextArrowAction
+                    href="#contact"
+                    onClick={(event) => navigateToHash(event, "#contact", "/about", { glide: true })}
+                >
                     Let’s talk about your website
                 </TextArrowAction>
             </div>

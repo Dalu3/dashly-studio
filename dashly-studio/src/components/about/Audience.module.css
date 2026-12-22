@@ -10,10 +10,11 @@
     line-height: var(--line-height-tight);
 }
 
+/* Phones and tablets: every card is fully open. */
 .deck {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2xs);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -23,336 +24,294 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
     box-sizing: border-box;
     min-width: 0;
-    padding: var(--space-sm);
+    padding-block-end: var(--space-md);
     overflow: clip;
     border: 1px solid var(--color-border-subtle);
     border-radius: var(--radius-xl);
     background: var(--color-surface-raised);
     color: var(--color-text-primary);
-    transition:
-        flex-grow var(--duration-slower) var(--ease-standard),
-        border-color var(--duration-normal) var(--ease-standard);
-}
-
-.card[data-open="true"] {
-    justify-content: flex-start;
-    border-color: var(--color-action-accent-bg);
-    box-shadow: var(--shadow-sm);
 }
 
 .number {
-    color: var(--color-text-secondary);
-    font-size: var(--type-body);
-    font-variant-numeric: tabular-nums;
-    font-weight: var(--font-weight-semibold);
+    display: none;
 }
 
 .visual {
-    height: 0;
+    position: relative;
+    flex: none;
     overflow: hidden;
-    border-radius: var(--radius-md);
-    background: var(--color-surface-inverse);
-    opacity: 0;
-    transition:
-        height var(--duration-slower) var(--ease-standard),
-        opacity var(--duration-slow) var(--ease-standard);
-}
-
-.card[data-open="true"] .visual {
-    height: var(--about-audience-visual-height);
-    margin-top: var(--space-sm);
-    opacity: 1;
+    margin-block-end: var(--space-md);
 }
 
 .visual img {
     display: block;
     width: 100%;
-    height: 100%;
+    aspect-ratio: var(--about-audience-photo-ratio);
     object-fit: cover;
-    object-position: var(--about-audience-visual-position);
 }
 
-.card h3 {
+/* The foot of the photo melts into the card. */
+.visual::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 35%;
+    background: linear-gradient(to bottom, transparent, var(--color-surface-raised));
+}
+
+.heading {
     margin: 0;
-    order: -1;
-}
-
-.toggle {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--space-xs);
-    width: 100%;
-    min-height: var(--space-xl);
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font-family: inherit;
+    padding-inline: var(--space-sm);
     font-size: var(--type-h3);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-type-h3);
     letter-spacing: var(--letter-spacing-tight);
-    text-align: start;
-    hyphens: auto;
-    overflow-wrap: break-word;
-    cursor: pointer;
-}
-
-.toggle::before {
-    content: "";
-    grid-column: 3;
-    grid-row: 1;
-    width: var(--space-2xs);
-    aspect-ratio: 1;
-    margin-inline-end: var(--space-3xs);
-    border-inline-end: 1px solid currentColor;
-    border-block-end: 1px solid currentColor;
-    transform: rotate(45deg);
-    transition: var(--transition-transform);
-}
-
-.card[data-open="true"] .toggle::before {
-    transform: rotate(225deg);
-}
-
-/* The whole closed card opens it. */
-.card[data-open="false"] .toggle::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-}
-
-.toggle:focus-visible {
-    outline: 1px solid var(--color-focus-ring);
-    outline-offset: var(--space-3xs);
-}
-
-.closedTitle {
-    display: none;
 }
 
 .panel {
-    display: grid;
-    grid-template-rows: 0fr;
-    visibility: hidden;
-    opacity: 0;
-    transition:
-        grid-template-rows var(--duration-slower) var(--ease-standard),
-        opacity var(--duration-normal) var(--ease-standard),
-        visibility 0s var(--duration-slower);
-}
-
-.card[data-open="true"] .panel {
-    grid-template-rows: 1fr;
-    visibility: visible;
-    opacity: 1;
-    transition:
-        grid-template-rows var(--duration-slower) var(--ease-standard),
-        opacity var(--duration-slow) var(--ease-standard) var(--duration-fast);
-}
-
-.panelClip {
-    min-height: 0;
-    overflow: hidden;
-}
-
-.panelContent {
-    display: grid;
-    gap: var(--space-md);
-    padding-top: var(--space-xs);
+    padding-inline: var(--space-sm);
 }
 
 .text {
-    max-width: var(--about-audience-text-width);
     margin: 0;
+    padding-block-start: var(--space-2xs);
     color: var(--color-text-secondary);
     font-size: var(--type-article-body);
     line-height: var(--line-height-normal);
 }
 
-.foot {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    padding-top: var(--space-sm);
-    border-top: 1px solid var(--color-border-subtle);
+/* Phones: the title keeps the same distance to the cards as in Our expertise. */
+@media (width < 48rem) {
+    .section {
+        gap: var(--space-sm);
+    }
+
+    .card {
+        padding-block-end: var(--space-sm);
+    }
+
+    .title {
+        margin-block-end: var(--space-sm);
+    }
 }
 
-.foot .talk {
-    font-size: var(--type-body);
-    line-height: var(--line-height-type-body);
+/* Phones: the title and the cards pin under the header, and each next card
+   covers the last exactly. Once the final card lands everything scrolls on
+   together. The title and cards share the section
+   as their grid, so they all let go at the same moment. The ratio and height
+   limits skip screens too short for the title and a whole card. */
+@media (max-width: 47.999rem) and (max-aspect-ratio: 3/4) and (min-height: 33rem) {
+    .section {
+        --title-row: calc(var(--type-h2) * var(--line-height-tight) + 2 * var(--space-sm));
+        --pin-top: calc(var(--about-header-clearance) + var(--space-2xs));
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: calc(var(--title-row) - var(--space-xs)) repeat(4, 1fr);
+        gap: var(--space-xs);
+    }
+
+    .deck {
+        display: contents;
+    }
+
+    /* As tall as the title and one card, so it stops where the cards stop. */
+    .title {
+        position: sticky;
+        top: var(--pin-top);
+        grid-area: 1 / 1 / span 2;
+        margin: 0;
+    }
+
+    .card {
+        position: sticky;
+        top: calc(var(--pin-top) + var(--title-row));
+        grid-column: 1;
+    }
+
+    .card:nth-child(1) { grid-row: 2; }
+    .card:nth-child(2) { grid-row: 3; }
+    .card:nth-child(3) { grid-row: 4; }
+    .card:nth-child(4) { grid-row: 5; }
+
+    /* Cards share the tallest one's height; the photo takes up the difference,
+       so the space under every text stays the same. Shorter screens get a
+       shorter photo, which keeps the whole pinned card in view. */
+    .visual {
+        flex: 1 0 clamp(
+            9rem,
+            100svh - 24rem,
+            (100vw - 2 * var(--container-gutter)) / var(--about-audience-photo-ratio)
+        );
+    }
+
+    .visual img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        aspect-ratio: auto;
+    }
+}
+
+@media (min-width: 48rem) {
+    .deck {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (min-width: 64rem) {
     .section {
-        /* Centre the wider audience composition between the menu's inner edges. */
         gap: var(--space-xl);
-        --header-content-inset: calc(max(2 * var(--container-gutter), (100% - var(--container-wide)) / 2) + 1px);
-        padding-inline: max(
-            calc(var(--header-content-inset) + (var(--space-xs) + var(--space-lg)) / 2),
-            (100% - var(--about-audience-max-width)) / 2
-        );
+        /* The same content edges as the story, comparison and journal blocks. */
+        padding-inline: max(var(--container-gutter), (100% - var(--container-wide)) / 2);
     }
+}
 
+/* Horizontal accordion: one card is open, the others give up width to it. */
+@media (min-width: 80rem) {
     .deck {
-        --open-grow: 3.2;
-        --audience-card-gap: var(--space-sm);
-        --audience-closed-content-width: calc((100cqi - 3 * var(--audience-card-gap) - 8 * var(--space-sm) - 8px) / (var(--open-grow) + 3));
-        --audience-open-content-width: calc(var(--audience-closed-content-width) * var(--open-grow));
+        /* A small difference, so folded titles fit on one line. */
+        --open-grow: 1.25;
+        --expand: 320ms ease-out;
+        /* Final widths, so photo, title and text never reflow on the way. */
+        --closed-width: calc((100cqi - 3 * var(--space-xs)) / (var(--open-grow) + 3));
+        --open-width: calc(var(--closed-width) * var(--open-grow) - 2px);
         container-type: inline-size;
-        flex-direction: row;
-        gap: var(--audience-card-gap);
+        display: flex;
         height: var(--about-audience-card-height);
     }
 
     .card {
         flex: 1 1 0;
-        transition:
-            flex-grow var(--duration-slow) var(--ease-standard),
-            border-color var(--duration-normal) var(--ease-standard),
-            box-shadow var(--duration-normal) var(--ease-standard);
+        padding-block-end: var(--space-md);
+        transition: flex-grow var(--expand), border-color var(--expand);
     }
 
-    .card[data-open="true"] {
+    .card[data-active="true"] {
         flex-grow: var(--open-grow);
+        border-color: var(--color-action-accent-bg);
     }
 
-    /* Crossfade the fixed closed and open compositions while the columns
-       expand. No heading or description has to reflow during the reveal. */
+    .number {
+        position: absolute;
+        inset-block-start: var(--space-sm);
+        inset-inline-end: var(--space-sm);
+        display: block;
+        color: var(--color-border-default);
+        font-size: var(--font-size-4xl);
+        font-weight: var(--font-weight-semibold);
+        font-variant-numeric: tabular-nums;
+        line-height: var(--line-height-none);
+        transition: opacity 160ms ease;
+    }
+
+    .card[data-active="true"] .number {
+        opacity: 0;
+    }
+
+    /* The free height passes from the gap to the photo as a card opens. The
+       photo takes all of it, so the space under every text is the same. */
+    .visual {
+        flex: 0 1 0;
+        min-height: 0;
+        margin: 0;
+        opacity: 0;
+        transition: flex-grow var(--expand), opacity var(--expand);
+    }
+
+    .card[data-active="true"] .visual {
+        flex-grow: 1;
+        opacity: 1;
+    }
+
+    .visual img {
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: var(--open-width);
+        max-width: none;
+        height: 100%;
+        aspect-ratio: auto;
+    }
+
+    /* Holds the title at the foot of a folded card. */
+    .gap {
+        flex: 1 1 var(--space-sm);
+        transition: flex-grow var(--expand);
+    }
+
+    .card[data-active="true"] .gap {
+        flex-grow: 0;
+    }
+
+    .heading {
+        flex: none;
+        font-size: var(--type-article-body);
+        white-space: nowrap;
+    }
+
     .toggle {
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        letter-spacing: inherit;
+        text-align: start;
+        cursor: pointer;
+    }
+
+    /* The whole card is the target. */
+    .toggle::after {
+        content: "";
         position: absolute;
         inset: 0;
-        display: block;
         border-radius: var(--radius-xl);
-        pointer-events: none;
-    }
-
-    .toggle::before {
-        display: none;
-    }
-
-    .card[data-open="false"] .toggle::after {
-        pointer-events: auto;
     }
 
     .toggle:focus-visible {
+        outline: none;
+    }
+
+    .toggle:focus-visible::after {
+        outline: 1px solid var(--color-focus-ring);
         outline-offset: calc(-1 * var(--space-3xs));
     }
 
-    .closedTitle,
-    .number {
-        position: absolute;
-        inset-inline-start: var(--space-sm);
-        opacity: 1;
-        transition: opacity var(--duration-normal) var(--ease-linear) var(--duration-fast);
-    }
-
-    .number {
-        inset-block-start: var(--space-sm);
-    }
-
-    .closedTitle {
-        display: block;
-        inset-block-end: var(--space-sm);
-        width: var(--audience-closed-content-width);
-        font-size: var(--type-body);
-        line-height: var(--line-height-type-body);
-    }
-
-    .card[data-open="true"] .closedTitle,
-    .card[data-open="true"] .number {
-        opacity: 0;
-        transition: opacity var(--duration-fast) var(--ease-linear);
-    }
-
-    .visual,
-    .cardTitle,
     .panel {
-        position: absolute;
-        inset-inline-start: var(--space-sm);
+        flex: none;
+        display: grid;
+        grid-template-rows: 0fr;
         opacity: 0;
-        visibility: hidden;
-        transition:
-            opacity var(--duration-fast) var(--ease-linear),
-            visibility 0s var(--duration-fast);
+        transition: grid-template-rows var(--expand), opacity var(--expand);
     }
 
-    .visual,
-    .cardTitle,
-    .text {
-        transform: translateY(var(--space-2xs));
-        transition:
-            opacity var(--duration-fast) var(--ease-linear),
-            transform var(--duration-normal) var(--ease-standard),
-            visibility 0s var(--duration-fast);
-    }
-
-    .visual,
-    .card[data-open="true"] .visual {
-        inset-block-start: var(--space-sm);
-        inset-inline-end: var(--space-sm);
-        height: var(--about-audience-visual-height);
-        margin: 0;
-    }
-
-    .cardTitle {
-        inset-block-start: calc(2 * var(--space-sm) + var(--about-audience-visual-height));
-        width: var(--audience-open-content-width);
-    }
-
-    .panel {
-        inset-block: calc(2 * var(--space-sm) + var(--about-audience-visual-height) + var(--type-h3) * var(--line-height-type-h3)) var(--space-sm);
-        inset-inline-end: var(--space-sm);
+    .card[data-active="true"] .panel {
         grid-template-rows: 1fr;
-        pointer-events: none;
+        opacity: 1;
     }
 
     .panelClip {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .panelContent {
-        min-width: 0;
+        min-height: 0;
         overflow: hidden;
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: minmax(0, 1fr) auto;
     }
 
     .text {
-        width: min(var(--audience-open-content-width), var(--about-audience-text-width));
-        overflow: hidden;
-    }
-
-    .card[data-open="true"] .visual,
-    .card[data-open="true"] .cardTitle,
-    .card[data-open="true"] .panel {
-        opacity: 1;
-        visibility: visible;
-        transition: opacity var(--duration-normal) var(--ease-linear) var(--duration-instant);
-    }
-
-    .card[data-open="true"] .visual,
-    .card[data-open="true"] .cardTitle,
-    .card[data-open="true"] .text {
-        transform: translateY(0);
-        transition:
-            opacity var(--duration-normal) var(--ease-linear) var(--duration-instant),
-            transform var(--duration-normal) var(--ease-standard) var(--duration-instant);
-    }
-
-    .card[data-open="true"] .cardTitle,
-    .card[data-open="true"] .panel {
-        pointer-events: auto;
+        width: calc(var(--open-width) - 2 * var(--space-sm));
+        font-size: var(--type-small);
     }
 }
 
-@media (min-width: 80rem) {
-    .deck {
-        --open-grow: 2.8;
+/* From here a folded card holds the longest title at the larger size. */
+@media (min-width: 88rem) {
+    .heading {
+        font-size: var(--type-document-body);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .card * {
+        transition: none !important;
     }
 }

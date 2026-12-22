@@ -72,8 +72,18 @@
     .services-compare-card { padding-block: var(--space-lg); }
     .services-compare-mark { width: var(--space-md); height: var(--space-md); }
 }
+/* Tablet: a smaller badge, between the mobile and laptop sizes. */
+@media (48rem <= width < 64rem) {
+    .services-compare-badge {
+        width: var(--space-2xl);
+        height: var(--space-2xl);
+        border-radius: var(--radius-md);
+    }
+}
 @media (width < 48rem) {
     .services-compare-card { padding-inline: var(--space-sm); }
+    /* Phone: the same 24px mark as on laptop. */
+    .services-compare-mark { width: var(--space-md); height: var(--space-md); }
     .services-compare-badge {
         right: var(--space-sm);
         width: var(--space-xl);

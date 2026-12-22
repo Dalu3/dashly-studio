@@ -56,15 +56,14 @@
     --about-capabilities-menu-inset: calc(max(2 * var(--container-gutter), (100% - var(--container-wide)) / 2) + 1px);
     --about-values-stack-width: 32rem;
     --about-values-card-scale: 1;
+    /* Laptop and wider; never taller than the screen. */
+    --about-values-min-height: min(100svh, 41.25rem);
     /* Give headings more room on 320–400px phones. */
     --about-values-badge-size: clamp(var(--space-lg), calc(20vw - var(--space-lg)), var(--space-xl));
     --about-values-icon-size: clamp(var(--space-md), calc(10vw - var(--space-2xs)), var(--space-lg));
     --about-values-heading-gap: clamp(var(--space-2xs), calc(10vw - var(--space-md)), var(--space-sm));
-    --about-audience-max-width: calc(var(--container-default) + var(--space-3xl));
-    --about-audience-text-width: 32rem;
     --about-audience-card-height: 30rem;
-    --about-audience-visual-height: 13rem;
-    --about-audience-visual-position: center 35%;
+    --about-audience-photo-ratio: 1.62;
 
     /* Journal studio card: give the photograph more vertical presence. */
     --journal-about-image-aspect-ratio: 4 / 3;
@@ -152,8 +151,6 @@
 
 @media (min-width: 64rem) {
     :root {
-        --about-audience-visual-height: 17rem;
-        --about-audience-card-height: 38rem;
         --about-clients-gutter: 7%;
         --about-client-logo-scale: 1.08;
         --about-rating-badge-size: clamp(9rem, 16vw, 15rem);
@@ -166,8 +163,6 @@
 
 @media (min-width: 80rem) {
     :root {
-        /* More room for wrapped descriptions at the narrower desktop width. */
-        --about-audience-card-height: clamp(35rem, calc(47rem - 12.5vw), 37rem);
         --container-gutter: var(--space-xl);
     }
 }

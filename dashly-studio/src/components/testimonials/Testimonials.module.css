@@ -177,7 +177,7 @@
    shadow inside the Marquee's clipped box. */
 .loopRow {
     display: flex;
-    align-items: flex-start;
+    align-items: var(--testimonial-card-align, flex-start);
     gap: var(--testimonial-card-gap);
     padding-block: var(--space-md) var(--space-xl);
 }

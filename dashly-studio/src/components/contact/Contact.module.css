@@ -49,6 +49,7 @@
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-display);
     letter-spacing: var(--letter-spacing-wide-plus);
+    text-transform: uppercase;
     color: var(--color-text-black);
 }
 

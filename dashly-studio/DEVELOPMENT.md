@@ -133,13 +133,20 @@ The user-approved About typography alignment maps Capabilities card headings
 to `--type-h3`. By subsequent explicit request, its service lists match Home's
 testimonial card body sizes (14px below 64rem, 16px from 64rem) using the
 existing `--type-article-body` token.
-About comparison-card lists and text CTAs use `--type-body`, scoped to About
+About comparison-card lists use `--type-body`, scoped to About
 so shared components on other pages are unaffected. Review prose matches
 Home's approved 14px / 16px sizes using the existing `--type-article-body`
 token; review author names and source metadata use `--type-small`.
-Audience card descriptions use the existing `--type-article-body` role for
-compact card text, at the user's request. Their text CTA uses `--type-body`
-(subsequently enlarged at the user's explicit request).
+By explicit request, Values card descriptions use `--type-article-body` at
+every viewport (14px below 64rem, 16px from 64rem), and the card headings use
+`--type-body` instead of `--type-h3` from 64rem.
+Audience card descriptions use `--type-article-body`, and `--type-small` from
+80rem so they fit the user-specified 30rem accordion. The card titles use
+`--type-article-body` from 80rem and the 18px `--type-document-body` from
+88rem: the largest sizes that keep each title on one line, as requested.
+By explicit request, every text CTA on About, including "View all articles" in
+the shared journal section, uses `--type-body` capped at the 18px
+`--type-document-body`. The rule lives once in `AboutPage.module.css`.
 The founder's name remains a prominent identity signature (`--type-lead`),
 with the job title in `--type-body` (subsequently enlarged at the user's
 explicit request for readability). Decorative review-logo initials and

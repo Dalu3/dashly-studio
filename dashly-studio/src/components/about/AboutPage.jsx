@@ -3,6 +3,7 @@ import { GOOGLE_REVIEWS_URL } from "../../data/testimonials.js";
 import Audience from "./Audience.jsx";
 import Capabilities from "./Capabilities.jsx";
 import ClientLogos from "./ClientLogos.jsx";
+import Contact from "../contact/Contact";
 import { HomeJournal } from "../journal/HomeJournal";
 import LightStreaks from "./LightStreaks.jsx";
 import Reviews from "./Reviews.jsx";
@@ -108,7 +109,10 @@ function AboutPage() {
 
             <Capabilities />
             <Audience />
-            <HomeJournal blendTop />
+            <div className={styles.closing}>
+                <HomeJournal blendTop />
+                <Contact />
+            </div>
         </main>
     );
 }

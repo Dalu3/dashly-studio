@@ -66,7 +66,7 @@ export default function Capabilities() {
     return (
         <section className={styles.section} aria-labelledby="about-capabilities">
             <h2 className={styles.heading} id="about-capabilities">
-                What we work <span className={styles.accent}>with.</span>
+                Our <span className={styles.accent}>expertise</span>
             </h2>
 
             <div className={styles.grid}>

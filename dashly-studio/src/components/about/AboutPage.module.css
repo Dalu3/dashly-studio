@@ -4,8 +4,38 @@
     font-family: var(--font-family-sans);
 }
 
+/* Every text link with an arrow on this page shares one size. */
+.page :global(.text-arrow-action) {
+    font-size: min(var(--type-body), var(--type-document-body));
+}
+
 /* The first screen is a full-bleed composition; the Story section below uses the standard (halved) top padding, not a full section gap. */
 .page > .hero + section {
+    padding-block-start: var(--space-section-padding);
+}
+
+/* Blog and contact share one backdrop: it fades in from the page colour once,
+   then stays soft blue down to the footer. */
+.closing {
+    background: linear-gradient(
+        to bottom,
+        var(--color-surface-page),
+        var(--color-surface-accent-subtle) calc(var(--space-section-padding) * 3)
+    );
+}
+
+.closing > section {
+    background: transparent;
+}
+
+/* Sentence case, like every other section title on this page. */
+.closing h2 {
+    letter-spacing: var(--letter-spacing-wide);
+    text-transform: none;
+}
+
+/* The form's extra top space on Home would exceed this page's section gap. */
+.closing > :global(#contact) {
     padding-block-start: var(--space-section-padding);
 }
 
@@ -118,6 +148,13 @@
     gap: var(--about-clients-gap);
     /* Room between the title and the reviews. */
     margin-block-end: var(--space-md);
+}
+
+/* Phones: the carousel's own top padding is enough room under the title. */
+@media (max-width: 47.999rem) {
+    .lockup {
+        margin-block-end: 0;
+    }
 }
 
 .clientLogos {

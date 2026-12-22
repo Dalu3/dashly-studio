@@ -164,7 +164,7 @@
 
 .cards p {
     grid-column: 1 / -1;
-    font-size: var(--type-body);
+    font-size: var(--type-article-body);
     line-height: var(--line-height-normal);
 }
 
@@ -178,7 +178,12 @@
 }
 
 @media (min-width: 64rem) {
+    /* A little taller than its content, so the dark block carries more weight.
+       The spare height is shared above, between and below the two rows. */
     .values {
+        box-sizing: border-box;
+        min-height: var(--about-values-min-height);
+        align-content: space-evenly;
         gap: var(--space-lg);
     }
 
@@ -227,12 +232,13 @@
     }
 
     .cards h3 {
+        font-size: var(--type-body);
         text-wrap: wrap;
     }
 
     .icon {
         width: var(--space-2xl);
-        margin-bottom: var(--space-md);
+        margin-bottom: var(--space-2xs);
     }
 }
 
@@ -241,18 +247,9 @@
         gap: var(--space-xl);
     }
 
-    .card {
-        padding: var(--space-lg);
-    }
-
-    .icon {
-        width: var(--space-3xl);
-        margin-bottom: var(--space-lg);
-    }
-
-    .drawing {
-        width: 3.5rem;
-        height: 3.5rem;
+    /* Wider gutters keep the cards compact and the row on the page edges. */
+    .cards {
+        column-gap: var(--space-2xl);
     }
 }
 

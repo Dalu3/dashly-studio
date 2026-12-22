@@ -31,7 +31,7 @@ export default function Story() {
             <div className={styles.copy}>
                 <h2 className={styles.heading} id="about-story">
                     From a hobby to{" "}
-                    <span className={styles.headingAccent}>Dashly Studio.</span>
+                    <span className={styles.headingAccent}>Dashly Studio</span>
                 </h2>
                 <p className={styles.text}>
                     Daria turned her hobby into a business after realising how

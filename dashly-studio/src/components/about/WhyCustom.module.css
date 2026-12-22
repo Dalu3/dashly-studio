@@ -1,8 +1,5 @@
 .section {
     --services-content-width: var(--container-wide);
-    /* The link under the cards sits inside the gap to the next title: cards to
-       title add up to one standard section gap (2 x section padding). */
-    padding-block-end: 0;
     background: var(--color-surface-page);
 }
 
@@ -16,25 +13,9 @@
 
 .footer {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-md);
-    margin-block-start: var(--space-xl);
+    margin-block-start: var(--space-md);
     font-size: var(--type-body);
     line-height: var(--line-height-type-body);
-}
-
-.footer p {
-    max-width: var(--measure-narrow);
-    margin: 0;
-    color: var(--color-text-secondary);
-    line-height: var(--line-height-normal);
-}
-
-/* Each sentence of the closing line starts on its own line (the line is hidden from 64rem). */
-.sentence {
-    display: block;
 }
 
 /* Break before the highlighted phrase so the heading reads as two clean lines;
@@ -53,17 +34,41 @@
     max-width: var(--container-default);
 }
 
-/* Laptop and wider: the line of text is hidden and the link sits at the right edge. */
+/* Phone: the link sits under the intro, above the cards.
+   The cards hold nothing focusable, so the keyboard order is unaffected. */
+@media (width < 48rem) {
+    .section > :has(> .footer) {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .section :global(.services-compare-cards) {
+        order: 1;
+    }
+}
+
+/* Tablet and wider: the link sits at the right edge, with more room above it. */
+@media (min-width: 48rem) {
+    .footer {
+        justify-content: flex-end;
+        margin-block-start: var(--space-xl);
+    }
+}
+
+/* Laptop and wider: the link sits closer to the cards. */
 @media (min-width: 64rem) {
+    /* Approved exception to the section gap, laptop only: the 160px is measured
+       from the cards to the next title, with the link inside it. */
+    .section {
+        padding-block-end: var(--space-md);
+    }
+
     .section .heading > span {
         display: inline;
     }
 
-    .footer p {
-        display: none;
-    }
-
+    /* This margin and the section's bottom padding together keep the 160px. */
     .footer {
-        justify-content: flex-end;
+        margin-block-start: var(--space-md);
     }
 }
