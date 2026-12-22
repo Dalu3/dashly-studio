@@ -25,11 +25,14 @@ import {
 } from "./seo/siteMetadata.js";
 import { syncRouteMetadata } from "./seo/routeMetadata.js";
 import { SERVICE_DETAIL_PAGES_ENABLED, SERVICES_PAGES_ENABLED } from "./data/services.js";
+import { CASE_STUDY_PAGES_ENABLED } from "./data/projects.js";
 import { getLoadedServicesPage, loadServicesPage } from "./utils/routePreload.js";
 
 const Privacy = lazy(() => import("./components/Privacy.jsx"));
 const Terms = lazy(() => import("./components/Terms.jsx"));
-const SoWhite = lazy(() => import("./components/sowhite/SoWhite"));
+const SoWhite = CASE_STUDY_PAGES_ENABLED
+    ? lazy(() => import("./components/sowhite/SoWhite"))
+    : null;
 const JournalPage = lazy(() => import("./components/journal/JournalPage"));
 const ArticlePage = lazy(() => import("./components/journal/ArticlePage"));
 const AboutPage = lazy(() => import("./components/about/AboutPage"));
@@ -178,7 +181,7 @@ function AppFrame({ pathname }) {
             <>
                 <Header />
                 <Suspense fallback={<RouteLoader />}>
-                    {page.kind === "case-study" ? (
+                    {SoWhite && page.kind === "case-study" ? (
                         <SoWhite />
                     ) : page.kind === "journal" ? (
                         <JournalPage />

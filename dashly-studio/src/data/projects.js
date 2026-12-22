@@ -1,4 +1,16 @@
 /**
+ * The case study pages under /work/ are built but not published yet. While
+ * false they have no route, prerendered file or public images, and links that
+ * would open one go to the live client website instead.
+ */
+export const CASE_STUDY_PAGES_ENABLED = false;
+
+/** Where SoWhite links point: its case study, or the live store. */
+export const SOWHITE_HREF = CASE_STUDY_PAGES_ENABLED
+    ? "/work/sowhite/"
+    : "https://new.sowhite.com.ua/";
+
+/**
  * Shared project content used by the interactive work section and the
  * post-build static fallback. Keep wording and links here so both renderers
  * always describe the same work.
@@ -13,7 +25,7 @@ export const PROJECT_METADATA = [
         assetBase: "sowhite-store-collage-en",
         width: 1616,
         height: 942,
-        href: "/work/sowhite/",
+        href: SOWHITE_HREF,
     },
     {
         id: "private-practice",

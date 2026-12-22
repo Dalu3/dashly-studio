@@ -1,6 +1,7 @@
 import styles from "./ClientLogos.module.css";
 import { TestimonialLoop } from "../testimonials/TestimonialLoop.jsx";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
+import { SOWHITE_HREF } from "../../data/projects.js";
 import dariaLogo from "../../assets/clients/daria-lysunets-logo.webp";
 import danicLogo from "../../assets/clients/danic-lighting-logo.svg";
 import doctorLogo from "../../assets/clients/doctor-ponomarenko-logo.png";
@@ -9,7 +10,7 @@ import sowhiteLogo from "../../assets/clients/sowhite-logo.svg";
 
 const CLIENTS = [
     // `width` (rem) evens out how large each mark looks, whatever its file.
-    { name: "SoWhite", href: "/work/sowhite/", logo: sowhiteLogo, width: 10.5 },
+    { name: "SoWhite", href: SOWHITE_HREF, logo: sowhiteLogo, width: 10.5 },
     { name: "For People medical centre", href: "https://forpeople.com.ua/", logo: forPeopleLogo, width: 11.5 },
     // Danic only publishes a white logo, so it is shown in ink on this background.
     { name: "Danic Lighting", href: "https://daniclighting.com/", logo: danicLogo, width: 8.5, ink: true },

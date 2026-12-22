@@ -7,6 +7,7 @@ import {
     getArticlePath,
     getCategory,
 } from "../data/journal.js";
+import { CASE_STUDY_PAGES_ENABLED } from "../data/projects.js";
 import { SERVICE_DETAIL_PAGES_ENABLED, SERVICE_OFFERINGS, SERVICES_PAGES_ENABLED } from "../data/services.js";
 
 export const SITE_URL = "https://dashly.studio";
@@ -148,14 +149,18 @@ export const aboutPage = {
 
 export const pageMetadata = {
     [aboutPage.key]: aboutPage,
-    sowhite: {
-        key: "sowhite", kind: "case-study", path: "/work/sowhite/",
-        title: "SoWhite | Custom E-commerce Case Study | Dashly Studio",
-        description: "Explore how Dashly Studio built SoWhite’s oral care platform, from guided product discovery and configurable kits to guest checkout and a tailored Strapi CMS.",
-        image: "/work/sowhite/cover.jpg",
-        imageAlt: "SoWhite’s oral care storefront with a sonic toothbrush and water flosser",
-        robots: PAGE_ROBOTS_INDEX, indexable: true,
-    },
+    ...(CASE_STUDY_PAGES_ENABLED
+        ? {
+              sowhite: {
+                  key: "sowhite", kind: "case-study", path: "/work/sowhite/",
+                  title: "SoWhite | Custom E-commerce Case Study | Dashly Studio",
+                  description: "Explore how Dashly Studio built SoWhite’s oral care platform, from guided product discovery and configurable kits to guest checkout and a tailored Strapi CMS.",
+                  image: "/work/sowhite/cover.jpg",
+                  imageAlt: "SoWhite’s oral care storefront with a sonic toothbrush and water flosser",
+                  robots: PAGE_ROBOTS_INDEX, indexable: true,
+              },
+          }
+        : {}),
     [homePage.key]: homePage,
     ...(SERVICES_PAGES_ENABLED
         ? {

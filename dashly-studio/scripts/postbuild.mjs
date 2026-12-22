@@ -23,7 +23,7 @@ import {
 import { SERVICE_DETAIL_PAGES_ENABLED, SERVICE_OFFERINGS, SERVICES_PAGES_ENABLED } from "../src/data/services.js";
 import { SERVICE_DETAILS } from "../src/data/serviceDetails.js";
 import { SERVICE_JOURNEY, STUDIO_POINTS, TEMPLATE_POINTS } from "../src/data/servicesPage.js";
-import { PROJECT_METADATA } from "../src/data/projects.js";
+import { CASE_STUDY_PAGES_ENABLED, PROJECT_METADATA } from "../src/data/projects.js";
 import { PROCESS_STAGES } from "../src/data/stages.js";
 import { TESTIMONIALS } from "../src/data/testimonials.js";
 import { getServicePriceLabel } from "../src/components/estimator/pricingConfig.js";
@@ -269,7 +269,7 @@ function renderServicesFallback() {
     <section><h1>Need a website? We got you.</h1><p>Custom websites built around your business, from a single page to a full online shop.</p><p>${renderLink("/#contact", "Let’s make yours")}</p></section>
     <section id="services-overview"><h2>Pick your kind of website</h2><p>All custom-coded around your business.</p><ol>${services}</ol><p>Not sure which one fits? ${renderLink("/#estimator", "Take the price quiz")} or ${renderLink("/#contact", "Ask us a question")}.</p></section>
     <section id="how-we-work"><h2>From first idea to live website.</h2><p>Four clear steps, with you involved at every stage.</p><ol>${steps}</ol></section>
-    <section><h2>Outgrown your template?</h2><p>A template gets you online. A custom build is shaped by your products, your customers and where you want to grow, not the other way round.</p><h3>A template or generic builder</h3>${list(TEMPLATE_POINTS)}<h3>Dashly Studio</h3>${list(STUDIO_POINTS)}<p>${renderLink("/work/sowhite/", "SoWhite online store: case study")}</p></section>
+    <section><h2>Outgrown your template?</h2><p>A template gets you online. A custom build is shaped by your products, your customers and where you want to grow, not the other way round.</p><h3>A template or generic builder</h3>${list(TEMPLATE_POINTS)}<h3>Dashly Studio</h3>${list(STUDIO_POINTS)}${CASE_STUDY_PAGES_ENABLED ? `<p>${renderLink("/work/sowhite/", "SoWhite online store: case study")}</p>` : ""}</section>
 </main>`;
 }
 
@@ -796,8 +796,23 @@ async function syncDocsFolder() {
     await fs.cp(distDir, docsDir, { recursive: true });
 }
 
+// Screens the About page also shows (Capabilities.jsx), so they always ship.
+const SHARED_CASE_STUDY_IMAGES = new Set(["checkout.webp", "editor.webp"]);
+
+/** Unpublished case studies must not leave their screenshots on the site. */
+async function removeUnpublishedCaseStudyImages() {
+    if (CASE_STUDY_PAGES_ENABLED) return;
+
+    const imagesDir = path.join(distDir, "work", "sowhite");
+    for (const file of await fs.readdir(imagesDir)) {
+        if (!SHARED_CASE_STUDY_IMAGES.has(file)) await fs.rm(path.join(imagesDir, file));
+    }
+}
+
 async function main() {
     const baseHtml = await fs.readFile(path.join(distDir, "index.html"), "utf8");
+
+    await removeUnpublishedCaseStudyImages();
 
     await ensureOgImage();
     await resolveHomeProjectAssets();
