@@ -7,7 +7,7 @@ export const FOUNDER = {
 };
 
 export const ABOUT_STORY =
-    "Daria turned her hobby into a business after realising how much web design and development could help others. Today, Dashly Studio creates custom digital solutions that help businesses attract customers, increase sales and simplify their daily operations.";
+    "Founded by Daria Lysunets, Dashly Studio is an independent web design and development studio specialising in custom-built websites and advanced digital solutions. We combine technical expertise, creative design and strategic thinking to help businesses increase sales, improve efficiency and grow.";
 
 export const ABOUT_VALUES = [
     { id: "quality", title: "Quality first", text: "We care about every detail, from creative design to functionality and performance." },

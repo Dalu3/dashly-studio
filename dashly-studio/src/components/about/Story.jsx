@@ -29,8 +29,8 @@ export default function Story() {
         <section className={styles.story} aria-labelledby="about-story">
             <div className={styles.copy}>
                 <h2 className={styles.heading} id="about-story">
-                    From a hobby to{" "}
-                    <span className={styles.headingAccent}>Dashly Studio</span>
+                    The expertise behind{" "}
+                    <span className={styles.headingAccent}>Dashly Studio.</span>
                 </h2>
                 <p className={styles.text}>{ABOUT_STORY}</p>
                 <p className={cn(styles.name, styles.desktopName)}>{founderIdentity}</p>

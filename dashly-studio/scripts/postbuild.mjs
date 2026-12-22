@@ -299,7 +299,7 @@ function renderAboutFallback() {
 
     return `<main id="main-content" tabindex="-1">
     <section><p>Web design studio</p><h1>The story behind Dashly Studio</h1><p>Based in Aberdeen, Scotland</p></section>
-    <section><h2>From a hobby to Dashly Studio</h2><p>${escapeHtml(ABOUT_STORY)}</p><p>${renderLink(FOUNDER.linkedin, FOUNDER.name)}, ${escapeHtml(FOUNDER.role)}</p></section>
+    <section><h2>The expertise behind Dashly Studio.</h2><p>${escapeHtml(ABOUT_STORY)}</p><p>${renderLink(FOUNDER.linkedin, FOUNDER.name)}, ${escapeHtml(FOUNDER.role)}</p></section>
     <section><h2>Our values</h2><ul>${cards(ABOUT_VALUES)}</ul></section>
     <section><h2>Why choose custom development?</h2><p>${escapeHtml(ABOUT_WHY_CUSTOM)}</p><h3>Common challenges</h3>${renderList(ABOUT_FRICTION_POINTS)}<h3>Working with Dashly</h3>${renderList(ABOUT_STUDIO_POINTS)}<p>${renderLink("/#contact", "Let’s talk about your website")}</p></section>
     <section><h2>Trusted by businesses like yours</h2>${renderTestimonials()}</section>

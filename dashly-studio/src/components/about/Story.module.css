@@ -106,8 +106,15 @@
     }
 
     .copy {
+        /* Keeps the text at column width when the heading is wider. */
+        grid-template-columns: minmax(0, 1fr);
         max-width: var(--measure-default);
         justify-self: start;
+    }
+
+    /* Two lines at every width: near 64rem the first runs slightly into the column gap. */
+    .heading {
+        white-space: nowrap;
     }
 
     .text {
