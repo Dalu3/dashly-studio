@@ -66,7 +66,9 @@
     isolation: isolate;
     display: grid;
     box-sizing: border-box;
-    min-height: 100dvh;
+    /* svh, not dvh: the height must not change as phone browser bars hide on
+       scroll, or everything below jumps. */
+    min-height: 100svh;
     padding-block: var(--about-header-clearance);
     padding-inline: var(--container-gutter);
     overflow: hidden;
@@ -119,6 +121,22 @@
     font-weight: var(--font-weight-bold);
     letter-spacing: var(--letter-spacing-tighter);
     line-height: var(--line-height-type-display);
+}
+
+/* Phones: centre the visible letters, not their boxes. This offsets the glyph
+   side bearings and the letter spacing after the last character. */
+@media (max-width: 47.999rem) {
+    .title .line:first-child {
+        translate: 0.01em 0;
+    }
+
+    .title .line:last-child {
+        translate: -0.036em 0;
+    }
+
+    .metaTail {
+        margin-inline-end: calc(-1 * var(--letter-spacing-wider));
+    }
 }
 
 @media (min-width: 48rem) {

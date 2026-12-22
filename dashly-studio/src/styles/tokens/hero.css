@@ -31,7 +31,7 @@
     /* Account for the side bearings of the medium-weight About title. */
     --about-label-inset: calc(var(--type-about-hero-display) * 0.03);
     --about-header-clearance: calc(var(--compact-header-top) + var(--compact-header-min-height) + var(--space-2xs));
-    --about-label-gap: clamp(var(--space-2xs), 50dvh - var(--space-4xl) - var(--space-3xl), var(--space-md));
+    --about-label-gap: clamp(var(--space-2xs), 50svh - var(--space-4xl) - var(--space-3xl), var(--space-md));
     --about-streak-length: 1.65;
     --about-streak-thickness: 1.35;
     --about-streak-blur: var(--space-3xs);
