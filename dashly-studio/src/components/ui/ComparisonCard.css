@@ -95,3 +95,27 @@
         padding-right: var(--space-2xl);
     }
 }
+/* Hover: the studio card grows slightly and its thumb tilts once, gently.
+   `scale` stays independent of the `transform` used by the scroll reveal. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .services-compare-cards .services-compare-card--studio,
+    .services-page .services-compare-card--studio[data-services-reveal].is-visible {
+        transition:
+            opacity var(--duration-slower) var(--ease-entrance),
+            transform var(--duration-slower) var(--ease-entrance),
+            scale var(--duration-slow) var(--ease-standard);
+    }
+    .services-compare-card--studio .services-compare-badge {
+        transition: scale var(--duration-slow) var(--ease-standard);
+    }
+    .services-compare-card--studio .services-compare-badge svg { transform-origin: 30% 85%; }
+    .services-compare-card--studio:hover { z-index: 1; scale: 1.01; }
+    .services-compare-card--studio:hover .services-compare-badge { scale: 1.06; }
+    .services-compare-card--studio:hover .services-compare-badge svg {
+        animation: services-compare-thumb-tilt var(--duration-deliberate) ease-in-out;
+    }
+}
+@keyframes services-compare-thumb-tilt {
+    0%, 100% { transform: none; }
+    45% { transform: rotate(-6deg); }
+}
