@@ -34,7 +34,7 @@ const processImage = (name) => processImageUrls[`../assets/process/${name}.webp`
 const stageMedia = [
     // stage 1 is the one portrait master, and at 933px wide it is already
     // below the 1200 tier, so it ships only the two smaller variants.
-    { base: "stage-1-discovery", alt: "Designer taking notes on a tablet at a desk during a discovery call", width: 933, height: 1400, variants: [400, 800], slot: 232, wideSlot: 284, className: styles.stage1 },
+    { base: "stage-1-discovery", alt: "Designer taking notes at a desk while planning a website project", width: 933, height: 1400, variants: [400, 800], slot: 232, wideSlot: 284, className: styles.stage1 },
     { base: "stage-2-strategy", alt: "Laptop, printed plans and a highlighter on a desk while planning the website structure", width: 1400, height: 933, variants: [400, 800, 1200], slot: 275, wideSlot: 335, className: styles.stage2 },
     { base: "stage-3-wireframes", alt: "Hand-drawn website wireframe sketches on paper next to a closed laptop", width: 1400, height: 933, variants: [400, 800, 1200], slot: 261, wideSlot: 319, className: styles.stage3 },
     { base: "stage-4-design", alt: "Two monitors showing interface design layouts on a desk", width: 1400, height: 933, variants: [400, 800, 1200], slot: 293, wideSlot: 357, className: styles.stage4 },

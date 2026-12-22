@@ -175,7 +175,7 @@ export function ArticleAside({ title, url, className }: ArticleAsideProps) {
                 <img
                     className={styles.aboutImage}
                     src="/images/blog/how-to-choose-website-team-at-laptop.webp"
-                    alt=""
+                    alt="Two people working together on a laptop at a wooden table"
                     width={1600}
                     height={800}
                     loading="lazy"

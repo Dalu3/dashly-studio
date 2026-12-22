@@ -2,6 +2,7 @@ import websitesImage from "../../assets/work/dashly-studio-homepage-hello.webp";
 import shopImage from "../../assets/work/sowhite-homepage-preview.webp";
 import healthcareImage from "../../assets/work/healthcare-website-preview.webp";
 import designImage from "../../assets/work/sowhite-store-collage-en.webp";
+import { ABOUT_EXPERTISE } from "../../data/aboutPage.js";
 import { SERVICE_OFFERINGS } from "../../data/services.js";
 import { screenUrl } from "../sowhite/screenUrl.js";
 import { TextArrowAction } from "../ui/TextArrowAction.jsx";
@@ -32,7 +33,7 @@ const GROUPS = [
         variant: "design",
         image: designImage,
         imageAlt: "SoWhite e-commerce website across desktop and mobile screens",
-        items: ["Strategy & planning", "Wireframes", "UI/UX design", "Responsive layouts"],
+        items: ABOUT_EXPERTISE.design,
     },
     {
         title: "Development",
@@ -41,23 +42,12 @@ const GROUPS = [
         imageAlt: "SoWhite product editor with category, visibility and discount controls",
         secondaryImage: screenUrl("checkout"),
         secondaryImageAlt: "SoWhite checkout with delivery, payment and order summary",
-        items: [
-            "Content management",
-            "Payment integration",
-            "API integrations",
-            "Booking integration",
-            "Testing",
-        ],
+        items: ABOUT_EXPERTISE.development,
     },
     {
         title: "Launch & growth",
         variant: "launch",
-        items: [
-            "Domain & hosting connection",
-            "Basic SEO setup",
-            "SEO & analytics setup",
-            "Monthly care plan",
-        ],
+        items: ABOUT_EXPERTISE.launch,
     },
 ];
 

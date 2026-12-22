@@ -8,7 +8,7 @@ export const CASE_STUDY_PAGES_ENABLED = false;
 /** Where SoWhite links point: its case study, or the live store. */
 export const SOWHITE_HREF = CASE_STUDY_PAGES_ENABLED
     ? "/work/sowhite/"
-    : "https://new.sowhite.com.ua/";
+    : "https://sowhite.com.ua/";
 
 /**
  * Shared project content used by the interactive work section and the
@@ -44,7 +44,7 @@ export const PROJECT_METADATA = [
         title: "Healthcare Platform",
         description: "Custom healthcare website with a tailored CMS.",
         mobileDescription: "Custom healthcare website with tailored CMS.",
-        imageAlt: "Healthcare Platform custom website with a tailored CMS",
+        imageAlt: "Safe Health medical centre website on tablets and phones, showing health screening and vacancies pages",
         assetBase: "forpeople-work",
         width: 1616,
         height: 973,
@@ -54,7 +54,7 @@ export const PROJECT_METADATA = [
         id: "digital-cv",
         title: "Digital CV",
         description: "Interactive personal portfolio website.",
-        imageAlt: "Digital CV interactive personal portfolio website",
+        imageAlt: "Daria Lysunets’ personal portfolio website on a tablet held against a dark blue background",
         assetBase: "cv-web-work",
         width: 630,
         height: 380,

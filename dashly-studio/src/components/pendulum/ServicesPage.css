@@ -97,7 +97,7 @@
     text-align: left;
     pointer-events: none;
 }
-.pendulum-hero-action p {
+.pendulum-hero-action h1 {
     max-width: var(--pendulum-hero-action-width);
     margin: 0;
     color: var(--color-text-primary);
@@ -105,13 +105,13 @@
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-normal);
 }
-.pendulum-hero-action p { text-wrap: balance; }
+.pendulum-hero-action h1 { text-wrap: balance; }
 /* The sentence breaks at its comma. The narrowest phones can't fit the first
    half on one line, so phones wrap it freely. */
 @media (min-width: 30rem) {
-    .pendulum-hero-action p span { display: block; }
+    .pendulum-hero-action h1 span { display: block; }
 }
-.pendulum-hero-action p .pendulum-copy-phone { display: none; }
+.pendulum-hero-action h1 .pendulum-copy-phone { display: none; }
 .pendulum-hero-end { display: flex; align-items: center; gap: var(--space-md); width: 100%; }
 .pendulum-chips {
     display: flex;
@@ -918,7 +918,7 @@ html.is-over-dark body { background-color: var(--color-surface-inverse); }
 @media (min-width: 80rem) {
     .pendulum-hero-action { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-xl); }
     /* The sentence keeps its two lines; the chip column gives way instead. */
-    .pendulum-hero-action p { flex: none; }
+    .pendulum-hero-action h1 { flex: none; }
     .pendulum-hero-end { flex: 0 1 auto; width: auto; min-width: 0; }
     .pendulum-chips { flex: 0 1 var(--pendulum-chips-width); justify-content: flex-end; min-width: 0; }
 }
@@ -952,10 +952,10 @@ html.is-over-dark body { background-color: var(--color-surface-inverse); }
     .pendulum-page { --pendulum-text-lift: 16svh; }
     .pendulum-hero-action { align-items: center; text-align: center; }
     .pendulum-chips { justify-content: center; }
-    .pendulum-hero-action p .pendulum-copy-wide { display: none; }
-    .pendulum-hero-action p .pendulum-copy-phone { display: block; }
+    .pendulum-hero-action h1 .pendulum-copy-wide { display: none; }
+    .pendulum-hero-action h1 .pendulum-copy-phone { display: block; }
     /* The sentence reads as a subheading on phones. */
-    .pendulum-hero-action p {
+    .pendulum-hero-action h1 {
         font-size: var(--font-size-h3);
         font-weight: var(--font-weight-bold);
         line-height: var(--line-height-type-display);

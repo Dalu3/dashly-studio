@@ -32,7 +32,7 @@ function AboutPage() {
                         Web design studio
                     </p>
                     <h1 className={styles.title} id="about-title">
-                        <span className={styles.line}>The story behind</span>
+                        <span className={styles.line}>The story behind</span>{" "}
                         <span className={styles.line}>Dashly Studio</span>
                     </h1>
                     <p className={`${styles.meta} ${styles.metaTail}`}>
@@ -50,7 +50,7 @@ function AboutPage() {
             <section className={styles.statement} aria-labelledby="about-statement">
                 <div className={styles.lockup}>
                     <h2 className={styles.headline} id="about-statement">
-                        <span className={`${styles.line} ${SHOW_RATING_BADGE ? styles.withBadge : ""}`.trim()}>Trusted by</span>
+                        <span className={`${styles.line} ${SHOW_RATING_BADGE ? styles.withBadge : ""}`.trim()}>Trusted by</span>{" "}
                         <span className={styles.line}>
                             businesses like{" "}
                             <span className={styles.coilWord}>

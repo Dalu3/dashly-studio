@@ -2,15 +2,38 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { articlePages, journalPage, SITE_URL, indexablePages, staticPages } from "../src/seo/siteMetadata.js";
+import { aboutPage, articlePages, homePage, journalPage, servicesPage, SITE_URL, indexablePages, staticPages } from "../src/seo/siteMetadata.js";
 import { getJournalImageSrcSet } from "../src/data/journalImages.js";
 import { JOURNAL_ARTICLES, getArticlePath } from "../src/data/journal.js";
 import { stripInlineLinks } from "../src/data/inlineLinks.js";
+import { ABOUT_AUDIENCE, ABOUT_STORY } from "../src/data/aboutPage.js";
+import { SERVICE_OFFERINGS } from "../src/data/services.js";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const projectRoot = path.resolve(path.dirname(scriptPath), "..");
 const decode = (text) => text.replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&#39;", "'").replaceAll("&apos;", "'").replaceAll("&lt;", "<").replaceAll("&gt;", ">");
 const attributes = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*["']([^"']*)["']/g)].map((m) => [m[1], decode(m[2])]));
+
+/** What each main page must carry, beyond its own title and description. */
+const MAIN_PAGES = [
+    { page: homePage, schema: ["WebSite", "Organization", "FAQPage"], text: [] },
+    { page: aboutPage, schema: ["WebSite", "Organization", "AboutPage", "BreadcrumbList"], text: [ABOUT_STORY, ...ABOUT_AUDIENCE.map((item) => item.text)] },
+    { page: servicesPage, schema: ["WebSite", "Organization", "CollectionPage", "BreadcrumbList"], text: SERVICE_OFFERINGS.map((service) => service.label) },
+];
+
+async function checkMainPages(distDir) {
+    for (const { page, schema, text } of MAIN_PAGES) {
+        if (!indexablePages.includes(page)) continue;
+        const html = await fs.readFile(path.join(distDir, page.path, "index.html"), "utf8");
+        const visible = decode(html);
+        assert.ok(page.title.length <= 60, `${page.path}: title is ${page.title.length} characters (60 max)`);
+        assert.ok(page.description.length >= 70 && page.description.length <= 160, `${page.path}: description is ${page.description.length} characters (70-160 expected)`);
+        assert.equal((html.match(/<h1\b/gi) ?? []).length, 1, `${page.path}: one H1 required`);
+        for (const words of text) assert.ok(visible.includes(words), `${page.path}: missing static text: ${words.slice(0, 70)}`);
+        const types = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].flatMap((m) => JSON.parse(m[1])["@graph"].map((item) => item["@type"]));
+        for (const type of schema) assert.ok(types.includes(type), `${page.path}: missing ${type} schema`);
+    }
+}
 
 /** Validate the HTML Google receives, not just source metadata objects. */
 export async function checkBlogSeo(distDir = path.join(projectRoot, "dist")) {
@@ -103,12 +126,13 @@ export async function checkBlogSeo(distDir = path.join(projectRoot, "dist")) {
             await fs.access(path.join(distDir, decode(m[1]), "index.html"));
         }
     }
+    await checkMainPages(distDir);
     for (const page of staticPages.filter((page) => !page.indexable)) {
         const html = await fs.readFile(path.join(distDir, page.path, "index.html"), "utf8");
         assert.ok(/name="robots" content="noindex,follow"/.test(html), `${page.path}: private/utility page lost noindex`);
         assert.ok(!locations.includes(`${SITE_URL}${page.path}`), `${page.path}: utility page in sitemap`);
     }
-    console.log(`[seo] ${articlePages.length} articles + blog: unique metadata, indexing, sitemap, canonical, schema, static content, images and links passed.`);
+    console.log(`[seo] ${articlePages.length} articles + blog + main pages: unique metadata, indexing, sitemap, canonical, schema, static content, images and links passed.`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === scriptPath) await checkBlogSeo();

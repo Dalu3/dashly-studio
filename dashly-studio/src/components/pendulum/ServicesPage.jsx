@@ -437,7 +437,7 @@ export default function ServicesPage() {
             <div key="wipe" className="pd-wipe" aria-hidden="true" />
             <div key="glow" className="pd-glow" aria-hidden="true" />
             <div key="brand-orbit" className="pendulum-brand-orbit" aria-hidden="true" />
-            <h1 key="accessible-title" className="pd-sr">Need a website? We got you.</h1>
+            <p key="accessible-title" className="pd-sr">Need a website? We got you.</p>
             <div key="headlines" className="pd-lines" aria-hidden="true">
                 <p className="pd-line pd-q"><span data-q>Need a website?</span></p>
                 <p className="pd-line pd-a"><span data-a>We got <span className="pd-accent">you.</span></span></p>
@@ -453,12 +453,13 @@ export default function ServicesPage() {
             <canvas key="tile-canvas" className="pd-gl" aria-hidden="true" />
             <button key="tile-control" className="pd-grab" aria-label="Drag and throw the tile, or swing it with the left and right arrow keys" />
             <div key="hero-actions" className="pendulum-hero-action">
-              {/* Phones get a shorter line; CSS shows one version or the other. */}
-              <p>
+              {/* The page's H1: it names the service, unlike the animated headline.
+                  Phones get a shorter line; CSS shows one version or the other. */}
+              <h1>
                 <span className="pendulum-copy-wide">Custom websites built around your business,</span>{" "}
-                <span className="pendulum-copy-wide">from a single page to a full online shop.</span>
+                <span className="pendulum-copy-wide">from a single page to a full online shop.</span>{" "}
                 <span className="pendulum-copy-phone">Custom digital solutions built around your business.</span>
-              </p>
+              </h1>
               <div className="pendulum-hero-end">
               <ul className="pendulum-chips" aria-label="Our services">
                 {SERVICE_OFFERINGS.map((service, position) => (
@@ -518,19 +519,19 @@ export default function ServicesPage() {
                             decoding="async"
                           />
                         </span>
-                        <span className="services-card-content">
+                        <div className="services-card-content">
                           <span className="services-card-top">
                             <span>{SERVICE_DETAILS[service.id].badge}</span>
                           </span>
-                          <span className="services-card-main">
-                            <span className="services-card-title">{service.label}</span>
-                            <span className="services-card-teaser">{SERVICE_DETAILS[service.id].detail}</span>
-                          </span>
+                          <div className="services-card-main">
+                            <h3 className="services-card-title">{service.label}</h3>
+                            <p className="services-card-teaser">{SERVICE_DETAILS[service.id].detail}</p>
+                          </div>
                           <span className="services-card-footer">
                             <span className="services-card-price">{getServicePriceLabel(service)}</span>
                             <span className="services-card-action">Get in touch <img className="services-card-arrow" src={arrowIcon} alt="" width="1080" height="1350" /></span>
                           </span>
-                        </span>
+                        </div>
                       </a>
                     </li>
                 ))}

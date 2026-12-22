@@ -7,8 +7,10 @@ import {
     getArticlePath,
     getCategory,
 } from "../data/journal.js";
+import { FOUNDER } from "../data/aboutPage.js";
 import { CASE_STUDY_PAGES_ENABLED } from "../data/projects.js";
 import { SERVICE_DETAIL_PAGES_ENABLED, SERVICE_OFFERINGS, SERVICES_PAGES_ENABLED } from "../data/services.js";
+import { getServiceBasePrice } from "../components/estimator/pricingConfig.js";
 
 export const SITE_URL = "https://dashly.studio";
 export const SITE_NAME = "Dashly Studio";
@@ -141,8 +143,8 @@ export const articlePages = JOURNAL_ARTICLES.map((article) => ({
 
 export const aboutPage = {
     key: "about", kind: "about", path: "/about/",
-    title: "About Us | Dashly Studio",
-    description: "Dashly Studio is an Aberdeen web design and development studio building custom websites for businesses across the UK.",
+    title: "About Our Web Design Studio in Aberdeen | Dashly Studio",
+    description: "Meet Dashly Studio, an Aberdeen web design and development studio founded by Daria Lysunets, building custom websites for businesses across the UK.",
     robots: PAGE_ROBOTS_INDEX, indexable: true,
 };
 
@@ -195,6 +197,18 @@ export function getPageMetadataByPath(pathname = "/") {
     return staticPages.find((page) => normalizePathname(page.path) === normalizedPath) ?? null;
 }
 
+// The founder, who also writes the blog: one entity, linked by @id.
+function getFounderSchema() {
+    return {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#founder`,
+        name: FOUNDER.name,
+        jobTitle: FOUNDER.role,
+        url: `${SITE_URL}${aboutPage.path}`,
+        sameAs: [FOUNDER.linkedin],
+    };
+}
+
 function getBusinessSchema() {
     return {
         "@type": "Organization",
@@ -204,7 +218,7 @@ function getBusinessSchema() {
         description: homeContent.heroSubtitle.replace(/\n/g, " "),
         email: SITE_EMAIL,
         logo: `${SITE_URL}/pwa-512.png`,
-        founder: { "@type": "Person", name: JOURNAL_AUTHOR.name },
+        founder: getFounderSchema(),
         address: {
             "@type": "PostalAddress",
             addressLocality: "Aberdeen",
@@ -332,7 +346,7 @@ export function getArticleSchema(page) {
             image: page.image ? [`${SITE_URL}${page.image}`] : undefined,
             datePublished: article.publishedAt,
             dateModified: article.updatedAt,
-            author: { "@type": "Person", name: JOURNAL_AUTHOR.name },
+            author: { "@type": "Person", "@id": `${SITE_URL}/#founder`, name: JOURNAL_AUTHOR.name, url: `${SITE_URL}${aboutPage.path}` },
             publisher: { "@id": `${SITE_URL}/#organization` },
             isPartOf: {
                 "@type": "Blog",
@@ -345,6 +359,83 @@ export function getArticleSchema(page) {
             { name: "Home", path: "/" },
             { name: "Blog", path: JOURNAL_PATH },
             { name: article.title, path: page.path },
+        ]),
+    ];
+}
+
+export function getAboutSchema(page) {
+    return [
+        getWebsiteSchema(),
+        getBusinessSchema(),
+        {
+            "@type": "AboutPage",
+            "@id": `${SITE_URL}${page.path}#webpage`,
+            url: `${SITE_URL}${page.path}`,
+            name: page.title,
+            description: page.description,
+            inLanguage: "en-GB",
+            isPartOf: { "@id": `${SITE_URL}/#website` },
+            mainEntity: { "@id": `${SITE_URL}/#organization` },
+            breadcrumb: { "@id": `${SITE_URL}${page.path}#breadcrumb` },
+        },
+        getBreadcrumbSchema(page, [
+            { name: "Home", path: "/" },
+            { name: "About", path: page.path },
+        ]),
+    ];
+}
+
+function getServiceSchema(service) {
+    const price = getServiceBasePrice(service);
+
+    return {
+        "@type": "Service",
+        name: service.label,
+        serviceType: service.label,
+        description: service.description,
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: { "@type": "Country", name: "United Kingdom" },
+        // The same "from" price the page shows; custom quotes have none.
+        ...(price
+            ? {
+                  offers: {
+                      "@type": "Offer",
+                      priceSpecification: {
+                          "@type": "PriceSpecification",
+                          priceCurrency: "GBP",
+                          minPrice: price,
+                      },
+                  },
+              }
+            : {}),
+    };
+}
+
+export function getServicesSchema(page) {
+    return [
+        getWebsiteSchema(),
+        getBusinessSchema(),
+        {
+            "@type": "CollectionPage",
+            "@id": `${SITE_URL}${page.path}#webpage`,
+            url: `${SITE_URL}${page.path}`,
+            name: page.title,
+            description: page.description,
+            inLanguage: "en-GB",
+            isPartOf: { "@id": `${SITE_URL}/#website` },
+            breadcrumb: { "@id": `${SITE_URL}${page.path}#breadcrumb` },
+            mainEntity: {
+                "@type": "ItemList",
+                itemListElement: SERVICE_OFFERINGS.map((service, index) => ({
+                    "@type": "ListItem",
+                    position: index + 1,
+                    item: getServiceSchema(service),
+                })),
+            },
+        },
+        getBreadcrumbSchema(page, [
+            { name: "Home", path: "/" },
+            { name: "Services", path: page.path },
         ]),
     ];
 }
@@ -364,5 +455,7 @@ export function getSchemaForPage(page) {
     if (page.kind === "home") return getHomeSchema();
     if (page.kind === "journal") return getJournalSchema(page);
     if (page.kind === "article") return getArticleSchema(page);
+    if (page.kind === "about") return getAboutSchema(page);
+    if (page.kind === "services") return getServicesSchema(page);
     return getLegalPageSchema(page);
 }

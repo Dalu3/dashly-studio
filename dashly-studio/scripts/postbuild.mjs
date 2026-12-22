@@ -3,6 +3,16 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
 import { checkBlogSeo } from "./check-blog-seo.mjs";
+import {
+    ABOUT_AUDIENCE,
+    ABOUT_EXPERTISE,
+    ABOUT_FRICTION_POINTS,
+    ABOUT_STORY,
+    ABOUT_STUDIO_POINTS,
+    ABOUT_VALUES,
+    ABOUT_WHY_CUSTOM,
+    FOUNDER,
+} from "../src/data/aboutPage.js";
 import { getJournalImageSrcSet, JOURNAL_ARTICLE_IMAGE_SIZES } from "../src/data/journalImages.js";
 import { parseInlineLinks } from "../src/data/inlineLinks.js";
 import {
@@ -146,6 +156,7 @@ function renderSiteNavigation() {
     <a href="/" aria-label="Dashly Studio home">Dashly Studio</a>
     <nav aria-label="Primary">
         ${renderLink("/#work", "Work")}
+        ${renderLink("/about/", "About")}
         ${SERVICES_PAGES_ENABLED ? renderLink("/services/", "Services") : ""}
         ${renderLink("/#stages", "Process")}
         ${renderLink("/#faq", "FAQ")}
@@ -159,6 +170,7 @@ function renderSiteFooter() {
     <p>Dashly Studio — web design and development studio based in Aberdeen, Scotland, serving businesses across the UK.</p>
     <nav aria-label="Footer navigation">
         ${renderLink("/#work", "Work")}
+        ${renderLink("/about/", "About")}
         ${SERVICES_PAGES_ENABLED ? renderLink("/services/", "Services") : ""}
         ${renderLink("/#stages", "Process")}
         ${renderLink(JOURNAL_PATH, "Blog")}
@@ -176,6 +188,19 @@ function renderSiteFooter() {
 }
 
 let HOME_PROJECT_ASSETS = new Map();
+
+function renderTestimonials() {
+    return TESTIMONIALS.map((item) => {
+        const quote = item.quote ? `<blockquote><p>${escapeHtml(item.quote)}</p></blockquote>` : "";
+        const author = [item.name, item.role, item.source].filter(Boolean).join(" · ");
+
+        return `<figure><p>Rated ${item.rating} out of 5</p>${quote}<figcaption>${escapeHtml(author)}</figcaption></figure>`;
+    }).join("\n");
+}
+
+function renderList(points) {
+    return `<ul>${points.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul>`;
+}
 
 function renderHomeFallback() {
     const services = SERVICE_OFFERINGS.map(
@@ -195,12 +220,7 @@ function renderHomeFallback() {
         (stage, index) =>
             `<li><article><p>Stage ${index + 1}</p><h3>${escapeHtml(stage.title)}</h3><p>${escapeHtml(stage.description)}</p></article></li>`,
     ).join("\n");
-    const testimonials = TESTIMONIALS.map((item) => {
-        const quote = item.quote ? `<blockquote><p>${escapeHtml(item.quote)}</p></blockquote>` : "";
-        const author = [item.name, item.role, item.source].filter(Boolean).join(" · ");
-
-        return `<figure><p>Rated ${item.rating} out of 5</p>${quote}<figcaption>${escapeHtml(author)}</figcaption></figure>`;
-    }).join("\n");
+    const testimonials = renderTestimonials();
     const articles = getLatestArticles().map(
         (article) =>
             `<li><h3>${renderLink(getArticlePath(article.slug), article.title)}</h3><p>${escapeHtml(article.listingExcerpt)}</p></li>`,
@@ -263,13 +283,29 @@ function renderServicesFallback() {
     const steps = SERVICE_JOURNEY.map(
         (step) => `<li><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.description)}</p></li>`,
     ).join("\n");
-    const list = (points) => `<ul>${points.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul>`;
 
     return `<main id="main-content" tabindex="-1">
-    <section><h1>Need a website? We got you.</h1><p>Custom websites built around your business, from a single page to a full online shop.</p><p>${renderLink("/#contact", "Let’s make yours")}</p></section>
+    <section><p>Need a website? We got you.</p><h1>Custom websites built around your business, from a single page to a full online shop.</h1><p>${renderLink("/#contact", "Let’s make yours")}</p></section>
     <section id="services-overview"><h2>Pick your kind of website</h2><p>All custom-coded around your business.</p><ol>${services}</ol><p>Not sure which one fits? ${renderLink("/#estimator", "Take the price quiz")} or ${renderLink("/#contact", "Ask us a question")}.</p></section>
     <section id="how-we-work"><h2>From first idea to live website.</h2><p>Four clear steps, with you involved at every stage.</p><ol>${steps}</ol></section>
-    <section><h2>Outgrown your template?</h2><p>A template gets you online. A custom build is shaped by your products, your customers and where you want to grow, not the other way round.</p><h3>A template or generic builder</h3>${list(TEMPLATE_POINTS)}<h3>Dashly Studio</h3>${list(STUDIO_POINTS)}${CASE_STUDY_PAGES_ENABLED ? `<p>${renderLink("/work/sowhite/", "SoWhite online store: case study")}</p>` : ""}</section>
+    <section><h2>Outgrown your template?</h2><p>A template gets you online. A custom build is shaped by your products, your customers and where you want to grow, not the other way round.</p><h3>A template or generic builder</h3>${renderList(TEMPLATE_POINTS)}<h3>Dashly Studio</h3>${renderList(STUDIO_POINTS)}${CASE_STUDY_PAGES_ENABLED ? `<p>${renderLink("/work/sowhite/", "SoWhite online store: case study")}</p>` : ""}</section>
+</main>`;
+}
+
+function renderAboutFallback() {
+    const cards = (items) => items
+        .map((item) => `<li><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.text)}</p></li>`)
+        .join("\n");
+
+    return `<main id="main-content" tabindex="-1">
+    <section><p>Web design studio</p><h1>The story behind Dashly Studio</h1><p>Based in Aberdeen, Scotland</p></section>
+    <section><h2>From a hobby to Dashly Studio</h2><p>${escapeHtml(ABOUT_STORY)}</p><p>${renderLink(FOUNDER.linkedin, FOUNDER.name)}, ${escapeHtml(FOUNDER.role)}</p></section>
+    <section><h2>Our values</h2><ul>${cards(ABOUT_VALUES)}</ul></section>
+    <section><h2>Why choose custom development?</h2><p>${escapeHtml(ABOUT_WHY_CUSTOM)}</p><h3>Common challenges</h3>${renderList(ABOUT_FRICTION_POINTS)}<h3>Working with Dashly</h3>${renderList(ABOUT_STUDIO_POINTS)}<p>${renderLink("/#contact", "Let’s talk about your website")}</p></section>
+    <section><h2>Trusted by businesses like yours</h2>${renderTestimonials()}</section>
+    <section><h2>Our expertise</h2><h3>Websites</h3>${renderList(SERVICE_OFFERINGS.map((service) => service.label))}<h3>Design</h3>${renderList(ABOUT_EXPERTISE.design)}<h3>Development</h3>${renderList(ABOUT_EXPERTISE.development)}<h3>Launch &amp; growth</h3>${renderList(ABOUT_EXPERTISE.launch)}${SERVICES_PAGES_ENABLED ? `<p>${renderLink("/services/", "Explore Services")}</p>` : ""}</section>
+    <section><h2>Who we build for</h2><ul>${cards(ABOUT_AUDIENCE)}</ul></section>
+    <section><h2>Have a project in mind?</h2><p>Contact Dashly Studio at ${renderLink(`mailto:${SITE_EMAIL}`, SITE_EMAIL)}.</p></section>
 </main>`;
 }
 
@@ -449,8 +485,7 @@ function renderStaticFallback(page) {
                 <img width="1200" height="630" src="${page.image}" alt="${escapeHtml(page.imageAlt)}">
                 <p>${renderLink("/#contact", "Discuss your project")}</p></main>`
         : page.kind === "about"
-            ? `<main id="main-content"><h1>The story behind Dashly Studio</h1><p>${escapeHtml(page.description)}</p>
-                <p>${renderLink("/#contact", "Let’s talk")}</p></main>`
+            ? renderAboutFallback()
         : page.kind === "journal"
             ? renderJournalFallback()
         : page.kind === "article"

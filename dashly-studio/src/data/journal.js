@@ -2174,7 +2174,7 @@ const ALL_JOURNAL_ARTICLES = [
         cover: {
             tone: "accent",
             src: "/images/blog/how-to-choose-website-team-at-laptop.webp",
-            alt: "Two people discussing a website on a laptop at a wooden table",
+            alt: "Two people working together on a laptop at a wooden table",
             width: 1600,
             height: 800,
         },

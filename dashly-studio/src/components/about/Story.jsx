@@ -6,14 +6,13 @@ import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import { cn } from "../../utils/cn";
 import founderPhoto from "../../assets/founder/daria-lysunets-founder-portrait.webp";
+import { ABOUT_STORY, FOUNDER } from "../../data/aboutPage.js";
 import styles from "./Story.module.css";
-
-const LINKEDIN_URL = "https://www.linkedin.com/in/daria-lysunets/";
 
 const founderIdentity = (
     <>
-        <strong>Daria Lysunets</strong>
-        <span>Founder &amp; Web Developer</span>
+        <strong>{FOUNDER.name}</strong>
+        <span>{FOUNDER.role}</span>
     </>
 );
 
@@ -33,13 +32,7 @@ export default function Story() {
                     From a hobby to{" "}
                     <span className={styles.headingAccent}>Dashly Studio</span>
                 </h2>
-                <p className={styles.text}>
-                    Daria turned her hobby into a business after realising how
-                    much web design and development could help others.
-                    Today, Dashly Studio creates custom digital solutions that
-                    help businesses attract customers, increase sales and simplify
-                    their daily operations.
-                </p>
+                <p className={styles.text}>{ABOUT_STORY}</p>
                 <p className={cn(styles.name, styles.desktopName)}>{founderIdentity}</p>
             </div>
 
@@ -47,15 +40,15 @@ export default function Story() {
                 <a
                     ref={linkRef}
                     className={cn(styles.portraitLink, isCursorEnabled && cursorStyles.cursorEnabled)}
-                    href={LINKEDIN_URL}
+                    href={FOUNDER.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Daria Lysunets on LinkedIn (opens in a new tab)"
+                    aria-label={`${FOUNDER.name} on LinkedIn (opens in a new tab)`}
                 >
                     <img
                         className={styles.portrait}
                         src={founderPhoto}
-                        alt="Daria Lysunets, founder of Dashly Studio, working on a laptop"
+                        alt={FOUNDER.photoAlt}
                         width="1200"
                         height="1200"
                         loading="lazy"

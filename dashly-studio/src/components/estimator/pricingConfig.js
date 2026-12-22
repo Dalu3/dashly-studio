@@ -205,11 +205,16 @@ export const pricingConfig = {
     estimateRange: { minimumMultiplier: 0.9, maximumMultiplier: 1.1, rounding: 50 },
 };
 
+/** A service's starting price in pounds, or undefined for a custom quote. */
+export function getServiceBasePrice(service) {
+    return pricingConfig.websiteTypes.find(({ id }) => id === service.estimatorWebsiteTypeId)?.basePrice;
+}
+
 // Shared by Packages and Services so public starting prices match the estimator.
 export function getServicePriceLabel(service) {
-    const type = pricingConfig.websiteTypes.find(({ id }) => id === service.estimatorWebsiteTypeId);
-    return type?.basePrice
-        ? `from £${type.basePrice.toLocaleString("en-GB")}`
+    const price = getServiceBasePrice(service);
+    return price
+        ? `from £${price.toLocaleString("en-GB")}`
         : "custom quote";
 }
 
