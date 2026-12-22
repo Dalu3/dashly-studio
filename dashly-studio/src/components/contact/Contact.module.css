@@ -45,28 +45,19 @@
 
 .heading {
     font-family: var(--font-family-sans);
-    font-size: var(--font-size-contact-heading);
+    /* Same size mapping as the other section headings on Home and About. */
+    font-size: var(--type-h2);
     font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-display);
-    letter-spacing: var(--letter-spacing-wide-plus);
+    line-height: var(--line-height-type-h2);
+    letter-spacing: var(--letter-spacing-wide);
     text-transform: uppercase;
     color: var(--color-text-black);
 }
 
-/* Tighter lines on laptop only. */
 @media (min-width: 64rem) {
     .heading {
-        line-height: var(--line-height-type-display);
+        font-size: var(--font-size-4xl);
     }
-}
-
-@media (max-width: 47.999rem) {
-    .heading {
-        font-size: var(--type-h2);
-        line-height: var(--line-height-type-h2);
-        text-align: left;
-    }
-
 }
 
 .headingLine {

@@ -43,9 +43,6 @@ not part of the global semantic scale:
 
 - Header navigation and brand lockup.
 - Footer utility headings, links, metadata, tagline variant and wordmark.
-- Contact’s two-line display heading, whose current compact/mobile and desktop
-  compositions do not match one global role without changing its intended wrap.
-- FAQ’s compact section title, which caps below the global section-title role.
 - Process step titles, decorative stage numbers and other approved Process
   composition typography.
 - Packages prominent card titles and estimate CTA while their global role is
@@ -155,6 +152,12 @@ the circular review badge retain their display roles.
 The four Services journey step descriptions use the existing 18px
 `--type-document-body` size as a scoped exception requested by the user.
 
+By explicit request, the FAQ title and the shared Contact heading ("Have a
+project in mind?", on Home and About) match Home's other section headings at
+every viewport: `--type-h2` below 64rem and `--font-size-4xl` from 64rem, with
+`--line-height-type-h2` and `--letter-spacing-wide`. They no longer have their
+own component-specific sizes.
+
 By explicit request, the Services overview uses the existing Testimonials
 heading size from 64rem for section headings and the featured result title
 in the finder. This uses `--font-size-4xl`, capped at 59.2px. The hero,
@@ -222,6 +225,38 @@ visual scale.
 Do not add a media-query `font-size` override for ordinary UI typography. Use
 one only where a documented composition cannot use a fluid role without a
 material visual regression; record the affected component and viewports.
+
+## Section spacing (mandatory)
+
+The distance between two adjacent page blocks is fixed on every page:
+
+| Viewport | Gap between blocks |
+| --- | --- |
+| Phone (below 48rem / 768px) | **100px** |
+| Tablet (48rem to 63.999rem / 768–1023px) | **100px** |
+| Laptop and desktop (from 64rem / 1024px) | **160px** |
+
+- **Measure what is visible:** from the bottom of the last visible element of
+  a block (a closing line of text or a link counts) to the top of the next
+  block's title.
+- Use the tokens in `src/styles/tokens/spacing.css`: `--space-section-gap` is
+  the full gap; `--space-section-padding` is half of it and goes on the top
+  and bottom of every section, so two neighbours add up to one gap.
+- Never set a section's block padding to `0`, or to another value, to tighten
+  a block. "Reduce the spacing" inside a block changes only the inner gaps.
+- If an element has its own outer space (carousel shadow room, link padding),
+  subtract it so that the visible gap still equals the rule.
+- Between two different backgrounds, each side keeps its half (50px / 80px).
+- After changing any section, measure its gaps at 375, 768, 1024 and 1440px.
+
+Only the user can approve an exception. An exception applies only to the block
+and viewport it names; do not copy it elsewhere. Approved exceptions:
+
+- About, "Why choose custom development?", from 64rem only: the 160px is
+  measured from the cards to the next title, with the link inside that gap.
+- About, "Our values", from 64rem only: the dark block is at least 41.25rem tall
+  (or the screen height, if smaller), so its inner top and bottom space may
+  exceed 80px.
 
 ## Design-system rules
 
